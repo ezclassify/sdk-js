@@ -3,11 +3,11 @@
  * holds, and so to the metadata view read off it.
  *
  * The wire summary carries the scheme's own definition and guidance, states
- * whether the scheme declares parts, and omits
- * `roleAware` for a scheme that never set it. The engine's view of the same
- * scheme reports both text members and an explicit boolean, so a client that
- * dropped the text or passed the omission through would answer differently from
- * the engine on identical input.
+ * whether the scheme declares parts, and omits `roleAware` for a scheme that
+ * never set it. The engine's view of the same scheme reports both text members
+ * and an explicit boolean, so a client that dropped the text or passed the
+ * omission through would answer differently from the engine on identical
+ * input.
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
