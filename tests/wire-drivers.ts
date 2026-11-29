@@ -1262,6 +1262,18 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
                 unknownField: true,
             }),
     ),
+    'ctx-scheme-validate.part-role-without-parts': recordedRefusal(
+        'ctx-scheme-validate.part-role-without-parts',
+        (client) =>
+            client.scheme.validate('OPEN', { context: { role: 'part' } }),
+    ),
+    'ctx-scheme-validate.part-of-without-parts': recordedRefusal(
+        'ctx-scheme-validate.part-of-without-parts',
+        (client) =>
+            client.scheme.validate('OPEN', {
+                context: { partOf: { rendered: 'OPEN' } },
+            }),
+    ),
     'ctx-scheme-validate.undeclared-field': recordedRefusal(
         'ctx-scheme-validate.undeclared-field',
         (client) =>
