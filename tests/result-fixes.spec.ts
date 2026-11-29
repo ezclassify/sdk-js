@@ -227,7 +227,7 @@ describe('MarkingValidation on a document audit', () => {
         });
     }
 
-    function auditEnvelope(wholeValidation: unknown) {
+    function auditEnvelope(wholeValidation: unknown, overallVerdict = 'pass') {
         return {
             resolution: {
                 contextId: 'records',
@@ -243,7 +243,7 @@ describe('MarkingValidation on a document audit', () => {
                 wholeCoversParts: null,
                 unmarkedSpans: [],
                 proceduralFlags: [],
-                overallVerdict: 'pass',
+                overallVerdict,
                 vocabulary: null,
                 documentDigest: 'sha256-deadbeef',
                 guideAssessment: null,
@@ -261,6 +261,16 @@ describe('MarkingValidation on a document audit', () => {
             },
         };
     }
+
+    it('returns the unmarked verdict for a document with no markings', async () => {
+        fetchMock.mockResolvedValue(
+            mockResponse(200, JSON.stringify(auditEnvelope(null, 'unmarked'))),
+        );
+
+        const result = await client().audit({ text: 'Plain prose.' });
+
+        expect(result.result.overallVerdict).toBe('unmarked');
+    });
 
     it('decodes the reorder change the engine made reading the whole', async () => {
         const change = {
