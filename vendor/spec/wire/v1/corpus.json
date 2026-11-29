@@ -388,21 +388,13 @@
                         },
                         "limitations": [],
                         "markingRequirements": {
-                            "part": true,
+                            "part": false,
                             "whole": false
                         },
-                        "overallVerdict": "procedural-gap",
+                        "overallVerdict": "pass",
                         "parts": [],
-                        "proceduralFlags": [
-                            "unmarked-text-present"
-                        ],
-                        "unmarkedSpans": [
-                            {
-                                "end": 33,
-                                "offsetEncoding": "utf-8-bytes",
-                                "start": 4
-                            }
-                        ],
+                        "proceduralFlags": [],
+                        "unmarkedSpans": [],
                         "vocabulary": null,
                         "whole": "OPEN",
                         "wholeCoversParts": null,
@@ -541,6 +533,7 @@
                     "defaultRenderFormat": "default",
                     "defaultScope": "classification",
                     "description": "Taxonomy carrying label presets, so the corpus can record the preset listing and expansion operations against a real preset instead of an empty list.",
+                    "hasParts": false,
                     "id": "ez-presets",
                     "name": "EzPresets",
                     "referenceSurfaceLabel": {
@@ -670,6 +663,7 @@
                     "defaultRenderFormat": "default",
                     "defaultScope": "banner",
                     "description": "Minimal two-concept taxonomy for ctx-route integration tests.",
+                    "hasParts": false,
                     "id": "ez-test",
                     "name": "EzLayer",
                     "referenceSurfaceLabel": {
@@ -1061,6 +1055,7 @@
                     "defaultRenderFormat": "default",
                     "defaultScope": "banner",
                     "description": "Minimal two-concept taxonomy for ctx-route integration tests.",
+                    "hasParts": false,
                     "id": "ez-test",
                     "name": "EzTest",
                     "referenceSurfaceLabel": {

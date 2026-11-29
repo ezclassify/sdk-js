@@ -130,9 +130,15 @@
             "view": "portion"
           }
         ],
+        "hasParts": true,
         "id": "ref-scheme-1",
         "labelPresets": [],
+        "markingRequirements": {
+          "part": false,
+          "whole": false
+        },
         "name": "Reference Scheme 1",
+        "partScope": "paragraph",
         "referenceSurfaceLabel": {
           "plural": "Handbooks",
           "singular": "Handbook"
@@ -448,9 +454,15 @@
             "surface": "retention"
           }
         ],
+        "hasParts": true,
         "id": "ref-surfaces-1",
         "labelPresets": [],
+        "markingRequirements": {
+          "part": true,
+          "whole": false
+        },
         "name": "Reference Surfaces Scheme 1",
+        "partScope": "paragraph",
         "referenceSurfaceLabel": {
           "plural": "Handbooks",
           "singular": "Handbook"

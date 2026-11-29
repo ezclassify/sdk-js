@@ -4874,7 +4874,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/DocumentUnmarkedSpan"
-          description: Authored ranges not governed by a marking.
+          description: Text no part marking governs. Empty under a scheme with no parts.
         proceduralFlags:
           type: array
           items:
@@ -5002,8 +5002,8 @@ components:
         - whole
         - part
       description: >-
-        Canonical marking requirements evaluated for this document from the loaded scheme. Without declared conditions,
-        whole defaults to false and part to true.
+        Marking requirements evaluated for this document from the scheme's whole.required and part.required. A whole is
+        required only when its block says so; part is false under a scheme with no parts.
     DocumentOverallVerdict:
       type: string
       enum:
@@ -5163,8 +5163,9 @@ components:
         autoInsert:
           $ref: "#/components/schemas/EmbeddedMarkingStyleAutoInsert"
           description: >-
-            Whether the host UI should prompt the user to add a marking. "every-paragraph" pops the picker on each new
-            paragraph. Absent, the host never prompts on its own.
+            "every-paragraph" when the scheme's parts lead every paragraph (`part.leads`): a host prompts for a part on
+            each new paragraph, and a document audit reads a wrapper at a paragraph's start as a part mark even when its
+            marking does not read. Absent, a host never prompts on its own.
       required:
         - pattern
         - template
@@ -5200,7 +5201,9 @@ components:
             and the id it named, written `field: id`, such as `outputFormat: nope` or `conceptId: NOPE`. For a request
             that carries a query parameter the operation does not declare, or names a declared one twice, it is `query:
             ` and the parameter's name; for an undeclared body field, `body`, the JSON pointer of the object that holds
-            it, `: ` and the field, such as `body: extra` or `body/context: extra`. Never a scheme's internals.
+            it, `: ` and the field, such as `body: extra` or `body/context: extra`. Never a scheme's internals. For a
+            request whose context makes the marking a part under a scheme with no parts, `context.role: part` or
+            `context.partOf`.
       required:
         - error
       description: Response body for error responses (4xx / 5xx).
@@ -6956,7 +6959,7 @@ components:
           $ref: "#/components/schemas/ProcessingRole"
           description: >-
             Role of the marking being read: `'whole'` (the default) or `'part'`. On a rollup, the role of each
-            contributor.
+            contributor. `'part'` is refused with INVALID_INPUT under a scheme that has no parts, as is a `partOf`.
         partOf:
           type: object
           properties:
@@ -7829,6 +7832,11 @@ components:
         roleAware:
           type: boolean
           description: Whether the scheme uses role-aware processing. Omitted when unset.
+        hasParts:
+          type: boolean
+          description: >-
+            Whether the scheme declares parts. False: nothing is read as a part, no part is required, and a request that
+            names the part role is refused.
         vocabulary:
           $ref: "#/components/schemas/Vocabulary"
           description: Scheme-authored display vocabulary.
@@ -7854,11 +7862,11 @@ components:
             - whole
             - part
           description: >-
-            Render format IDs grouped by role. For a scheme without `render.surfaces`, the lists `role_detection` gives,
-            which the scanner reads a marking's role from. For a scheme with them, the scanner takes the role from the
-            view a marking was read as, and these lists are derived from the views for a caller that picks a format per
-            role: each role lists the forms of the views that state it, `format`, case formats and `also_read_in` in
-            that order, surfaces and views in declared order and each format once.
+            Render format IDs grouped by role. For a scheme without `render.surfaces`, `whole.read_in` and
+            `part.read_in`, which the scanner reads a marking's role from. For a scheme with them, the scanner takes the
+            role from the view a marking was read as, and these lists are derived from the views for a caller that picks
+            a format per role: each role lists the forms of the views that state it, `format`, case formats and
+            `also_read_in` in that order, surfaces and views in declared order and each format once.
         embeddedMarking:
           type: array
           items:
@@ -7911,6 +7919,7 @@ components:
         - id
         - version
         - name
+        - hasParts
         - referenceSurfaceLabel
       description: Context scheme summary response.
     SchemeViewResponse:

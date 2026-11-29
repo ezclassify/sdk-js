@@ -75,16 +75,19 @@
     },
     "default_scope": "sensitivity",
     "description": "Surface outputs conformance scheme. Two surfaces: sensitivity, with a part view `short` that is written in `short_line` or, for a marking shared with partners, `short_shared_line`; a whole view `full` written in `full_line` and also read in the retired `full_line_2019`; and an `xml` view with no role. Retention has one view, `block`, with no role. Parts are written in parentheses.",
-    "embedded_marking": [
-      {
-        "pattern": "\\((.+)\\)",
-        "template": "({marking}) "
-      }
-    ],
     "id": "ref-surfaces-1",
     "name": "Reference Surfaces Scheme 1",
     "named_conditions": {
       "shared-with-partners": "PARTNERS"
+    },
+    "part": {
+      "embedded": [
+        {
+          "pattern": "\\((.+)\\)",
+          "template": "({marking}) "
+        }
+      ],
+      "required": true
     },
     "render": {
       "formats": [
