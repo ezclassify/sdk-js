@@ -4,9 +4,10 @@
   "schemeFixture": "../../../fixtures/v1/ref-scheme-1.json",
   "guideFixture": "../../../fixtures/v1/ref-guide-1.json",
   "accessFixture": "../../../fixtures/v1/ref-scheme-1.access.json",
+  "schemePart": { "embedded": [{ "pattern": "\\(([^)]*)\\)", "template": "({marking})" }], "required": true },
   "variants": {
     "no-guide": { "guideFixture": null },
-    "share-list": { "schemeFixture": "../../../fixtures/v1/ref-scheme-2.json", "guideFixture": null, "accessFixture": null }
+    "share-list": { "schemeFixture": "../../../fixtures/v1/ref-scheme-2.json", "guideFixture": null, "accessFixture": null, "schemePart": null }
   },
   "artifacts": {
     "scheme": { "kind": "scheme", "id": "ref-scheme-1", "version": "1.0.0" },

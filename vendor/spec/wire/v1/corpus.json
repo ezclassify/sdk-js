@@ -6170,6 +6170,80 @@
                 "credential": "context-token",
                 "deployment": "open"
             },
+            "id": "ctx-scheme-validate.part-role-without-parts",
+            "operationId": "ctxSchemeValidate",
+            "request": {
+                "body": {
+                    "context": {
+                        "role": "part"
+                    },
+                    "input": "OPEN"
+                },
+                "headers": {
+                    "content-type": "application/json"
+                },
+                "method": "POST",
+                "path": "/v1/ctx/ez-full/1.0.0/scheme/validate",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/validate"
+            },
+            "response": {
+                "body": {
+                    "code": "INVALID_INPUT",
+                    "detail": "context.role: part",
+                    "error": "invalid_input"
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 400,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A marking read as a part under a scheme with no parts: refused as invalid input naming context.role: part."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-scheme-validate.part-of-without-parts",
+            "operationId": "ctxSchemeValidate",
+            "request": {
+                "body": {
+                    "context": {
+                        "partOf": {
+                            "rendered": "OPEN"
+                        }
+                    },
+                    "input": "OPEN"
+                },
+                "headers": {
+                    "content-type": "application/json"
+                },
+                "method": "POST",
+                "path": "/v1/ctx/ez-full/1.0.0/scheme/validate",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/validate"
+            },
+            "response": {
+                "body": {
+                    "code": "INVALID_INPUT",
+                    "detail": "context.partOf",
+                    "error": "invalid_input"
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 400,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A marking given a whole to belong to under a scheme with no parts: refused as invalid input naming context.partOf."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
             "id": "ctx-scheme-explain.undeclared-field",
             "operationId": "ctxSchemeExplain",
             "request": {

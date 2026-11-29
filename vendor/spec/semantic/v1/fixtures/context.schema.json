@@ -5,8 +5,12 @@
   "properties": {
     "id": { "type": "string" }, "version": { "type": "string" },
     "schemeFixture": { "type": "string" }, "guideFixture": { "type": "string" }, "accessFixture": { "type": "string" },
+    "schemePart": {
+      "description": "The part block the Context's scheme is read with, in place of the one its scheme fixture declares. The recorded documents write their parts in this syntax, and the recordings hold what the scheme reports when read with it. A runner composes the Context from the scheme fixture with this block as its `part`.",
+      "type": "object"
+    },
     "variants": {
-      "description": "The context a request's `fixtureVariant` names. A variant starts from the three fixtures above and replaces each one it names; null means the context has no guide or no access policy. `artifacts` and `rules` describe the base context only; a variant does not change them, and its scheme's identity is the one its scheme fixture declares.",
+      "description": "The context a request's `fixtureVariant` names. A variant starts from the three fixtures and the part block above and replaces each one it names; null means the context has no guide or no access policy. `artifacts` and `rules` describe the base context only; a variant does not change them, and its scheme's identity is the one its scheme fixture declares.",
       "type": "object", "additionalProperties": { "$ref": "#/$defs/variant" }
     },
     "artifacts": { "type": "object", "additionalProperties": false, "required": ["scheme", "guide"], "properties": { "scheme": { "$ref": "#/$defs/scheme" }, "guide": { "$ref": "#/$defs/guide" } } },
@@ -15,7 +19,7 @@
   "$defs": {
     "variant": {
       "type": "object", "additionalProperties": false, "minProperties": 1,
-      "properties": { "schemeFixture": { "type": "string" }, "guideFixture": { "type": ["string", "null"] }, "accessFixture": { "type": ["string", "null"] } }
+      "properties": { "schemeFixture": { "type": "string" }, "guideFixture": { "type": ["string", "null"] }, "accessFixture": { "type": ["string", "null"] }, "schemePart": { "description": "A part block in place of the base context's; null reads the variant's scheme fixture with the part block it declares.", "type": ["object", "null"] } }
     },
     "base": { "type": "object", "additionalProperties": false, "required": ["kind", "id", "version"], "properties": { "kind": { "type": "string" }, "id": { "type": "string" }, "version": { "type": "string" } } },
     "scheme": { "allOf": [{ "$ref": "#/$defs/base" }, { "properties": { "kind": { "const": "scheme" } } }] },
