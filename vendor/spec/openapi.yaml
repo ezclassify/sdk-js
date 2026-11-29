@@ -5202,8 +5202,8 @@ components:
             that carries a query parameter the operation does not declare, or names a declared one twice, it is `query:
             ` and the parameter's name; for an undeclared body field, `body`, the JSON pointer of the object that holds
             it, `: ` and the field, such as `body: extra` or `body/context: extra`. Never a scheme's internals. For a
-            request whose context makes the marking a part under a scheme with no parts, `context.role: part` or
-            `context.partOf`.
+            request whose context makes the marking a part under a scheme with no parts, `context.role: part` when the
+            role is part, otherwise `context.partOf`.
       required:
         - error
       description: Response body for error responses (4xx / 5xx).
@@ -7909,9 +7909,10 @@ components:
         defaultPartRenderFormat:
           type: string
           description: >-
-            Present only for a scheme that declares `render.surfaces`: the output address a part marking is written in
-            by default. It is the `surface/view` of the default scope's surface's default for a part, from that
-            surface's `default`, and does not depend on `contextFormats`, which lists the formats each role is read in.
+            Present only for a scheme that declares `render.surfaces` and has parts: the output address a part marking
+            is written in by default. It is the `surface/view` of the default scope's surface's default for a part, from
+            that surface's `default`, and does not depend on `contextFormats`, which lists the formats each role is read
+            in.
         defaultWholeRenderFormat:
           type: string
           description: >-
