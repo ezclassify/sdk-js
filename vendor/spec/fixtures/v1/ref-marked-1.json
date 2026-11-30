@@ -70,6 +70,9 @@
     "parse": {
       "normalize": []
     },
+    "part": {
+      "required": false
+    },
     "render": {
       "default": "default",
       "formats": [

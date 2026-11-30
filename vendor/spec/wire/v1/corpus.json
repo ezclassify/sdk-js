@@ -388,21 +388,13 @@
                         },
                         "limitations": [],
                         "markingRequirements": {
-                            "part": true,
+                            "part": false,
                             "whole": false
                         },
-                        "overallVerdict": "procedural-gap",
+                        "overallVerdict": "pass",
                         "parts": [],
-                        "proceduralFlags": [
-                            "unmarked-text-present"
-                        ],
-                        "unmarkedSpans": [
-                            {
-                                "end": 33,
-                                "offsetEncoding": "utf-8-bytes",
-                                "start": 4
-                            }
-                        ],
+                        "proceduralFlags": [],
+                        "unmarkedSpans": [],
                         "vocabulary": null,
                         "whole": "OPEN",
                         "wholeCoversParts": null,
@@ -541,6 +533,7 @@
                     "defaultRenderFormat": "default",
                     "defaultScope": "classification",
                     "description": "Taxonomy carrying label presets, so the corpus can record the preset listing and expansion operations against a real preset instead of an empty list.",
+                    "hasParts": false,
                     "id": "ez-presets",
                     "name": "EzPresets",
                     "referenceSurfaceLabel": {
@@ -670,6 +663,7 @@
                     "defaultRenderFormat": "default",
                     "defaultScope": "banner",
                     "description": "Minimal two-concept taxonomy for ctx-route integration tests.",
+                    "hasParts": false,
                     "id": "ez-test",
                     "name": "EzLayer",
                     "referenceSurfaceLabel": {
@@ -1061,6 +1055,7 @@
                     "defaultRenderFormat": "default",
                     "defaultScope": "banner",
                     "description": "Minimal two-concept taxonomy for ctx-route integration tests.",
+                    "hasParts": false,
                     "id": "ez-test",
                     "name": "EzTest",
                     "referenceSurfaceLabel": {
@@ -6169,6 +6164,80 @@
                 "statusDeclaredInContract": true
             },
             "summary": "validate refuses an undeclared request field."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-scheme-validate.part-role-without-parts",
+            "operationId": "ctxSchemeValidate",
+            "request": {
+                "body": {
+                    "context": {
+                        "role": "part"
+                    },
+                    "input": "OPEN"
+                },
+                "headers": {
+                    "content-type": "application/json"
+                },
+                "method": "POST",
+                "path": "/v1/ctx/ez-full/1.0.0/scheme/validate",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/validate"
+            },
+            "response": {
+                "body": {
+                    "code": "INVALID_INPUT",
+                    "detail": "context.role: part",
+                    "error": "invalid_input"
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 400,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A marking read as a part under a scheme with no parts: refused as invalid input naming context.role: part."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-scheme-validate.part-of-without-parts",
+            "operationId": "ctxSchemeValidate",
+            "request": {
+                "body": {
+                    "context": {
+                        "partOf": {
+                            "rendered": "OPEN"
+                        }
+                    },
+                    "input": "OPEN"
+                },
+                "headers": {
+                    "content-type": "application/json"
+                },
+                "method": "POST",
+                "path": "/v1/ctx/ez-full/1.0.0/scheme/validate",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/validate"
+            },
+            "response": {
+                "body": {
+                    "code": "INVALID_INPUT",
+                    "detail": "context.partOf",
+                    "error": "invalid_input"
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 400,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A marking given a whole to belong to under a scheme with no parts: refused as invalid input naming context.partOf."
         },
         {
             "auth": {

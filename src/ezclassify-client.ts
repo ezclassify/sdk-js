@@ -1312,6 +1312,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
                     colorFrom?: string;
                     colorRules?: MarkingColorRule[];
                     roleAware?: boolean;
+                    hasParts: boolean;
                     vocabulary?: Vocabulary;
                     referenceSurfaceLabel: { singular: string; plural: string };
                     contextFormats?: { whole: string[]; part: string[] };
@@ -1373,6 +1374,10 @@ export class EzClassifyClient implements RemoteContextAdapter {
             // the engine's own view reports an explicit false. Reading an
             // omission as false makes the two profiles equal.
             roleAware: summary.roleAware === true,
+            // The summary always states whether the scheme declares parts, so
+            // a host over REST can tell a scheme with no parts from one whose
+            // part markings it has not found yet.
+            hasParts: summary.hasParts,
             vocabulary: summary.vocabulary,
             referenceSurfaceLabel: summary.referenceSurfaceLabel,
             contextFormats: summary.contextFormats,

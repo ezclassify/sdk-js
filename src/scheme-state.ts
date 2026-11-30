@@ -303,6 +303,10 @@ export abstract class SchemeState {
      * The profile and everything in it is frozen. Every caller shares it, so an
      * attempt to change a concept, category or format throws instead of
      * changing what the next caller reads. Copy the part you want to edit.
+     *
+     * `hasParts` says whether the scheme declares parts. When it is false,
+     * nothing is read as a part and a request that names the part role is
+     * refused, so a host shows no part controls.
      */
     getScheme(): SchemePublicView {
         return this._loadProfile();

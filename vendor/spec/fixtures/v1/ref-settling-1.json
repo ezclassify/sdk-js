@@ -101,6 +101,13 @@
     "description": "Settling conformance scheme. A whole is written in `line`, which writes the level, the handling and a review date; a part is written in `short_line`, which writes only the level. A HIGH marking is sealed by rule, so a part read in `short_line` gains a fact its view does not write. A part may not be above its whole, OLD_LOW is a retired spelling of LOW, and the review date is a calendar date stored as YYYY-MM-DD and written as YYYYMMDD.",
     "id": "ref-settling-1",
     "name": "Reference Settling Scheme 1",
+    "part": {
+      "read_in": [
+        "short_line"
+      ],
+      "read_with_whole": true,
+      "required": true
+    },
     "render": {
       "default": "line",
       "formats": [
@@ -135,19 +142,6 @@
         }
       ]
     },
-    "role_aware": true,
-    "role_detection": {
-      "part": {
-        "views": [
-          "short_line"
-        ]
-      },
-      "whole": {
-        "views": [
-          "line"
-        ]
-      }
-    },
     "rules": [
       {
         "action": "require",
@@ -178,6 +172,11 @@
         "label": "Marking"
       }
     ],
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "whole": {
+      "read_in": [
+        "line"
+      ]
+    }
   }
 }

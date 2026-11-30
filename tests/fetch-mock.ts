@@ -89,6 +89,7 @@ export function ctxSchemeResourceBody(
             version: '1.0.0',
             name: schemeId,
             referenceSurfaceLabel: { singular: 'Guide', plural: 'Guides' },
+            hasParts: true,
             defaultRenderFormat: 'default',
         };
     }
