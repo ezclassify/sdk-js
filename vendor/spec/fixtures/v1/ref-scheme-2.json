@@ -66,18 +66,21 @@
     },
     "default_scope": "banner",
     "description": "Share-list conformance scheme. Two categories: level (max rollup, required) and share (intersection rollup, optional), so a whole can carry a share value that not every part allows. Parts are written in parentheses and run to the next part.",
-    "embedded_marking": [
-      {
-        "pattern": "\\((.+)\\)",
-        "template": "({marking}) "
-      }
-    ],
     "id": "ref-scheme-2",
     "name": "Reference Scheme 2",
     "parse": {
       "normalize": []
     },
-    "part_scope": "until-next",
+    "part": {
+      "embedded": [
+        {
+          "pattern": "\\((.+)\\)",
+          "template": "({marking}) "
+        }
+      ],
+      "governs": "until-next",
+      "required": true
+    },
     "render": {
       "default": "default",
       "formats": [
