@@ -20,11 +20,10 @@ const scenario = {
     ),
 };
 
-/**
- * The six scheme resources a profile read sends. A pinned binding names its
- * version, so it reads no description first.
- */
+/** What `load()` reads: the description, the six resources, the guide view. */
 const WARM = [
+    'context.describe',
+    'guide.view-by-id',
     'profile.summary',
     'profile.concepts',
     'profile.categories',
@@ -57,7 +56,8 @@ describe('the default scope of a Context-bound scheme', () => {
             fetchImpl: transport.fetch,
         });
         try {
-            const profile = await c.scheme.fetchProfile();
+            await c.load();
+            const profile = c.scheme.getScheme();
             const meta = c.scheme.getSchemeMeta();
             expect(profile.defaultScope).toBe(summary.defaultScope);
             expect(meta.defaultScope).toBe(summary.defaultScope);

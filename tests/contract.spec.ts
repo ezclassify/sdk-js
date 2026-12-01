@@ -364,6 +364,8 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
     it('scheme.getConceptsInCategory returns nested depths from the cached profile', () => {
         const client = new EzClassifyClient('http://localhost:0');
         client._primaryState._setActiveProfile(minimalProfile as never);
+        // What a settled load() leaves behind.
+        (client as any)._loaded = true;
         const nested = client.scheme.getConceptsInCategory('level', {
             nested: true,
         });

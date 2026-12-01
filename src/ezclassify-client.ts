@@ -1201,7 +1201,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
     private async _runLoad(): Promise<void> {
         for (let attempt = 0; attempt < LOAD_ATTEMPTS; attempt += 1) {
             const generation = this._generation;
-            const description = await this.describeContext();
+            const description = await this._heldDescription();
             const others = description.schemes.filter(
                 (held) => !held.roles.includes('primary'),
             );
@@ -1222,6 +1222,26 @@ export class EzClassifyClient implements RemoteContextAdapter {
         throw new EzClassifyError(
             `load(): the composition of context ${this._contextId} moved during every ` +
                 `attempt to load it. Try again once it has settled.`,
+            ErrorCodes.SERVICE_UNAVAILABLE,
+        );
+    }
+
+    /**
+     * The Context description the client holds now, read when it holds none.
+     *
+     * A caller joined to a description read can be answered with a description
+     * a composition move overtook, which is not held; reading at its version
+     * would read the composition that went away, so the description is read
+     * again, a bounded number of times.
+     */
+    private async _heldDescription(): Promise<ContextDescription> {
+        for (let attempt = 0; attempt < LOAD_ATTEMPTS; attempt += 1) {
+            const description = await this.describeContext();
+            if (this._contextDescription === description) return description;
+        }
+        throw new EzClassifyError(
+            `The composition of context ${this._contextId} moved during every ` +
+                `attempt to read its description. Try again once it has settled.`,
             ErrorCodes.SERVICE_UNAVAILABLE,
         );
     }
@@ -1354,16 +1374,15 @@ export class EzClassifyClient implements RemoteContextAdapter {
     /**
      * How long one cache entry lives, decided by what this client is bound to.
      *
-     * A `{contextId, contextVersion}` pin names a published, immutable version:
-     * the composition behind it cannot change, so the same request answers the
-     * same forever and an expiry would buy nothing but a round trip that
-     * returns what the client already holds. Under a pin nothing expires and
-     * LRU eviction is the only bound on the cache.
+     * Under a `{contextId, contextVersion}` pin nothing expires by time: an
+     * answer naming a different composition, LRU eviction and `clearCache()`
+     * are what remove an entry.
      *
      * `latest` and an omitted version both resolve through something that can
-     * move, so they keep the per-op TTL or the client default. The binding is
-     * read here, once, rather than by each operation: an op knows how volatile
-     * its own answer is, not what the client is pointed at.
+     * move, so they keep the fixed TTL the contract gives the operation: the
+     * operation's own, or five minutes when it names none. The binding is read
+     * here, once, rather than by each operation: an op knows how volatile its
+     * own answer is, not what the client is pointed at.
      */
     private _entryTtlMs(opTtlMs?: number): number | undefined {
         return this._versionPinned ? Number.POSITIVE_INFINITY : opTtlMs;
@@ -1433,7 +1452,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
         // no description; any other reads the version the description names.
         const description = this._versionPinned
             ? null
-            : await this.describeContext();
+            : await this._heldDescription();
         const resourceSelector = this._resourceSelector(selector);
         const state = this._schemeState(selector);
         const installed = state._activeProfile;
@@ -1447,6 +1466,9 @@ export class EzClassifyClient implements RemoteContextAdapter {
                   ? description.version
                   : (this._contextVersion ?? 'latest');
         const base = `/v1/ctx/${encodeURIComponent(this._contextId)}/${encodeURIComponent(servedAt)}/scheme`;
+        // The generation these reads are sent in: a profile is installed only
+        // into it, so reads a move overtook never replace a newer profile.
+        const generation = this._generation;
         const query =
             resourceSelector === undefined
                 ? ''
@@ -1466,16 +1488,25 @@ export class EzClassifyClient implements RemoteContextAdapter {
                 values[index],
             ]),
         ) as Record<SchemeResource, unknown>;
-        const view = assembleSchemeView(answers);
-        // Installed only when all six are held now: a read the composition
-        // moved under was answered but not held, and a profile that mixed it
-        // with later reads would describe neither composition.
+        // The profile is built from what is held, not from this call's own
+        // answers, and installed only in the generation the reads were sent
+        // in with all six held: an answer a move overtook is delivered here
+        // and installed nowhere.
         const held = this._heldResources.get(key);
-        if (held && SCHEME_RESOURCES.every((resource) => held.has(resource))) {
-            this._schemeState(selector)._setActiveProfile(view);
-            return this._schemeState(selector)._activeProfile ?? view;
+        if (
+            generation === this._generation &&
+            held &&
+            SCHEME_RESOURCES.every((resource) => held.has(resource))
+        ) {
+            const target = this._schemeState(selector);
+            target._setActiveProfile(
+                assembleSchemeView(
+                    Object.fromEntries(held) as Record<SchemeResource, unknown>,
+                ),
+            );
+            return target._activeProfile!;
         }
-        return deepFreeze(view);
+        return deepFreeze(assembleSchemeView(answers));
     }
 
     /**

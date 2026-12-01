@@ -26,11 +26,12 @@ the npm tarball.
 
 ## Connect and dispose
 
-Use `connectContext` to establish a ready client. It returns a promise and
-performs the connection work before resolving. The constructor creates an
-unconnected client and performs no handshake. Prefer `connectContext` for a
-ready adapter. The client runs no timers; `destroy()` releases cached state when
-the host is finished with it.
+Use `connectContext` to bind a client to a Context. It reads the Context
+description, one request, before resolving. The constructor creates the same
+client without reading anything. The synchronous reads, such as
+`scheme.getScheme()` and `guide.listGuideMeta()`, answer once `load()` has
+settled; before that they throw with `NOT_LOADED`. The client runs no timers;
+`destroy()` releases cached state when the host is finished with it.
 
 Connection arguments select a Context and may supply separate credentials:
 `auth` identifies the caller, while `contextToken` authorizes the application
@@ -58,22 +59,28 @@ cancellation.
 `EzClassifyClient` also satisfies `RemoteContextAdapter`, so consumers can use
 its adapter methods directly. Public operations can reject with
 `EzClassifyError`; inspect `code`, `status`, and the documented error fields.
-A 429 response sets `retryAfter`, the seconds the server asked the caller to
-wait.
-`ErrorCodes` describes the codes the client raises itself: transport
-failures, caller-input failures (`INVALID_INPUT`), and a 2xx response whose
-body the contract does not allow (`MALFORMED_RESPONSE`), which is never
-cached. Server responses can carry other codes, so `ErrorCode` is a string
-rather than a closed enum. `isDenialShapedBody` recognizes the constant denial
+A 429 or 503 response sets `retryAfter`, the seconds the server asked the
+caller to wait. `ErrorCodes` names the codes a caller branches on: the ones the
+client raises itself (transport failures, `TIMEOUT`, `ABORTED`, `NOT_LOADED`,
+and `MALFORMED_RESPONSE` for a 2xx body the contract does not allow, which is
+never cached), the server's `INVALID_INPUT`, `BODY_LIMIT` and `WORK_LIMIT`, and
+the codes given to a body that names none: `SERVICE_UNAVAILABLE` for a 503,
+`GATEWAY_TIMEOUT` for a 504 and `HTTP` otherwise. Server responses can carry
+other codes, such as `scheme_not_found` and `guide_not_found`, so `ErrorCode` is
+a string rather than a closed enum. `isDenialShapedBody` recognizes the constant denial
 body; it does not make an authorization decision.
 
 ## Caching
 
 Response caching is enabled by default. Access decisions are never cached. A
-`latest` or omitted version is mutable, so its entries expire after five
-minutes. Entries under a concrete version pin do not expire. The generated
-reference explains profile refresh, `disableCache`, and lifecycle methods at
-their owning symbols.
+`latest` or omitted version is mutable, so its entries expire after the fixed
+lifetime the cache contract gives each operation: two minutes for `scan`, an
+hour for `describeConcept`, `describeAllAccessRules` and `describeCrosswalks`,
+five minutes for the rest. Entries under a concrete version pin do not expire
+by time. An answer naming a different composition drops the entries and the
+held description, scheme resources and loaded profile; the next `load()` reads
+them again. The generated reference explains `load()`, `disableCache`, and
+lifecycle methods at their owning symbols.
 
 See [the README](../README.md) for application examples and
 [DEVELOPMENT.md](../DEVELOPMENT.md) for native tests and conformance replay.

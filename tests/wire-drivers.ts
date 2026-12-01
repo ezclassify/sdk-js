@@ -673,12 +673,11 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
             'ctx-scheme-scopes.ok',
             'ctx-scheme-label-presets.ok',
         ],
-        // The description first, as load() reads it: a pinned profile read
-        // sends none of its own.
+        // What load() reads for a Context with one scheme and no guide.
         run: async (client) => {
-            await client.describeContext();
+            await client.load();
             return {
-                profile: await client.scheme.fetchProfile(),
+                profile: client.scheme.getScheme(),
                 meta: client.scheme.getSchemeMeta(),
             };
         },

@@ -180,6 +180,7 @@ describe('ErrorCodes', () => {
             'INVALID_INPUT',
             'MALFORMED_RESPONSE',
             'NETWORK',
+            'NOT_LOADED',
             'SERVICE_UNAVAILABLE',
             'TIMEOUT',
             'WORK_LIMIT',

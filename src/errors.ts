@@ -1,13 +1,17 @@
 import type { RecognitionLimit } from '@ezclassify/types';
 
 /**
- * String constants for error codes the client raises on its own.
+ * String constants for the error codes an `EzClassifyError` carries.
  *
- * A non-2xx response keeps whatever `code` the server put in the body; when the
- * body carries none, the code falls back to {@link ErrorCodes.HTTP} and the
- * numeric `status` is the discriminant. `INVALID_INPUT` is reserved for genuine
- * input and usage validation, so neither a transport failure nor a server
- * answer the contract does not allow ever wears it.
+ * The client raises some on its own: a failed transport, a timeout, an abort, a
+ * malformed answer, a read before `load()` has settled. A non-2xx response
+ * keeps whatever `code` the server put in the body, and the server codes a
+ * caller branches on (`INVALID_INPUT`, `BODY_LIMIT`, `WORK_LIMIT`) are named
+ * here too. A body with no code is reported as `SERVICE_UNAVAILABLE` for a 503,
+ * `GATEWAY_TIMEOUT` for a 504 and {@link ErrorCodes.HTTP} otherwise, where the
+ * numeric `status` is the discriminant. The client raises `INVALID_INPUT` only
+ * for genuine input and usage validation, so neither a transport failure nor a
+ * server answer the contract does not allow wears it.
  */
 export const ErrorCodes = {
     /** A bad argument or a missing prerequisite on the caller's side. */
@@ -25,6 +29,13 @@ export const ErrorCodes = {
     ABORTED: 'ABORTED',
     /** A non-2xx response whose body carried no code of its own. */
     HTTP: 'HTTP',
+    /**
+     * A synchronous read, such as `scheme.getScheme()` or
+     * `guide.listGuideMeta()`, before the client's `load()` has settled, or
+     * after an answer named a different composition and before the next
+     * `load()` settles. Call `load()` and read again.
+     */
+    NOT_LOADED: 'NOT_LOADED',
     /**
      * 413: the request body is over the deployment's size limit. Send less,
      * such as fewer entries or a shorter document.

@@ -294,9 +294,17 @@ describe('failure classification', () => {
         });
 
         it('reserves INVALID_INPUT for genuine input validation', () => {
-            const err = new EzClassifyClient(BASE_URL);
-            expect(() => err.scheme.getScheme()).toThrow(
+            expect(
+                () => new EzClassifyClient(BASE_URL, { timeout: 0 }),
+            ).toThrow(
                 expect.objectContaining({ code: ErrorCodes.INVALID_INPUT }),
+            );
+        });
+
+        it('carries NOT_LOADED on a synchronous read before load()', () => {
+            const unloaded = new EzClassifyClient(BASE_URL);
+            expect(() => unloaded.scheme.getScheme()).toThrow(
+                expect.objectContaining({ code: ErrorCodes.NOT_LOADED }),
             );
         });
     });

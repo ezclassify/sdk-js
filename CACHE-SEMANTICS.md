@@ -45,8 +45,10 @@ success and never read again until a composition move.
 plans for the resource operations drive it. `load()` reads them for every
 scheme the description lists, plus one `guide/view?guideId=` per guide through
 `buildGuideView`, which files that view in the response cache as well. The
-synchronous reads answer from the held state, and the guide reads throw until
-`load()` has settled.
+synchronous reads answer from the held state once `load()` has settled under
+the current composition, and throw `NOT_LOADED` otherwise. A profile is
+installed from the held resources, and only in the generation its reads were
+sent in.
 
 ## The composition rule
 

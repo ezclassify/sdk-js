@@ -327,8 +327,7 @@ function checkedSuggestionsByCategory(
     return Object.fromEntries(byCategory);
 }
 
-const NO_PROFILE_MESSAGE =
-    "No scheme profile loaded. Call load() (or this scheme view's fetchProfile()) first.";
+const NO_PROFILE_MESSAGE = 'No scheme profile loaded. Call load() first.';
 
 const NO_GUIDE_META_MESSAGE = 'No guide metadata loaded. Call load() first.';
 
@@ -354,7 +353,7 @@ export class SchemeProfileState extends SchemeState {
         if (!this._profile) {
             throw new EzClassifyError(
                 NO_PROFILE_MESSAGE,
-                ErrorCodes.INVALID_INPUT,
+                ErrorCodes.NOT_LOADED,
             );
         }
         return this._profile;
@@ -382,10 +381,10 @@ export class ContextSchemes implements ContextSchemesContract<SchemeOps> {
      * its author did not choose can look valid and be wrong.
      *
      * The client's `load()` reads the profile of every scheme the Context
-     * lists, so their views answer synchronous reads once it settles. Any other
-     * view reads its profile with `fetchProfile()`. The same key returns the
-     * same view, always bound to that key: the primary's key does not return
-     * `client.scheme`, which follows whichever scheme is primary now.
+     * lists, so their views answer synchronous reads once it settles. The same
+     * key returns the same view, always bound to that key: the primary's key
+     * does not return `client.scheme`, which follows whichever scheme is
+     * primary now.
      *
      * @param key - The scheme's key
      * @returns The view bound to that key
@@ -431,10 +430,20 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
     ) {}
 
     /**
-     * Where this view's held profile lives. Asked of the client each time,
-     * because a composition move replaces it.
+     * The held profile the synchronous reads answer from. Asked of the client
+     * each time, because a composition move replaces it, and refused until the
+     * client's `load()` has settled under the current composition: the same
+     * rule the guide reads follow.
+     *
+     * @throws {EzClassifyError} With `NOT_LOADED` before `load()` has settled
      */
     private get _state(): SchemeProfileState {
+        if (!this._c._isLoaded()) {
+            throw new EzClassifyError(
+                NO_PROFILE_MESSAGE,
+                ErrorCodes.NOT_LOADED,
+            );
+        }
         return this._c._schemeState(this._selector);
     }
 
@@ -475,31 +484,30 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
 
     /**
      * Return the held public profile synchronously, with no request. Available
-     * once the client's `load()` or this view's `fetchProfile()` has settled,
-     * and until an answer names a different composition.
+     * once the client's `load()` has settled, and until an answer names a
+     * different composition.
      *
-     * @throws {EzClassifyError} When no profile is held
+     * @throws {EzClassifyError} With `NOT_LOADED` before `load()` has settled
      */
     getScheme(): SchemePublicView {
         const profile = this._state._activeProfile;
         if (!profile) {
             throw new EzClassifyError(
                 NO_PROFILE_MESSAGE,
-                ErrorCodes.INVALID_INPUT,
+                ErrorCodes.NOT_LOADED,
             );
         }
         return profile;
     }
 
     /**
-     * Read this scheme's public profile from its six resources, at the concrete
-     * version the Context description names, and hold it. After this settles,
-     * getScheme() and the other synchronous reads answer with no request.
+     * Read this scheme's public profile from its six resources and hold them.
      *
      * Each resource costs a request only when it is not already held, so a
-     * repeat costs nothing. The client's `load()` reads the profile of every
-     * scheme the Context lists; this reads one, including one the Context does
-     * not list.
+     * repeat costs nothing, and `load()` later reads none of them again. The
+     * synchronous reads answer once `load()` has settled; this answers the
+     * profile asynchronously without waiting for the rest of what `load()`
+     * reads.
      */
     async fetchProfile(): Promise<SchemePublicView> {
         return this._c._readSchemeResources(this._selector);
@@ -1255,7 +1263,7 @@ export class GuideOps implements RemoteGuideEngineAdapter {
         if (!description || !this._c._isLoaded()) {
             throw new EzClassifyError(
                 NO_GUIDE_META_MESSAGE,
-                ErrorCodes.INVALID_INPUT,
+                ErrorCodes.NOT_LOADED,
             );
         }
         return description.guides.flatMap((guide) => {
@@ -1319,10 +1327,16 @@ export class GuideOps implements RemoteGuideEngineAdapter {
      * @internal
      */
     async _loadGuideMeta(guide: ContextComponentRef): Promise<void> {
-        if (this._meta.has(guide.id)) return;
-        const generation = this._c._generation;
-        const view = await this.buildGuideView(guide.id);
-        if (generation !== this._c._generation) return;
+        if (this._meta.get(guide.id)?.version === guide.resolvedVersion) return;
+        const sentIn = this._c._generation;
+        let answeredIn: number | undefined;
+        const view = await this._guideView(guide.id, (generation) => {
+            answeredIn = generation;
+        });
+        // Held under the generation the view belongs to: the one it was sent
+        // in, or the new one when its own answer reported a move. A view a
+        // move overtook is delivered and held nowhere.
+        if ((answeredIn ?? sentIn) !== this._c._generation) return;
         const ruleCount =
             view.categories.reduce((n, cat) => n + cat.items.length, 0) +
             view.uncategorized.length;
@@ -1413,6 +1427,17 @@ export class GuideOps implements RemoteGuideEngineAdapter {
      * `guide_not_found`, and is not cached.
      */
     async buildGuideView(guideId?: string): Promise<GuideStructuralView> {
+        return this._guideView(guideId);
+    }
+
+    /**
+     * The cached guide view, telling `answered` which composition generation
+     * the answer belongs to when this call sent the request itself.
+     */
+    private _guideView(
+        guideId: string | undefined,
+        answered?: (generation: number) => void,
+    ): Promise<GuideStructuralView> {
         // Sent exactly as given, a blank id included: the server answers an id
         // the Context does not hold with 404 `guide_not_found`.
         const query =
@@ -1421,13 +1446,19 @@ export class GuideOps implements RemoteGuideEngineAdapter {
             'buildGuideView',
             this._c._stackCacheKey(),
             guideId === undefined ? null : { guideId },
-            (wireSignal) =>
-                this._c._requestEngine<GuideStructuralView>(
+            async (wireSignal) => {
+                const { body, generation } = await this._c._requestTagged(
                     'GET',
                     `${this._c._ctxScopedPath('guide/view')}${query}`,
                     undefined,
                     wireSignal,
-                ),
+                );
+                answered?.(generation);
+                return parseContextOperationResult<GuideStructuralView>(
+                    body,
+                    'forbidden',
+                ).result;
+            },
         );
     }
 
@@ -1614,7 +1645,7 @@ export class AccessOps implements RemoteAccessEngineAdapter {
         if (!id) {
             throw new EzClassifyError(
                 'access.schemeId is unknown: this client has resolved no composition. ' +
-                    'Use connectContext(), or call describeContext() or fetchProfile() first.',
+                    'Use connectContext(), or call describeContext() first.',
                 ErrorCodes.INVALID_INPUT,
             );
         }

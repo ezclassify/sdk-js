@@ -338,13 +338,12 @@ describe('schemes.get', () => {
 
         const view = client.schemes.get('previous');
         expect(urls()).toHaveLength(0);
-        // Nothing loaded it yet; its own fetch does.
+        // Its own fetch reads its profile; the synchronous reads wait for
+        // load().
+        expect((await view.fetchProfile()).id).toBe('levels-legacy');
         expect(() => view.getScheme()).toThrow(/No scheme profile loaded/);
-        await view.fetchProfile();
+        await client.load();
         expect(view.getSchemeMeta().id).toBe('levels-legacy');
-        expect(() => client.scheme.getScheme()).toThrow(
-            /No scheme profile loaded/,
-        );
 
         await client.describeSchemes();
         expect(client.schemes.get('previous')).toBe(view);

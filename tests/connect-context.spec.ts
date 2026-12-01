@@ -40,9 +40,9 @@ function mockConnectOk(fetchMock: ReturnType<typeof vi.fn>): void {
 }
 
 /**
- * What a healthy server answers a context-bound client with: the health probe,
- * the Context description, and the six scheme sub-resources `load()` assembles
- * the profile from.
+ * What a healthy server answers: the Context description, the six scheme
+ * sub-resources `load()` assembles the profile from, and the health read
+ * `ping()` sends.
  */
 function connectBody(url: string): unknown {
     const resource = ctxSchemeResourceBody(url);
@@ -219,13 +219,6 @@ describe('connectContext: named/versioned context connections', () => {
             function serveHeldAt(version: string): void {
                 const held = `https://api.example.com/v1/ctx/${HELD}/${version}`;
                 fetchMock.mockImplementation((url: string) => {
-                    if (url === 'https://api.example.com/v1/health')
-                        return Promise.resolve(
-                            mockResponse(
-                                200,
-                                JSON.stringify(corpusBody('health.ok')),
-                            ),
-                        );
                     if (url === held)
                         return Promise.resolve(
                             mockResponse(200, JSON.stringify(DRAFT_DESCRIBE)),

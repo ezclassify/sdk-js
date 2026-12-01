@@ -79,7 +79,7 @@ INTERNAL true
 `cedar-valley` is a fictional school district policy for teaching, so use
 synthetic markings with it. `GET /v1/ctx` on the runtime lists every built-in
 Context. A browser application on another origin needs that origin in the
-runtime's `EZCLASSIFY_DEMO_ALLOWED_ORIGINS` setting.
+runtime's `EZCLASSIFY_ALLOWED_ORIGINS` setting.
 
 ### Validate, roll up, and check access
 
@@ -297,8 +297,9 @@ await target.validate('restricted');
 
 The view has every operation and read `client.scheme` has, and caches its
 answers apart from the primary's. `client.load()` reads the profile of every
-scheme the Context lists, so their synchronous reads answer once it settles; a
-view's own `fetchProfile()` reads just that one. The server decides which keys exist:
+scheme the Context lists, so their synchronous reads answer once it settles. A
+view's own `fetchProfile()` answers its profile asynchronously without waiting
+for the rest. The server decides which keys exist:
 an operation on a key the Context does not hold rejects with a 404
 `scheme_not_found`, and nothing falls back to the primary.
 
@@ -345,8 +346,10 @@ one view per guide it declares, skipping whatever the client already holds.
 Calls made while it runs share it. If a read fails, the call rejects, what did
 load stays held, and the next `load()` reads only the rest. Once it has
 settled, calling it again costs nothing. Before it settles, a synchronous read
-throws rather than answer with an empty list that would look like a Context
-with no guides.
+throws an `EzClassifyError` with `code === 'NOT_LOADED'` rather than answer
+with an empty list that would look like a Context with no guides, and so it
+does again after an answer names a different composition, until the next
+`load()` settles.
 
 A client built with `new EzClassifyClient(...)` has read nothing yet.
 `access.schemeId` throws there, the same way `getScheme()` does, until you
