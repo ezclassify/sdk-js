@@ -1,3 +1,5 @@
+import type { RecognitionLimit } from '@ezclassify/types';
+
 /**
  * String constants for error codes the client raises on its own.
  *
@@ -23,10 +25,64 @@ export const ErrorCodes = {
     ABORTED: 'ABORTED',
     /** A non-2xx response whose body carried no code of its own. */
     HTTP: 'HTTP',
+    /**
+     * 413: the request body is over the deployment's size limit. Send less,
+     * such as fewer entries or a shorter document.
+     */
+    BODY_LIMIT: 'BODY_LIMIT',
+    /**
+     * 413: the call reached the deployment's work ceiling, so it gives no
+     * answer rather than a partial one. `workLimit` names the limit when the
+     * server reported it. The same request gets the same answer.
+     */
+    WORK_LIMIT: 'WORK_LIMIT',
+    /**
+     * 503: the server cannot answer right now, because it is handling as many
+     * requests as the deployment allows or a source the Context resolves from
+     * is unavailable. `retryAfter` carries the wait when the server named one.
+     * `load()` also reports it when the Context's composition moved under every
+     * attempt to load it.
+     */
+    SERVICE_UNAVAILABLE: 'SERVICE_UNAVAILABLE',
+    /**
+     * 504: the request ran past the deployment's own time limit for one
+     * request. This is the server's limit; the client's `timeout` is
+     * `TIMEOUT`.
+     */
+    GATEWAY_TIMEOUT: 'GATEWAY_TIMEOUT',
 } as const;
 
 /** Stable machine-readable error code returned by the client or server. */
 export type ErrorCode = string;
+
+/**
+ * The code a failed response is reported under when its body names none.
+ *
+ * The 503 and 504 envelopes carry no code of their own, and a caller deciding
+ * whether to wait and retry should not have to read a status to do it.
+ */
+export function defaultCodeForStatus(status: number): ErrorCode {
+    if (status === 503) return ErrorCodes.SERVICE_UNAVAILABLE;
+    if (status === 504) return ErrorCodes.GATEWAY_TIMEOUT;
+    return ErrorCodes.HTTP;
+}
+
+const WORK_LIMIT_DETAIL =
+    /^workLimit: (input-length|transitions|lookups|live-states|sweep)$/;
+
+/**
+ * The limit a `WORK_LIMIT` refusal names in its `detail`, written `workLimit:
+ * <limit>`.
+ *
+ * @param detail - The `detail` member of the error body
+ * @returns The limit, or undefined when the detail names none this client knows
+ */
+export function readWorkLimit(
+    detail: string | undefined,
+): RecognitionLimit | undefined {
+    const match = detail === undefined ? null : WORK_LIMIT_DETAIL.exec(detail);
+    return match ? (match[1] as RecognitionLimit) : undefined;
+}
 
 /**
  * The response body a deployment running authentication returns for every
@@ -91,12 +147,17 @@ export class EzClassifyError extends Error {
      */
     public readonly possiblyUnauthenticated?: true;
     /**
-     * Seconds the server asked the caller to wait, set on a 429 response. It
-     * comes from the `Retry-After` header when that carries a number of
-     * seconds, and from the body's `retryAfter` otherwise. Absent when the
-     * server named no delay, and on every other failure.
+     * Seconds the server asked the caller to wait, set on a 429 or 503
+     * response. It comes from the `Retry-After` header when that carries a
+     * number of seconds, and from the body's `retryAfter` otherwise. Absent
+     * when the server named no delay, and on every other failure.
      */
     public readonly retryAfter?: number;
+    /**
+     * The work limit a `WORK_LIMIT` refusal reached, read from its `detail`.
+     * Absent on every other failure, and when the server did not name one.
+     */
+    public readonly workLimit?: RecognitionLimit;
 
     constructor(
         message: string,
@@ -108,6 +169,7 @@ export class EzClassifyError extends Error {
             possiblyUnauthenticated?: true;
             requestPath?: string;
             retryAfter?: number;
+            workLimit?: RecognitionLimit;
         },
     ) {
         super(message);
@@ -119,6 +181,7 @@ export class EzClassifyError extends Error {
             this.possiblyUnauthenticated = opts.possiblyUnauthenticated;
             this.requestPath = opts.requestPath;
             this.retryAfter = opts.retryAfter;
+            this.workLimit = opts.workLimit;
         }
     }
 }

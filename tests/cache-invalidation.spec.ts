@@ -1,17 +1,14 @@
 /**
- * When the response cache has to let go of what it holds, beyond the plans in
- * the shared contract: a composition that moves while the profile rebuild is
- * slow, fails, or has nothing to rebuild.
- *
- * The contract's plan for a composition change waits for the rebuild to finish
- * and then looks. That proves the cache is clear afterwards. These prove it is
- * clear at once and does not depend on the rebuild, which is what the contract
- * says: the clearing neither waits for the rebuild nor depends on its success.
+ * The composition rule, beyond what the plans in the shared contract measure:
+ * the drop happens at once and waits for no read, a read that was in flight
+ * across the move is never held, and the resolved version on its own drops
+ * nothing.
  */
 
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { EzClassifyClient } from '../src/ezclassify-client';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { connectContext } from '../src/connect';
+import { EzClassifyError } from '../src/errors';
+import type { EzClassifyClient } from '../src/ezclassify-client';
 import { loadWireCorpus } from './wire-corpus';
 import { PLAN_BASE_URL, PlanTransport } from './cache-plan-transport';
 
@@ -19,115 +16,89 @@ const corpus = loadWireCorpus();
 const DENIAL = 'denial.context-without-carrier';
 const PROCESS = 'ctx-scheme-process.ok';
 const DESCRIBE = 'ctx-describe.ok';
+const CONCEPTS = 'ctx-scheme-concepts.full';
+const SUMMARY = 'ctx-scheme-summary.full';
 
-function options(transport: PlanTransport) {
-    return {
-        contextId: 'ez-full',
-        contextToken: 'conformance-context-carrier',
-        contextVersion: 'latest',
-        fetchImpl: transport.fetch,
-    };
-}
+/** A composition no recorded response names. */
+const MOVED =
+    '5d8a3f1e9c2b7046a1e8d3c5b9f2e7a4c6d1b8e3f5a7c9d2e4b6f8a1c3e5d7b9';
 
-describe('a moved resolved version clears the response cache', () => {
+/** The composition the recorded `ez-full` responses name. */
+const RECORDED = corpus.byId.get(PROCESS)?.response.headers[
+    'x-ezclassify-resolved-composition'
+] as string;
+
+describe('a moved composition', () => {
     let transport: PlanTransport;
+    let client: EzClassifyClient;
 
-    beforeEach(() => {
-        transport = new PlanTransport(corpus, DENIAL);
-        vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    beforeEach(async () => {
+        transport = new PlanTransport(corpus, DENIAL, {
+            kind: 'versioned',
+            version: 'latest',
+        });
+        client = await connectContext({
+            baseUrl: PLAN_BASE_URL,
+            contextId: 'ez-full',
+            contextToken: 'conformance-context-carrier',
+            contextVersion: 'latest',
+            fetchImpl: transport.fetch,
+        });
+        transport.mark();
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        client.destroy();
     });
 
-    it('before the profile rebuild has finished', async () => {
-        const client = await connectContext({
-            baseUrl: PLAN_BASE_URL,
-            ...options(transport),
-        });
-        transport.mark();
-        try {
-            await client.scheme.process('OPEN');
-            transport.moveResolvedVersion('1.0.1');
-            // Hold the rebuild's first request so it cannot finish.
-            transport.gate(DESCRIBE);
-            await client.scheme.suggest('');
-            await transport.untilHeld(DESCRIBE);
+    it('drops held state at once, while a read it started is still on the wire', async () => {
+        await client.load();
+        await client.scheme.process('OPEN');
+        transport.moveComposition(MOVED, '1.0.1');
+        await client.scheme.suggest('');
 
-            await client.scheme.process('OPEN');
-            expect(transport.countFor(PROCESS)).toBe(2);
+        // Hold the next description read so nothing can be reloaded yet.
+        transport.gate(DESCRIBE);
+        const reloading = client.load();
+        await transport.untilHeld(DESCRIBE);
 
-            transport.release(DESCRIBE);
-            await client._settleProfileRewarm();
-        } finally {
-            client.destroy();
-        }
+        expect(() => client.scheme.getScheme()).toThrow(EzClassifyError);
+        expect(() => client.guide.listGuideMeta()).toThrow(EzClassifyError);
+        await client.scheme.process('OPEN');
+        expect(transport.countFor(PROCESS)).toBe(2);
+
+        transport.release(DESCRIBE);
+        await reloading;
+        expect(client.scheme.getScheme().id).toBeDefined();
+        expect(transport.latestFor(SUMMARY)).toBeDefined();
     });
 
-    it('when the profile rebuild fails', async () => {
-        const client = await connectContext({
-            baseUrl: PLAN_BASE_URL,
-            ...options(transport),
-        });
-        transport.mark();
-        try {
-            await client.scheme.process('OPEN');
-            transport.moveResolvedVersion('1.0.1');
-            // A description with no version is refused, so the rebuild fails.
-            transport.scriptMalformed(DESCRIBE, ['/version']);
-            await client.scheme.suggest('');
-            await client._settleProfileRewarm();
+    it('never holds a resource read that was in flight when the composition moved', async () => {
+        transport.gate(CONCEPTS);
+        const reading = client.scheme.fetchProfile();
+        await transport.untilHeld(CONCEPTS);
 
-            await client.scheme.process('OPEN');
-            expect(transport.countFor(PROCESS)).toBe(2);
-        } finally {
-            client.destroy();
-        }
+        transport.moveComposition(MOVED, undefined);
+        await client.scheme.suggest('');
+        transport.release(CONCEPTS);
+        // The caller still gets its answer.
+        await expect(reading).resolves.toBeDefined();
+
+        expect(() => client.scheme.getScheme()).toThrow(EzClassifyError);
+        await client.scheme.fetchProfile();
+        expect(transport.countFor(CONCEPTS)).toBe(2);
+        expect(transport.countFor(SUMMARY)).toBe(2);
     });
 
-    it('on a client that never built a profile', async () => {
-        const client = new EzClassifyClient(PLAN_BASE_URL, options(transport));
-        try {
-            await client.scheme.process('OPEN');
-            transport.moveResolvedVersion('1.0.1');
-            await client.scheme.suggest('');
+    it('drops nothing when only the resolved version moves', async () => {
+        await client.load();
+        await client.scheme.process('OPEN');
+        transport.moveComposition(RECORDED, '1.0.1');
+        await client.scheme.suggest('');
 
-            await client.scheme.process('OPEN');
-            expect(transport.countFor(PROCESS)).toBe(2);
-        } finally {
-            client.destroy();
-        }
-    });
-
-    it('leaves a pinned client alone, whatever a response names', async () => {
-        const client = new EzClassifyClient(PLAN_BASE_URL, {
-            ...options(transport),
-            contextVersion: '1.0.0',
-        });
-        try {
-            await client.scheme.process('OPEN');
-            transport.moveResolvedVersion('1.0.1');
-            await client.scheme.suggest('');
-            await client.scheme.process('OPEN');
-            expect(transport.countFor(PROCESS)).toBe(1);
-        } finally {
-            client.destroy();
-        }
-    });
-
-    it('files later answers at the new version and serves repeats from them', async () => {
-        const client = new EzClassifyClient(PLAN_BASE_URL, options(transport));
-        try {
-            await client.scheme.process('OPEN');
-            transport.moveResolvedVersion('1.0.1');
-            await client.scheme.suggest('');
-            // Answered at 1.0.1 and filed after the clear: a repeat is free.
-            await client.scheme.process('OPEN');
-            await client.scheme.process('OPEN');
-            expect(transport.countFor(PROCESS)).toBe(2);
-        } finally {
-            client.destroy();
-        }
+        await client.scheme.process('OPEN');
+        expect(transport.countFor(PROCESS)).toBe(1);
+        expect(client.scheme.getScheme().id).toBeDefined();
+        expect(transport.countFor(DESCRIBE)).toBe(0);
     });
 });

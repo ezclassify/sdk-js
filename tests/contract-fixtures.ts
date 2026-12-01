@@ -36,8 +36,11 @@ export function corpusResult<T = Record<string, unknown>>(caseId: string): T {
 }
 
 /** Answer the recorded guide warm-up request for the full test Context. */
-export function fullContextGuideView(init: RequestInit | undefined): unknown {
-    expect(init?.method).toBe('POST');
-    expect(JSON.parse(String(init?.body))).toEqual({ guideId: 'ez-test' });
+export function fullContextGuideView(
+    url: string,
+    init: RequestInit | undefined,
+): unknown {
+    expect(init?.method).toBe('GET');
+    expect(new URL(url).searchParams.get('guideId')).toBe('ez-test');
     return corpusBody('ctx-guide-view.by-id');
 }

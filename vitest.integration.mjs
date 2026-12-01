@@ -16,5 +16,10 @@ export default defineConfig({
         include: ['tests/integration/**/*.spec.ts'],
         environment: 'node',
         globals: false,
+        // The corpus records a describe-concept request whose query alone is
+        // over 16 KiB, which the runtime reads and refuses with WORK_LIMIT.
+        // Node's default header limit would answer it 431 before the replay
+        // server saw it.
+        execArgv: ['--max-http-header-size=65536'],
     },
 });

@@ -9,15 +9,18 @@
  * cache-enabled client per plan over a counting replay transport, and executes
  * the steps.
  *
- * Capabilities this client has, and the single reading worth stating:
+ * Capabilities this client has, and the readings worth stating:
  *
  * - `cancellation`: every operation a plan cancels takes an `AbortSignal`.
  * - `explicitNullMember`: a JavaScript caller can pass `null` for an optional
  *   member the types declare as absent-or-value, and it goes out as `null`.
- * - `schemeResourceOperations`: the six scheme resource reads are not separate
- *   public operations. `fetchProfile()` is the public call that reads them, it
- *   reaches the wire every time, and the plans for the resource operations
- *   drive it. Each count is of the one resource's recorded case.
+ * - `profileLoad`: `load()`, with `scheme.getScheme()` and
+ *   `guide.listGuideMeta()` as the two synchronous reads.
+ * - The six scheme resource reads are not separate public operations.
+ *   `fetchProfile()` is the public call that reads them, and each count is of
+ *   the one resource's recorded case.
+ * - `quiesce`: the client does no background work after a response, so there is
+ *   nothing to wait for.
  * - The waiter count the harness needs is `RequestCache.pendingWaiters`. A call
  *   joins its in-flight entry before it returns control, so the count read
  *   right after the callers start observes that they have all joined.
@@ -31,7 +34,7 @@ import type { Assertion } from '@ezclassify/types';
 import { loadWireCorpus } from './wire-corpus';
 import type { WireCase } from './wire-corpus';
 import { PLAN_BASE_URL, PlanTransport } from './cache-plan-transport';
-import type { NullVariant } from './cache-plan-transport';
+import type { NullVariant, TransportBinding } from './cache-plan-transport';
 
 /** The carrier a plan client sends its Context authorization in. */
 const CONTEXT_CARRIER = 'conformance-context-carrier';
@@ -84,8 +87,20 @@ export type PlanStep =
           removeMembers: string[];
       }
     | { step: 'respond'; synthetic: 'denial-404'; case: string }
-    | { step: 'respond'; synthetic: 'resolved-version'; version: string }
+    | {
+          step: 'respond';
+          synthetic: 'resolved-composition';
+          composition: string;
+          version?: string;
+      }
     | { step: 'quiesce' }
+    | { step: 'clearCache' }
+    | { step: 'load'; times?: number; together?: true }
+    | {
+          step: 'readLoaded';
+          source: 'schemeResources' | 'guideMetadata';
+          notLoaded?: true;
+      }
     | { step: 'mutateResult'; caller: string }
     | { step: 'expectOk'; callers: string[] }
     | { step: 'expectError'; callers: string[]; error: ErrorExpectation }
@@ -96,6 +111,7 @@ export type PlanStep =
           variant?: 'explicitNullMember';
           member?: string;
       }
+    | { step: 'expectWireTotal'; atMost: number; cases: string[] }
     | { step: 'expectWireAborted'; case: string; aborted: boolean }
     | { step: 'expectIndependentResults'; callers: string[] };
 
@@ -107,6 +123,7 @@ export interface Plan {
     client: {
         binding: Binding;
         context?: string;
+        countConnect?: true;
     };
     steps: PlanStep[];
 }
@@ -137,7 +154,7 @@ export const CAPABILITIES: Readonly<Record<string, boolean>> = {
     quiesce: true,
     cancellation: true,
     explicitNullMember: true,
-    schemeResourceOperations: true,
+    profileLoad: true,
 };
 
 // ---------------------------------------------------------------------------
@@ -337,6 +354,12 @@ const DRIVERS: Readonly<Record<string, CaseDriver>> = {
     'guide.buildGuideView|ctx-guide-view.ok': noSignal((client) =>
         client.guide.buildGuideView(),
     ),
+    'guide.buildGuideView|ctx-guide-view.by-id': noSignal((client) =>
+        client.guide.buildGuideView('ez-test'),
+    ),
+    'context.describe|ctx-describe.ok': noSignal((client) =>
+        client.describeContext(),
+    ),
     'scheme.summary|ctx-scheme-summary.full': readResources,
     'scheme.concepts|ctx-scheme-concepts.full': readResources,
     'scheme.categories|ctx-scheme-categories.full': readResources,
@@ -390,35 +413,36 @@ function clientOptions(
     };
 }
 
-/**
- * Whether the corpus recorded the scheme resources for a Context, which is what
- * connecting warms. A Context recorded only as a description is connected as
- * far as its recording goes.
- */
-function hasRecordedProfile(contextId: string): boolean {
-    return corpus.cases.some(
-        (entry) =>
-            entry.request.pathTemplate === '/v1/ctx/{ctxId}/{version}/scheme' &&
-            entry.request.path.startsWith(`/v1/ctx/${contextId}/`),
-    );
+/** The version segment a plan's client sends, for the transport. */
+function transportBinding(plan: Plan): TransportBinding {
+    const { binding } = plan.client;
+    if (binding === 'token-defaulted') return { kind: 'token-defaulted' };
+    return {
+        kind: 'versioned',
+        version: binding === 'pinned' ? '1.0.0' : 'latest',
+    };
 }
 
 /** Build and connect a plan's client. */
-async function buildClient(
+function buildClient(
     plan: Plan,
     transport: PlanTransport,
 ): Promise<EzClassifyClient> {
-    const options = clientOptions(plan, transport);
-    if (hasRecordedProfile(contextOf(plan))) {
-        return connectContext({
-            baseUrl: PLAN_BASE_URL,
-            contextId: contextOf(plan),
-            ...options,
-        });
-    }
-    const client = new EzClassifyClient(PLAN_BASE_URL, options);
-    await client.describeContext();
-    return client;
+    return connectContext({
+        baseUrl: PLAN_BASE_URL,
+        contextId: contextOf(plan),
+        ...clientOptions(plan, transport),
+    });
+}
+
+/** Read one source of what `load()` holds, synchronously. */
+function readLoaded(
+    client: EzClassifyClient,
+    source: 'schemeResources' | 'guideMetadata',
+): unknown {
+    return source === 'schemeResources'
+        ? client.scheme.getScheme()
+        : client.guide.listGuideMeta();
 }
 
 /** Change a result in place, nested collections included. */
@@ -474,18 +498,21 @@ function assertError(error: unknown, expected: ErrorExpectation): void {
  * @param file - The plan file, for the denial case
  */
 export async function runPlan(plan: Plan, file: PlanFile): Promise<void> {
-    const transport = new PlanTransport(corpus, file.denialCase);
+    const transport = new PlanTransport(
+        corpus,
+        file.denialCase,
+        transportBinding(plan),
+    );
 
     for (const name of plan.capabilities) {
         expect(CAPABILITIES[name], `capability ${name} is declared`).toBe(true);
     }
 
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     if (plan.capabilities.includes('clock')) {
         vi.useFakeTimers({ toFake: ['Date'] });
     }
     const client = await buildClient(plan, transport);
-    transport.mark();
+    if (!plan.client.countConnect) transport.mark();
 
     const outcomes = new Map<string, Outcome>();
     const pending = new Map<string, Promise<void>>();
@@ -631,12 +658,47 @@ export async function runPlan(plan: Plan, file: PlanFile): Promise<void> {
                     } else if (step.synthetic === 'denial-404') {
                         transport.scriptDenial(step.case);
                     } else {
-                        transport.moveResolvedVersion(step.version);
+                        transport.moveComposition(
+                            step.composition,
+                            step.version,
+                        );
                     }
                     break;
                 case 'quiesce':
-                    await client._settleProfileRewarm();
+                    // The client starts no background work, so this only
+                    // lets already-settled callbacks run.
+                    await new Promise<void>((resolve) => setImmediate(resolve));
                     break;
+                case 'clearCache':
+                    client.clearCache();
+                    break;
+                case 'load': {
+                    const times = step.times ?? 1;
+                    if (step.together) {
+                        await Promise.all(
+                            Array.from({ length: times }, () => client.load()),
+                        );
+                    } else {
+                        for (let n = 0; n < times; n += 1) await client.load();
+                    }
+                    break;
+                }
+                case 'readLoaded': {
+                    const before = transport.counted.length;
+                    if (step.notLoaded) {
+                        expect(
+                            () => readLoaded(client, step.source),
+                            `${step.source} must throw while nothing is loaded`,
+                        ).toThrow(EzClassifyError);
+                    } else {
+                        expect(readLoaded(client, step.source)).toBeDefined();
+                    }
+                    expect(
+                        transport.counted.length,
+                        'a synchronous read sends nothing',
+                    ).toBe(before);
+                    break;
+                }
                 case 'mutateResult': {
                     const outcome = outcomeOf(step.caller);
                     if (!outcome.ok) throw outcome.error;
@@ -671,6 +733,20 @@ export async function runPlan(plan: Plan, file: PlanFile): Promise<void> {
                         `requests matching ${step.case}${step.member ? ` with ${step.member} null` : ''}`,
                     ).toBe(step.count);
                     break;
+                case 'expectWireTotal': {
+                    const counted = transport.counted;
+                    expect(
+                        counted.length,
+                        `requests since counting started: ${counted.map((request) => request.caseId).join(', ')}`,
+                    ).toBeLessThanOrEqual(step.atMost);
+                    expect(
+                        counted
+                            .map((request) => request.caseId)
+                            .filter((caseId) => !step.cases.includes(caseId)),
+                        'requests outside the cases the step allows',
+                    ).toEqual([]);
+                    break;
+                }
                 case 'expectWireAborted':
                     expect(
                         transport.latestFor(step.case)?.aborted,
@@ -695,7 +771,6 @@ export async function runPlan(plan: Plan, file: PlanFile): Promise<void> {
         expect(transport.unmatched, 'requests nothing recorded').toEqual([]);
     } finally {
         client.destroy();
-        warn.mockRestore();
         vi.useRealTimers();
     }
 }

@@ -66,7 +66,7 @@ describe('getFormatCoverage on a Context-bound scheme', () => {
                 path.endsWith(suffix),
             );
             const payload = path.endsWith('/v1/ctx/ez-full/1.0.0/guide/view')
-                ? fullContextGuideView(init)
+                ? fullContextGuideView(url, init)
                 : resource
                   ? corpusBody(resource[1])
                   : path.endsWith('/v1/health')
@@ -79,6 +79,7 @@ describe('getFormatCoverage on a Context-bound scheme', () => {
             contextId: 'ez-full',
             contextVersion: '1.0.0',
         });
+        await client.load();
         expect(client.guide.listGuideMeta().map((guide) => guide.id)).toEqual([
             'ez-test',
         ]);
@@ -219,7 +220,7 @@ function clientCoverage(
     formatId?: string,
 ): FormatCoverage {
     const state = new SchemeProfileState();
-    state._setActiveProfile({ view: profile });
+    state._setActiveProfile(profile);
     return state.getFormatCoverage(formatId);
 }
 

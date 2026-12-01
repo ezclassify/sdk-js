@@ -167,11 +167,17 @@ describe('EzClassifyClient: context-bound URL routing', () => {
 
             await c.guide.buildGuideView('guide-a');
 
-            for (const call of fetchMock.mock.calls) {
-                expect(
-                    JSON.parse((call[1] as RequestInit).body as string),
-                ).toMatchObject({ guideId: 'guide-a' });
-            }
+            expect(fetchMock.mock.calls).toHaveLength(1);
+            const [url, init] = fetchMock.mock.calls[0] as [
+                string,
+                RequestInit,
+            ];
+            expect(init.method).toBe('GET');
+            expect(init.body).toBeUndefined();
+            expect(new URL(url).pathname).toBe(
+                '/v1/ctx/acme-prod-marking/0.1.0/guide/view',
+            );
+            expect(new URL(url).searchParams.get('guideId')).toBe('guide-a');
         });
 
         // Almost every op is the same request at a rewritten URL. This one is

@@ -7,7 +7,7 @@
  * routes that answer under the Context envelope and on the one that does not.
  */
 
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { EzClassifyClient } from '../src/ezclassify-client';
 import { ErrorCodes, EzClassifyError } from '../src/errors';
 import { loadWireCorpus } from './wire-corpus';
@@ -66,19 +66,24 @@ describe('a malformed success is never cached', () => {
     let client: EzClassifyClient;
 
     beforeEach(() => {
-        transport = new PlanTransport(corpus, 'denial.context-without-carrier');
+        transport = new PlanTransport(
+            corpus,
+            'denial.context-without-carrier',
+            {
+                kind: 'versioned',
+                version: '1.0.0',
+            },
+        );
         client = new EzClassifyClient(PLAN_BASE_URL, {
             contextId: 'ez-full',
             contextToken: 'conformance-context-carrier',
             contextVersion: '1.0.0',
             fetchImpl: transport.fetch,
         });
-        vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     });
 
     afterEach(() => {
         client.destroy();
-        vi.restoreAllMocks();
     });
 
     it.each(CASES)(
@@ -106,10 +111,10 @@ describe('a malformed success is never cached', () => {
 
 describe('a 200 whose body is not a JSON answer is never kept', () => {
     // Every operation the contract declares answers JSON, so these bodies are
-    // server faults. The profile warm is where one would otherwise land: its
-    // legs are not Context envelopes and still require response validation.
-    // Each body is served once,
-    // in place of the concepts recording; the next warm must ask again.
+    // server faults. A scheme resource read is where one would otherwise land:
+    // it is not a Context envelope and is held with no TTL once read. Each body
+    // is served once, in place of the concepts recording; the next read must
+    // ask again.
     it.each([
         ['an empty body', ''],
         ['a body that is not JSON', '<html>gateway</html>'],
@@ -117,6 +122,7 @@ describe('a 200 whose body is not a JSON answer is never kept', () => {
         const transport = new PlanTransport(
             corpus,
             'denial.context-without-carrier',
+            { kind: 'versioned', version: '1.0.0' },
         );
         let replaced = false;
         const fetchImpl: typeof fetch = async (input, init) => {
@@ -136,7 +142,6 @@ describe('a 200 whose body is not a JSON answer is never kept', () => {
             contextVersion: '1.0.0',
             fetchImpl,
         });
-        vi.spyOn(console, 'warn').mockImplementation(() => undefined);
         try {
             const failure = await client.scheme.fetchProfile().then(
                 () => undefined,
@@ -153,7 +158,6 @@ describe('a 200 whose body is not a JSON answer is never kept', () => {
             expect(transport.countFor('ctx-scheme-concepts.ok')).toBe(2);
         } finally {
             client.destroy();
-            vi.restoreAllMocks();
         }
     });
 });

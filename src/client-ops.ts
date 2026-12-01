@@ -52,7 +52,7 @@ import type {
 } from '@ezclassify/types';
 import { EzClassifyError, ErrorCodes } from './errors';
 import type {
-    ContextSchemeProfile,
+    ContextComponentRef,
     EzClassifyClient,
 } from './ezclassify-client';
 import { SchemeState, deepFreeze } from './scheme-state';
@@ -274,53 +274,6 @@ export function coerceRenderedString(raw: unknown): string {
 }
 
 /**
- * The response body the ctx guide family sends when the Context it is bound to
- * declares no guide at all.
- */
-const NO_GUIDE_BODY_MESSAGE = 'Context has no guides attached.';
-
-/**
- * Whether a parsed response body is exactly the no-guide-in-context shape.
- *
- * The match is exact, same discipline as {@link isDenialShapedBody}: a 422
- * carrying any other body is a real failure (a malformed request, a rejected
- * scan) and must not be swallowed alongside it.
- */
-function isNoGuideBody(body: unknown): boolean {
-    if (body === null || typeof body !== 'object' || Array.isArray(body)) {
-        return false;
-    }
-    const record = body as Record<string, unknown>;
-    const keys = Object.keys(record);
-    return (
-        keys.length === 1 &&
-        keys[0] === 'error' &&
-        record.error === NO_GUIDE_BODY_MESSAGE
-    );
-}
-
-/**
- * Whether a failure is the deployment saying the Context declares no guide.
- *
- * The guide family answers 422 for that, not 404. A 404 from the same routes
- * means an explicitly named guide is not in the Context, which is not "there is
- * nothing to show".
- *
- * Status alone is not enough to discriminate: the guide family also answers 422
- * for an ordinary validation failure (a malformed scan request, for instance),
- * and a client keyed on status alone would swallow that as "no guide" instead
- * of propagating it. The body carries the constant message sent only for the
- * true no-guide case, so the match has to include it.
- */
-function isNoGuideInContext(err: unknown): boolean {
-    return (
-        err instanceof EzClassifyError &&
-        err.status === 422 &&
-        isNoGuideBody(err.body)
-    );
-}
-
-/**
  * Check the suggest-for-categories wire response, which is already the map the
  * adapter contract promises: one {@link SuggestResult} per category id.
  *
@@ -375,38 +328,26 @@ function checkedSuggestionsByCategory(
 }
 
 const NO_PROFILE_MESSAGE =
-    'No profile cached. Use connectContext() or call fetchProfile() first.';
+    "No scheme profile loaded. Call load() (or this scheme view's fetchProfile()) first.";
+
+const NO_GUIDE_META_MESSAGE = 'No guide metadata loaded. Call load() first.';
 
 /**
- * Cached-profile state for one scheme view, and the synchronous reads over it.
+ * The held profile of one scheme, and the synchronous reads over it.
  *
- * Every view owns one. The primary's belongs to the client, which hands it to
- * `client.scheme` and passes a callback that clears the response cache, because
- * a composition change makes every held answer stale. A scheme the Context
- * holds beside its primary installs without that callback: entries are keyed by
- * selector, so a second scheme arriving cannot make an answer for the first one
- * stale. A composition change clears the whole cache through the primary's
- * install, which runs alongside this one.
+ * The client keeps one per scheme key and empties them all when an answer names
+ * a different composition.
  *
  * @internal
  */
 export class SchemeProfileState extends SchemeState {
-    /**
-     * @param _onInstall - Runs after every install; the primary clears the
-     *   response cache here.
-     */
-    constructor(private readonly _onInstall?: () => void) {
-        super();
-    }
-
     get _activeProfile(): SchemePublicView | null {
         return this._profile;
     }
 
-    _setActiveProfile(profile: ContextSchemeProfile | null): void {
-        this._profile = profile === null ? null : deepFreeze(profile.view);
+    _setActiveProfile(view: SchemePublicView | null): void {
+        this._profile = view === null ? null : deepFreeze(view);
         this.invalidateConceptMap();
-        this._onInstall?.();
     }
 
     protected _loadProfile(): SchemePublicView {
@@ -440,11 +381,11 @@ export class ContextSchemes implements ContextSchemesContract<SchemeOps> {
      * nothing falls back to the primary, because a marking checked in a scheme
      * its author did not choose can look valid and be wrong.
      *
-     * `connectContext()` loads the profile of every scheme the Context lists,
-     * so their views answer synchronous reads at once. Any other view loads its
-     * profile with `fetchProfile()`. The same key returns the same view, always
-     * bound to that key: the primary's key does not return `client.scheme`,
-     * which follows whichever scheme is primary now.
+     * The client's `load()` reads the profile of every scheme the Context
+     * lists, so their views answer synchronous reads once it settles. Any other
+     * view reads its profile with `fetchProfile()`. The same key returns the
+     * same view, always bound to that key: the primary's key does not return
+     * `client.scheme`, which follows whichever scheme is primary now.
      *
      * @param key - The scheme's key
      * @returns The view bound to that key
@@ -478,9 +419,6 @@ export class ContextSchemes implements ContextSchemesContract<SchemeOps> {
  * answers them from its own profile.
  */
 export class SchemeOps implements RemoteContextSchemeEngineAdapter {
-    /** Where this view's cached profile lives. */
-    private readonly _state: SchemeProfileState;
-
     /**
      * @param _c - The owning client.
      * @param _selector - Context-local key of the held scheme this view is
@@ -490,11 +428,14 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
     constructor(
         private readonly _c: EzClassifyClient,
         readonly _selector?: string,
-    ) {
-        this._state =
-            _selector === undefined
-                ? _c._primaryState
-                : new SchemeProfileState();
+    ) {}
+
+    /**
+     * Where this view's held profile lives. Asked of the client each time,
+     * because a composition move replaces it.
+     */
+    private get _state(): SchemeProfileState {
+        return this._c._schemeState(this._selector);
     }
 
     /**
@@ -508,16 +449,6 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
         const path = this._c._ctxScopedPath(`scheme/${op}`);
         const search = params.toString();
         return search ? `${path}?${search}` : path;
-    }
-
-    /**
-     * Install this view's profile. Called by `fetchProfile()`, by connect's
-     * warm and by the re-warm on an alias move.
-     *
-     * @internal
-     */
-    _install(profile: ContextSchemeProfile | null): void {
-        this._state._setActiveProfile(profile);
     }
 
     /** Whether the owning client has an active connection to the REST API. */
@@ -543,8 +474,11 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
     }
 
     /**
-     * Return the cached public profile synchronously. Reflects the current
-     * composition stack. Available after connectContext() or fetchProfile().
+     * Return the held public profile synchronously, with no request. Available
+     * once the client's `load()` or this view's `fetchProfile()` has settled,
+     * and until an answer names a different composition.
+     *
+     * @throws {EzClassifyError} When no profile is held
      */
     getScheme(): SchemePublicView {
         const profile = this._state._activeProfile;
@@ -558,22 +492,17 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
     }
 
     /**
-     * Fetch and cache the public profile from the server using RESTful
-     * sub-resource endpoints. After this call, getScheme() returns
-     * synchronously.
+     * Read this scheme's public profile from its six resources, at the concrete
+     * version the Context description names, and hold it. After this settles,
+     * getScheme() and the other synchronous reads answer with no request.
      *
-     * The profile is read from this view's scheme, from the mirrored family
-     * under `/v1/ctx`, at the concrete version the Context resolved to.
-     * `connectContext()` already does this for every scheme the Context holds,
-     * so a caller reaches for it to re-read a profile it suspects has moved.
+     * Each resource costs a request only when it is not already held, so a
+     * repeat costs nothing. The client's `load()` reads the profile of every
+     * scheme the Context lists; this reads one, including one the Context does
+     * not list.
      */
     async fetchProfile(): Promise<SchemePublicView> {
-        const profile = await this._c._fetchProfileFromContext(
-            await this._c.describeContext(),
-            this._selector,
-        );
-        this._install(profile);
-        return profile.view;
+        return this._c._readSchemeResources(this._selector);
     }
 
     /**
@@ -1231,12 +1160,22 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
         );
     }
 
-    /** Build a render-ready structural view of the client's profile. */
+    /**
+     * Build a render-ready structural view of this scheme. Cached like any
+     * other cached operation.
+     */
     async buildSchemeView(): Promise<SchemeStructuralView> {
-        return this._c._requestEngine<SchemeStructuralView>(
-            'POST',
-            this._path('view'),
-            {},
+        return this._c._cachedWire(
+            'buildSchemeView',
+            this._c._schemeCacheKey(this._selector),
+            null,
+            (wireSignal) =>
+                this._c._requestEngine<SchemeStructuralView>(
+                    'GET',
+                    this._path('view'),
+                    undefined,
+                    wireSignal,
+                ),
         );
     }
 
@@ -1300,21 +1239,41 @@ export class GuideOps implements RemoteGuideEngineAdapter {
     constructor(private readonly _c: EzClassifyClient) {}
 
     /**
-     * Metadata for the guides this client has loaded, in the Context's
-     * precedence order. Keyed by guide id.
+     * Metadata held for each loaded guide, keyed by guide id, in the order
+     * `load()` recorded them.
      */
     private readonly _meta = new Map<string, GuideMetaView>();
 
     /**
-     * Metadata-only views of every guide loaded from the Context, in precedence
-     * order. A projection of {@link listGuideMeta}'s cache, not a second copy of
-     * it: empty for exactly the same reasons and until exactly the same point
-     * {@link listGuideMeta} is, because that is the one place a guide's metadata
-     * is actually recorded.
+     * Every guide the Context declares, its metadata in precedence order, once
+     * the client's `load()` has settled.
+     *
+     * @throws {EzClassifyError} Before `load()` has settled
+     */
+    private _loadedMeta(): GuideMetaView[] {
+        const description = this._c._contextDescription;
+        if (!description || !this._c._isLoaded()) {
+            throw new EzClassifyError(
+                NO_GUIDE_META_MESSAGE,
+                ErrorCodes.INVALID_INPUT,
+            );
+        }
+        return description.guides.flatMap((guide) => {
+            const meta = this._meta.get(guide.id);
+            return meta ? [meta] : [];
+        });
+    }
+
+    /**
+     * Metadata-only views of every guide the Context declares, in precedence
+     * order. A projection of {@link listGuideMeta}, answered from what `load()`
+     * holds.
+     *
+     * @throws {EzClassifyError} Before `load()` has settled
      */
     listGuides(): GuideView[] {
         const schemeId = this._c._contextDescription?.scheme.id ?? '';
-        return [...this._meta.values()].map((meta) => ({
+        return this._loadedMeta().map((meta) => ({
             id: meta.id,
             name: meta.name,
             version: meta.version,
@@ -1324,58 +1283,53 @@ export class GuideOps implements RemoteGuideEngineAdapter {
     }
 
     /**
-     * Metadata for every guide loaded from the Context, in precedence order.
+     * Metadata for every guide the Context declares, in precedence order,
+     * answered with no request from what `load()` holds: the ids and versions
+     * from the Context description, the name, description and rule count from
+     * each guide's view. Empty for a Context that declares no guide.
      *
-     * A remote client only records a guide's metadata along the path that knows
-     * both its id and its resolved version, which the Context decomposition
-     * supplies: {@link EzClassifyClient.connect} records every guide the Context
-     * declares, and a later {@link buildGuideViews} call does the same once that
-     * decomposition is cached. Everything here comes off the wire: the ids and
-     * versions from the Context decomposition, the name, description and rule
-     * count from the guide's own view.
-     *
-     * A client built with `new EzClassifyClient(...)` rather than connected has
-     * no decomposition yet, so it has nothing to record from: its
-     * {@link buildGuideViews} falls back to fetching the Context's default guide
-     * view without a name to record it under, and this stays empty until the
-     * Context resolves.
+     * @throws {EzClassifyError} Before `load()` has settled
      */
     listGuideMeta(): GuideMetaView[] {
-        return [...this._meta.values()];
+        return this._loadedMeta();
     }
 
     /**
-     * Metadata for one loaded guide, or the first the Context declares when
-     * `guideId` is omitted. `undefined` when that guide has not been loaded.
+     * Metadata for one guide, or the first the Context declares when `guideId`
+     * is omitted. `undefined` when the Context declares no such guide.
+     *
+     * @throws {EzClassifyError} Before `load()` has settled
      */
     getGuideMeta(guideId?: string): GuideMetaView | undefined {
-        if (guideId !== undefined) return this._meta.get(guideId);
-        for (const meta of this._meta.values()) return meta;
-        return undefined;
+        const loaded = this._loadedMeta();
+        if (guideId === undefined) return loaded[0];
+        return loaded.find((meta) => meta.id === guideId);
     }
 
     /**
-     * Record a loaded guide's metadata from the two wire responses that carry
-     * it between them.
+     * Hold one declared guide's metadata, read off its view.
      *
-     * `version` comes from the Context decomposition because a structural view
-     * does not report one, which is also why a client that never resolved its
-     * Context records nothing: half the required metadata would be missing and
-     * a half-filled view reads as a real one.
+     * The view goes through {@link buildGuideView}, so it is also filed as that
+     * call's cached entry. `version` comes from the Context description,
+     * because a structural view does not report one. Held only when the view
+     * belongs to the composition the client records now.
+     *
+     * Called by the client's load()
      *
      * @internal
      */
-    private _rememberGuide(
-        view: GuideStructuralView,
-        version: string,
-    ): GuideStructuralView {
+    async _loadGuideMeta(guide: ContextComponentRef): Promise<void> {
+        if (this._meta.has(guide.id)) return;
+        const generation = this._c._generation;
+        const view = await this.buildGuideView(guide.id);
+        if (generation !== this._c._generation) return;
         const ruleCount =
             view.categories.reduce((n, cat) => n + cat.items.length, 0) +
             view.uncategorized.length;
         const override = view.vocabulary?.[GUIDEBOOK_TERM_KEY];
-        this._meta.set(view.id, {
+        this._meta.set(guide.id, {
             id: view.id,
-            version,
+            version: guide.resolvedVersion,
             name: view.name,
             ...(view.description ? { description: view.description } : {}),
             ...(view.marking !== undefined ? { marking: view.marking } : {}),
@@ -1390,42 +1344,24 @@ export class GuideOps implements RemoteGuideEngineAdapter {
                     GENERIC_REFERENCE_SURFACE_NOUNS[GUIDEBOOK_TERM_KEY].plural,
             },
         });
-        return view;
     }
 
     /**
-     * Load metadata for every guide the Context declares.
-     *
-     * Called by {@link EzClassifyClient.connect} so a picker bound to
-     * `ContextAdapter.guide` has something real to render the moment it is
-     * handed the adapter. A failure here is reported and swallowed: a caller
-     * that only marks text should not lose its connection because a guide view
-     * would not load.
+     * Whether a guide's metadata is held.
      *
      * @internal
      */
-    async _warmGuideMeta(): Promise<void> {
-        const guides = this._c._contextDescription?.guides ?? [];
-        if (guides.length === 0) return;
-        try {
-            await Promise.all(
-                guides.map(async (guide) =>
-                    this._rememberGuide(
-                        await this.buildGuideView(guide.id),
-                        guide.resolvedVersion,
-                    ),
-                ),
-            );
-        } catch (err) {
-            const reason = err instanceof Error ? err.message : String(err);
-            console.warn(
-                `@ezclassify/rest-client: could not load guide metadata for context ` +
-                    `"${this._c._contextDescription?.id}": ${reason}. ` +
-                    `guide.listGuideMeta() may be missing some guides; the ones ` +
-                    `that resolved before the failure are still recorded, and the ` +
-                    `guide operations still work.`,
-            );
-        }
+    _holdsGuideMeta(guideId: string): boolean {
+        return this._meta.has(guideId);
+    }
+
+    /**
+     * Drop every guide's metadata, on a composition move.
+     *
+     * @internal
+     */
+    _dropGuideMeta(): void {
+        this._meta.clear();
     }
 
     /** Scan text against every guide attached to this Context. */
@@ -1469,47 +1405,41 @@ export class GuideOps implements RemoteGuideEngineAdapter {
         );
     }
 
-    /** Build a render-ready structural view of a Context guide. */
+    /**
+     * Build a render-ready structural view of one Context guide, or of the
+     * first the Context declares when `guideId` is omitted. Cached like any
+     * other cached operation, keyed by the guide id.
+     */
     async buildGuideView(guideId?: string): Promise<GuideStructuralView> {
-        return this._c._requestEngine<GuideStructuralView>(
-            'POST',
-            this._c._ctxScopedPath('guide/view'),
-            guideId ? { guideId } : {},
+        const query = guideId ? `?${new URLSearchParams({ guideId })}` : '';
+        return this._c._cachedWire(
+            'buildGuideView',
+            this._c._stackCacheKey(),
+            guideId ? { guideId } : null,
+            (wireSignal) =>
+                this._c._requestEngine<GuideStructuralView>(
+                    'GET',
+                    `${this._c._ctxScopedPath('guide/view')}${query}`,
+                    undefined,
+                    wireSignal,
+                ),
         );
     }
 
     /**
-     * Structural views for every guide the Context resolves, in precedence
-     * order, and their metadata as a side effect.
+     * Structural views for every guide the Context declares, in precedence
+     * order.
      *
-     * The ctx view route answers for one guide at a time, so this names each
-     * guide from the Context decomposition and asks for its view. A Context
-     * that declares no guide is answered without a request at all.
-     *
-     * A client that has not resolved its Context falls back to the route's own
-     * default, which is the first guide. That path cannot tell a multi-guide
-     * Context from a single-guide one, and it learns "no guide here" only from
-     * the server: 422 is the runtime's answer for a Context with no guide
-     * attached.
+     * The view route answers for one guide at a time, so this names each guide
+     * from the Context description and asks for its view through
+     * {@link buildGuideView}. A Context that declares no guide is answered with
+     * no view request at all.
      */
     async buildGuideViews(): Promise<GuideStructuralView[]> {
-        const declared = this._c._contextDescription?.guides;
-        if (declared) {
-            return Promise.all(
-                declared.map(async (guide) =>
-                    this._rememberGuide(
-                        await this.buildGuideView(guide.id),
-                        guide.resolvedVersion,
-                    ),
-                ),
-            );
-        }
-        try {
-            return [await this.buildGuideView()];
-        } catch (err) {
-            if (isNoGuideInContext(err)) return [];
-            throw err;
-        }
+        const { guides } = await this._c.describeContext();
+        return Promise.all(
+            guides.map((guide) => this.buildGuideView(guide.id)),
+        );
     }
 }
 

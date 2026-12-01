@@ -36,7 +36,7 @@ describe('the profile accessors hand out nothing a caller can change', () => {
                 path.endsWith(suffix),
             );
             const payload = path.endsWith('/v1/ctx/ez-full/1.0.0/guide/view')
-                ? fullContextGuideView(init)
+                ? fullContextGuideView(url, init)
                 : resource
                   ? corpusBody(resource[1])
                   : path.endsWith('/v1/health')
@@ -49,6 +49,7 @@ describe('the profile accessors hand out nothing a caller can change', () => {
             contextId: 'ez-full',
             contextVersion: '1.0.0',
         });
+        await client.load();
         expect(client.guide.listGuideMeta().map((guide) => guide.id)).toEqual([
             'ez-test',
         ]);

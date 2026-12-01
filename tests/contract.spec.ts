@@ -13,11 +13,11 @@ import type {
     RemoteContextSchemeEngineAdapter,
     RemoteGuideEngineAdapter,
     RemoteAccessEngineAdapter,
-    GuideMetaView,
     ProcessingRole,
 } from '@ezclassify/types';
 import { isContextAdapter } from '@ezclassify/types';
 import { EzClassifyClient } from '../src/ezclassify-client';
+import { EzClassifyError } from '../src/errors';
 import { connectContext } from '../src/connect';
 import type * as entry from '../src/index';
 import type {
@@ -159,7 +159,7 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
         ]);
     });
 
-    it('answers the composition accessors with the shapes the base contract types', () => {
+    it('answers access.schemeId from the description, and refuses guide metadata until load() settles', () => {
         const client = new EzClassifyClient('http://localhost:0', {
             contextId: 'records',
             contextVersion: '1.2.3',
@@ -184,15 +184,12 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
                 },
             ],
         };
-        // Both are base-contract members typed as plain values, not Promises
-        // and not throwing accessors: a UI reads them without knowing whether
-        // the adapter it holds is local or remote.
         const schemeId: string = client.access.schemeId;
-        const meta: GuideMetaView[] = client.guide.listGuideMeta();
-        const one: GuideMetaView | undefined = client.guide.getGuideMeta('g1');
         expect(schemeId).toBe('levels');
-        expect(meta).toEqual([]);
-        expect(one).toBeUndefined();
+        // A synchronous read never answers from state load() has not filled:
+        // an empty list would read as a Context that declares no guide.
+        expect(() => client.guide.listGuideMeta()).toThrow(EzClassifyError);
+        expect(() => client.guide.getGuideMeta('g1')).toThrow(EzClassifyError);
     });
 
     it('declares the marking options a caller may send, not only forwards them', () => {
@@ -366,9 +363,7 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
 
     it('scheme.getConceptsInCategory returns nested depths from the cached profile', () => {
         const client = new EzClassifyClient('http://localhost:0');
-        client._primaryState._setActiveProfile({
-            view: minimalProfile as never,
-        });
+        client._primaryState._setActiveProfile(minimalProfile as never);
         const nested = client.scheme.getConceptsInCategory('level', {
             nested: true,
         });

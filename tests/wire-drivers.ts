@@ -59,6 +59,7 @@ export type BindingName =
     | 'discovery'
     | 'ctx:ez-controls'
     | 'ctx:ez-crosswalk'
+    | 'ctx:ez-exact'
     | 'ctx:ez-full'
     | 'ctx:ez-full-bad-credential'
     | 'ctx:ez-full-no-carrier'
@@ -178,6 +179,13 @@ export function buildClient(
             return new EzClassifyClient(baseUrl, {
                 ...shared,
                 contextId: 'ez-crosswalk',
+                contextToken: CONTEXT_CARRIER,
+                contextVersion: '1.0.0',
+            });
+        case 'ctx:ez-exact':
+            return new EzClassifyClient(baseUrl, {
+                ...shared,
+                contextId: 'ez-exact',
                 contextToken: CONTEXT_CARRIER,
                 contextVersion: '1.0.0',
             });
@@ -584,6 +592,28 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
             const description = resolved(outcome) as Record<string, unknown>;
             const wire = body(recorded, 'ctx-describe.marked');
             for (const member of ['guides', 'access', 'crosswalks'] as const) {
+                equals(description[member], wire[member], `the ${member}`);
+            }
+        },
+    },
+
+    // A Context whose every component is pinned: its description is the read
+    // a transport cache may reuse, and the client reads it like any other.
+    'ctx-describe.pinned': {
+        binding: 'ctx:ez-exact',
+        cases: ['ctx-describe.pinned'],
+        run: (client) => client.describeContext(),
+        verify: (outcome, recorded) => {
+            const description = resolved(outcome) as Record<string, unknown>;
+            const wire = body(recorded, 'ctx-describe.pinned');
+            for (const member of [
+                'id',
+                'version',
+                'scheme',
+                'schemes',
+                'guides',
+                'access',
+            ] as const) {
                 equals(description[member], wire[member], `the ${member}`);
             }
         },
@@ -1228,6 +1258,29 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-describe-concept.unknown-concept',
         (client) => client.scheme.describeConcept('NOPE', 'level'),
     ),
+    // A concept id longer than the deployment reads reaches the work ceiling:
+    // the caller gets the typed refusal and the limit it reached.
+    'ctx-scheme-describe-concept.work-limit': failure(
+        'ctx:ez-full',
+        'ctx-scheme-describe-concept.work-limit',
+        (client) =>
+            client.scheme.describeConcept(
+                new URL(
+                    corpus.byId.get('ctx-scheme-describe-concept.work-limit')!
+                        .request.path,
+                    REPLAY_BASE_URL,
+                ).searchParams.get('conceptId')!,
+                'level',
+            ),
+        (error, recorded) => {
+            const response = recorded(
+                'ctx-scheme-describe-concept.work-limit',
+            ).response;
+            equals(error.status, response.status, 'work-limit status');
+            equals(error.code, 'WORK_LIMIT', 'work-limit code');
+            equals(error.workLimit, 'input-length', 'the limit reached');
+        },
+    ),
 
     // Typed methods exclude these raw shapes: unknown body fields, missing or
     // duplicate marking operands, and an input format beside assertion sets.
@@ -1544,6 +1597,10 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
  * a body the client cannot build because its signature rules it out.
  */
 export const EXCLUDED_CASES: Readonly<Record<string, string>> = {
+    'ctx-scheme-summary.not-modified':
+        'A conditional read. The client sends no If-None-Match: ETag and 304 are for an HTTP ' +
+        'cache beneath it, and the contract says the client never sees a 304.',
+
     'ready.ok':
         'The client exposes liveness through ping() and no readiness probe. Readiness is a ' +
         'deployment concern answered by an orchestrator, not by an SDK caller.',

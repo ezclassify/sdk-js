@@ -134,9 +134,9 @@ describe('429 Too Many Requests', () => {
         expect(err.message).toContain('Too Many Requests');
     });
 
-    it('is not offered on a refusal that is not a rate limit', async () => {
+    it('is not offered on a refusal that asks for no wait', async () => {
         const err = await refusal(
-            mockResponse(503, JSON.stringify({ error: 'busy' }), {
+            mockResponse(500, JSON.stringify({ error: 'boom' }), {
                 'Retry-After': '30',
             }),
         );

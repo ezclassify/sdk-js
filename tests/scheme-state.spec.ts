@@ -136,7 +136,7 @@ const PROFILE = {
 
 /** Install a profile the way a fetch does. */
 function installProfile(c: SchemeProfileState, view: unknown): void {
-    (c as any)._setActiveProfile({ view });
+    (c as any)._setActiveProfile(view);
 }
 
 /**
@@ -206,7 +206,7 @@ describe('SchemeState: load/unload bookkeeping', () => {
     it('getSchemeMeta throws when no profile is loaded', () => {
         const c = new SchemeProfileState();
         expect(() => c.getSchemeMeta()).toThrow(EzClassifyError);
-        expect(() => c.getSchemeMeta()).toThrow(/No profile cached/);
+        expect(() => c.getSchemeMeta()).toThrow(/No scheme profile loaded/);
     });
 });
 
