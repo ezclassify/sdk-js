@@ -723,7 +723,7 @@
             "type": "array"
         },
         "proposedFixes": {
-            "description": "The ways to make the resulting value valid, computed from that value after applied changes, each a whole marking the engine has read back and found valid before offering it. Empty when the marking is valid, or when no change the engine could prove would make it so.\n\nA request's `parts` go back in with each fix, as the caller will send them, so they are read again in the fix's whole and the fix is judged with them: every part that read as a valid part marking in the call still does, and the fix covers every part that does. A part that did not read as a valid part marking in the call is one no fix to the whole can mend, so it does not keep a fix from being offered, and it may still fail beside the fix.\n\nProofs spend what is left of the call's work budget. When a proof runs out of it, or the caller cancels the call, the paths not yet proven are not offered, and `warnings` carries a notice whose `ruleId` is `_fixes_unproven`, so a short list or an empty one is not taken for every fix there is.",
+            "description": "The ways to make the resulting value valid, computed from that value after applied changes, each a whole marking the engine has read back and found valid before offering it. Empty when the marking is valid, or when no change the engine could prove would make it so.\n\nA request's `parts` go back in with each fix, as the caller will send them, so they are read again in the fix's whole and the fix is judged with them: every part that read as a valid part marking in the call still does, and the fix covers every part that does. A part that did not read as a valid part marking in the call is one no fix to the whole can mend, so it does not keep a fix from being offered, and it may still fail beside the fix.\n\nProofs spend the call's work budget like the rest of the call. A call that reaches the deployment's work ceiling while proving is refused with `WORK_LIMIT`, never answered with a shorter list.",
             "items": {
                 "$ref": "#/definitions/Fix"
             },
@@ -750,7 +750,7 @@
             "type": "boolean"
         },
         "warnings": {
-            "description": "Advisories that do not affect `valid`, such as a deprecated concept. On a process result whose fix paths were not all proven, this carries a notice whose `ruleId` is `_fixes_unproven`, as `ProcessResult.proposedFixes` describes.",
+            "description": "Advisories that do not affect `valid`, such as a deprecated concept.",
             "items": {
                 "$ref": "#/definitions/Warning"
             },

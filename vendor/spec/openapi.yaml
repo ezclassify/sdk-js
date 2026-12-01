@@ -75,8 +75,14 @@ paths:
                 abiVersion: v1
         "400":
           $ref: "#/components/responses/BadRequest"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ready:
     get:
       operationId: getReady
@@ -98,11 +104,15 @@ paths:
                 status: ready
         "400":
           $ref: "#/components/responses/BadRequest"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "503":
           $ref: "#/components/responses/NotReady"
           description: Runtime host is starting or required local artifacts are unavailable
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx:
     get:
       operationId: ctxList
@@ -131,10 +141,16 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
       parameters:
         - $ref: "#/components/parameters/ApplicationId"
   /v1/ctx/{ctxId}:
@@ -170,10 +186,16 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}:
     get:
       operationId: ctxDescribe
@@ -199,6 +221,7 @@ paths:
             response header. Without this segment the URL lists the context's versions instead.
           schema:
             type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
       responses:
         "200":
@@ -206,6 +229,14 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
@@ -230,14 +261,22 @@ paths:
                   id: corp-access
                   version: latest
                   resolvedVersion: 1.0.0
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/document/audit:
     post:
       operationId: ctxDocumentAudit
@@ -250,7 +289,10 @@ paths:
         answers authored correctness and guide review. The standard response profile is the default; summary suits only
         an initial large-document overview, standard is needed before analyst decisions or remediation, and full only
         when matched text or complete breakdowns are necessary. responseProjection counts and omittedFields state what
-        the profile left out; omitted detail is not absent evidence.
+        the profile left out; omitted detail is not absent evidence. A deployment bounds the request body and the work
+        one call may spend: a body over its size limit is refused with 413 and code `BODY_LIMIT`, and a call that
+        reaches its work ceiling is refused with 413 and code `WORK_LIMIT`, never answered with a partial or invalid
+        result.
       tags:
         - context
         - document
@@ -287,6 +329,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -295,13 +339,21 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "409":
           $ref: "#/components/responses/Conflict"
           description: A supplied finding determination or manual selection is stale.
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme:
     get:
       operationId: ctxSchemeSummary
@@ -338,6 +390,7 @@ paths:
             never falls back to the primary. Name it once: a repeated selector answers 400.
           schema:
             type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
       responses:
         "200":
@@ -345,18 +398,34 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SchemeSummary"
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/concepts:
     get:
       operationId: ctxSchemeConcepts
@@ -393,6 +462,7 @@ paths:
             never falls back to the primary. Name it once: a repeated selector answers 400.
           schema:
             type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
       responses:
         "200":
@@ -400,20 +470,36 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: "#/components/schemas/ConceptView"
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/categories:
     get:
       operationId: ctxSchemeCategories
@@ -450,6 +536,7 @@ paths:
             never falls back to the primary. Name it once: a repeated selector answers 400.
           schema:
             type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
       responses:
         "200":
@@ -457,20 +544,36 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: "#/components/schemas/CategoryView"
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/formats:
     get:
       operationId: ctxSchemeFormats
@@ -507,6 +610,7 @@ paths:
             never falls back to the primary. Name it once: a repeated selector answers 400.
           schema:
             type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
       responses:
         "200":
@@ -514,20 +618,36 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: "#/components/schemas/FormatView"
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/scopes:
     get:
       operationId: ctxSchemeScopes
@@ -563,6 +683,7 @@ paths:
             never falls back to the primary. Name it once: a repeated selector answers 400.
           schema:
             type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
       responses:
         "200":
@@ -570,18 +691,34 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SchemeScopesResponse"
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/label-presets:
     get:
       operationId: ctxSchemeLabelPresets
@@ -618,6 +755,7 @@ paths:
             never falls back to the primary. Name it once: a repeated selector answers 400.
           schema:
             type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
       responses:
         "200":
@@ -625,20 +763,36 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: "#/components/schemas/LabelPresetView"
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/apply-preset:
     post:
       operationId: ctxSchemeApplyPreset
@@ -692,6 +846,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -701,10 +857,18 @@ paths:
           description: Invalid or missing request fields, or an `outputFormat` the scheme does not declare.
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/process:
     post:
       operationId: ctxSchemeProcess
@@ -714,7 +878,10 @@ paths:
         composed scheme (base + layers), settles it, and returns everything validate returns plus what an author needs:
         the corrections to the text, proven fix paths, the outputs named in `outputs` and, when `suggestFor` names
         categories, the picker options for them. The :version segment may be omitted to default to "latest"; the
-        resolved version is returned in the X-EzClassify-Resolved-Version response header.
+        resolved version is returned in the X-EzClassify-Resolved-Version response header. A deployment bounds the
+        request body and the work one call may spend: a body over its size limit is refused with 413 and code
+        `BODY_LIMIT`, and a call that reaches its work ceiling is refused with 413 and code `WORK_LIMIT`, never answered
+        with a partial or invalid result.
       tags:
         - context
         - scheme
@@ -757,6 +924,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -764,15 +933,22 @@ paths:
         "400":
           $ref: "#/components/responses/BadRequest"
           description: >-
-            Invalid or missing request fields; an `inputFormat`, an `outputFormat`, an `outputs` address or a
-            `suggestFor` category the scheme does not declare; or `parts` holds more entries than this deployment
-            allows. The deployment sets that cap, so the schema states no maximum.
+            Invalid or missing request fields, or an `inputFormat`, an `outputFormat`, an `outputs` address or a
+            `suggestFor` category the scheme does not declare.
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/validate:
     post:
       operationId: ctxSchemeValidate
@@ -784,7 +960,10 @@ paths:
         do on process. Returns the settled facts, the verdicts, errors and warnings, the changes settling made, the
         marking written back with what that writing left out, how recognition read it, the notices it requires, and its
         display color. Fix paths and corrections to the text belong to process. The :version segment may be omitted to
-        default to "latest"; the resolved version is returned in the X-EzClassify-Resolved-Version response header.
+        default to "latest"; the resolved version is returned in the X-EzClassify-Resolved-Version response header. A
+        deployment bounds the request body and the work one call may spend: a body over its size limit is refused with
+        413 and code `BODY_LIMIT`, and a call that reaches its work ceiling is refused with 413 and code `WORK_LIMIT`,
+        never answered with a partial or invalid result.
       tags:
         - context
         - scheme
@@ -827,6 +1006,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -835,15 +1016,21 @@ paths:
           $ref: "#/components/responses/BadRequest"
           description: >-
             Invalid or missing request fields; a request that carries both `input` and `assertions`, or neither;
-            `inputFormat` sent with `assertions`; an `inputFormat` or `outputFormat` the scheme does not declare; or
-            `parts` holds more entries than this deployment allows. The deployment sets that cap, so the schema states
-            no maximum.
+            `inputFormat` sent with `assertions`; or an `inputFormat` or `outputFormat` the scheme does not declare.
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/explain:
     post:
       operationId: ctxSchemeExplain
@@ -852,7 +1039,10 @@ paths:
         Processes the input exactly as the process operation does and returns the trace of that processing instead of
         its result: what was read, what was repaired, what the scheme's rules inferred, what was found wrong, and what
         was written. Use it to answer why a marking came out the way it did. The :version segment may be omitted to
-        default to "latest"; the resolved version is returned in the X-EzClassify-Resolved-Version response header.
+        default to "latest"; the resolved version is returned in the X-EzClassify-Resolved-Version response header. A
+        deployment bounds the request body and the work one call may spend: a body over its size limit is refused with
+        413 and code `BODY_LIMIT`, and a call that reaches its work ceiling is refused with 413 and code `WORK_LIMIT`,
+        never answered with a partial or invalid result.
       tags:
         - context
         - scheme
@@ -895,22 +1085,29 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ContextSchemeExplainResult"
         "400":
           $ref: "#/components/responses/BadRequest"
-          description: >-
-            Invalid or missing request fields; an `inputFormat` or `outputFormat` the scheme does not declare; or
-            `parts` holds more entries than this deployment allows. The deployment sets that cap, so the schema states
-            no maximum.
+          description: Invalid or missing request fields, or an `inputFormat` or `outputFormat` the scheme does not declare.
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/render:
     post:
       operationId: ctxSchemeRender
@@ -958,6 +1155,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -967,10 +1166,18 @@ paths:
           description: Invalid or missing request fields, or an `outputFormat` the scheme does not declare.
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/diff:
     post:
       operationId: ctxSchemeDiff
@@ -1019,6 +1226,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1028,12 +1237,20 @@ paths:
           description: Invalid or missing request fields, or an `inputFormat` the scheme does not declare.
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/view:
-    post:
+    get:
       operationId: ctxSchemeView
       summary: Build scheme structural view in a context
       description: >-
@@ -1067,31 +1284,42 @@ paths:
             never falls back to the primary. Name it once: a repeated selector answers 400.
           schema:
             type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/CtxSchemeViewRequestBody"
       responses:
         "200":
           description: Scheme view
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ContextSchemeViewResult"
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/notices:
     post:
       operationId: ctxSchemeNotices
@@ -1141,6 +1369,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1149,17 +1379,30 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/scan:
     post:
       operationId: ctxSchemeScan
       summary: Scan text for markings in a context
       description: >-
         Scans the provided text for marking occurrences against the context's composed scheme and returns the results in
-        a resolved Context envelope. The :version segment may be omitted to default to "latest".
+        a resolved Context envelope. The :version segment may be omitted to default to "latest". A deployment bounds the
+        request body and the work one scan may spend: a body over its size limit is refused with 413 and code
+        `BODY_LIMIT`, and a scan that reaches its work ceiling answers with what it read and reports how far it got in
+        `limits`, with `status` `resource-limit` and the ceiling in `limitHit`. An `inputFormat` or `outputFormat` so
+        long that reading it spends the work ceiling of the scan is refused before the scan, with 413 and code
+        `WORK_LIMIT`, rather than answered.
       tags:
         - context
         - scheme
@@ -1202,6 +1445,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1211,10 +1456,18 @@ paths:
           description: Invalid or missing request fields, or an `inputFormat` or `outputFormat` the scheme does not declare.
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/aggregate:
     post:
       operationId: ctxSchemeAggregate
@@ -1225,7 +1478,9 @@ paths:
         names the role the inputs are read in, and `{ role: 'part', partOf }` reads each as a part of that whole, as in
         a whole's parts rollup. Supply either `inputs` (marking strings) or `assertionSets` (already-parsed assertion
         arrays for lossless transport of scope-only assertions and capture values): exactly one, not both. The :version
-        segment may be omitted to default to "latest".
+        segment may be omitted to default to "latest". A deployment bounds the request body and the work one call may
+        spend: a body over its size limit is refused with 413 and code `BODY_LIMIT`, and a call that reaches its work
+        ceiling is refused with 413 and code `WORK_LIMIT`, never answered with a partial or invalid result.
       tags:
         - context
         - scheme
@@ -1270,6 +1525,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1281,10 +1538,18 @@ paths:
             `inputFormat` sent with `assertionSets`; or an `inputFormat` or `outputFormat` the scheme does not declare.
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/suggest:
     post:
       operationId: ctxSchemeSuggest
@@ -1335,6 +1600,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1346,10 +1613,18 @@ paths:
             `inputFormat` sent with `assertions`; or an `inputFormat` or `outputFormat` the scheme does not declare.
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/suggest-for-categories:
     post:
       operationId: ctxSchemeSuggestForCategories
@@ -1407,6 +1682,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1416,17 +1693,28 @@ paths:
           description: Invalid or missing request fields, or an `outputFormat` the scheme does not declare.
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/check-coverage:
     post:
       operationId: ctxSchemeCheckCoverage
       summary: Check marking coverage in a context
       description: >-
         Aggregates the child markings using the context's composed scheme and checks whether the result is covered by
-        the parent marking. The :version segment may be omitted to default to "latest".
+        the parent marking. The :version segment may be omitted to default to "latest". A deployment bounds the request
+        body and the work one call may spend: a body over its size limit is refused with 413 and code `BODY_LIMIT`, and
+        a call that reaches its work ceiling is refused with 413 and code `WORK_LIMIT`, never answered with a partial or
+        invalid result.
       tags:
         - context
         - scheme
@@ -1472,6 +1760,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1481,10 +1771,18 @@ paths:
           description: Invalid or missing request fields, or an `inputFormat` or `outputFormat` the scheme does not declare.
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/scheme/describe-concept:
     get:
       operationId: ctxSchemeDescribeConcept
@@ -1537,6 +1835,7 @@ paths:
             never falls back to the primary. Name it once: a repeated selector answers 400.
           schema:
             type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
       responses:
         "200":
@@ -1544,10 +1843,20 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ContextSchemeConceptDescriptionResult"
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
@@ -1557,10 +1866,25 @@ paths:
             category carries `code: NOT_FOUND` and a `detail` naming the query parameter and the id; a request refused
             before routing carries the constant codeless refusal body, so a caller can tell an unknown concept from a
             context it may not reach.
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+          description: >-
+            The query names a concept or category id too long for the deployment's work ceiling to read, so the call is
+            refused with 413 and code `WORK_LIMIT`. Only the caller's query can cause this answer. The route reads no
+            body, so it never answers `BODY_LIMIT`.
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+          description: >-
+            Describing the concept reached the work ceiling on the scheme's authored catalog rather than on the query.
+            That is a defect in the scheme's content, answered as the other views of authored documents answer one.
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/access/check:
     post:
       operationId: ctxAccessCheck
@@ -1569,7 +1893,9 @@ paths:
         Evaluates the context's access policy against a TARGET (a `marking` string or its structured `assertions` form,
         merged when both are given) and the SUBJECT (`userAttributes`), with optional comparison `context`. When
         decision audit is enabled, configured JSON Pointer paths select required user and resource identifiers from
-        `context`. The :version segment may be omitted to default to "latest".
+        `context`. The :version segment may be omitted to default to "latest". A call that reaches the deployment's work
+        ceiling is refused with 413 and code `WORK_LIMIT`, never answered as a denial, so `granted: false` always means
+        a rule denied. A body over the deployment's size limit is refused with 413 and code `BODY_LIMIT`.
       tags:
         - context
         - access
@@ -1608,6 +1934,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1616,6 +1944,10 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "422":
           $ref: "#/components/responses/UnprocessableEntity"
           description: Context has no access policy attached.
@@ -1623,6 +1955,10 @@ paths:
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/access/describe-requirements:
     post:
       operationId: ctxAccessDescribeRequirements
@@ -1631,7 +1967,9 @@ paths:
         Describes requirements imposed by immutable policy for a trusted target supplied as `marking`, structured
         `assertions`, or both. Both target forms are normalized through the same Context scheme path used by access
         check. These are policy requirements for the supplied target, not remediation instructions and not advice to
-        change immutable `userAttributes`.
+        change immutable `userAttributes`. A call that reaches the deployment's work ceiling is refused with 413 and
+        code `WORK_LIMIT`, never answered with a partial list, and a body over the deployment's size limit is refused
+        with 413 and code `BODY_LIMIT`.
       tags:
         - context
         - access
@@ -1664,6 +2002,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1672,6 +2012,10 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "422":
           $ref: "#/components/responses/UnprocessableEntity"
           description: Context has no access policy attached.
@@ -1679,6 +2023,10 @@ paths:
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/access/rules:
     get:
       operationId: ctxAccessRules
@@ -1704,6 +2052,7 @@ paths:
             response header. The segment may also be left out of the URL, which the server reads as `latest`.
           schema:
             type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
       responses:
         "200":
@@ -1711,14 +2060,26 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/CtxAccessRulesResponseBody"
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "422":
           $ref: "#/components/responses/UnprocessableEntity"
           description: Context has no access policy attached.
@@ -1726,6 +2087,10 @@ paths:
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/guide/scan:
     post:
       operationId: ctxGuideScan
@@ -1733,7 +2098,9 @@ paths:
       description: >-
         Scans the provided text against the guides attached to the context and returns per-guide scan results. The
         optional `guideId` body field restricts the scan to a single guide; otherwise every guide in the context is
-        consulted.
+        consulted. A deployment bounds the request body and the work one call may spend: a body over its size limit is
+        refused with 413 and code `BODY_LIMIT`, and a call that reaches its work ceiling is refused with 413 and code
+        `WORK_LIMIT`, never answered with a partial or invalid result.
       tags:
         - context
         - guide
@@ -1766,6 +2133,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1774,6 +2143,10 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "422":
           $ref: "#/components/responses/UnprocessableEntity"
           description: Context has no guides attached.
@@ -1781,6 +2154,10 @@ paths:
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/guide/evaluate:
     post:
       operationId: ctxGuideEvaluate
@@ -1825,6 +2202,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1837,6 +2216,10 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
           description: Context or version not found, or the Context has no guide with a `guideId` the request names.
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "422":
           $ref: "#/components/responses/UnprocessableEntity"
           description: Context has no guides attached.
@@ -1844,13 +2227,18 @@ paths:
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/guide/view:
-    post:
+    get:
       operationId: ctxGuideView
       summary: Build guide structural view in a context
       description: >-
         Returns a structural view of the context-bound guide (categories, rule index, outcomes) suitable for rendering a
-        picker UI. Pass guideId to disambiguate when the context has multiple guides.
+        picker UI. Name a guide with the `guideId` query parameter when the context has more than one; without it the
+        first guide answers.
       tags:
         - context
         - guide
@@ -1868,28 +2256,41 @@ paths:
             response header. The segment may also be left out of the URL, which the server reads as `latest`.
           schema:
             type: string
+        - name: guideId
+          in: query
+          required: false
+          description: Id of the guide to view, when the context holds more than one. Omitted, the first guide.
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/CtxGuideViewRequestBody"
       responses:
         "200":
           description: Guide view
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ContextGuideViewResult"
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
           description: Context or version not found, or the Context has no guide with that `guideId`.
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "422":
           $ref: "#/components/responses/UnprocessableEntity"
           description: Context has no guides attached.
@@ -1897,6 +2298,10 @@ paths:
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/crosswalk/translate:
     post:
       operationId: ctxCrosswalkTranslate
@@ -1940,6 +2345,8 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
           content:
             application/json:
               schema:
@@ -1949,6 +2356,10 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
           description: Context or version not found, or the Context has no crosswalk with that `crosswalkId`.
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "422":
           $ref: "#/components/responses/UnprocessableEntity"
           description: Context has no crosswalks attached.
@@ -1956,6 +2367,10 @@ paths:
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
   /v1/ctx/{ctxId}/{version}/crosswalk/describe:
     get:
       operationId: ctxCrosswalkDescribe
@@ -1983,6 +2398,7 @@ paths:
             response header. The segment may also be left out of the URL, which the server reads as `latest`.
           schema:
             type: string
+        - $ref: "#/components/parameters/IfNoneMatch"
         - $ref: "#/components/parameters/ApplicationId"
       responses:
         "200":
@@ -1990,18 +2406,34 @@ paths:
           headers:
             X-EzClassify-Resolved-Version:
               $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            Vary:
+              $ref: "#/components/headers/Vary"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/CtxCrosswalkDescribeResponseBody"
+        "304":
+          $ref: "#/components/responses/NotModified"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
         "429":
           $ref: "#/components/responses/TooManyRequests"
         "500":
           $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
 components:
   schemas:
     AccessComparisonResult:
@@ -2057,7 +2489,8 @@ components:
 
         Returned by `AccessEngineAdapter.check()`. `granted` is `true` only when every non-skipped rule granted access.
         Inspect `rules` to surface per-category denial reasons in an authorization UI: each `AccessRuleResult` carries a
-        human-readable `reason` field.
+        human-readable `reason` field. A check that reaches its work ceiling is refused rather than answered, so
+        `granted: false` always means a rule denied.
     AccessOperand:
       type: object
       properties:
@@ -4356,14 +4789,6 @@ components:
         - text
       additionalProperties: false
       description: POST /v1/ctx/{ctxId}/{version?}/guide/scan
-    CtxGuideViewRequestBody:
-      type: object
-      properties:
-        guideId:
-          type: string
-          description: Guide id when the context has multiple guides. Defaults to the first guide.
-      additionalProperties: false
-      description: POST /v1/ctx/{ctxId}/{version?}/guide/view
     CtxListResponseBody:
       type: object
       properties:
@@ -4786,10 +5211,6 @@ components:
 
         Nothing here changes how the engine settles the marking, so `valid` and `inputWasValid` mean what they mean on
         every other route. `surface`, `context` and `parts` say what the marking is judged as, as on process.
-    CtxSchemeViewRequestBody:
-      type: object
-      additionalProperties: false
-      description: POST /v1/ctx/{ctxId}/{version?}/scheme/view
     CtxVersionsResponseBody:
       type: object
       properties:
@@ -5205,11 +5626,13 @@ components:
           type: string
           description: >-
             Stable machine-readable classification of the failure, present whenever the server can name one. Set to
-            `INVALID_INPUT` when the failure originated in engine input or the request carried something the operation
-            does not declare, to `route_not_found` on a 404 that reached routing and matched no route, and to
-            `scheme_not_found` on a 404 for a `?scheme=` key the Context does not hold. A request refused before routing
-            carries the constant refusal body instead, which has no `code` at all by design, so the absence of a code on
-            a 404 is itself uninformative.
+            `INVALID_INPUT` when the failure originated in engine input, the request carried something the operation
+            does not declare, or an object in the request body names a key twice, to `route_not_found` on a 404 that
+            reached routing and matched no route, and to `scheme_not_found` on a 404 for a `?scheme=` key the Context
+            does not hold. A 413 carries `BODY_LIMIT` when the request body is larger than the deployment accepts and
+            `WORK_LIMIT` when the call reached the deployment's work ceiling. A request refused before routing carries
+            the constant refusal body instead, which has no `code` at all by design, so the absence of a code on a 404
+            is itself uninformative.
         detail:
           type: string
           description: >-
@@ -5218,9 +5641,13 @@ components:
             and the id it named, written `field: id`, such as `outputFormat: nope` or `conceptId: NOPE`. For a request
             that carries a query parameter the operation does not declare, or names a declared one twice, it is `query:
             ` and the parameter's name; for an undeclared body field, `body`, the JSON pointer of the object that holds
-            it, `: ` and the field, such as `body: extra` or `body/context: extra`. Never a scheme's internals. For a
-            request whose context makes the marking a part under a scheme with no parts, `context.role: part` when the
-            role is part, otherwise `context.partOf`.
+            it, `: ` and the field, such as `body: extra` or `body/context: extra`. For a body in which an object names
+            a key twice, at any depth, `body`, the JSON pointer of that object, `: ` and the key, such as `body: text`
+            or `body/options: parts`; such a body is refused whole, never read with either value. Never a scheme's
+            internals. For a request whose context makes the marking a part under a scheme with no parts, `context.role:
+            part` when the role is part, otherwise `context.partOf`. A 413 with code `WORK_LIMIT` names the limit the
+            call reached, written `workLimit: <limit>`, where the limit is `input-length`, `transitions`, `lookups`,
+            `live-states` or `sweep`. Absent, never empty, when there is nothing to name.
       required:
         - error
       description: Response body for error responses (4xx / 5xx).
@@ -6830,10 +7257,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Warning"
-          description: >-
-            Advisories that do not affect `valid`, such as a deprecated concept. On a process result whose fix paths
-            were not all proven, this carries a notice whose `ruleId` is `_fixes_unproven`, as
-            `ProcessResult.proposedFixes` describes.
+          description: Advisories that do not affect `valid`, such as a deprecated concept.
         appliedFixes:
           type: array
           items:
@@ -6912,9 +7336,8 @@ components:
             beside the fix.
 
 
-            Proofs spend what is left of the call's work budget. When a proof runs out of it, or the caller cancels the
-            call, the paths not yet proven are not offered, and `warnings` carries a notice whose `ruleId` is
-            `_fixes_unproven`, so a short list or an empty one is not taken for every fix there is.
+            Proofs spend the call's work budget like the rest of the call. A call that reaches the deployment's work
+            ceiling while proving is refused with `WORK_LIMIT`, never answered with a shorter list.
         renders:
           $ref: "#/components/schemas/RenderResultsByFormat"
           description: >-
@@ -7177,13 +7600,15 @@ components:
         - transitions
         - lookups
         - live-states
+        - sweep
       description: >-
         The ceilings recognition can reach.
 
 
         Closed, because a caller telling one exhausted ceiling from another is writing a branch, not a message.
         `input-length` is the longest input the engine reads, `transitions` and `lookups` are the work it spends
-        reading, and `live-states` is how many readings it keeps open at once.
+        reading, `live-states` is how many readings it keeps open at once, and `sweep` is the text that pattern and
+        keyword searches pass over, in bytes.
     RecognitionResult:
       type: object
       properties:
@@ -7653,9 +8078,6 @@ components:
         regionsFound:
           type: integer
           description: Candidate regions the scan considered.
-        regionsCapped:
-          type: boolean
-          description: Whether the per-document region cap was reached.
       required:
         - status
         - regionsFound
@@ -7664,17 +8086,16 @@ components:
 
 
         A scan spends one work budget over a whole document: finding the regions a marking could occupy costs against
-        it, and so does reading each one. A document large enough exhausts it, and a document that offers more regions
-        than the scanner will hold is capped. Either way the answer is a shorter list of markings than the document
-        holds, and a shorter list is indistinguishable from a clean one unless the scanner says so. For a scanner whose
-        answer decides how a document is handled, that is the difference between "this document carries no marking" and
-        "this document was not read to the end", so it is reported rather than inferred.
+        it, and so does reading each one. A document large enough exhausts it, and then the answer is a shorter list of
+        markings than the document holds, and a shorter list is indistinguishable from a clean one unless the scanner
+        says so. For a scanner whose answer decides how a document is handled, that is the difference between "this
+        document carries no marking" and "this document was not read to the end", so it is reported rather than
+        inferred.
 
 
         `complete` means the whole document was offered to recognition. `resource-limit` means the budget was spent or
-        the caller aborted, and `limitHit` names which. `truncated` means the region cap was reached with budget to
-        spare. `regionsFound` is how many candidate regions the scan considered, which is the number that makes a zero
-        result legible.
+        the caller aborted, and `limitHit` names which. `regionsFound` is how many candidate regions the scan
+        considered, which is the number that makes a zero result legible.
     ScanResponseBody:
       type: object
       properties:
@@ -7782,14 +8203,13 @@ components:
       type: string
       enum:
         - complete
-        - truncated
         - resource-limit
       description: >-
         How far a scan got.
 
 
-        `complete` means the whole document was offered to recognition. `truncated` means the region cap was reached
-        with budget to spare. `resource-limit` means the budget was spent or the caller aborted.
+        `complete` means the whole document was offered to recognition. `resource-limit` means the budget was spent or
+        the caller aborted.
     SchemeScope:
       type: object
       properties:
@@ -8493,10 +8913,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Warning"
-          description: >-
-            Advisories that do not affect `valid`, such as a deprecated concept. On a process result whose fix paths
-            were not all proven, this carries a notice whose `ruleId` is `_fixes_unproven`, as
-            `ProcessResult.proposedFixes` describes.
+          description: Advisories that do not affect `valid`, such as a deprecated concept.
         appliedFixes:
           type: array
           items:
@@ -8785,7 +9202,37 @@ components:
         pattern: ^[\x21-\x7e]{1,128}$
         maxLength: 128
       example: case-intake-portal
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      description: >
+        The `ETag` of an answer the caller already holds. When it still matches, the server answers 304 with no body and
+        the held answer stands.
+      schema:
+        type: string
+      example: "\"5f2b1c0e9a\""
   headers:
+    ETag:
+      description: >
+        Strong validator for this answer. Send it back in `If-None-Match` to be told with a 304 that the answer has not
+        changed.
+      schema:
+        type: string
+      example: "\"5f2b1c0e9a\""
+    CacheControl:
+      description: >
+        `private, max-age=N` when the request names an exact Context version and every component of its composition is
+        pinned, where N is a number of seconds the deployment's operator sets. `private, no-cache` otherwise, so a cache
+        must revalidate before reusing the answer.
+      schema:
+        type: string
+      example: private, no-cache
+    Vary:
+      description: |
+        The request headers that select this answer. A cache keys a stored answer on them as well as on the URL.
+      schema:
+        type: string
     ResolvedVersion:
       description: >
         The concrete semver version the request resolved to. A route under /v1/ctx/{ctxId}/{version} accepts "latest" as
@@ -8795,7 +9242,32 @@ components:
       schema:
         type: string
       example: 1.2.0
+    ResolvedComposition:
+      description: >
+        Names the resolved composition that produced this answer. It covers every component the Context resolves to, of
+        every kind and layers included, each with its resolved version and content, together with the Context document
+        itself. It changes exactly when any of them changes: a new resolved version, a floating component republished
+        under the same Context version, or content replaced at the same version. Sent on every response that carries
+        `X-EzClassify-Resolved-Version`, a 304 included. The value is opaque, so compare it for equality and read
+        nothing else into it.
+      schema:
+        type: string
+      example: 9c1b6f0e2d4a8b7c3e5f1a0d2c4b6e8f0a1b3c5d7e9f2a4c6e8b0d1f3a5c7e9b
   responses:
+    NotModified:
+      description: |
+        The answer named in `If-None-Match` is still current. No body; reuse the held answer.
+      headers:
+        ETag:
+          $ref: "#/components/headers/ETag"
+        Cache-Control:
+          $ref: "#/components/headers/CacheControl"
+        Vary:
+          $ref: "#/components/headers/Vary"
+        X-EzClassify-Resolved-Version:
+          $ref: "#/components/headers/ResolvedVersion"
+        X-EzClassify-Resolved-Composition:
+          $ref: "#/components/headers/ResolvedComposition"
     BadRequest:
       description: |
         Invalid or missing request parameters, or a query parameter or body field the operation does not declare
@@ -8822,13 +9294,31 @@ components:
           example:
             error: No scheme files found in /app/schemes
     NotReady:
-      description: Replica has not activated a generation or finished its startup checks
+      description: >
+        Replica has not activated a generation or finished its startup checks, answered with the readiness body. A
+        server already handling as many requests as the deployment allows answers this probe 503 too, with the error
+        body and `Retry-After`, the same busy answer every operation can give.
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+          description: |
+            Seconds to wait before retrying. Sent with the busy answer only.
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/ReadyResponse"
-          example:
-            status: starting
+            oneOf:
+              - $ref: "#/components/schemas/ReadyResponse"
+              - $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            starting:
+              summary: The replica is not ready
+              value:
+                status: starting
+            busy:
+              summary: The server is busy
+              value:
+                error: The service is busy; retry shortly.
     NotFound:
       description: >
         Context or resource not found. A request that reached routing and matched no route carries `code:
@@ -8860,6 +9350,66 @@ components:
                 from being refused.
               value:
                 error: not_found
+    PayloadTooLarge:
+      description: >
+        The request is more than this deployment takes on in one call, and `code` says which way. `BODY_LIMIT`: the
+        request body is over the deployment's size limit, which it sets separately for marking operations and for
+        document operations. `WORK_LIMIT`: the call reached the deployment's work ceiling before it could produce a
+        complete result, so nothing is returned rather than a partial or invalid one. A `WORK_LIMIT` refusal names the
+        limit the call reached in `detail`, written `workLimit: <limit>`, where the limit is `input-length`,
+        `transitions`, `lookups`, `live-states` or `sweep`; `detail` is absent when the limit is not known. Each
+        deployment sets its own limits, so the schema states none. The same request gets the same answer; send less,
+        such as fewer entries or a shorter document.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    MethodNotAllowed:
+      description: |
+        The path exists but does not answer this method. The `Allow` header names the methods it does answer.
+      headers:
+        Allow:
+          schema:
+            type: string
+          description: The methods the path answers, comma separated
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error: Method DELETE not allowed on /v1/health
+    ServiceUnavailable:
+      description: >
+        The server cannot answer this request right now, for one of two reasons. It is already handling as many requests
+        as this deployment allows, so it turned this one away before reading its body; wait the number of seconds in
+        `Retry-After` and send it again. Or a source the Context resolves from is temporarily unavailable; `Retry-After`
+        may be absent, and the message says which case it is. Either way the same request may succeed later.
+      headers:
+        Retry-After:
+          required: false
+          schema:
+            type: integer
+          description: >
+            Seconds to wait before retrying. Always sent when the server is busy; may be absent when a Context source is
+            unavailable.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error: The service is busy; retry shortly.
+    GatewayTimeout:
+      description: >
+        The request ran past this deployment's time limit for one request, and the server stopped waiting for its
+        answer. This is the server's limit, not the caller's own timeout. Nothing from the request is returned. The same
+        request may succeed when the server is less busy; a request that times out every time is too large for this
+        deployment.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error: Request timed out
     UnprocessableEntity:
       description: >
         The request is well formed, but the Context cannot serve it: the Context has no component of the kind the
