@@ -20,11 +20,12 @@ export type ConnectContextArgs = Omit<EzClassifyClientOptions, 'contextId'> & {
 };
 
 /**
- * Connect to an EzClassify REST API and return a ready {@link EzClassifyClient}
- * bound to one published Context.
+ * Connect to an EzClassify REST API and return an {@link EzClassifyClient} bound
+ * to one published Context.
  *
- * The returned client exposes scheme, guide, access, and composed Context
- * operations:
+ * Connecting reads the Context description and nothing else. The operations
+ * work at once; the synchronous reads, such as `scheme.getScheme()` and
+ * `guide.listGuideMeta()`, answer once `client.load()` has settled:
  *
  * ```ts
  * import { connectContext } from '@ezclassify/rest-client';
@@ -37,6 +38,8 @@ export type ConnectContextArgs = Omit<EzClassifyClientOptions, 'contextId'> & {
  *     auth: { token: () => session.getAccessToken() },
  * });
  * const result = await client.scheme.process('LOW');
+ * await client.load();
+ * const scheme = client.scheme.getScheme();
  * ```
  *
  * @param args - Connection arguments, including the Context binding and the

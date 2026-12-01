@@ -137,6 +137,7 @@ export const OPERATION_RESPONSE_SHAPES: Readonly<
 > = {
     "GET access/rules": "CtxAccessRulesResponseBody",
     "GET crosswalk/describe": "CtxCrosswalkDescribeResponseBody",
+    "GET guide/view": "ContextGuideViewResult",
     "GET scheme": "SchemeSummary",
     "GET scheme/categories": {kind:"array",items:"CategoryView"},
     "GET scheme/concepts": {kind:"array",items:"ConceptView"},
@@ -144,13 +145,13 @@ export const OPERATION_RESPONSE_SHAPES: Readonly<
     "GET scheme/formats": {kind:"array",items:"FormatView"},
     "GET scheme/label-presets": {kind:"array",items:"LabelPresetView"},
     "GET scheme/scopes": "SchemeScopesResponse",
+    "GET scheme/view": "ContextSchemeViewResult",
     "POST access/check": "ContextAccessDecisionResult",
     "POST access/describe-requirements": "ContextAccessRequirementsResult",
     "POST crosswalk/translate": "ContextCrosswalkTranslationResult",
     "POST document/audit": "ContextDocumentAuditResult",
     "POST guide/evaluate": "ContextGuideEvaluationResult",
     "POST guide/scan": "ContextGuideScanResult",
-    "POST guide/view": "ContextGuideViewResult",
     "POST scheme/aggregate": "ContextSchemeAggregateResult",
     "POST scheme/apply-preset": "ContextSchemeValidateResult",
     "POST scheme/check-coverage": "ContextSchemeCoverageResult",
@@ -163,5 +164,4 @@ export const OPERATION_RESPONSE_SHAPES: Readonly<
     "POST scheme/suggest": "ContextSchemeSuggestResult",
     "POST scheme/suggest-for-categories": "ContextSchemeSuggestForCategoriesResult",
     "POST scheme/validate": "ContextSchemeValidateResult",
-    "POST scheme/view": "ContextSchemeViewResult",
 };

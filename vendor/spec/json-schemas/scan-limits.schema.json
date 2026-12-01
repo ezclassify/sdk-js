@@ -2,25 +2,27 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "definitions": {
         "RecognitionLimit": {
-            "description": "The ceilings recognition can reach.\n\nClosed, because a caller telling one exhausted ceiling from another is writing a branch, not a message. `input-length` is the longest input the engine reads, `transitions` and `lookups` are the work it spends reading, and `live-states` is how many readings it keeps open at once.",
-            "enum": ["input-length", "transitions", "lookups", "live-states"],
+            "description": "The ceilings recognition can reach.\n\nClosed, because a caller telling one exhausted ceiling from another is writing a branch, not a message. `input-length` is the longest input the engine reads, `transitions` and `lookups` are the work it spends reading, `live-states` is how many readings it keeps open at once, and `sweep` is the text that pattern and keyword searches pass over, in bytes.",
+            "enum": [
+                "input-length",
+                "transitions",
+                "lookups",
+                "live-states",
+                "sweep"
+            ],
             "type": "string"
         },
         "ScanStatus": {
-            "description": "How far a scan got.\n\n`complete` means the whole document was offered to recognition. `truncated` means the region cap was reached with budget to spare. `resource-limit` means the budget was spent or the caller aborted.",
-            "enum": ["complete", "truncated", "resource-limit"],
+            "description": "How far a scan got.\n\n`complete` means the whole document was offered to recognition. `resource-limit` means the budget was spent or the caller aborted.",
+            "enum": ["complete", "resource-limit"],
             "type": "string"
         }
     },
-    "description": "How far a scan got, and what stopped it.\n\nA scan spends one work budget over a whole document: finding the regions a marking could occupy costs against it, and so does reading each one. A document large enough exhausts it, and a document that offers more regions than the scanner will hold is capped. Either way the answer is a shorter list of markings than the document holds, and a shorter list is indistinguishable from a clean one unless the scanner says so. For a scanner whose answer decides how a document is handled, that is the difference between \"this document carries no marking\" and \"this document was not read to the end\", so it is reported rather than inferred.\n\n`complete` means the whole document was offered to recognition. `resource-limit` means the budget was spent or the caller aborted, and `limitHit` names which. `truncated` means the region cap was reached with budget to spare. `regionsFound` is how many candidate regions the scan considered, which is the number that makes a zero result legible.",
+    "description": "How far a scan got, and what stopped it.\n\nA scan spends one work budget over a whole document: finding the regions a marking could occupy costs against it, and so does reading each one. A document large enough exhausts it, and then the answer is a shorter list of markings than the document holds, and a shorter list is indistinguishable from a clean one unless the scanner says so. For a scanner whose answer decides how a document is handled, that is the difference between \"this document carries no marking\" and \"this document was not read to the end\", so it is reported rather than inferred.\n\n`complete` means the whole document was offered to recognition. `resource-limit` means the budget was spent or the caller aborted, and `limitHit` names which. `regionsFound` is how many candidate regions the scan considered, which is the number that makes a zero result legible.",
     "properties": {
         "limitHit": {
             "$ref": "#/definitions/RecognitionLimit",
             "description": "The ceiling that stopped the scan, when one did."
-        },
-        "regionsCapped": {
-            "description": "Whether the per-document region cap was reached.",
-            "type": "boolean"
         },
         "regionsFound": {
             "description": "Candidate regions the scan considered.",

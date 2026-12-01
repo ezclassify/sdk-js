@@ -34,7 +34,13 @@ import {
     cacheKeyForWireValue,
     wireSnapshot,
 } from './request-cache';
-import { EzClassifyError, ErrorCodes, isDenialShapedBody } from './errors';
+import {
+    EzClassifyError,
+    ErrorCodes,
+    defaultCodeForStatus,
+    isDenialShapedBody,
+    readWorkLimit,
+} from './errors';
 import { CLIENT_SPEC_VERSION } from './spec-version';
 import {
     ContextSchemes,
@@ -176,18 +182,112 @@ function readSchemeInventory(value: unknown): ContextSchemeDescriptor[] {
     return value;
 }
 
-/**
- * Profiles for every scheme a Context holds, read at one concrete version and
- * installed together.
- */
-interface HeldProfiles {
-    /** The primary scheme's. */
-    primary: ContextSchemeProfile;
-    /** The key the description lists the primary under. */
-    primaryKey: string | undefined;
-    /** Every other held scheme's, by its Context-local key. */
-    others: Map<string, ContextSchemeProfile>;
+/** The six scheme resource reads a profile is assembled from. */
+const SCHEME_RESOURCES = [
+    'summary',
+    'concepts',
+    'categories',
+    'formats',
+    'scopes',
+    'labelPresets',
+] as const;
+
+/** One of the six scheme resource reads. */
+type SchemeResource = (typeof SCHEME_RESOURCES)[number];
+
+/** What each resource read appends to the scheme resource base path. */
+const SCHEME_RESOURCE_PATHS: Record<SchemeResource, string> = {
+    summary: '',
+    concepts: '/concepts',
+    categories: '/categories',
+    formats: '/formats',
+    scopes: '/scopes',
+    labelPresets: '/label-presets',
+};
+
+/** The summary read, as far as the profile assembly reads it. */
+interface SchemeSummaryWire {
+    id: string;
+    version: string;
+    name: string;
+    description?: string;
+    definition?: string;
+    guidance?: string;
+    marking?: string;
+    colorFrom?: string;
+    colorRules?: MarkingColorRule[];
+    roleAware?: boolean;
+    hasParts: boolean;
+    vocabulary?: Vocabulary;
+    referenceSurfaceLabel: { singular: string; plural: string };
+    contextFormats?: { whole: string[]; part: string[] };
+    embeddedMarking?: Array<{ pattern: string; template: string }>;
+    defaultScope?: string;
+    scopeLabel?: string;
+    defaultRenderFormat?: string;
+    defaultPartRenderFormat?: string;
+    defaultWholeRenderFormat?: string;
 }
+
+/**
+ * Assemble the public view from the six resource answers.
+ *
+ * The collections arrive as the views the profile holds, so they are carried as
+ * sent. The server names the default render format so the client does not guess
+ * from declaration order; when the scheme names none the field is absent, and
+ * the contract's rule is the first declared format.
+ */
+function assembleSchemeView(
+    answers: Record<SchemeResource, unknown>,
+): SchemePublicView {
+    const summary = answers.summary as SchemeSummaryWire;
+    const formats = answers.formats as SchemePublicView['formats'];
+    return {
+        id: summary.id,
+        version: summary.version,
+        name: summary.name,
+        description: summary.description,
+        definition: summary.definition,
+        guidance: summary.guidance,
+        marking: summary.marking,
+        colorFrom: summary.colorFrom,
+        colorRules: summary.colorRules,
+        concepts: answers.concepts as SchemePublicView['concepts'],
+        categories: answers.categories as SchemePublicView['categories'],
+        formats,
+        defaultRenderFormat: summary.defaultRenderFormat ?? formats[0]?.id,
+        scopes: answers.scopes as NonNullable<SchemePublicView['scopes']>,
+        defaultScope: summary.defaultScope,
+        scopeLabel: summary.scopeLabel,
+        // The wire omits the member for a scheme that never set it, and the
+        // engine's own view reports an explicit false. Reading an omission as
+        // false makes the two profiles equal.
+        roleAware: summary.roleAware === true,
+        // The summary always states whether the scheme declares parts, so a
+        // host over REST can tell a scheme with no parts from one whose part
+        // markings it has not found yet.
+        hasParts: summary.hasParts,
+        vocabulary: summary.vocabulary,
+        referenceSurfaceLabel: summary.referenceSurfaceLabel,
+        contextFormats: summary.contextFormats,
+        defaultPartRenderFormat: summary.defaultPartRenderFormat,
+        defaultWholeRenderFormat: summary.defaultWholeRenderFormat,
+        embeddedMarking: summary.embeddedMarking,
+        labelPresets: answers.labelPresets as SchemePublicView['labelPresets'],
+    };
+}
+
+/**
+ * One answer, and the generation it moved the binding to when it reported a
+ * move.
+ */
+interface Attempted<T> {
+    body: T;
+    movedTo: number | undefined;
+}
+
+/** How many times `load()` starts over when the composition moves under it. */
+const LOAD_ATTEMPTS = 3;
 
 /** The key a Context description lists its primary scheme under. */
 function primaryKeyOf(description: ContextDescription): string | undefined {
@@ -426,13 +526,14 @@ const APPLICATION_ID_HEADER = 'x-ezclassify-application-id';
 const APPLICATION_ID_PATTERN = /^[\u0021-\u007e]{1,128}$/u;
 
 /**
- * Response header naming the concrete Context version that answered.
+ * Response header naming the composition a resolved Context answered from.
  *
- * The dispatcher sets it on every `/v1/ctx` response, and it is on the CORS
- * expose list, so a browser can read it. It is the only thing that tells an
- * unpinned client its alias moved.
+ * Every response sent once the Context resolved carries it, a success or an
+ * error alike, and it changes exactly when any component, its content or the
+ * Context document changes. The value is opaque: it is compared for equality
+ * and nothing else.
  */
-const RESOLVED_VERSION_HEADER = 'X-EzClassify-Resolved-Version';
+const RESOLVED_COMPOSITION_HEADER = 'X-EzClassify-Resolved-Composition';
 
 /**
  * Whether these options bind a client to one concrete, immutable published
@@ -493,17 +594,21 @@ function readStringField(body: unknown, key: string): string | undefined {
 }
 
 /**
- * The delay, in seconds, a 429 response asks for.
+ * The delay, in seconds, a 429 or 503 response asks for.
  *
- * The header wins because it is what a proxy in front of the server can also
- * set; the body repeats the value for callers that never see headers. A header
- * that is not a plain count of seconds (the HTTP-date form) is passed over for
- * the body rather than guessed at.
+ * Both name it in the `Retry-After` header. A 429 repeats it in the body for
+ * callers that never see headers, so there the body answers when the header
+ * does not; a 503 names it in the header only. A header that is not a plain
+ * count of seconds (the HTTP-date form) is passed over rather than guessed at.
  */
-function readRetryAfter(response: Response, body: unknown): number | undefined {
+function readRetryAfter(
+    response: Response,
+    body: unknown,
+    readBody: boolean,
+): number | undefined {
     const header = response.headers?.get('Retry-After')?.trim();
     if (header && /^\d+(\.\d+)?$/.test(header)) return Number(header);
-    if (body !== null && typeof body === 'object') {
+    if (readBody && body !== null && typeof body === 'object') {
         const value = (body as Record<string, unknown>).retryAfter;
         if (typeof value === 'number' && Number.isFinite(value) && value >= 0) {
             return value;
@@ -516,17 +621,6 @@ function readRetryAfter(response: Response, body: unknown): number | undefined {
 function _majorMinor(version: string): string {
     const parts = version.split('.');
     return `${parts[0] ?? '0'}.${parts[1] ?? '0'}`;
-}
-
-/**
- * The scheme a Context-bound client caches: the public view its synchronous
- * accessors answer from, read at one concrete Context version.
- *
- * @internal
- */
-export interface ContextSchemeProfile {
-    /** The scheme as it displays. */
-    view: SchemePublicView;
 }
 
 /**
@@ -590,8 +684,8 @@ export class EzClassifyClient implements RemoteContextAdapter {
     _contextDescription: ContextDescription | null = null;
     /**
      * The description request already on the wire, so concurrent first callers
-     * share one trip. Cleared when it settles; a failure leaves nothing behind
-     * and the next caller tries again.
+     * share one trip. Cleared when it settles or the composition moves; a
+     * failure leaves nothing behind and the next caller tries again.
      */
     private _contextDescriptionInFlight: Promise<ContextDescription> | null =
         null;
@@ -618,32 +712,41 @@ export class EzClassifyClient implements RemoteContextAdapter {
      */
     private readonly _versionPinned: boolean;
     /**
-     * Concrete Context version the cached profile was assembled at.
-     *
-     * Under a pin this never moves. Under `latest` or an omitted version it
-     * can: the composition behind the binding is republished, every operation
-     * follows because each one re-resolves per request, and the profile would
-     * not, because nothing refreshes it. Holding the version the profile was
-     * built at is what lets an operation's response header say the alias
-     * moved.
+     * The composition the binding's answers named, from
+     * `X-EzClassify-Resolved-Composition`. Null until a response carries it.
      */
-    private _profileContextVersion: string | null = null;
+    private _composition: string | null = null;
     /**
-     * The concrete Context version the most recent response was answered at, on
-     * an unpinned binding. Entries in the response cache were answered under
-     * it, so a response that names a different one means they are stale.
-     */
-    private _answeredVersion: string | null = null;
-    /** A re-warm already in flight, so a burst of responses starts one. */
-    private _profileRewarm: Promise<void> | null = null;
-    /**
-     * The primary scheme's cached profile and its synchronous reads. Installing
-     * a profile clears the response cache: a memoized answer was computed
-     * against the composition that just went away.
+     * Counts composition moves. An answer is installed as connection state only
+     * when it belongs to the composition the client records now, so a read that
+     * was in flight across a move never lands.
      *
      * @internal
      */
-    readonly _primaryState = new SchemeProfileState(() => this._cache?.clear());
+    _generation = 0;
+    /**
+     * Scheme resource answers held as connection state, by resource selector
+     * (`''` for the primary) and resource. No TTL; only a composition move
+     * drops them.
+     */
+    private readonly _heldResources = new Map<
+        string,
+        Map<SchemeResource, unknown>
+    >();
+    /** Callers waiting on a shared description or resource read. */
+    private _heldReadWaiters = 0;
+    /** Resource reads on the wire, so concurrent readers share one trip. */
+    private readonly _resourceReads = new Map<string, Promise<unknown>>();
+    /**
+     * The synchronous read state of each scheme, by the same key as
+     * {@link _heldResources}. A state answers once all six of its resources are
+     * held.
+     */
+    private readonly _schemeStates = new Map<string, SchemeProfileState>();
+    /** `load()` has settled under the current composition. */
+    private _loaded = false;
+    /** The `load()` every concurrent caller joins. */
+    private _loadInFlight: Promise<void> | null = null;
 
     /**
      * Marking-scheme operations: process, aggregate, suggest, scan, validate,
@@ -676,6 +779,15 @@ export class EzClassifyClient implements RemoteContextAdapter {
      */
     get connected(): boolean {
         return this._hasConnected && !this._destroyed;
+    }
+
+    /**
+     * The primary scheme's synchronous read state.
+     *
+     * @internal
+     */
+    get _primaryState(): SchemeProfileState {
+        return this._schemeState(undefined);
     }
 
     /**
@@ -806,13 +918,12 @@ export class EzClassifyClient implements RemoteContextAdapter {
     }
 
     /**
-     * Drop every memoized engine-op result. Call this when the backing profile
-     * may have been updated upstream.
+     * Drop every cached operation result.
      *
-     * On a client pinned to a concrete Context version, entries have no expiry
-     * at all, so this and LRU eviction are the only things that remove one. A
-     * pinned client should not need it: the version it named cannot be
-     * republished with different content.
+     * Connection state stays: the Context description, the scheme resources and
+     * what {@link load} loaded. A client does not need this to follow a
+     * republished Context; an answer naming a different composition drops
+     * everything the binding holds on its own.
      */
     clearCache(): void {
         this._cache?.clear();
@@ -878,16 +989,14 @@ export class EzClassifyClient implements RemoteContextAdapter {
     }
 
     /**
-     * Describe the Context this client is bound to, and cache the result.
+     * Describe the Context this client is bound to, and hold the result.
      *
-     * The composition a Context resolves to is fixed for the life of a version,
-     * so this is fetched once and reused; callers that race the first call
-     * share that one request rather than each opening their own, which also
-     * keeps a concurrent `scheme.fetchProfile()` from duplicating the
-     * six-request assembly behind it. It is what tells the client which guides
-     * the Context declares, whether it declares an access policy, and which
-     * scheme its access rules evaluate: the questions the base adapter contract
-     * asks synchronously and no per-family route answers.
+     * The description is connection state: read once, shared by callers that
+     * race the first read, and read again only after an answer names a
+     * different composition. It is what tells the client which guides the
+     * Context declares, whether it declares an access policy, which scheme its
+     * access rules evaluate, and the concrete version every scheme resource
+     * read is issued at.
      *
      * @returns The resolved composition
      * @throws {EzClassifyError} When the client is not bound to a Context
@@ -903,7 +1012,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
             );
         }
         if (this._contextDescriptionInFlight) {
-            return this._contextDescriptionInFlight;
+            return this._joinHeldRead(this._contextDescriptionInFlight);
         }
         const id = encodeURIComponent(this._contextId);
         // The description is a version resource. `/v1/ctx/{ctxId}` with no
@@ -913,17 +1022,42 @@ export class EzClassifyClient implements RemoteContextAdapter {
         // operation routes: the Context token's default, else the newest.
         const version = encodeURIComponent(this._contextVersion ?? 'latest');
         const path = `/v1/ctx/${id}/${version}`;
-        const inFlight = this._request<unknown>('GET', path)
-            .then((body) => {
+        const inFlight = this._requestTagged<unknown>('GET', path)
+            .then(({ body, generation }) => {
                 const description = deepFreeze(readContextDescription(body));
-                this._contextDescription = description;
+                if (generation === this._generation) {
+                    this._contextDescription = description;
+                }
                 return description;
             })
             .finally(() => {
-                this._contextDescriptionInFlight = null;
+                if (this._contextDescriptionInFlight === inFlight) {
+                    this._contextDescriptionInFlight = null;
+                }
             });
         this._contextDescriptionInFlight = inFlight;
-        return inFlight;
+        return this._joinHeldRead(inFlight);
+    }
+
+    /**
+     * Wait on a read of connection state that other callers may share, counting
+     * the wait so a test can observe that every caller has joined. The wait is
+     * the shared request's own, so its deadline bounds it.
+     */
+    private _joinHeldRead<T>(read: Promise<T>): Promise<T> {
+        this._heldReadWaiters += 1;
+        return read.finally(() => {
+            this._heldReadWaiters -= 1;
+        });
+    }
+
+    /**
+     * Callers waiting on a description or scheme resource read in flight.
+     *
+     * @internal
+     */
+    get _pendingHeldReads(): number {
+        return this._heldReadWaiters;
     }
 
     /**
@@ -935,9 +1069,8 @@ export class EzClassifyClient implements RemoteContextAdapter {
      * and rendering that answer means fetching the target's concepts and
      * formats, which means knowing its selector.
      *
-     * Served from the cached Context description, so it costs a request only
-     * the first time. The composition a Context version resolves to does not
-     * change underneath it, so neither does this.
+     * Served from the held Context description, so it costs a request only when
+     * the client holds none.
      *
      * @returns One descriptor per held scheme, in the order the server reports
      * @throws {EzClassifyError} When the client is not bound to a Context
@@ -968,10 +1101,10 @@ export class EzClassifyClient implements RemoteContextAdapter {
      * The server decides whether the Context holds it. Every key gets its own
      * view, the same object every time, and the primary's key is no exception:
      * `this.scheme` answers in whatever is primary now, while a view answers in
-     * its key even after a moving alias makes another scheme primary. A view
-     * sends `?scheme=<key>` on every operation and profile read, keeps its own
-     * profile for the synchronous reads, and keys its cache entries by the key,
-     * so no answer crosses between schemes.
+     * its key even after a composition move makes another scheme primary. A
+     * view sends `?scheme=<key>` on every operation, reads its own profile for
+     * the synchronous reads (the primary's key shares the primary's), and keys
+     * its cache entries by the key, so no answer crosses between schemes.
      */
     private _schemeView(key: string): SchemeOps {
         const existing = this._schemeViews.get(key);
@@ -1023,47 +1156,119 @@ export class EzClassifyClient implements RemoteContextAdapter {
     }
 
     /**
-     * Verify health and warm the Context binding: the description, the profile
-     * of every scheme the Context holds, and the guide metadata. Called by
-     * {@link connectContext}.
+     * Open the Context binding: read the Context description, and nothing else.
+     * Called by {@link connectContext}.
      *
-     * @throws {EzClassifyError} If connectivity, Context resolution, or profile
-     *   loading fails.
+     * @throws {EzClassifyError} If the description cannot be read.
      * @internal
      */
     async _open(): Promise<void> {
-        await this._request<{ status: string }>(
-            'GET',
-            '/v1/health',
-            undefined,
-            AbortSignal.timeout(5_000),
-        );
+        await this.describeContext();
+    }
 
-        // A context-bound client that skipped this would have to answer
-        // "what guides does my Context have" and "which scheme do its
-        // access rules evaluate" with a shrug, and both are settled facts
-        // by the time the Context resolves.
-        const description = await this.describeContext();
-        // The description first, and not only for ordering's sake: it
-        // carries the concrete version the binding resolved to, and the
-        // six legs below are issued against that rather than against the
-        // caller's `latest`. Six requests against one concrete version
-        // cannot straddle two compositions the way six against a moving
-        // alias can.
-        //
-        // This rejects rather than warning, unlike the guide warm below. A
-        // caller who only marks text should not lose its connection over a
-        // guide view; a client that connects without a profile is a client
-        // whose entire synchronous surface throws, which is the failure
-        // this warm exists to remove. Warning here would reproduce that
-        // failure with a console line in front of it.
-        //
-        // Every other scheme the Context holds is warmed with it, for the
-        // same reason: a view `schemes.get()` hands out answers its
-        // synchronous reads at once, as the primary does.
-        this._installHeldProfiles(await this._fetchHeldProfiles(description));
-        this._profileContextVersion = description.version;
-        await this.guide._warmGuideMeta();
+    /**
+     * Load what the synchronous reads answer from: the scheme resources of
+     * every scheme the Context lists and the metadata of every guide it
+     * declares.
+     *
+     * It reads only what the client does not already hold: the description,
+     * then at the concrete version it names the six scheme resources of each
+     * listed scheme and one `guide/view?guideId=` per declared guide. Calls
+     * made while a load is running join it. A failed load rejects every joined
+     * caller and is not remembered; what it did read stays held, so the next
+     * call reads only the rest. Once it has settled, calling it again costs
+     * nothing until an answer names a different composition, which drops
+     * everything it loaded.
+     *
+     * @throws {EzClassifyError} The failure of any read it issued, or
+     *   `SERVICE_UNAVAILABLE` when the composition moved under every attempt.
+     */
+    load(): Promise<void> {
+        if (this._loaded) return Promise.resolve();
+        if (!this._loadInFlight) {
+            const run: Promise<void> = this._runLoad().finally(() => {
+                if (this._loadInFlight === run) this._loadInFlight = null;
+            });
+            this._loadInFlight = run;
+        }
+        return this._loadInFlight;
+    }
+
+    /**
+     * One load, started over when the composition moves while it reads, up to
+     * {@link LOAD_ATTEMPTS} times so a binding that never settles still ends.
+     */
+    private async _runLoad(): Promise<void> {
+        for (let attempt = 0; attempt < LOAD_ATTEMPTS; attempt += 1) {
+            const generation = this._generation;
+            const description = await this._heldDescription();
+            const others = description.schemes.filter(
+                (held) => !held.roles.includes('primary'),
+            );
+            await Promise.all([
+                this._readSchemeResources(undefined),
+                ...others.map((held) =>
+                    this._readSchemeResources(held.selector),
+                ),
+                ...description.guides.map((guide) =>
+                    this.guide._loadGuideMeta(guide),
+                ),
+            ]);
+            if (generation === this._generation && this._loadHeld()) {
+                this._loaded = true;
+                return;
+            }
+        }
+        throw new EzClassifyError(
+            `load(): the composition of context ${this._contextId} moved during every ` +
+                `attempt to load it. Try again once it has settled.`,
+            ErrorCodes.SERVICE_UNAVAILABLE,
+        );
+    }
+
+    /**
+     * The Context description the client holds now, read when it holds none.
+     *
+     * A caller joined to a description read can be answered with a description
+     * a composition move overtook, which is not held; reading at its version
+     * would read the composition that went away, so the description is read
+     * again, a bounded number of times.
+     */
+    private async _heldDescription(): Promise<ContextDescription> {
+        for (let attempt = 0; attempt < LOAD_ATTEMPTS; attempt += 1) {
+            const description = await this.describeContext();
+            if (this._contextDescription === description) return description;
+        }
+        throw new EzClassifyError(
+            `The composition of context ${this._contextId} moved during every ` +
+                `attempt to read its description. Try again once it has settled.`,
+            ErrorCodes.SERVICE_UNAVAILABLE,
+        );
+    }
+
+    /**
+     * Whether `load()` has settled under the current composition.
+     *
+     * @internal
+     */
+    _isLoaded(): boolean {
+        return this._loaded;
+    }
+
+    /**
+     * Whether everything {@link load} reads is held under the current
+     * composition.
+     */
+    private _loadHeld(): boolean {
+        const description = this._contextDescription;
+        if (!description) return false;
+        if (!this._primaryState._activeProfile) return false;
+        for (const held of description.schemes) {
+            if (!this._schemeState(held.selector)._activeProfile) return false;
+        }
+        return description.guides.every((guide) =>
+            this.guide._holdsGuideMeta(guide.id),
+        );
     }
 
     /** Audit a document through the bound remote Context. */
@@ -1169,224 +1374,174 @@ export class EzClassifyClient implements RemoteContextAdapter {
     /**
      * How long one cache entry lives, decided by what this client is bound to.
      *
-     * A `{contextId, contextVersion}` pin names a published, immutable version:
-     * the composition behind it cannot change, so the same request answers the
-     * same forever and an expiry would buy nothing but a round trip that
-     * returns what the client already holds. Under a pin nothing expires and
-     * LRU eviction is the only bound on the cache.
+     * Under a `{contextId, contextVersion}` pin nothing expires by time: an
+     * answer naming a different composition, LRU eviction and `clearCache()`
+     * are what remove an entry.
      *
      * `latest` and an omitted version both resolve through something that can
-     * move, so they keep the per-op TTL or the client default. The binding is
-     * read here, once, rather than by each operation: an op knows how volatile
-     * its own answer is, not what the client is pointed at.
+     * move, so they keep the fixed TTL the contract gives the operation: the
+     * operation's own, or five minutes when it names none. The binding is read
+     * here, once, rather than by each operation: an op knows how volatile its
+     * own answer is, not what the client is pointed at.
      */
     private _entryTtlMs(opTtlMs?: number): number | undefined {
         return this._versionPinned ? Number.POSITIVE_INFINITY : opTtlMs;
     }
 
     /**
-     * Fetch a public profile from the scheme the bound Context names, composing
-     * the responses of the `/v1/ctx/{ctxId}/{version}/scheme/*` sub-resources.
+     * The resource selector a scheme key reads under: none for the primary,
+     * whichever key addresses it, so the primary's resources are read and held
+     * once.
+     */
+    private _resourceSelector(
+        selector: string | undefined,
+    ): string | undefined {
+        if (selector === undefined) return undefined;
+        const description = this._contextDescription;
+        return description && primaryKeyOf(description) === selector
+            ? undefined
+            : selector;
+    }
+
+    /**
+     * The synchronous read state for a scheme key, created empty on first use.
+     * The primary's key shares the primary's state.
      *
-     * The reads go to the Context the client is bound to, under the id it was
-     * bound with. The description says what the Context is, and that is not
-     * always where it is served: a held draft reports the Context its documents
-     * name, while the server holds it under its own id.
-     *
-     * When the description names the bound id, its concrete version is a
-     * version that id serves, so the path is built from it rather than from the
-     * caller's binding, which may be `latest` or a version the signed carrier
-     * defaulted. Six reads at one concrete version cannot straddle two
-     * compositions. When the bound id holds a Context named otherwise, the
-     * description's version is not one the bound id serves, so the reads go to
-     * the binding's own version, or `latest` when it names none.
-     *
-     * There is no `?layers=` here. The layers belong to the Context, and the
-     * server would refuse to honor the parameter anyway. `selector` names a
-     * held scheme other than the primary, and goes on every read as `?scheme=`;
-     * absent, the reads answer for the primary.
-     *
-     * Called by _open(), SchemeOps.fetchProfile() and the re-warm on an alias
-     * move
+     * Called by SchemeOps
      *
      * @internal
      */
-    async _fetchProfileFromContext(
-        description: ContextDescription,
-        selector?: string,
-    ): Promise<ContextSchemeProfile> {
+    _schemeState(selector: string | undefined): SchemeProfileState {
+        const key = this._resourceSelector(selector) ?? '';
+        let state = this._schemeStates.get(key);
+        if (!state) {
+            state = new SchemeProfileState();
+            this._schemeStates.set(key, state);
+        }
+        return state;
+    }
+
+    /**
+     * Read a scheme's six resources and hold them, then install the profile the
+     * synchronous reads answer from.
+     *
+     * Each resource reaches the server on first use and is then held, with no
+     * TTL, until an answer names a different composition. A read is issued at a
+     * concrete version, never at `latest`: a pinned binding's own version, with
+     * no description request, and otherwise the version of the held Context
+     * description, read first when none is held. When the bound id holds a
+     * Context the description names otherwise, as a held draft does, the
+     * description's version is not one the bound id serves, and the reads go to
+     * the binding's own version, or `latest` when it names none.
+     *
+     * `selector` names a held scheme other than the primary and goes on every
+     * read as `?scheme=`.
+     *
+     * Called by load(), SchemeOps.fetchProfile()
+     *
+     * @internal
+     */
+    async _readSchemeResources(selector?: string): Promise<SchemePublicView> {
         if (!this._contextId) {
             throw new EzClassifyError(
                 'Reading a scheme profile requires a context-bound client (construct with a `contextId`).',
                 ErrorCodes.INVALID_INPUT,
             );
         }
+        // A pinned binding already names the concrete version, so it reads
+        // no description; any other reads the version the description names.
+        const description = this._versionPinned
+            ? null
+            : await this._heldDescription();
+        const resourceSelector = this._resourceSelector(selector);
+        const state = this._schemeState(selector);
+        const installed = state._activeProfile;
+        if (installed) return installed;
+
+        const key = resourceSelector ?? '';
         const servedAt =
-            description.id === this._contextId
-                ? description.version
-                : (this._contextVersion ?? 'latest');
-        const id = encodeURIComponent(this._contextId);
-        const version = encodeURIComponent(servedAt);
-        return this._fetchSchemeResources(
-            `/v1/ctx/${id}/${version}/scheme`,
-            selector === undefined
+            description === null
+                ? (this._contextVersion as string)
+                : description.id === this._contextId
+                  ? description.version
+                  : (this._contextVersion ?? 'latest');
+        const base = `/v1/ctx/${encodeURIComponent(this._contextId)}/${encodeURIComponent(servedAt)}/scheme`;
+        // The generation these reads are sent in: a profile is installed only
+        // into it, so reads a move overtook never replace a newer profile.
+        const generation = this._generation;
+        const query =
+            resourceSelector === undefined
                 ? ''
-                : `?${new URLSearchParams({ scheme: selector })}`,
-        );
-    }
-
-    /**
-     * Fetch the profile of every scheme a description says the Context holds:
-     * the primary first, then one per other held scheme, all at the
-     * description's concrete version. Nothing is installed, so a failure leaves
-     * every profile the client already holds in place.
-     */
-    private async _fetchHeldProfiles(
-        description: ContextDescription,
-    ): Promise<HeldProfiles> {
-        const others = description.schemes.filter(
-            (held) => !held.roles.includes('primary'),
-        );
-        const [primary, ...rest] = await Promise.all([
-            this._fetchProfileFromContext(description),
-            ...others.map((held) =>
-                this._fetchProfileFromContext(description, held.selector),
+                : `?${new URLSearchParams({ scheme: resourceSelector })}`;
+        const values = await Promise.all(
+            SCHEME_RESOURCES.map((resource) =>
+                this._readResource(
+                    key,
+                    resource,
+                    `${base}${SCHEME_RESOURCE_PATHS[resource]}${query}`,
+                ),
             ),
-        ]);
-        return {
-            primary: primary!,
-            primaryKey: primaryKeyOf(description),
-            others: new Map(
-                others.map((held, index) => [held.selector, rest[index]!]),
-            ),
-        };
+        );
+        const answers = Object.fromEntries(
+            SCHEME_RESOURCES.map((resource, index) => [
+                resource,
+                values[index],
+            ]),
+        ) as Record<SchemeResource, unknown>;
+        // The profile is built from what is held, not from this call's own
+        // answers, and installed only in the generation the reads were sent
+        // in with all six held: an answer a move overtook is delivered here
+        // and installed nowhere.
+        const held = this._heldResources.get(key);
+        if (
+            generation === this._generation &&
+            held &&
+            SCHEME_RESOURCES.every((resource) => held.has(resource))
+        ) {
+            const target = this._schemeState(selector);
+            target._setActiveProfile(
+                assembleSchemeView(
+                    Object.fromEntries(held) as Record<SchemeResource, unknown>,
+                ),
+            );
+            return target._activeProfile!;
+        }
+        return deepFreeze(assembleSchemeView(answers));
     }
 
     /**
-     * Install every profile {@link _fetchHeldProfiles} read, together, so the
-     * synchronous surface never answers one scheme from one composition and
-     * another from the next.
-     *
-     * A view whose key the description does not list loses its profile: its
-     * synchronous reads refuse and its operations reach a server that refuses
-     * the key, rather than either answering from what the Context used to be.
-     * The primary's key has a view like any other, reading the primary's
-     * profile.
+     * One scheme resource: held, joined while in flight, or read and held when
+     * its answer belongs to the current composition.
      */
-    private _installHeldProfiles(profiles: HeldProfiles): void {
-        this._primaryState._setActiveProfile(profiles.primary);
-        const held = new Map(profiles.others);
-        if (profiles.primaryKey !== undefined) {
-            held.set(profiles.primaryKey, profiles.primary);
-        }
-        for (const [key, profile] of held) {
-            this._schemeView(key)._install(profile);
-        }
-        for (const [key, view] of this._schemeViews) {
-            if (!held.has(key)) view._install(null);
-        }
-    }
-
-    /**
-     * Compose one cached profile from the six sub-resources under a path
-     * prefix: summary, concepts, categories, formats, scopes, label presets.
-     *
-     * One assembly for every Context-bound scheme-resource path. Keeping the
-     * six resource requests together makes any server/client divergence show up
-     * here as a type error rather than as a partially rendered UI.
-     */
-    private async _fetchSchemeResources(
-        base: string,
-        query: string,
-    ): Promise<ContextSchemeProfile> {
-        const [summary, concepts, categories, formats, scopes, labelPresets] =
-            await Promise.all([
-                this._request<{
-                    id: string;
-                    version: string;
-                    name: string;
-                    description?: string;
-                    definition?: string;
-                    guidance?: string;
-                    marking?: string;
-                    colorFrom?: string;
-                    colorRules?: MarkingColorRule[];
-                    roleAware?: boolean;
-                    hasParts: boolean;
-                    vocabulary?: Vocabulary;
-                    referenceSurfaceLabel: { singular: string; plural: string };
-                    contextFormats?: { whole: string[]; part: string[] };
-                    embeddedMarking?: Array<{
-                        pattern: string;
-                        template: string;
-                    }>;
-                    defaultScope?: string;
-                    scopeLabel?: string;
-                    defaultRenderFormat?: string;
-                    defaultPartRenderFormat?: string;
-                    defaultWholeRenderFormat?: string;
-                }>('GET', `${base}${query}`),
-                this._request<SchemePublicView['concepts']>(
-                    'GET',
-                    `${base}/concepts${query}`,
-                ),
-                this._request<SchemePublicView['categories']>(
-                    'GET',
-                    `${base}/categories${query}`,
-                ),
-                this._request<SchemePublicView['formats']>(
-                    'GET',
-                    `${base}/formats${query}`,
-                ),
-                this._request<NonNullable<SchemePublicView['scopes']>>(
-                    'GET',
-                    `${base}/scopes${query}`,
-                ),
-                this._request<SchemePublicView['labelPresets']>(
-                    'GET',
-                    `${base}/label-presets${query}`,
-                ),
-            ]);
-
-        // The collections arrive as the views the profile holds, so they are
-        // carried as sent. The server names the default render format so the
-        // client does not guess from declaration order; when the scheme names
-        // none the field is absent, and the contract's rule is the first
-        // declared format.
-        const view: SchemePublicView = {
-            id: summary.id,
-            version: summary.version,
-            name: summary.name,
-            description: summary.description,
-            definition: summary.definition,
-            guidance: summary.guidance,
-            marking: summary.marking,
-            colorFrom: summary.colorFrom,
-            colorRules: summary.colorRules,
-            concepts,
-            categories,
-            formats,
-            defaultRenderFormat: summary.defaultRenderFormat ?? formats[0]?.id,
-            scopes,
-            defaultScope: summary.defaultScope,
-            scopeLabel: summary.scopeLabel,
-            // The wire omits the member for a scheme that never set it, and
-            // the engine's own view reports an explicit false. Reading an
-            // omission as false makes the two profiles equal.
-            roleAware: summary.roleAware === true,
-            // The summary always states whether the scheme declares parts, so
-            // a host over REST can tell a scheme with no parts from one whose
-            // part markings it has not found yet.
-            hasParts: summary.hasParts,
-            vocabulary: summary.vocabulary,
-            referenceSurfaceLabel: summary.referenceSurfaceLabel,
-            contextFormats: summary.contextFormats,
-            defaultPartRenderFormat: summary.defaultPartRenderFormat,
-            defaultWholeRenderFormat: summary.defaultWholeRenderFormat,
-            embeddedMarking: summary.embeddedMarking,
-            labelPresets,
-        };
-        return { view };
+    private _readResource(
+        key: string,
+        resource: SchemeResource,
+        path: string,
+    ): Promise<unknown> {
+        const held = this._heldResources.get(key);
+        if (held?.has(resource)) return Promise.resolve(held.get(resource));
+        const flightKey = `${key}\u0000${resource}`;
+        const existing = this._resourceReads.get(flightKey);
+        if (existing) return this._joinHeldRead(existing);
+        const read: Promise<unknown> = this._requestTagged<unknown>('GET', path)
+            .then(({ body, generation }) => {
+                if (generation === this._generation) {
+                    let holding = this._heldResources.get(key);
+                    if (!holding) {
+                        holding = new Map();
+                        this._heldResources.set(key, holding);
+                    }
+                    holding.set(resource, deepFreeze(body));
+                }
+                return body;
+            })
+            .finally(() => {
+                if (this._resourceReads.get(flightKey) === read) {
+                    this._resourceReads.delete(flightKey);
+                }
+            });
+        this._resourceReads.set(flightKey, read);
+        return this._joinHeldRead(read);
     }
 
     /**
@@ -1512,6 +1667,37 @@ export class EzClassifyClient implements RemoteContextAdapter {
         body?: unknown,
         signal?: AbortSignal,
     ): Promise<T> {
+        return (await this._requestOnce<T>(method, path, body, signal)).body;
+    }
+
+    /**
+     * {@link _request}, also reporting the composition generation the answer
+     * belongs to, for a caller that holds it as connection state: the
+     * generation the request was sent in, or the new one when this answer
+     * reported the move. An answer is held only while that generation is still
+     * current, so a read in flight across a move another answer reported is
+     * delivered but never held.
+     *
+     * @internal
+     */
+    async _requestTagged<T>(
+        method: 'GET' | 'POST',
+        path: string,
+        body?: unknown,
+        signal?: AbortSignal,
+    ): Promise<{ body: T; generation: number }> {
+        const sentIn = this._generation;
+        const answer = await this._requestOnce<T>(method, path, body, signal);
+        return { body: answer.body, generation: answer.movedTo ?? sentIn };
+    }
+
+    /** One request with its single replay; see {@link _request}. */
+    private async _requestOnce<T>(
+        method: 'GET' | 'POST',
+        path: string,
+        body?: unknown,
+        signal?: AbortSignal,
+    ): Promise<Attempted<T>> {
         // Read before the attempt: the replay decision is about the state the
         // request started from.
         const wasWorking = this._hasConnected;
@@ -1526,6 +1712,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
                     body,
                     budget,
                     false,
+                    signal,
                 );
             } catch (err: unknown) {
                 if (!this._isSuspectedAuthFailure(err, wasWorking)) throw err;
@@ -1537,7 +1724,14 @@ export class EzClassifyClient implements RemoteContextAdapter {
                 // trip and keeps the replay from inheriting the previous
                 // caller's answers.
                 this._cache?.clear();
-                return await this._attempt<T>(method, path, body, budget, true);
+                return await this._attempt<T>(
+                    method,
+                    path,
+                    body,
+                    budget,
+                    true,
+                    signal,
+                );
             }
         } finally {
             budget.close();
@@ -1582,90 +1776,41 @@ export class EzClassifyClient implements RemoteContextAdapter {
     }
 
     /**
-     * Observe the concrete Context version a response came back resolved at.
-     * When it differs from the version the held entries were answered under,
-     * the composition has moved: drop every response entry at once, then bring
-     * the scheme profile up to date.
+     * Record the composition a response names, and when it differs from the one
+     * the binding's answers named so far, drop everything the binding holds:
+     * the response entries, the Context description, the scheme resources and
+     * what `load()` loaded. Pinned or not, this is the one rule that tells the
+     * client its answers are stale.
      *
-     * Only an unpinned binding can move. Under `{contextId, contextVersion}`
-     * the composition is immutable, so there is nothing to notice. Under
-     * `latest`, or a version a signed carrier defaulted, the composition can be
-     * republished while the client runs, and every operation follows because
-     * each one re-resolves per request. The entries would not: an unpinned
-     * binding keys them under the same name before and after the move, so
-     * without the clear they keep answering from the old composition until
-     * their lifetime runs out.
+     * The drop happens here, before the response is delivered, and waits for
+     * nothing. A response without the header, such as a refusal sent before the
+     * Context resolved, says nothing about the composition.
      *
-     * The clear does not wait for the profile rebuild and does not depend on it
-     * succeeding, and it does not depend on the client having a profile at all.
-     * The response that noticed the move is delivered either way.
-     *
-     * The rebuild runs in the background rather than blocking that response. It
-     * cannot be awaited here without turning every operation into a six-request
-     * call, and the stale profile is what the caller already has; the point is
-     * that it stops being stale. `_profileContextVersion` is advanced before
-     * the fetch so a burst of responses at the new version starts one rebuild.
+     * @param header - The response's composition header
+     * @param reporter - The signal the request was sent with, which names the
+     *   cache entry the answer belongs to
+     * @returns The new generation when this answer reported a move
      */
-    private _noteResolvedVersion(header: string | null): void {
-        if (!header) return;
-        if (this._versionPinned) return;
-        if (!this._contextId) return;
-
-        const held = this._answeredVersion;
-        this._answeredVersion = header;
-        if (held !== null && held !== header) this._cache?.clear();
-
-        if (!this._primaryState._activeProfile || !this._profileContextVersion)
-            return;
-        if (header === this._profileContextVersion) return;
-        if (this._profileRewarm) return;
-
-        const previous = this._profileContextVersion;
-        this._profileContextVersion = header;
-        console.warn(
-            `@ezclassify/rest-client: context ${this._contextId} resolved to ${header}, but the cached ` +
-                `scheme profile was built at ${previous}. Rebuilding it; synchronous reads may ` +
-                `answer from the older composition until that finishes. Bind to a concrete ` +
-                `contextVersion to remove this entirely.`,
-        );
-        this._profileRewarm = (async () => {
-            try {
-                // The memoized description is what named the old version, so it
-                // is dropped rather than reused: re-describing is what resolves
-                // the alias again.
-                this._contextDescription = null;
-                const description = await this.describeContext();
-                this._installHeldProfiles(
-                    await this._fetchHeldProfiles(description),
-                );
-                this._profileContextVersion = description.version;
-            } catch (err) {
-                // A failed rebuild leaves the previous profile in place, which
-                // is the only answer the synchronous surface can still give.
-                // Reset the marker so the next response at the new version
-                // tries again rather than concluding the move was handled.
-                this._profileContextVersion = previous;
-                console.warn(
-                    `@ezclassify/rest-client: rebuilding the scheme profile for context ${this._contextId} ` +
-                        `at ${header} failed: ${err instanceof Error ? err.message : String(err)}. ` +
-                        `The profile from ${previous} is still in use.`,
-                );
-            } finally {
-                this._profileRewarm = null;
-            }
-        })();
-    }
-
-    /**
-     * Settle any scheme-profile rebuild an alias move started.
-     *
-     * Tests and callers that need the synchronous surface to reflect the moved
-     * version await this; nothing in the request path does, on purpose.
-     *
-     * @internal
-     */
-    async _settleProfileRewarm(): Promise<void> {
-        await this._profileRewarm;
+    private _noteComposition(
+        header: string | null | undefined,
+        reporter: AbortSignal | undefined,
+    ): number | undefined {
+        if (!header) return undefined;
+        const held = this._composition;
+        this._composition = header;
+        if (held === null || held === header) return undefined;
+        this._generation += 1;
+        // The reporting answer belongs to the new composition, so its own
+        // cache entry stays to file it; every other entry goes.
+        this._cache?.clearExcept(reporter);
+        this._contextDescription = null;
+        this._contextDescriptionInFlight = null;
+        this._heldResources.clear();
+        this._resourceReads.clear();
+        this._schemeStates.clear();
+        this.guide._dropGuideMeta();
+        this._loaded = false;
+        return this._generation;
     }
 
     /**
@@ -1681,7 +1826,8 @@ export class EzClassifyClient implements RemoteContextAdapter {
         body: unknown,
         budget: RequestBudget,
         forceTokenRefresh: boolean,
-    ): Promise<T> {
+        reporter: AbortSignal | undefined,
+    ): Promise<Attempted<T>> {
         const url = `${this._baseUrl}${path}`;
         const accessToken = this._callerOwnsAuthorization
             ? undefined
@@ -1739,6 +1885,14 @@ export class EzClassifyClient implements RemoteContextAdapter {
             },
         );
 
+        // Optional on purpose. `fetchImpl` is a caller-supplied seam, and a
+        // host that hands over a minimal response object should not have
+        // every request throw on a header the client only compares.
+        const movedTo = this._noteComposition(
+            response.headers?.get(RESOLVED_COMPOSITION_HEADER),
+            reporter,
+        );
+
         if (!response.ok) {
             let errorBody: string;
             try {
@@ -1757,7 +1911,8 @@ export class EzClassifyClient implements RemoteContextAdapter {
             }
             const errorField = readStringField(parsedBody, 'error');
             const responseCode =
-                readStringField(parsedBody, 'code') ?? ErrorCodes.HTTP;
+                readStringField(parsedBody, 'code') ??
+                defaultCodeForStatus(response.status);
             const responseDetail = readStringField(parsedBody, 'detail');
             const denialShaped =
                 response.status === 404 && isDenialShapedBody(parsedBody);
@@ -1775,8 +1930,16 @@ export class EzClassifyClient implements RemoteContextAdapter {
                 this._cache?.clear();
             }
             const retryAfter =
-                response.status === 429
-                    ? readRetryAfter(response, parsedBody)
+                response.status === 429 || response.status === 503
+                    ? readRetryAfter(
+                          response,
+                          parsedBody,
+                          response.status === 429,
+                      )
+                    : undefined;
+            const workLimit =
+                responseCode === ErrorCodes.WORK_LIMIT
+                    ? readWorkLimit(responseDetail)
                     : undefined;
             const message = possiblyUnauthenticated
                 ? `API error 404 from ${method} ${path}: ${errorField}. This deployment answers ` +
@@ -1788,6 +1951,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
                 body: parsedBody,
                 requestPath: path,
                 ...(retryAfter === undefined ? {} : { retryAfter }),
+                ...(workLimit === undefined ? {} : { workLimit }),
                 ...(possiblyUnauthenticated
                     ? { possiblyUnauthenticated: true as const }
                     : {}),
@@ -1795,13 +1959,6 @@ export class EzClassifyClient implements RemoteContextAdapter {
         }
 
         this._hasConnected = true;
-        // Optional on purpose. `fetchImpl` is a caller-supplied seam, and
-        // a host that hands over a minimal response object should not have
-        // every request throw on a header this client only reads to notice
-        // a moved alias.
-        this._noteResolvedVersion(
-            response.headers?.get(RESOLVED_VERSION_HEADER) ?? null,
-        );
 
         const text = await budget.run('the response body', () =>
             response.text(),
@@ -1828,6 +1985,6 @@ export class EzClassifyClient implements RemoteContextAdapter {
         // lacks a member the contract requires is a failure, and a cache
         // entry settles on whatever its call resolves with.
         assertResponseShape(method, path, parsed);
-        return parsed as T;
+        return { body: parsed as T, movedTo };
     }
 }

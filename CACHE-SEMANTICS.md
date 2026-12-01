@@ -14,8 +14,8 @@ Users of this package want [the README](README.md) instead. What follows is how
 [`src/request-cache.ts`](src/request-cache.ts) is the cache: in-flight entries, refcounted
 cancellation, TTL and LRU eviction. Every cached operation reaches it through
 one chokepoint in [`src/ezclassify-client.ts`](src/ezclassify-client.ts):
-`_cachedWire`. The two access decisions never enter it; they go straight to the
-wire.
+`_cachedWire`. The operations the contract marks `never` or `uncached` do not
+go through it; they go straight to the wire.
 
 ## This client's numbers
 
@@ -29,25 +29,44 @@ wire.
 
 None of these is a constructor option.
 
-## Scheme resources are connection state
+## Connection state
 
-A Context-bound connect reads the scheme resources once and builds the client's
-profile from them, which the synchronous views read. The profile is not a
-response-cache entry and `clearCache()` does not drop it. The profile and
-everything in it is frozen when it is installed, so the views hand out shared
-immutable values rather than copies.
+`connectContext()` reads the Context description and nothing else. The client
+holds it, together with the six scheme resource reads of each scheme it has
+read and the guide metadata `load()` read, as connection state in
+[`src/ezclassify-client.ts`](src/ezclassify-client.ts), outside the response
+cache. `clearCache()` does not touch it. Each resource read goes out at a
+concrete version: a pinned binding's own, with no description request, and
+otherwise the held description's, read first when none is held. Concurrent
+first reads of the description or of one resource share one request, held on
+success and never read again until a composition move.
 
-On an unpinned binding, a response whose `X-EzClassify-Resolved-Version`
-differs from the version the held entries were answered under clears the
-response cache at once, whether or not the client has a profile and whether or
-not the rebuild succeeds. The client then logs a warning and rebuilds the
-profile in the background. Until that finishes a synchronous read can still
-answer from the older composition. Bind to a concrete version to remove that
-window.
+`fetchProfile()` is the public call that reads one scheme's six resources; the
+plans for the resource operations drive it. `load()` reads them for every
+scheme the description lists, plus one `guide/view?guideId=` per guide through
+`buildGuideView`, which files that view in the response cache as well. The
+synchronous reads answer from the held state once `load()` has settled under
+the current composition, and throw `NOT_LOADED` otherwise. A profile is
+installed from the held resources, and only in the generation its reads were
+sent in.
 
-The six resource reads are not separate operations on this client.
-`fetchProfile()` is the public call that reads all six, it reaches the wire
-every time, and the plans for the resource operations drive it.
+## The composition rule
+
+`_attempt` reads `X-EzClassify-Resolved-Composition` off every response,
+success or error, before anything else. When it differs from the composition
+the binding recorded, the client drops the response entries, the description,
+the scheme resources, the profiles and the guide metadata at once, and bumps a
+generation counter. The reporting answer belongs to the new generation: its
+cache entry is spared by `RequestCache.clearExcept`, which keeps the entry
+whose shared request carries the reporting signal, and a held read it answers
+is installed. Any other read is held only when the generation it was sent in
+is still current, so a read in flight across the move is delivered to its
+caller and not held. `load()` starts
+over when the generation moved while it read, at most three times. Nothing else
+invalidates connection state, and the resolved version header is not read.
+
+The profile and everything in it is frozen when it is installed, so the
+synchronous views hand out shared immutable values rather than copies.
 
 ## Independent results
 

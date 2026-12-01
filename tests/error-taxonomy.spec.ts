@@ -8,7 +8,6 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { EzClassifyClient } from '../src/ezclassify-client';
-import { connectContext } from '../src/connect';
 import { EzClassifyError, ErrorCodes, isDenialShapedBody } from '../src/errors';
 import { mockResponse, stubFetch } from './fetch-mock';
 
@@ -136,8 +135,8 @@ describe('failure classification', () => {
             expect(err.message).toMatch(/timed out/);
         });
 
-        it("is a timeout on connect()'s own health probe", async () => {
-            // connect() gives the probe an AbortSignal.timeout(5_000). Fake
+        it("is a timeout on ping()'s own health probe", async () => {
+            // ping() gives the probe an AbortSignal.timeout(5_000). Fake
             // timers do not drive that signal, so the deadline is stood in for
             // by a controller aborting the same way the real one does.
             const deadline = new AbortController();
@@ -146,11 +145,7 @@ describe('failure classification', () => {
                 .mockReturnValue(deadline.signal);
 
             const pending = grab(() =>
-                connectContext({
-                    baseUrl: BASE_URL,
-                    contextId: 'ez-full',
-                    fetchImpl: hangingFetch,
-                }),
+                client({ fetchImpl: hangingFetch }).ping(),
             );
             deadline.abort(
                 new DOMException('The operation timed out.', 'TimeoutError'),
@@ -194,6 +189,86 @@ describe('failure classification', () => {
             expect(err.status).toBe(500);
         });
 
+        it('carries WORK_LIMIT and the limit the call reached on a work-ceiling 413', async () => {
+            fetchMock.mockResolvedValue(
+                mockResponse(
+                    413,
+                    JSON.stringify({
+                        code: 'WORK_LIMIT',
+                        detail: 'workLimit: sweep',
+                        error: 'The operation reached its "sweep" work limit before it finished, so it gives no answer.',
+                    }),
+                ),
+            );
+            const err = await grab(() => client()._request('GET', '/v1/ctx'));
+            expect(err.status).toBe(413);
+            expect(err.code).toBe(ErrorCodes.WORK_LIMIT);
+            expect(err.workLimit).toBe('sweep');
+        });
+
+        it('names no work limit when the 413 detail names none', async () => {
+            fetchMock.mockResolvedValue(
+                mockResponse(
+                    413,
+                    JSON.stringify({ code: 'WORK_LIMIT', error: 'too much' }),
+                ),
+            );
+            const err = await grab(() => client()._request('GET', '/v1/ctx'));
+            expect(err.code).toBe(ErrorCodes.WORK_LIMIT);
+            expect(err.workLimit).toBeUndefined();
+        });
+
+        it('carries BODY_LIMIT on a body-size 413, with no work limit', async () => {
+            fetchMock.mockResolvedValue(
+                mockResponse(
+                    413,
+                    JSON.stringify({ code: 'BODY_LIMIT', error: 'too large' }),
+                ),
+            );
+            const err = await grab(() => client()._request('GET', '/v1/ctx'));
+            expect(err.code).toBe(ErrorCodes.BODY_LIMIT);
+            expect(err.workLimit).toBeUndefined();
+        });
+
+        it('carries SERVICE_UNAVAILABLE and the wait on a 503', async () => {
+            fetchMock.mockResolvedValue(
+                mockResponse(
+                    503,
+                    JSON.stringify({
+                        error: 'The service is busy; retry shortly.',
+                    }),
+                    { 'Retry-After': '2' },
+                ),
+            );
+            const err = await grab(() => client()._request('GET', '/v1/ctx'));
+            expect(err.code).toBe(ErrorCodes.SERVICE_UNAVAILABLE);
+            expect(err.retryAfter).toBe(2);
+        });
+
+        it('reads a 503 wait from the header only, never the body', async () => {
+            fetchMock.mockResolvedValue(
+                mockResponse(
+                    503,
+                    JSON.stringify({ error: 'busy', retryAfter: 9 }),
+                ),
+            );
+            const err = await grab(() => client()._request('GET', '/v1/ctx'));
+            expect(err.code).toBe(ErrorCodes.SERVICE_UNAVAILABLE);
+            expect(err.retryAfter).toBeUndefined();
+        });
+
+        it('carries GATEWAY_TIMEOUT on a 504, apart from the client TIMEOUT', async () => {
+            fetchMock.mockResolvedValue(
+                mockResponse(
+                    504,
+                    JSON.stringify({ error: 'Request timed out' }),
+                ),
+            );
+            const err = await grab(() => client()._request('GET', '/v1/ctx'));
+            expect(err.code).toBe(ErrorCodes.GATEWAY_TIMEOUT);
+            expect(err.status).toBe(504);
+        });
+
         it('quotes a short unstructured body in the message', async () => {
             fetchMock.mockResolvedValue(
                 mockResponse(502, 'upstream refused the connection'),
@@ -219,9 +294,17 @@ describe('failure classification', () => {
         });
 
         it('reserves INVALID_INPUT for genuine input validation', () => {
-            const err = new EzClassifyClient(BASE_URL);
-            expect(() => err.scheme.getScheme()).toThrow(
+            expect(
+                () => new EzClassifyClient(BASE_URL, { timeout: 0 }),
+            ).toThrow(
                 expect.objectContaining({ code: ErrorCodes.INVALID_INPUT }),
+            );
+        });
+
+        it('carries NOT_LOADED on a synchronous read before load()', () => {
+            const unloaded = new EzClassifyClient(BASE_URL);
+            expect(() => unloaded.scheme.getScheme()).toThrow(
+                expect.objectContaining({ code: ErrorCodes.NOT_LOADED }),
             );
         });
     });

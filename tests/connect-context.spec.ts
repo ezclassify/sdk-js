@@ -15,9 +15,8 @@ import { ctxSchemeResourceBody, mockResponse, stubFetch } from './fetch-mock';
 import { corpusBody, corpusResult } from './contract-fixtures';
 
 /**
- * What `GET /v1/ctx/acme-prod/1.0.0` answers. A context-bound connect asks for
- * it after the health probe: the composition is what the guide and access
- * surfaces read to answer synchronously.
+ * What `GET /v1/ctx/acme-prod/1.0.0` answers. It is the one request a
+ * context-bound connect sends.
  */
 const CTX_DESCRIBE = {
     id: 'acme-prod',
@@ -41,9 +40,9 @@ function mockConnectOk(fetchMock: ReturnType<typeof vi.fn>): void {
 }
 
 /**
- * What a healthy server answers each leg of a context-bound connect with: the
- * health probe, the Context description, then the six scheme sub-resources the
- * profile is assembled from.
+ * What a healthy server answers: the Context description, the six scheme
+ * sub-resources `load()` assembles the profile from, and the health read
+ * `ping()` sends.
  */
 function connectBody(url: string): unknown {
     const resource = ctxSchemeResourceBody(url);
@@ -97,6 +96,7 @@ describe('connectContext: named/versioned context connections', () => {
                     contextId: 'acme-prod',
                     ...token,
                 });
+                await client.load();
                 const urls = fetchMock.mock.calls.map((call) =>
                     String(call[0]),
                 );
@@ -144,6 +144,8 @@ describe('connectContext: named/versioned context connections', () => {
                 contextVersion: '1.0.0',
                 applicationId: 'case-intake-portal',
             });
+            await client.load();
+            await client.ping();
             const sent = fetchMock.mock.calls.map(
                 ([url, init]: [string, RequestInit]) => [
                     url,
@@ -153,11 +155,12 @@ describe('connectContext: named/versioned context connections', () => {
                 ],
             );
             // The health probe is not a Context request.
-            expect(sent[0]).toEqual([
+            expect(sent.at(-1)).toEqual([
                 'https://api.example.com/v1/health',
                 undefined,
             ]);
-            for (const [, id] of sent.slice(1)) {
+            expect(sent.length).toBeGreaterThan(1);
+            for (const [, id] of sent.slice(0, -1)) {
                 expect(id).toBe('case-intake-portal');
             }
             client.destroy();
@@ -216,13 +219,6 @@ describe('connectContext: named/versioned context connections', () => {
             function serveHeldAt(version: string): void {
                 const held = `https://api.example.com/v1/ctx/${HELD}/${version}`;
                 fetchMock.mockImplementation((url: string) => {
-                    if (url === 'https://api.example.com/v1/health')
-                        return Promise.resolve(
-                            mockResponse(
-                                200,
-                                JSON.stringify(corpusBody('health.ok')),
-                            ),
-                        );
                     if (url === held)
                         return Promise.resolve(
                             mockResponse(200, JSON.stringify(DRAFT_DESCRIBE)),
@@ -258,6 +254,7 @@ describe('connectContext: named/versioned context connections', () => {
                     contextId: HELD,
                 });
                 try {
+                    await client.load();
                     expect(client.connected).toBe(true);
                     expect(client.scheme.getScheme().id).toBe('levels');
                     const urls = profileUrls();
@@ -278,6 +275,7 @@ describe('connectContext: named/versioned context connections', () => {
                     contextVersion: '0.0.0',
                 });
                 try {
+                    await client.load();
                     const urls = profileUrls();
                     expect(urls).toHaveLength(6);
                     for (const url of urls) {
@@ -337,21 +335,22 @@ describe('connectContext: named/versioned context connections', () => {
             ).toThrow(EzClassifyError);
         });
 
-        it('warms its profile from the ctx surface of the bound Context', async () => {
+        it('connects with the description alone, and load() reads the six scheme resources', async () => {
             mockConnectOk(fetchMock);
             const client = await connectContext({
                 baseUrl: 'https://api.example.com',
                 contextId: 'acme-prod',
                 contextVersion: '1.0.0',
             });
-            // Health, the Context decomposition, then the six sub-resources
-            // the profile is assembled from.
-            const urls = fetchMock.mock.calls.map(([url]: [string]) => url);
-            expect(urls.slice(0, 2)).toEqual([
-                'https://api.example.com/v1/health',
+            const urls = (): string[] =>
+                fetchMock.mock.calls.map(([url]: [string]) => url);
+            expect(urls()).toEqual([
                 'https://api.example.com/v1/ctx/acme-prod/1.0.0',
             ]);
-            expect(urls.slice(2).sort()).toEqual(
+            expect(() => client.scheme.getScheme()).toThrow(EzClassifyError);
+
+            await client.load();
+            expect(urls().slice(1).sort()).toEqual(
                 [
                     'https://api.example.com/v1/ctx/acme-prod/1.0.0/scheme',
                     'https://api.example.com/v1/ctx/acme-prod/1.0.0/scheme/categories',
@@ -424,6 +423,7 @@ describe('connectContext: named/versioned context connections', () => {
                 contextId: 'acme-prod',
                 contextVersion: '1.0.0',
             });
+            await client.load();
 
             const meta = client.scheme.getSchemeMeta();
             expect(meta.defaultRenderFormat).toBe('record/wide');
@@ -509,6 +509,7 @@ describe('connectContext: named/versioned context connections', () => {
                 contextId: 'acme-prod',
                 contextVersion: '1.0.0',
             });
+            await client.load();
 
             const meta = client.scheme.getSchemeMeta();
             expect(meta.defaultPartRenderFormat).toBe('short');
@@ -558,20 +559,22 @@ describe('connectContext: named/versioned context connections', () => {
                 contextId: 'acme-prod',
                 contextVersion: '1.0.0',
             });
+            await client.load();
 
             expect(client.scheme.getScheme().defaultRenderFormat).toBe('short');
             client.destroy();
         });
 
-        it('answers the synchronous scheme surface once connected', async () => {
-            // The whole point of the warm: EzClassifyUI's constructor asks
-            // these before it renders anything.
+        it('answers the synchronous scheme surface once load() settles', async () => {
+            // EzClassifyUI asks these before it renders anything, which is why
+            // it awaits load() first.
             mockConnectOk(fetchMock);
             const client = await connectContext({
                 baseUrl: 'https://api.example.com',
                 contextId: 'acme-prod',
                 contextVersion: '1.0.0',
             });
+            await client.load();
             expect(client.scheme.getSchemeMeta().id).toBe('levels');
             expect(client.scheme.getSchemeMeta().defaultRenderFormat).toBe(
                 'default',
@@ -644,6 +647,7 @@ describe('connectContext: named/versioned context connections', () => {
                 contextId: 'acme-prod',
                 contextVersion: '1.0.0',
             });
+            await client.load();
             expect(client.scheme.getConceptsInCategory('date')).toMatchObject([
                 {
                     citation: 'Source section 3',
@@ -656,11 +660,7 @@ describe('connectContext: named/versioned context connections', () => {
             client.destroy();
         });
 
-        it('rejects the connect when a profile leg fails', async () => {
-            // Opposite posture from the guide warm, which warns and continues.
-            // A client with no profile has no synchronous surface at all, so
-            // continuing would reproduce the failure this warm exists to
-            // remove, with a console line in front of it.
+        it('rejects load() when a resource read fails, and holds nothing it did not read', async () => {
             fetchMock.mockImplementation((url: string) =>
                 Promise.resolve(
                     url.endsWith('/scheme/concepts')
@@ -668,13 +668,25 @@ describe('connectContext: named/versioned context connections', () => {
                         : mockResponse(200, JSON.stringify(connectBody(url))),
                 ),
             );
-            await expect(
-                connectContext({
-                    baseUrl: 'https://api.example.com',
-                    contextId: 'acme-prod',
-                    contextVersion: '1.0.0',
-                }),
-            ).rejects.toThrow(/500/);
+            const client = await connectContext({
+                baseUrl: 'https://api.example.com',
+                contextId: 'acme-prod',
+                contextVersion: '1.0.0',
+            });
+            await expect(client.load()).rejects.toThrow(/500/);
+            expect(() => client.scheme.getScheme()).toThrow(EzClassifyError);
+
+            // The next load reads only the resource that failed.
+            mockConnectOk(fetchMock);
+            const sentBefore = fetchMock.mock.calls.length;
+            await client.load();
+            expect(
+                fetchMock.mock.calls.slice(sentBefore).map(([url]) => url),
+            ).toEqual([
+                'https://api.example.com/v1/ctx/acme-prod/1.0.0/scheme/concepts',
+            ]);
+            expect(client.scheme.getScheme().id).toBe('levels');
+            client.destroy();
         });
 
         it('declares no guide, so it asks for no guide view', async () => {
@@ -684,6 +696,7 @@ describe('connectContext: named/versioned context connections', () => {
                 contextId: 'acme-prod',
                 contextVersion: '1.0.0',
             });
+            await client.load();
             expect(client.guide.listGuideMeta()).toEqual([]);
             await expect(client.guide.buildGuideViews()).resolves.toEqual([]);
             expect(
@@ -691,18 +704,6 @@ describe('connectContext: named/versioned context connections', () => {
                     String(url).includes('/guide/'),
                 ),
             ).toBe(false);
-            client.destroy();
-        });
-
-        it('health-check stays at /v1/health even with contextId set', async () => {
-            mockConnectOk(fetchMock);
-            const client = await connectContext({
-                baseUrl: 'https://api.example.com',
-                contextId: 'acme-prod',
-                contextVersion: '1.0.0',
-            });
-            const [url] = fetchMock.mock.calls[0];
-            expect(url).toBe('https://api.example.com/v1/health');
             client.destroy();
         });
     });
@@ -714,7 +715,7 @@ describe('connectContext: named/versioned context connections', () => {
     // dedicated ContextNotFoundError subclass. Callers check `err instanceof EzClassifyError && err.status === 404`.
     // -----------------------------------------------------------------------
     describe('404 context-not-found handling', () => {
-        it('connectContext() throws EzClassifyError when health returns 404', async () => {
+        it('connectContext() throws EzClassifyError when the description is not found', async () => {
             fetchMock.mockResolvedValue(mockResponse(404, 'Not Found'));
             await expect(
                 connectContext({
@@ -941,184 +942,29 @@ describe('connectContext: named/versioned context connections', () => {
         });
     });
 
-    // -----------------------------------------------------------------------
-    // An unpinned binding whose alias moves under a running client
-    //
-    // The operations follow a republished composition on their own, because
-    // each one re-resolves per request. The cached profile does not, and a UI
-    // reading it synchronously would paint categories the server no longer
-    // recognizes. X-EzClassify-Resolved-Version is the only thing that says so.
-    // -----------------------------------------------------------------------
-    describe('resolved-version drift', () => {
-        /**
-         * Answer a context-bound connect at whichever version `state` names,
-         * and stamp every response with that version the way the dispatcher
-         * does.
-         */
-        function mockAt(state: { version: string }): void {
-            fetchMock.mockImplementation((url: string) => {
-                const resource = ctxSchemeResourceBody(url);
-                const payload =
-                    resource !== undefined
-                        ? resource
-                        : url.includes('/scheme/process')
-                          ? {
-                                resolution: {
-                                    contextId: 'acme-prod',
-                                    resolvedVersion: state.version,
-                                    artifacts: [],
-                                },
-                                result: corpusResult('ctx-scheme-process.ok'),
-                            }
-                          : url.includes('/v1/ctx/')
-                            ? { ...CTX_DESCRIBE, version: state.version }
-                            : { status: 'ok' };
-                return Promise.resolve(
-                    mockResponse(200, JSON.stringify(payload), {
-                        'X-EzClassify-Resolved-Version': state.version,
-                    }),
-                );
-            });
-        }
-
-        it('re-warms the profile when latest resolves somewhere new', async () => {
-            const warn = vi
-                .spyOn(console, 'warn')
-                .mockImplementation(() => undefined);
-            const state = { version: '1.0.0' };
-            mockAt(state);
-            const client = await connectContext({
-                baseUrl: 'https://api.example.com',
-                contextId: 'acme-prod',
-                contextVersion: 'latest',
-            });
-            expect(
-                fetchMock.mock.calls.some(([url]: [string]) =>
-                    String(url).includes('/v1/ctx/acme-prod/1.0.0/scheme'),
-                ),
-            ).toBe(true);
-
-            state.version = '1.1.0';
-            await client.scheme.process('OPEN');
-            await client._settleProfileRewarm();
-
-            expect(
-                fetchMock.mock.calls.filter(([url]: [string]) =>
-                    String(url).startsWith(
-                        'https://api.example.com/v1/ctx/acme-prod/1.1.0/scheme',
+    describe('teardown', () => {
+        it('destroy() drops what the cache is holding', async () => {
+            fetchMock.mockImplementation((url: string) =>
+                Promise.resolve(
+                    mockResponse(
+                        200,
+                        JSON.stringify(
+                            url.includes('/scheme/process')
+                                ? {
+                                      resolution: {
+                                          contextId: 'acme-prod',
+                                          resolvedVersion: '1.0.0',
+                                          artifacts: [],
+                                      },
+                                      result: corpusResult(
+                                          'ctx-scheme-process.ok',
+                                      ),
+                                  }
+                                : connectBody(url),
+                        ),
                     ),
                 ),
-            ).toHaveLength(6);
-            expect(
-                warn.mock.calls.filter(([message]) =>
-                    String(message).includes('resolved to 1.1.0'),
-                ),
-            ).toHaveLength(1);
-            warn.mockRestore();
-            client.destroy();
-        });
-
-        it('leaves a pinned client alone: its composition cannot move', async () => {
-            const warn = vi
-                .spyOn(console, 'warn')
-                .mockImplementation(() => undefined);
-            const state = { version: '1.0.0' };
-            mockAt(state);
-            const client = await connectContext({
-                baseUrl: 'https://api.example.com',
-                contextId: 'acme-prod',
-                contextVersion: '1.0.0',
-            });
-            const afterConnect = fetchMock.mock.calls.length;
-
-            // A header that disagrees with a pin is a server bug, not an alias
-            // move, and re-reading the profile would not fix it.
-            state.version = '2.0.0';
-            await client.scheme.process('OPEN');
-            await client._settleProfileRewarm();
-
-            expect(fetchMock.mock.calls.length).toBe(afterConnect + 1);
-            expect(warn).not.toHaveBeenCalled();
-            warn.mockRestore();
-            client.destroy();
-        });
-
-        it('keeps the old profile when the re-warm itself fails', async () => {
-            const warn = vi
-                .spyOn(console, 'warn')
-                .mockImplementation(() => undefined);
-            const state = { version: '1.0.0' };
-            mockAt(state);
-            const client = await connectContext({
-                baseUrl: 'https://api.example.com',
-                contextId: 'acme-prod',
-                contextVersion: 'latest',
-            });
-
-            const stale = client.scheme.getScheme();
-            state.version = '1.1.0';
-            const healthy = fetchMock.getMockImplementation()!;
-            fetchMock.mockImplementation((url: string, init: RequestInit) =>
-                String(url).includes('/scheme/concepts')
-                    ? Promise.resolve(
-                          mockResponse(500, JSON.stringify({ error: 'boom' })),
-                      )
-                    : healthy(url, init),
             );
-            await client.scheme.process('OPEN');
-            await client._settleProfileRewarm();
-
-            // The synchronous surface still answers, which is the only thing it
-            // can do when the replacement did not arrive.
-            expect(client.scheme.getScheme()).toBe(stale);
-            expect(
-                warn.mock.calls.filter(([message]) =>
-                    String(message).includes('still in use'),
-                ),
-            ).toHaveLength(1);
-            warn.mockRestore();
-            client.destroy();
-        });
-
-        it('drops memoized answers built against the composition that moved', async () => {
-            const warn = vi
-                .spyOn(console, 'warn')
-                .mockImplementation(() => undefined);
-            const state = { version: '1.0.0' };
-            mockAt(state);
-            const client = await connectContext({
-                baseUrl: 'https://api.example.com',
-                contextId: 'acme-prod',
-                contextVersion: 'latest',
-            });
-            const processCalls = (): number =>
-                fetchMock.mock.calls.filter(([url]: [string]) =>
-                    String(url).includes('/scheme/process'),
-                ).length;
-
-            await client.scheme.process('OPEN');
-            await client.scheme.process('OPEN');
-            expect(processCalls()).toBe(1);
-
-            // An unpinned binding files both compositions under the same key,
-            // so a second request is what carries the new resolved version
-            // back and starts the re-warm.
-            state.version = '1.1.0';
-            await client.scheme.process('OTHER');
-            await client._settleProfileRewarm();
-            expect(processCalls()).toBe(2);
-
-            // The answer held for 'OPEN' was computed at 1.0.0, so it has to
-            // go back to the wire rather than come out of the cache.
-            await client.scheme.process('OPEN');
-            expect(processCalls()).toBe(3);
-            warn.mockRestore();
-            client.destroy();
-        });
-
-        it('destroy() drops what the cache is holding', async () => {
-            const state = { version: '1.0.0' };
-            mockAt(state);
             const client = await connectContext({
                 baseUrl: 'https://api.example.com',
                 contextId: 'acme-prod',
@@ -1131,9 +977,6 @@ describe('connectContext: named/versioned context connections', () => {
         });
     });
 
-    // -----------------------------------------------------------------------
-    // Error propagation from context-bound ops
-    // -----------------------------------------------------------------------
     describe('error propagation from context-bound ops', () => {
         it('401 Unauthorized surfaces as EzClassifyError with status 401', async () => {
             fetchMock.mockResolvedValue(

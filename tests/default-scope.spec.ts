@@ -20,9 +20,10 @@ const scenario = {
     ),
 };
 
-/** The description and the six scheme resources a profile warm reads. */
+/** What `load()` reads: the description, the six resources, the guide view. */
 const WARM = [
     'context.describe',
+    'guide.view-by-id',
     'profile.summary',
     'profile.concepts',
     'profile.categories',
@@ -55,7 +56,8 @@ describe('the default scope of a Context-bound scheme', () => {
             fetchImpl: transport.fetch,
         });
         try {
-            const profile = await c.scheme.fetchProfile();
+            await c.load();
+            const profile = c.scheme.getScheme();
             const meta = c.scheme.getSchemeMeta();
             expect(profile.defaultScope).toBe(summary.defaultScope);
             expect(meta.defaultScope).toBe(summary.defaultScope);

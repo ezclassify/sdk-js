@@ -854,7 +854,7 @@
                     "type": "boolean"
                 },
                 "warnings": {
-                    "description": "Advisories that do not affect `valid`, such as a deprecated concept. On a process result whose fix paths were not all proven, this carries a notice whose `ruleId` is `_fixes_unproven`, as `ProcessResult.proposedFixes` describes.",
+                    "description": "Advisories that do not affect `valid`, such as a deprecated concept.",
                     "items": {
                         "$ref": "#/definitions/Warning"
                     },

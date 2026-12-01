@@ -174,11 +174,16 @@ describe('ErrorCodes', () => {
     it('names every client-originated failure class', () => {
         expect(Object.keys(ErrorCodes).sort()).toEqual([
             'ABORTED',
+            'BODY_LIMIT',
+            'GATEWAY_TIMEOUT',
             'HTTP',
             'INVALID_INPUT',
             'MALFORMED_RESPONSE',
             'NETWORK',
+            'NOT_LOADED',
+            'SERVICE_UNAVAILABLE',
             'TIMEOUT',
+            'WORK_LIMIT',
         ]);
     });
 

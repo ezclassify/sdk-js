@@ -506,7 +506,6 @@ const CASES: Record<
         'scheme/notices',
         (c) => c.scheme.collectNotices([level]),
     ],
-    'scheme.view': ['scheme/view', (c) => c.scheme.buildSchemeView()],
     'scheme.apply-preset': [
         'scheme/apply-preset',
         (c) =>
@@ -518,7 +517,6 @@ const CASES: Record<
         'guide/evaluate',
         (c) => c.guide.evaluateMany([{ guideId: 'g1', ruleId: 'r1' }]),
     ],
-    'guide.view': ['guide/view', (c) => c.guide.buildGuideView('g1')],
     'access.check': [
         'access/check',
         (c) =>
@@ -693,7 +691,6 @@ const CASES: Record<
         'scheme/notices',
         (c) => c.scheme.collectNotices([level]),
     ],
-    'client.view': ['scheme/view', (c) => c.scheme.buildSchemeView()],
     'client.apply-preset': [
         'scheme/apply-preset',
         (c) =>
@@ -815,6 +812,33 @@ describe('request bodies conform to the contract request schemas', () => {
     });
 });
 
+/** Hand a client the description a connect would have read. */
+function withDescription(client: EzClassifyClient): EzClassifyClient {
+    client._contextDescription = {
+        id: 'acme-marking',
+        version: '1.0.0',
+        scheme: { id: 'levels', version: '1.0.0', resolvedVersion: '1.0.0' },
+        schemes: [
+            {
+                selector: 'levels',
+                id: 'levels',
+                version: '1.0.0',
+                roles: ['primary'],
+            },
+            {
+                selector: 'other',
+                id: 'other',
+                version: '1.0.0',
+                roles: ['additional'],
+            },
+        ],
+        layers: [],
+        guides: [],
+        crosswalks: [],
+    } as ContextDescription;
+    return client;
+}
+
 /**
  * Every GET the client makes, each called with every option it takes. Requests
  * are closed, so the query string of each must hold only parameters the
@@ -828,11 +852,13 @@ const GET_CALLS: Record<
     'listContexts': (c) => c.listContexts(),
     'listContextVersions': (c) => c.listContextVersions('acme-marking'),
     'describeContext': (c) => c.describeContext(),
-    'profile resources': (c) =>
-        c._fetchProfileFromContext({
-            id: 'acme-marking',
-            version: '1.0.0',
-        } as ContextDescription),
+    'profile resources': (c) => withDescription(c).scheme.fetchProfile(),
+    'profile resources of another held scheme': (c) =>
+        withDescription(c).schemes.get('other').fetchProfile(),
+    'scheme view': (c) => c.scheme.buildSchemeView(),
+    'scheme view of another held scheme': (c) =>
+        c.schemes.get('other').buildSchemeView(),
+    'guide view': (c) => c.guide.buildGuideView('g1'),
     'describeConcept': (c) =>
         c.scheme.describeConcept('H', 'level', { view: 'default' }),
     'describeAllAccessRules': (c) => c.access.describeAllAccessRules(),

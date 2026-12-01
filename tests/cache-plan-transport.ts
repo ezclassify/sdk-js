@@ -3,16 +3,19 @@
  *
  * It answers each request with the recorded response of the corpus case the
  * request matches and counts requests per case. Matching is the contract's: the
- * method, the path and the canonical body as recorded, with two allowances. The
- * `{version}` path segment may carry the binding's version, the resolved
- * version, or be absent when a signed carrier supplies the version, and query
- * parameters match as a set.
+ * method, the path and the canonical body as recorded, query parameters as a
+ * set, and the `{version}` path segment by what the request is. A scheme
+ * resource read matches only at the resolved version. Under a token-defaulted
+ * binding an operation request carries no version segment and the description
+ * is read at `latest`. Every other request may carry the binding's version or
+ * the resolved version. The resolved version is the one the recording names, or
+ * the one a scripted composition move names.
  *
  * Beyond matching it provides what the plans need that a recording cannot: a
  * response gate that holds a request in flight, scripted responses derived from
- * recorded bytes (a malformed 200, the denial-shaped 404, a moved resolved
- * version), and one request shape the corpus has no recording for, an explicit
- * null member, which is answered with the base case's recorded response.
+ * recorded bytes (a malformed 200, the denial-shaped 404, a moved composition),
+ * and one request shape the corpus has no recording for, an explicit null
+ * member, which is answered with the base case's recorded response.
  */
 
 import { matchKey } from '@ezclassify/conformance-server';
@@ -23,6 +26,31 @@ export const PLAN_BASE_URL = 'https://replay.invalid';
 
 /** Header the runtime stamps every Context response with. */
 const RESOLVED_VERSION_HEADER = 'x-ezclassify-resolved-version';
+
+/** Header naming the composition a resolved Context answered from. */
+const RESOLVED_COMPOSITION_HEADER = 'x-ezclassify-resolved-composition';
+
+/** Path templates of the six scheme resource reads. */
+const RESOURCE_TEMPLATES = new Set(
+    [
+        '',
+        '/concepts',
+        '/categories',
+        '/formats',
+        '/scopes',
+        '/label-presets',
+    ].map((suffix) => `/v1/ctx/{ctxId}/{version}/scheme${suffix}`),
+);
+
+/** Path template of the Context description. */
+const DESCRIPTION_TEMPLATE = '/v1/ctx/{ctxId}/{version}';
+
+/**
+ * The binding a plan's client holds: the version it names, or none when the
+ * context token supplies it.
+ */
+export type TransportBinding =
+    { kind: 'versioned'; version: string } | { kind: 'token-defaulted' };
 
 /** The request variant the corpus has no recording for. */
 export interface NullVariant {
@@ -53,13 +81,16 @@ interface Gate {
 }
 
 /**
- * Recorded case ids the transport never serves in the ordinary way: the denial
+ * Recorded cases the transport never serves in the ordinary way: the denial
  * recordings share their request with the open-deployment case, and only a
- * scripted denial replays them.
+ * scripted denial replays them; a conditional read carries `If-None-Match`,
+ * which a client never sends.
  */
 function servable(entry: WireCase): boolean {
     return (
-        !entry.id.startsWith('denial.') && !entry.id.startsWith('route-miss.')
+        !entry.id.startsWith('denial.') &&
+        !entry.id.startsWith('route-miss.') &&
+        entry.request.headers?.['if-none-match'] === undefined
     );
 }
 
@@ -109,7 +140,9 @@ export class PlanTransport {
     private readonly _scripted: Scripted[] = [];
     private readonly _gates = new Map<string, Gate>();
     private readonly _denial: WireCase;
+    private readonly _binding: TransportBinding;
     private _movedTo: string | undefined;
+    private _composition: string | undefined;
     private _markedAt = 0;
 
     /** Every request the client emitted, in order. */
@@ -117,7 +150,12 @@ export class PlanTransport {
     /** Requests no recording matched. A plan that has any fails. */
     readonly unmatched: string[] = [];
 
-    constructor(corpus: LoadedWireCorpus, denialCaseId: string) {
+    constructor(
+        corpus: LoadedWireCorpus,
+        denialCaseId: string,
+        binding: TransportBinding,
+    ) {
+        this._binding = binding;
         const denial = corpus.byId.get(denialCaseId);
         if (!denial) throw new Error(`no corpus case ${denialCaseId}`);
         this._denial = denial;
@@ -156,6 +194,11 @@ export class PlanTransport {
         ).length;
     }
 
+    /** Every counted request, in order. */
+    get counted(): readonly PlanRequest[] {
+        return this._counted;
+    }
+
     /** The most recent counted request for a case. */
     latestFor(caseId: string): PlanRequest | undefined {
         return this._counted
@@ -173,9 +216,13 @@ export class PlanTransport {
         this._scripted.push({ kind: 'denial', caseId });
     }
 
-    /** Make every later response name this resolved Context version. */
-    moveResolvedVersion(version: string): void {
-        this._movedTo = version;
+    /**
+     * Make every later response that carries a resolved version name this
+     * composition, and this resolved version when one is given.
+     */
+    moveComposition(composition: string, version: string | undefined): void {
+        this._composition = composition;
+        if (version !== undefined) this._movedTo = version;
     }
 
     /** Hold every later request matching a case until {@link release}. */
@@ -290,10 +337,11 @@ export class PlanTransport {
     }
 
     /**
-     * Find the recording for a request, trying the exact path, the path with
-     * the version segment absent, then the path with the version segment named.
-     * Absent is tried before named so a carrier-defaulted `/scheme` is not read
-     * as a version called "scheme".
+     * Find the recording for a request: the exact path, then the path read with
+     * its version segment absent, then with its version segment named. Absent
+     * is tried first so a token-defaulted `/scheme` is not read as a version
+     * called "scheme". Each reading is accepted only where the contract allows
+     * that version segment for the recording it found.
      */
     private _lookup(
         method: string,
@@ -307,18 +355,43 @@ export class PlanTransport {
         // ['', 'v1', 'ctx', id, ...rest]
         if (segments[1] !== 'v1' || segments[2] !== 'ctx') return undefined;
         const absent = [...segments.slice(0, 4), '*', ...segments.slice(4)];
-        const named =
-            segments.length > 4
-                ? [...segments.slice(0, 4), '*', ...segments.slice(5)]
-                : undefined;
-        for (const candidate of [absent, named]) {
-            if (!candidate) continue;
-            const hit = this._index.get(
-                matchKey(method, joinTarget(candidate.join('/'), query), body),
-            );
-            if (hit) return hit;
+        const hit = this._index.get(
+            matchKey(method, joinTarget(absent.join('/'), query), body),
+        );
+        if (hit && this._admits(hit, undefined)) return hit;
+        if (segments.length <= 4) return undefined;
+        const named = [...segments.slice(0, 4), '*', ...segments.slice(5)];
+        const namedHit = this._index.get(
+            matchKey(method, joinTarget(named.join('/'), query), body),
+        );
+        return namedHit && this._admits(namedHit, segments[4])
+            ? namedHit
+            : undefined;
+    }
+
+    /** The resolved Context version answers for a case now name. */
+    private _resolvedVersion(entry: WireCase): string | undefined {
+        return this._movedTo ?? entry.response.headers[RESOLVED_VERSION_HEADER];
+    }
+
+    /**
+     * Whether a request's version segment, or its absence, is one the contract
+     * allows for the recording it matched.
+     */
+    private _admits(entry: WireCase, version: string | undefined): boolean {
+        const template = entry.request.pathTemplate ?? '';
+        const resolved = this._resolvedVersion(entry);
+        if (RESOURCE_TEMPLATES.has(template)) {
+            return version !== undefined && version === resolved;
         }
-        return undefined;
+        if (this._binding.kind === 'token-defaulted') {
+            if (template === DESCRIPTION_TEMPLATE) return version === 'latest';
+            return version === undefined;
+        }
+        return (
+            version !== undefined &&
+            (version === this._binding.version || version === resolved)
+        );
     }
 
     /** Build the response for a matched case, honoring scripted answers. */
@@ -336,6 +409,12 @@ export class PlanTransport {
         }
 
         const headers: Record<string, string> = { ...source.response.headers };
+        if (
+            this._composition !== undefined &&
+            headers[RESOLVED_VERSION_HEADER] !== undefined
+        ) {
+            headers[RESOLVED_COMPOSITION_HEADER] = this._composition;
+        }
         if (this._movedTo !== undefined && scripted?.kind !== 'denial') {
             this._retarget(body, headers, entry);
         }

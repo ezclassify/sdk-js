@@ -50,11 +50,13 @@ describe('scheme summary in the profile', () => {
                   (url.includes('/v1/ctx/') ? DESCRIPTION : { status: 'ok' }));
             return Promise.resolve(mockResponse(200, JSON.stringify(payload)));
         });
-        return connectContext({
+        const client = await connectContext({
             baseUrl: 'https://api.example.com',
             contextId: 'records',
             contextVersion: '1.0.0',
         });
+        await client.load();
+        return client;
     }
 
     it('carries the definition and guidance into the profile and the metadata view', async () => {

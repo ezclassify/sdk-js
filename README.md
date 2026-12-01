@@ -79,7 +79,7 @@ INTERNAL true
 `cedar-valley` is a fictional school district policy for teaching, so use
 synthetic markings with it. `GET /v1/ctx` on the runtime lists every built-in
 Context. A browser application on another origin needs that origin in the
-runtime's `EZCLASSIFY_DEMO_ALLOWED_ORIGINS` setting.
+runtime's `EZCLASSIFY_ALLOWED_ORIGINS` setting.
 
 ### Validate, roll up, and check access
 
@@ -138,8 +138,9 @@ const client = await connectContext({
 });
 ```
 
-`connectContext` checks that the server is reachable before it hands you a
-client. See [Naming your application](#naming-your-application) for the id.
+`connectContext` reads the Context description, and that one request is all a
+connect costs. A failure to reach the server or find the Context rejects there.
+See [Naming your application](#naming-your-application) for the id.
 
 A client runs no timers and holds no connection open. `destroy()` drops its
 cached responses; call it when the thing that owns the client goes away.
@@ -295,14 +296,18 @@ await target.validate('restricted');
 ```
 
 The view has every operation and read `client.scheme` has, and caches its
-answers apart from the primary's. `connectContext()` loads each held scheme's profile,
-so its synchronous reads answer at once. The server decides which keys exist:
+answers apart from the primary's. `client.load()` reads the profile of every
+scheme the Context lists, so their synchronous reads answer once it settles. A
+view's own `fetchProfile()` answers its profile asynchronously without waiting
+for the rest. The server decides which keys exist:
 an operation on a key the Context does not hold rejects with a 404
 `scheme_not_found`, and nothing falls back to the primary.
 
-`guide.evaluate(guideId, ruleIds)` evaluates one guide. `guide.evaluateMany`
-rolls up a selection that spans guides, and each selection names its guide,
-because two guides can use the same rule id:
+`guide.evaluate(guideId, ruleIds)` evaluates one guide. A guide id goes out as
+you give it; one the Context does not hold, a blank one included, rejects with a
+404 whose `code` is `guide_not_found`, which an unknown Context or scheme never
+carries. `guide.evaluateMany` rolls up a selection that spans guides, and each
+selection names its guide, because two guides can use the same rule id:
 
 ```ts
 await client.guide.evaluateMany([
@@ -313,30 +318,40 @@ await client.guide.evaluateMany([
 
 ### What a Context binding knows about itself
 
-Connecting to a Context resolves its decomposition once and keeps it, because a
-resolved Context is fixed for the life of a version. That is what lets the
-synchronous accessors answer at all on a client that holds no documents:
+Connecting reads the Context description and holds it. That is enough for the
+access policy's scheme and for `describeContext()`:
 
 ```ts
 client.access.schemeId; // 'cedar-valley', the base of the layer stack
-client.guide.listGuideMeta(); // id, version, name and rule count per guide
-client.guide.getGuideMeta('cedar-valley-guide');
-
-await client.describeContext(); // the whole decomposition, if you want it
+await client.describeContext(); // the whole description, if you want it
 ```
 
-The decomposition lists the composed scheme with its layers, the guides, the
+The description lists the composed scheme with its layers, the guides, the
 access policy and the crosswalks the Context declares. Each carries the version
 the Context asked for and the concrete version that answered, so a Context
 that follows `latest` shows what it resolved to.
 
-Guide metadata is loaded on connect, one structural view per guide the Context
-declares. A Context that declares no guide costs nothing extra, and
-`buildGuideViews()` on one answers `[]` without a request. If a guide view will
-not load, the connection stands and the metadata stays empty rather than being
-filled in with guesses.
+The synchronous reads, the scheme profile and the guide metadata, answer from
+what `load()` reads:
 
-A client built with `new EzClassifyClient(...)` has resolved nothing yet.
+```ts
+await client.load();
+client.scheme.getScheme(); // the primary scheme's profile
+client.guide.listGuideMeta(); // id, version, name and rule count per guide
+client.guide.getGuideMeta('cedar-valley-guide');
+```
+
+`load()` reads the six scheme resources of every scheme the Context lists and
+one view per guide it declares, skipping whatever the client already holds.
+Calls made while it runs share it. If a read fails, the call rejects, what did
+load stays held, and the next `load()` reads only the rest. Once it has
+settled, calling it again costs nothing. Before it settles, a synchronous read
+throws an `EzClassifyError` with `code === 'NOT_LOADED'` rather than answer
+with an empty list that would look like a Context with no guides, and so it
+does again after an answer names a different composition, until the next
+`load()` settles.
+
+A client built with `new EzClassifyClient(...)` has read nothing yet.
 `access.schemeId` throws there, the same way `getScheme()` does, until you
 connect or call `describeContext()`.
 
@@ -531,12 +546,33 @@ written `field: id`. An output format the scheme lacks comes back as a 400
 refuses a query parameter or body field an operation does not declare in the
 same way, with `query: name` or `body: name`; the client sends none.
 
+### Limits and busy servers
+
+A deployment bounds what one call may take on. A 413 says which bound the call
+hit:
+
+| `code`       | What happened                                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BODY_LIMIT` | The request body is over the deployment's size limit.                                                                                       |
+| `WORK_LIMIT` | The call reached the deployment's work ceiling and gives no answer rather than a partial one. `workLimit` names the limit, such as `sweep`. |
+
+The same request gets the same refusal, so send less: fewer entries or a
+shorter document. `scan` is the exception to `WORK_LIMIT`: it answers with what
+it read and reports how far it got in `limits`.
+
+A 503 comes back as `SERVICE_UNAVAILABLE`: the server is handling as many
+requests as the deployment allows, or a source the Context resolves from is
+down. A 504 is `GATEWAY_TIMEOUT`, the server's own time limit for one request,
+which is not the client's `timeout` (`TIMEOUT`). Both may succeed if you try
+again later.
+
 ### Rate limits
 
 A 429 means the server is limiting your request rate. `retryAfter` on the error
 is the number of seconds it asked you to wait. It comes from the `Retry-After`
-header, and from the body when the header is absent. It is unset on every other
-failure, and on a 429 that names no delay.
+header, and from the body when the header is absent. A busy 503 carries it in
+the header only. It is unset on every other failure, and on a 429 or 503 that
+names no delay.
 
 ```ts
 try {
@@ -648,19 +684,26 @@ two clients holding different credentials never share entries.
 What it holds: `process`, `validate`, `explain`, `render`, `diff`,
 `aggregate`, `aggregateAssertions`, `applyPreset`, `suggest`,
 `suggestForCategories`, `scan`, `describeConcept`, `describeAllAccessRules`,
-and `describeCrosswalks`. Every field of the request is part of the key, so two
-`process` calls that name different `outputs` or `suggestFor` are two entries.
-Everything else reaches the server on every call, including the guide
-operations and the composed Context operations. The full list, with the
-reasoning, is in the [cache contract](https://github.com/ezclassify/contracts/blob/main/libs/conformance/cache/v1/CACHE-SEMANTICS.md).
+`describeCrosswalks`, `buildSchemeView` and `buildGuideView`. Every field of
+the request is part of the key, so two `process` calls that name different
+`outputs` or `suggestFor` are two entries. Everything else reaches the server
+on every call, including guide `scan` and `evaluate` and the composed Context
+operations. The full list, with the reasoning, is in the
+[cache contract](https://github.com/ezclassify/contracts/blob/main/libs/conformance/cache/v1/CACHE-SEMANTICS.md).
+
+The Context description and the scheme resources are not cache entries. The
+client holds them for the binding, with no lifetime, and `clearCache()` leaves
+them alone.
 
 | Option         | Default | Effect                       |
 | -------------- | ------- | ---------------------------- |
 | `disableCache` | `false` | Turn the cache off entirely  |
 | `timeout`      | `30000` | Whole-request deadline in ms |
 
-An entry lives five minutes on a client with no pinned version, and the cache
-holds at most 500 entries before the least recently used goes.
+On a client with no pinned version an entry lives two minutes for `scan`, an
+hour for `describeConcept`, `describeAllAccessRules` and `describeCrosswalks`,
+and five minutes for everything else. The cache holds at most 500 entries
+before the least recently used goes. None of this is configurable.
 
 ### Every caller gets its own result
 
@@ -682,24 +725,31 @@ members come from the OpenAPI contract this release was built against.
 
 ### When the cache is cleared
 
-`clearCache()` drops every entry. The client also drops them without being
-asked when a response says the entries are stale: a 401, the deployment's
-constant denial-shaped 404, or, on a `latest` or omitted version, an
-`X-EzClassify-Resolved-Version` different from the one the held entries were
-answered under. The last one clears at once; the scheme profile behind the
-synchronous accessors is rebuilt in the background. A 404 that names a missing
-concept or rule leaves the cache alone.
+`clearCache()` drops every entry and keeps the description, the scheme
+resources and what `load()` loaded.
+
+Every response from a resolved Context names its composition in
+`X-EzClassify-Resolved-Composition`, a success or an error alike. When one
+names a different composition than the client's answers have so far, pinned
+or not, the client drops everything it holds for the binding at once: the
+entries, the description, the scheme resources and what `load()` loaded.
+Synchronous reads throw until the next `load()` settles, and that load reads
+again. The response that noticed the move belongs to the new composition: it
+is delivered, and a success is cached or held like any other. An answer that
+was already on its way when the move arrived is delivered and kept nowhere.
+
+A 401 or the deployment's constant denial-shaped 404 drops every entry too. A
+404 that names a missing concept or rule leaves the cache alone.
 
 ### Pinned versions are cached until they are evicted
 
 Bind a client to `{contextId, contextVersion}` and the TTL stops applying.
-A published version is immutable, so the same request answers the same next
-week, and expiring the entry would buy a round trip that returns what you
-already have. Entries under a pin go away when the LRU cap pushes them out, or
-when you call `clearCache()`.
+Entries under a pin go away when the LRU cap pushes them out, when you call
+`clearCache()`, or when an answer names a different composition, which a
+floating component republished under the same Context version does.
 
-`latest` and an omitted Context version keep the five-minute lifetime because
-either can resolve to a newer immutable version on a later request.
+`latest` and an omitted Context version keep the lifetimes above because
+either can resolve to a newer version on a later request.
 
 ### Access decisions are never cached
 
@@ -715,9 +765,9 @@ language, is in the [cache contract](https://github.com/ezclassify/contracts/blo
 ## Server rendering and serverless
 
 A handler that builds and throws away a client per request pays for the connect
-every time: a health round trip, one for the Context decomposition, the scheme
-profile resources, and one per declared guide. The response cache belongs to the
-instance, so a client you throw away is a cache you throw away.
+every time, one round trip for the Context description, and for `load()` if it
+reads synchronously. The response cache belongs to the instance, so a client
+you throw away is a cache you throw away.
 
 ```ts
 const client = await connectContext({

@@ -100,10 +100,11 @@ describe('schemes.get', () => {
     const state = { version: '1.2.3', schemes: HELD };
 
     /**
-     * Answer the health probe, the description and the seven profile reads,
-     * naming each profile after the scheme its `?scheme=` addressed, and answer
-     * every operation with a render-shaped envelope. A key the Context does not
-     * hold is refused, as the server refuses it.
+     * Answer the description and the profile reads, naming each profile after
+     * the scheme its `?scheme=` addressed, and answer every operation with a
+     * render-shaped envelope. Every answer names the composition `state`
+     * describes. A key the Context does not hold is refused, as the server
+     * refuses it, before the Context resolves.
      */
     function serve(): void {
         fetchMock.mockImplementation((url: string) => {
@@ -133,6 +134,10 @@ describe('schemes.get', () => {
             return Promise.resolve(
                 mockResponse(200, JSON.stringify(payload), {
                     'X-EzClassify-Resolved-Version': state.version,
+                    'X-EzClassify-Resolved-Composition': JSON.stringify([
+                        state.version,
+                        state.schemes,
+                    ]),
                 }),
             );
         });
@@ -161,8 +166,9 @@ describe('schemes.get', () => {
         });
     }
 
-    it('warms every held scheme at connect, each read addressed by its selector', async () => {
+    it('loads every held scheme, each read addressed by its selector', async () => {
         const client = await connect();
+        await client.load();
 
         const reads = urls().filter((url) =>
             new URL(url).pathname.startsWith('/v1/ctx/records/1.2.3/scheme'),
@@ -243,6 +249,7 @@ describe('schemes.get', () => {
 
     it('hands out one view per key, and the primary key is bound to that key', async () => {
         const client = await connect();
+        await client.load();
 
         expect(client.schemes.get('previous')).toBe(
             client.schemes.get('previous'),
@@ -278,7 +285,7 @@ describe('schemes.get', () => {
             status: 404,
             code: 'scheme_not_found',
         });
-        expect(() => view.getScheme()).toThrow(/No profile cached/);
+        expect(() => view.getScheme()).toThrow(/No scheme profile loaded/);
         client.destroy();
     });
 
@@ -331,11 +338,12 @@ describe('schemes.get', () => {
 
         const view = client.schemes.get('previous');
         expect(urls()).toHaveLength(0);
-        // Not connected, so nothing warmed it; its own fetch does.
-        expect(() => view.getScheme()).toThrow(/No profile cached/);
-        await view.fetchProfile();
+        // Its own fetch reads its profile; the synchronous reads wait for
+        // load().
+        expect((await view.fetchProfile()).id).toBe('levels-legacy');
+        expect(() => view.getScheme()).toThrow(/No scheme profile loaded/);
+        await client.load();
         expect(view.getSchemeMeta().id).toBe('levels-legacy');
-        expect(() => client.scheme.getScheme()).toThrow(/No profile cached/);
 
         await client.describeSchemes();
         expect(client.schemes.get('previous')).toBe(view);
@@ -355,48 +363,51 @@ describe('schemes.get', () => {
         client.destroy();
     });
 
-    it('rebuilds every held scheme when the alias moves, and drops one the Context no longer holds', async () => {
-        const warn = vi
-            .spyOn(console, 'warn')
-            .mockImplementation(() => undefined);
+    it('drops every held scheme when the composition moves, and stops answering for a key the Context no longer holds', async () => {
         const client = await connect('latest');
+        await client.load();
         const view = client.schemes.get('previous');
         expect(view.getSchemeMeta().id).toBe('levels-legacy');
 
         state.version = '1.3.0';
         await client.scheme.process('A').catch(() => undefined);
-        await client._settleProfileRewarm();
+        expect(() => view.getScheme()).toThrow(/No scheme profile loaded/);
+        expect(() => client.scheme.getScheme()).toThrow(
+            /No scheme profile loaded/,
+        );
 
-        const rebuilt = urls().filter(
+        await client.load();
+        const reread = urls().filter(
             (url) =>
                 new URL(url).pathname.startsWith(
                     '/v1/ctx/records/1.3.0/scheme',
                 ) && schemeParam(url) === 'previous',
         );
-        expect(rebuilt).toHaveLength(6);
+        expect(reread).toHaveLength(6);
+        expect(view.getSchemeMeta().id).toBe('levels-legacy');
 
-        // The next version no longer holds `previous`: its view stops answering
-        // rather than keep reading the composition it came from.
+        // The next version no longer holds `previous`: load() does not read it,
+        // and its view refuses rather than answer from the composition it
+        // came from.
         state.version = '1.4.0';
         state.schemes = [HELD[0]!];
         await client.scheme.process('A').catch(() => undefined);
-        await client._settleProfileRewarm();
+        await client.load();
 
-        expect(() => view.getScheme()).toThrow(/No profile cached/);
+        // Not a load it lacks: loading again would not give it a profile.
+        expect(() => view.getScheme()).toThrow(
+            expect.objectContaining({ code: 'INVALID_INPUT' }),
+        );
         expect(client.schemes.get('previous')).toBe(view);
         await expect(view.process('A')).rejects.toMatchObject({
             status: 404,
             code: 'scheme_not_found',
         });
         expect(client.scheme.getSchemeMeta().id).toBe('levels');
-        warn.mockRestore();
         client.destroy();
     });
 
-    it('keeps the primary key on its scheme when the alias makes another scheme primary', async () => {
-        const warn = vi
-            .spyOn(console, 'warn')
-            .mockImplementation(() => undefined);
+    it('keeps the primary key on its scheme when a move makes another scheme primary', async () => {
         const client = await connect('latest');
         const view = client.schemes.get('current');
 
@@ -406,7 +417,7 @@ describe('schemes.get', () => {
             { ...HELD[0]!, roles: ['crosswalk-source'] },
         ];
         await client.scheme.process('A').catch(() => undefined);
-        await client._settleProfileRewarm();
+        await client.load();
         fetchMock.mockClear();
 
         const answer = await view.render([]);
@@ -417,14 +428,10 @@ describe('schemes.get', () => {
         expect(schemeParam(urls()[0]!)).toBe('current');
         expect(client.schemes.get('current')).toBe(view);
         expect(view.getSchemeMeta().id).toBe('levels');
-        warn.mockRestore();
         client.destroy();
     });
 
-    it('gives a view the primary profile when the alias moves its key to primary', async () => {
-        const warn = vi
-            .spyOn(console, 'warn')
-            .mockImplementation(() => undefined);
+    it('gives a view the primary profile when a move makes its key primary', async () => {
         const client = await connect('latest');
         const view = client.schemes.get('previous');
 
@@ -434,11 +441,10 @@ describe('schemes.get', () => {
             { ...HELD[0]!, roles: ['additional'] },
         ];
         await client.scheme.process('A').catch(() => undefined);
-        await client._settleProfileRewarm();
+        await client.load();
 
         expect(client.schemes.get('previous')).toBe(view);
         expect(view.getSchemeMeta().id).toBe(client.scheme.getSchemeMeta().id);
-        warn.mockRestore();
         client.destroy();
     });
 });
