@@ -247,6 +247,44 @@ describe('GuideOps family', () => {
         });
     });
 
+    it('sends a guide id exactly as given, a blank one included', async () => {
+        fetchMock.mockImplementation(() =>
+            Promise.resolve(
+                mockResponse(200, JSON.stringify(envelope(GUIDE_VIEW))),
+            ),
+        );
+        const c = ctxClient();
+
+        await c.guide.buildGuideView('');
+        await c.guide.scan('text', '').catch(() => undefined);
+
+        const [viewUrl] = fetchMock.mock.calls[0] as [string];
+        expect(new URL(viewUrl).search).toBe('?guideId=');
+        const [, scanInit] = fetchMock.mock.calls[1] as [string, RequestInit];
+        expect(JSON.parse(scanInit.body as string)).toEqual({
+            text: 'text',
+            guideId: '',
+        });
+    });
+
+    it('surfaces an unknown guide as guide_not_found, apart from an unknown Context', async () => {
+        fetchMock.mockResolvedValue(
+            mockResponse(
+                404,
+                JSON.stringify({
+                    code: 'guide_not_found',
+                    error: 'Guide not found in context: nope',
+                }),
+            ),
+        );
+
+        const err = await ctxClient()
+            .guide.buildGuideView('nope')
+            .catch((error: unknown) => error);
+
+        expect(err).toMatchObject({ status: 404, code: 'guide_not_found' });
+    });
+
     it('refuses the synchronous metadata accessors until load() settles', () => {
         const c = resolvedClient([RECORDS_GUIDE]);
 

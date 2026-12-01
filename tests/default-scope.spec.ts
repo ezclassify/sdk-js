@@ -20,9 +20,11 @@ const scenario = {
     ),
 };
 
-/** The description and the six scheme resources a profile warm reads. */
+/**
+ * The six scheme resources a profile read sends. A pinned binding names its
+ * version, so it reads no description first.
+ */
 const WARM = [
-    'context.describe',
     'profile.summary',
     'profile.concepts',
     'profile.categories',

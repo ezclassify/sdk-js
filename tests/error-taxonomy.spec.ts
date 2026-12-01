@@ -245,6 +245,18 @@ describe('failure classification', () => {
             expect(err.retryAfter).toBe(2);
         });
 
+        it('reads a 503 wait from the header only, never the body', async () => {
+            fetchMock.mockResolvedValue(
+                mockResponse(
+                    503,
+                    JSON.stringify({ error: 'busy', retryAfter: 9 }),
+                ),
+            );
+            const err = await grab(() => client()._request('GET', '/v1/ctx'));
+            expect(err.code).toBe(ErrorCodes.SERVICE_UNAVAILABLE);
+            expect(err.retryAfter).toBeUndefined();
+        });
+
         it('carries GATEWAY_TIMEOUT on a 504, apart from the client TIMEOUT', async () => {
             fetchMock.mockResolvedValue(
                 mockResponse(

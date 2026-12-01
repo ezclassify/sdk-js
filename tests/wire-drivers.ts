@@ -673,10 +673,15 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
             'ctx-scheme-scopes.ok',
             'ctx-scheme-label-presets.ok',
         ],
-        run: async (client) => ({
-            profile: await client.scheme.fetchProfile(),
-            meta: client.scheme.getSchemeMeta(),
-        }),
+        // The description first, as load() reads it: a pinned profile read
+        // sends none of its own.
+        run: async (client) => {
+            await client.describeContext();
+            return {
+                profile: await client.scheme.fetchProfile(),
+                meta: client.scheme.getSchemeMeta(),
+            };
+        },
         verify: (outcome, recorded) => {
             const { profile, meta } = resolved(outcome) as {
                 profile: Record<string, unknown>;
@@ -1099,8 +1104,19 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         (client) => client.guide.buildGuideView(),
     ),
 
-    // The per-guide view a client warms its guide metadata with at connect. It
-    // names the guide; the merged view above does not.
+    // An id the Context does not hold, and a blank one, each sent as given:
+    // the server answers both with 404 guide_not_found.
+    'ctx-guide-view.unknown-guide': recordedRefusal(
+        'ctx-guide-view.unknown-guide',
+        (client) => client.guide.buildGuideView('no-such-guide'),
+    ),
+    'ctx-guide-view.blank-guide': recordedRefusal(
+        'ctx-guide-view.blank-guide',
+        (client) => client.guide.buildGuideView(''),
+    ),
+
+    // The per-guide view load() reads a guide's metadata from. It names the
+    // guide; the merged view above does not.
     'ctx-guide-view.by-id': passthrough(
         'ctx:ez-full',
         'ctx-guide-view.by-id',

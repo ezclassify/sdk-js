@@ -21,9 +21,13 @@
  *   the one resource's recorded case.
  * - `quiesce`: the client does no background work after a response, so there is
  *   nothing to wait for.
- * - The waiter count the harness needs is `RequestCache.pendingWaiters`. A call
- *   joins its in-flight entry before it returns control, so the count read
- *   right after the callers start observes that they have all joined.
+ * - The waiter count the harness needs is `RequestCache.pendingWaiters` for a
+ *   cached operation. A call joins its in-flight entry before it returns
+ *   control, so the count read right after the callers start observes that they
+ *   have all joined. The description and the scheme resources are connection
+ *   state, read a few awaits into the call, so for those the harness waits,
+ *   bounded, until the client's `_pendingHeldReads` counts every caller on the
+ *   held request.
  */
 
 import { expect, vi } from 'vitest';
@@ -357,6 +361,12 @@ const DRIVERS: Readonly<Record<string, CaseDriver>> = {
     'guide.buildGuideView|ctx-guide-view.by-id': noSignal((client) =>
         client.guide.buildGuideView('ez-test'),
     ),
+    'guide.buildGuideView|ctx-guide-view.unknown-guide': noSignal((client) =>
+        client.guide.buildGuideView('no-such-guide'),
+    ),
+    'guide.buildGuideView|ctx-guide-view.blank-guide': noSignal((client) =>
+        client.guide.buildGuideView(''),
+    ),
     'context.describe|ctx-describe.ok': noSignal((client) =>
         client.describeContext(),
     ),
@@ -411,6 +421,16 @@ function clientOptions(
             : { contextVersion: binding === 'pinned' ? '1.0.0' : 'latest' }),
         fetchImpl: transport.fetch,
     };
+}
+
+/** Treatments whose reads are held as connection state, not cache entries. */
+const HELD_TREATMENTS = new Set(['resource', 'connection']);
+
+/** The treatment the plan file gives an operation. */
+function treatmentOf(file: PlanFile, operation: string): string {
+    const declared = file.operations.find((entry) => entry.name === operation);
+    if (!declared) throw new Error(`the plan file names no ${operation}`);
+    return declared.treatment;
 }
 
 /** The version segment a plan's client sends, for the transport. */
@@ -583,7 +603,14 @@ export async function runPlan(plan: Plan, file: PlanFile): Promise<void> {
                 }
                 case 'concurrent': {
                     const driver = driverFor(step.operation, step.case);
-                    const waitingBefore = client._cache?.pendingWaiters ?? 0;
+                    const connectionState = HELD_TREATMENTS.has(
+                        treatmentOf(file, step.operation),
+                    );
+                    const waiting = (): number =>
+                        connectionState
+                            ? client._pendingHeldReads
+                            : (client._cache?.pendingWaiters ?? 0);
+                    const waitingBefore = waiting();
                     for (const name of step.callers) {
                         const options: CallOptions = {
                             context: (
@@ -618,10 +645,20 @@ export async function runPlan(plan: Plan, file: PlanFile): Promise<void> {
                         await transport.untilHeld(step.case);
                         // Observed, not assumed: every caller is behind the
                         // one held request.
+                        const joined = waitingBefore + step.callers.length;
+                        for (
+                            let turn = 0;
+                            turn < 100 && waiting() !== joined;
+                            turn += 1
+                        ) {
+                            await new Promise<void>((resolve) =>
+                                setImmediate(resolve),
+                            );
+                        }
                         expect(
-                            client._cache?.pendingWaiters,
-                            'every caller must have joined the in-flight entry',
-                        ).toBe(waitingBefore + step.callers.length);
+                            waiting(),
+                            'every caller must have joined the in-flight request',
+                        ).toBe(joined);
                     } else {
                         await settle(step.callers);
                     }

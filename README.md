@@ -302,9 +302,11 @@ view's own `fetchProfile()` reads just that one. The server decides which keys e
 an operation on a key the Context does not hold rejects with a 404
 `scheme_not_found`, and nothing falls back to the primary.
 
-`guide.evaluate(guideId, ruleIds)` evaluates one guide. `guide.evaluateMany`
-rolls up a selection that spans guides, and each selection names its guide,
-because two guides can use the same rule id:
+`guide.evaluate(guideId, ruleIds)` evaluates one guide. A guide id goes out as
+you give it; one the Context does not hold, a blank one included, rejects with a
+404 whose `code` is `guide_not_found`, which an unknown Context or scheme never
+carries. `guide.evaluateMany` rolls up a selection that spans guides, and each
+selection names its guide, because two guides can use the same rule id:
 
 ```ts
 await client.guide.evaluateMany([
@@ -565,9 +567,9 @@ again later.
 
 A 429 means the server is limiting your request rate. `retryAfter` on the error
 is the number of seconds it asked you to wait. It comes from the `Retry-After`
-header, and from the body when the header is absent. A busy 503 carries it the
-same way. It is unset on every other failure, and on a 429 or 503 that names no
-delay.
+header, and from the body when the header is absent. A busy 503 carries it in
+the header only. It is unset on every other failure, and on a 429 or 503 that
+names no delay.
 
 ```ts
 try {
@@ -729,7 +731,9 @@ names a different composition than the client's answers have so far, pinned
 or not, the client drops everything it holds for the binding at once: the
 entries, the description, the scheme resources and what `load()` loaded.
 Synchronous reads throw until the next `load()` settles, and that load reads
-again. The response that noticed the move is still delivered.
+again. The response that noticed the move belongs to the new composition: it
+is delivered, and a success is cached or held like any other. An answer that
+was already on its way when the move arrived is delivered and kept nowhere.
 
 A 401 or the deployment's constant denial-shaped 404 drops every entry too. A
 404 that names a missing concept or rule leaves the cache alone.

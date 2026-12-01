@@ -35,9 +35,11 @@ None of these is a constructor option.
 holds it, together with the six scheme resource reads of each scheme it has
 read and the guide metadata `load()` read, as connection state in
 [`src/ezclassify-client.ts`](src/ezclassify-client.ts), outside the response
-cache. `clearCache()` does not touch it. Each resource read goes out at the
-concrete version of the held description and is joined while in flight, held
-on success, and never read again until a composition move.
+cache. `clearCache()` does not touch it. Each resource read goes out at a
+concrete version: a pinned binding's own, with no description request, and
+otherwise the held description's, read first when none is held. Concurrent
+first reads of the description or of one resource share one request, held on
+success and never read again until a composition move.
 
 `fetchProfile()` is the public call that reads one scheme's six resources; the
 plans for the resource operations drive it. `load()` reads them for every
@@ -52,9 +54,12 @@ synchronous reads answer from the held state, and the guide reads throw until
 success or error, before anything else. When it differs from the composition
 the binding recorded, the client drops the response entries, the description,
 the scheme resources, the profiles and the guide metadata at once, and bumps a
-generation counter. A read is held only when the generation it was sent under
-is still current, so a read in flight across the move, including the one whose
-answer reported it, is delivered to its caller and not held. `load()` starts
+generation counter. The reporting answer belongs to the new generation: its
+cache entry is spared by `RequestCache.clearExcept`, which keeps the entry
+whose shared request carries the reporting signal, and a held read it answers
+is installed. Any other read is held only when the generation it was sent in
+is still current, so a read in flight across the move is delivered to its
+caller and not held. `load()` starts
 over when the generation moved while it read, at most three times. Nothing else
 invalidates connection state, and the resolved version header is not read.
 

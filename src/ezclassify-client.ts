@@ -277,6 +277,15 @@ function assembleSchemeView(
     };
 }
 
+/**
+ * One answer, and the generation it moved the binding to when it reported a
+ * move.
+ */
+interface Attempted<T> {
+    body: T;
+    movedTo: number | undefined;
+}
+
 /** How many times `load()` starts over when the composition moves under it. */
 const LOAD_ATTEMPTS = 3;
 
@@ -585,17 +594,21 @@ function readStringField(body: unknown, key: string): string | undefined {
 }
 
 /**
- * The delay, in seconds, a 429 response asks for.
+ * The delay, in seconds, a 429 or 503 response asks for.
  *
- * The header wins because it is what a proxy in front of the server can also
- * set; the body repeats the value for callers that never see headers. A header
- * that is not a plain count of seconds (the HTTP-date form) is passed over for
- * the body rather than guessed at.
+ * Both name it in the `Retry-After` header. A 429 repeats it in the body for
+ * callers that never see headers, so there the body answers when the header
+ * does not; a 503 names it in the header only. A header that is not a plain
+ * count of seconds (the HTTP-date form) is passed over rather than guessed at.
  */
-function readRetryAfter(response: Response, body: unknown): number | undefined {
+function readRetryAfter(
+    response: Response,
+    body: unknown,
+    readBody: boolean,
+): number | undefined {
     const header = response.headers?.get('Retry-After')?.trim();
     if (header && /^\d+(\.\d+)?$/.test(header)) return Number(header);
-    if (body !== null && typeof body === 'object') {
+    if (readBody && body !== null && typeof body === 'object') {
         const value = (body as Record<string, unknown>).retryAfter;
         if (typeof value === 'number' && Number.isFinite(value) && value >= 0) {
             return value;
@@ -720,6 +733,8 @@ export class EzClassifyClient implements RemoteContextAdapter {
         string,
         Map<SchemeResource, unknown>
     >();
+    /** Callers waiting on a shared description or resource read. */
+    private _heldReadWaiters = 0;
     /** Resource reads on the wire, so concurrent readers share one trip. */
     private readonly _resourceReads = new Map<string, Promise<unknown>>();
     /**
@@ -997,7 +1012,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
             );
         }
         if (this._contextDescriptionInFlight) {
-            return this._contextDescriptionInFlight;
+            return this._joinHeldRead(this._contextDescriptionInFlight);
         }
         const id = encodeURIComponent(this._contextId);
         // The description is a version resource. `/v1/ctx/{ctxId}` with no
@@ -1021,7 +1036,28 @@ export class EzClassifyClient implements RemoteContextAdapter {
                 }
             });
         this._contextDescriptionInFlight = inFlight;
-        return inFlight;
+        return this._joinHeldRead(inFlight);
+    }
+
+    /**
+     * Wait on a read of connection state that other callers may share, counting
+     * the wait so a test can observe that every caller has joined. The wait is
+     * the shared request's own, so its deadline bounds it.
+     */
+    private _joinHeldRead<T>(read: Promise<T>): Promise<T> {
+        this._heldReadWaiters += 1;
+        return read.finally(() => {
+            this._heldReadWaiters -= 1;
+        });
+    }
+
+    /**
+     * Callers waiting on a description or scheme resource read in flight.
+     *
+     * @internal
+     */
+    get _pendingHeldReads(): number {
+        return this._heldReadWaiters;
     }
 
     /**
@@ -1371,9 +1407,10 @@ export class EzClassifyClient implements RemoteContextAdapter {
      * synchronous reads answer from.
      *
      * Each resource reaches the server on first use and is then held, with no
-     * TTL, until an answer names a different composition. A read is issued at
-     * the concrete version of the held Context description, never at `latest`,
-     * so six reads cannot straddle two compositions. When the bound id holds a
+     * TTL, until an answer names a different composition. A read is issued at a
+     * concrete version, never at `latest`: a pinned binding's own version, with
+     * no description request, and otherwise the version of the held Context
+     * description, read first when none is held. When the bound id holds a
      * Context the description names otherwise, as a held draft does, the
      * description's version is not one the bound id serves, and the reads go to
      * the binding's own version, or `latest` when it names none.
@@ -1392,7 +1429,11 @@ export class EzClassifyClient implements RemoteContextAdapter {
                 ErrorCodes.INVALID_INPUT,
             );
         }
-        const description = await this.describeContext();
+        // A pinned binding already names the concrete version, so it reads
+        // no description; any other reads the version the description names.
+        const description = this._versionPinned
+            ? null
+            : await this.describeContext();
         const resourceSelector = this._resourceSelector(selector);
         const state = this._schemeState(selector);
         const installed = state._activeProfile;
@@ -1400,9 +1441,11 @@ export class EzClassifyClient implements RemoteContextAdapter {
 
         const key = resourceSelector ?? '';
         const servedAt =
-            description.id === this._contextId
-                ? description.version
-                : (this._contextVersion ?? 'latest');
+            description === null
+                ? (this._contextVersion as string)
+                : description.id === this._contextId
+                  ? description.version
+                  : (this._contextVersion ?? 'latest');
         const base = `/v1/ctx/${encodeURIComponent(this._contextId)}/${encodeURIComponent(servedAt)}/scheme`;
         const query =
             resourceSelector === undefined
@@ -1448,7 +1491,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
         if (held?.has(resource)) return Promise.resolve(held.get(resource));
         const flightKey = `${key}\u0000${resource}`;
         const existing = this._resourceReads.get(flightKey);
-        if (existing) return existing;
+        if (existing) return this._joinHeldRead(existing);
         const read: Promise<unknown> = this._requestTagged<unknown>('GET', path)
             .then(({ body, generation }) => {
                 if (generation === this._generation) {
@@ -1467,7 +1510,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
                 }
             });
         this._resourceReads.set(flightKey, read);
-        return read;
+        return this._joinHeldRead(read);
     }
 
     /**
@@ -1593,15 +1636,16 @@ export class EzClassifyClient implements RemoteContextAdapter {
         body?: unknown,
         signal?: AbortSignal,
     ): Promise<T> {
-        return (await this._requestTagged<T>(method, path, body, signal)).body;
+        return (await this._requestOnce<T>(method, path, body, signal)).body;
     }
 
     /**
-     * {@link _request}, also reporting the composition generation the request
-     * was sent under, for a caller that holds the answer as connection state.
-     * An answer is held only while that generation is still current: a read in
-     * flight when the composition moves, including the read whose own answer
-     * reports the move, is delivered but never held.
+     * {@link _request}, also reporting the composition generation the answer
+     * belongs to, for a caller that holds it as connection state: the
+     * generation the request was sent in, or the new one when this answer
+     * reported the move. An answer is held only while that generation is still
+     * current, so a read in flight across a move another answer reported is
+     * delivered but never held.
      *
      * @internal
      */
@@ -1611,11 +1655,9 @@ export class EzClassifyClient implements RemoteContextAdapter {
         body?: unknown,
         signal?: AbortSignal,
     ): Promise<{ body: T; generation: number }> {
-        const generation = this._generation;
-        return {
-            body: await this._requestOnce<T>(method, path, body, signal),
-            generation,
-        };
+        const sentIn = this._generation;
+        const answer = await this._requestOnce<T>(method, path, body, signal);
+        return { body: answer.body, generation: answer.movedTo ?? sentIn };
     }
 
     /** One request with its single replay; see {@link _request}. */
@@ -1624,7 +1666,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
         path: string,
         body?: unknown,
         signal?: AbortSignal,
-    ): Promise<T> {
+    ): Promise<Attempted<T>> {
         // Read before the attempt: the replay decision is about the state the
         // request started from.
         const wasWorking = this._hasConnected;
@@ -1639,6 +1681,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
                     body,
                     budget,
                     false,
+                    signal,
                 );
             } catch (err: unknown) {
                 if (!this._isSuspectedAuthFailure(err, wasWorking)) throw err;
@@ -1650,7 +1693,14 @@ export class EzClassifyClient implements RemoteContextAdapter {
                 // trip and keeps the replay from inheriting the previous
                 // caller's answers.
                 this._cache?.clear();
-                return await this._attempt<T>(method, path, body, budget, true);
+                return await this._attempt<T>(
+                    method,
+                    path,
+                    body,
+                    budget,
+                    true,
+                    signal,
+                );
             }
         } finally {
             budget.close();
@@ -1704,14 +1754,24 @@ export class EzClassifyClient implements RemoteContextAdapter {
      * The drop happens here, before the response is delivered, and waits for
      * nothing. A response without the header, such as a refusal sent before the
      * Context resolved, says nothing about the composition.
+     *
+     * @param header - The response's composition header
+     * @param reporter - The signal the request was sent with, which names the
+     *   cache entry the answer belongs to
+     * @returns The new generation when this answer reported a move
      */
-    private _noteComposition(header: string | null | undefined): void {
-        if (!header) return;
+    private _noteComposition(
+        header: string | null | undefined,
+        reporter: AbortSignal | undefined,
+    ): number | undefined {
+        if (!header) return undefined;
         const held = this._composition;
         this._composition = header;
-        if (held === null || held === header) return;
+        if (held === null || held === header) return undefined;
         this._generation += 1;
-        this._cache?.clear();
+        // The reporting answer belongs to the new composition, so its own
+        // cache entry stays to file it; every other entry goes.
+        this._cache?.clearExcept(reporter);
         this._contextDescription = null;
         this._contextDescriptionInFlight = null;
         this._heldResources.clear();
@@ -1719,6 +1779,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
         this._schemeStates.clear();
         this.guide._dropGuideMeta();
         this._loaded = false;
+        return this._generation;
     }
 
     /**
@@ -1734,7 +1795,8 @@ export class EzClassifyClient implements RemoteContextAdapter {
         body: unknown,
         budget: RequestBudget,
         forceTokenRefresh: boolean,
-    ): Promise<T> {
+        reporter: AbortSignal | undefined,
+    ): Promise<Attempted<T>> {
         const url = `${this._baseUrl}${path}`;
         const accessToken = this._callerOwnsAuthorization
             ? undefined
@@ -1795,8 +1857,9 @@ export class EzClassifyClient implements RemoteContextAdapter {
         // Optional on purpose. `fetchImpl` is a caller-supplied seam, and a
         // host that hands over a minimal response object should not have
         // every request throw on a header the client only compares.
-        this._noteComposition(
+        const movedTo = this._noteComposition(
             response.headers?.get(RESOLVED_COMPOSITION_HEADER),
+            reporter,
         );
 
         if (!response.ok) {
@@ -1837,7 +1900,11 @@ export class EzClassifyClient implements RemoteContextAdapter {
             }
             const retryAfter =
                 response.status === 429 || response.status === 503
-                    ? readRetryAfter(response, parsedBody)
+                    ? readRetryAfter(
+                          response,
+                          parsedBody,
+                          response.status === 429,
+                      )
                     : undefined;
             const workLimit =
                 responseCode === ErrorCodes.WORK_LIMIT
@@ -1887,6 +1954,6 @@ export class EzClassifyClient implements RemoteContextAdapter {
         // lacks a member the contract requires is a failure, and a cache
         // entry settles on whatever its call resolves with.
         assertResponseShape(method, path, parsed);
-        return parsed as T;
+        return { body: parsed as T, movedTo };
     }
 }

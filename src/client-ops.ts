@@ -1369,7 +1369,7 @@ export class GuideOps implements RemoteGuideEngineAdapter {
         return this._c._requestEngine<GuideScanResult[]>(
             'POST',
             this._c._ctxScopedPath('guide/scan'),
-            { text, ...(guideId ? { guideId } : {}) },
+            { text, ...(guideId === undefined ? {} : { guideId }) },
         );
     }
 
@@ -1408,14 +1408,19 @@ export class GuideOps implements RemoteGuideEngineAdapter {
     /**
      * Build a render-ready structural view of one Context guide, or of the
      * first the Context declares when `guideId` is omitted. Cached like any
-     * other cached operation, keyed by the guide id.
+     * other cached operation, keyed by the guide id. An id the Context does not
+     * hold, a blank one included, rejects with a 404 whose `code` is
+     * `guide_not_found`, and is not cached.
      */
     async buildGuideView(guideId?: string): Promise<GuideStructuralView> {
-        const query = guideId ? `?${new URLSearchParams({ guideId })}` : '';
+        // Sent exactly as given, a blank id included: the server answers an id
+        // the Context does not hold with 404 `guide_not_found`.
+        const query =
+            guideId === undefined ? '' : `?${new URLSearchParams({ guideId })}`;
         return this._c._cachedWire(
             'buildGuideView',
             this._c._stackCacheKey(),
-            guideId ? { guideId } : null,
+            guideId === undefined ? null : { guideId },
             (wireSignal) =>
                 this._c._requestEngine<GuideStructuralView>(
                     'GET',
@@ -1694,10 +1699,10 @@ export class AccessOps implements RemoteAccessEngineAdapter {
             'describeAllAccessRules',
             path,
             null,
-            async () => {
+            async (signal) => {
                 const wire = await this._c._request<
                     Partial<AccessRuleList> | undefined
-                >('GET', path);
+                >('GET', path, undefined, signal);
                 if (!Array.isArray(wire?.rules)) {
                     throw new EzClassifyError(
                         'access/rules response is missing its `rules` array',

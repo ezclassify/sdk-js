@@ -18,6 +18,7 @@ const PROCESS = 'ctx-scheme-process.ok';
 const DESCRIBE = 'ctx-describe.ok';
 const CONCEPTS = 'ctx-scheme-concepts.full';
 const SUMMARY = 'ctx-scheme-summary.full';
+const RULES = 'ctx-access-rules.ok';
 
 /** A composition no recorded response names. */
 const MOVED =
@@ -88,6 +89,13 @@ describe('a moved composition', () => {
         await client.scheme.fetchProfile();
         expect(transport.countFor(CONCEPTS)).toBe(2);
         expect(transport.countFor(SUMMARY)).toBe(2);
+    });
+
+    it('files the access rule list whose answer reported the move', async () => {
+        transport.moveComposition(MOVED, '1.0.1');
+        await client.access.describeAllAccessRules();
+        await client.access.describeAllAccessRules();
+        expect(transport.countFor(RULES)).toBe(1);
     });
 
     it('drops nothing when only the resolved version moves', async () => {

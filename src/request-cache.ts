@@ -257,9 +257,28 @@ export class RequestCache {
         entry.controller.abort();
     }
 
-    /** Clear everything. Used on reconnect / profile refresh. */
+    /** Drop every entry. */
     clear(): void {
         this._map.clear();
+    }
+
+    /**
+     * Drop every entry but the one whose shared request carries `signal`.
+     *
+     * A composition move clears the cache from inside the request whose answer
+     * reported it, and that answer belongs to the new composition, so its entry
+     * stays and files the answer when it settles. Every other entry, in flight
+     * or settled, goes.
+     *
+     * @param signal - The signal the cache handed the reporting request, or
+     *   undefined when the request is not one of the cache's
+     */
+    clearExcept(signal: AbortSignal | undefined): void {
+        for (const [key, entry] of this._map) {
+            if (signal === undefined || entry.controller.signal !== signal) {
+                this._map.delete(key);
+            }
+        }
     }
 
     /** How many entries are currently held. Primarily for tests. */
