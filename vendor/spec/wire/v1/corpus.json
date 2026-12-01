@@ -5045,6 +5045,62 @@
                 "credential": "context-token",
                 "deployment": "open"
             },
+            "id": "ctx-guide-view.unknown-guide",
+            "operationId": "ctxGuideView",
+            "request": {
+                "headers": {},
+                "method": "GET",
+                "path": "/v1/ctx/ez-full/1.0.0/guide/view?guideId=no-such-guide",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/guide/view"
+            },
+            "response": {
+                "body": {
+                    "code": "guide_not_found",
+                    "error": "Guide not found in context: no-such-guide"
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 404,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A guideId the Context does not hold: a 404 with its own code, and no other guide answers."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-guide-view.blank-guide",
+            "operationId": "ctxGuideView",
+            "request": {
+                "headers": {},
+                "method": "GET",
+                "path": "/v1/ctx/ez-full/1.0.0/guide/view?guideId=",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/guide/view"
+            },
+            "response": {
+                "body": {
+                    "code": "guide_not_found",
+                    "error": "Guide not found in context: "
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 404,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A blank guideId is one more id the Context does not hold: the same 404, never the first guide."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
             "id": "ctx-guide-view.ok",
             "operationId": "ctxGuideView",
             "request": {

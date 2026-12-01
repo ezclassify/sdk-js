@@ -2143,6 +2143,9 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+          description: >-
+            Context or version not found, or the Context has no guide with the `guideId` the request names, which
+            carries `code: guide_not_found`.
         "405":
           $ref: "#/components/responses/MethodNotAllowed"
         "413":
@@ -2215,7 +2218,9 @@ paths:
             `selectedRuleIds`, or `selections`.
         "404":
           $ref: "#/components/responses/NotFound"
-          description: Context or version not found, or the Context has no guide with a `guideId` the request names.
+          description: >-
+            Context or version not found, or the Context has no guide with a `guideId` the request names, which carries
+            `code: guide_not_found`.
         "405":
           $ref: "#/components/responses/MethodNotAllowed"
         "413":
@@ -2259,7 +2264,10 @@ paths:
         - name: guideId
           in: query
           required: false
-          description: Id of the guide to view, when the context holds more than one. Omitted, the first guide.
+          description: >-
+            Id of the guide to view, when the context holds more than one. Omitted, the first guide. An id the context
+            does not hold, a blank one included, answers 404 with code `guide_not_found`; it never falls back to the
+            first guide.
           schema:
             type: string
         - $ref: "#/components/parameters/IfNoneMatch"
@@ -2288,7 +2296,9 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
-          description: Context or version not found, or the Context has no guide with that `guideId`.
+          description: >-
+            Context or version not found, or the Context has no guide with that `guideId`, which carries `code:
+            guide_not_found`.
         "405":
           $ref: "#/components/responses/MethodNotAllowed"
         "422":
@@ -4754,7 +4764,9 @@ components:
       properties:
         guideId:
           type: string
-          description: ID of the one guide to evaluate, with `selectedRuleIds`. Refused with `selections`.
+          description: >-
+            ID of the one guide to evaluate, with `selectedRuleIds`. Refused with `selections`. An id the Context does
+            not hold answers 404 with code `guide_not_found`, as does a selection that names one.
         selectedRuleIds:
           type: array
           items:
@@ -4784,7 +4796,9 @@ components:
           description: Text to scan against the context's guides.
         guideId:
           type: string
-          description: Optional guide id to scope scanning to a single guide.
+          description: >-
+            Optional guide id to scope scanning to a single guide. An id the Context does not hold, a blank one
+            included, answers 404 with code `guide_not_found`.
       required:
         - text
       additionalProperties: false
@@ -5628,11 +5642,12 @@ components:
             Stable machine-readable classification of the failure, present whenever the server can name one. Set to
             `INVALID_INPUT` when the failure originated in engine input, the request carried something the operation
             does not declare, or an object in the request body names a key twice, to `route_not_found` on a 404 that
-            reached routing and matched no route, and to `scheme_not_found` on a 404 for a `?scheme=` key the Context
-            does not hold. A 413 carries `BODY_LIMIT` when the request body is larger than the deployment accepts and
-            `WORK_LIMIT` when the call reached the deployment's work ceiling. A request refused before routing carries
-            the constant refusal body instead, which has no `code` at all by design, so the absence of a code on a 404
-            is itself uninformative.
+            reached routing and matched no route, to `scheme_not_found` on a 404 for a `?scheme=` key the Context does
+            not hold, and to `guide_not_found` on a 404 for a `guideId` the Context does not hold, a blank one included.
+            A 413 carries `BODY_LIMIT` when the request body is larger than the deployment accepts and `WORK_LIMIT` when
+            the call reached the deployment's work ceiling. A request refused before routing carries the constant
+            refusal body instead, which has no `code` at all by design, so the absence of a code on a 404 is itself
+            uninformative.
         detail:
           type: string
           description: >-
@@ -9322,9 +9337,10 @@ components:
     NotFound:
       description: >
         Context or resource not found. A request that reached routing and matched no route carries `code:
-        route_not_found`, and a `?scheme=` key the Context does not hold carries `code: scheme_not_found`; a request
-        refused before routing carries the constant refusal body, which has no `code` by design. Branch on the code,
-        never on the message. See the API description for why the two bodies differ.
+        route_not_found`, a `?scheme=` key the Context does not hold carries `code: scheme_not_found`, and a `guideId`
+        the Context does not hold, a blank one included, carries `code: guide_not_found`; a request refused before
+        routing carries the constant refusal body, which has no `code` by design. Branch on the code, never on the
+        message. See the API description for why the two bodies differ.
       content:
         application/json:
           schema:
@@ -9339,6 +9355,11 @@ components:
               value:
                 error: "Scheme not found in context: no-such-scheme"
                 code: scheme_not_found
+            guideAbsent:
+              summary: The Context holds no guide with the `guideId` the request names
+              value:
+                error: "Guide not found in context: no-such-guide"
+                code: guide_not_found
             routeAbsent:
               summary: The request reached routing and matched no route
               value:

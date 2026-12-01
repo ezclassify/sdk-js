@@ -270,6 +270,22 @@
         {
             "id": "C18",
             "requirement": "load() issues the profile reads once, joins concurrent calls, keeps what it loaded through clearCache, and loads again after a composition move."
+        },
+        {
+            "id": "C19",
+            "requirement": "The answer that reports a composition move is filed or held under the new composition, any answer naming a composition other than the recorded one moves the binding, and no read in flight across a move is installed."
+        },
+        {
+            "id": "C20",
+            "requirement": "Under a pinned binding a scheme resource read is sent at the binding's version with no description request of its own."
+        },
+        {
+            "id": "C21",
+            "requirement": "Concurrent first reads of the Context description, or of one scheme resource, cost one request, and every caller is answered."
+        },
+        {
+            "id": "C22",
+            "requirement": "A guideId is sent as the caller gives it: an unknown or blank id reaches the server on every call, and its 404 leaves the cache in place."
         }
     ],
     "capabilities": {
@@ -300,14 +316,14 @@
     },
     "knownGaps": [
         {
-            "checklist": "C16",
-            "operation": "scheme.concepts",
-            "reason": "A read in flight when the composition moves must not be installed. Ordering that read against the move needs the response that reports the move to arrive while the read is held, and a held recorded response would itself carry the moved version, so the corpus cannot yet tell a port that discards the late answer from one that installs it."
-        },
-        {
             "checklist": "C12",
             "operation": "scheme.process",
             "reason": "A plan holds one client bound once, so no plan can show that a composition move under one binding leaves the entries and held state of another binding in place."
+        },
+        {
+            "checklist": "C15",
+            "operation": "context.describe",
+            "reason": "Calling a port's connect or resolve step again once the description is held costs no trip. No plan step calls that step after the client is built, so no plan can count what calling it again sends."
         }
     ],
     "plans": [
@@ -2290,6 +2306,11 @@
             "steps": [
                 {
                     "step": "call",
+                    "operation": "context.describe",
+                    "case": "ctx-describe.ok"
+                },
+                {
+                    "step": "call",
                     "operation": "scheme.process",
                     "case": "ctx-scheme-process.ok"
                 },
@@ -3027,6 +3048,481 @@
                 {
                     "step": "expectWireCount",
                     "case": "ctx-scheme-notices.ok",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "composition-move.reporter-filed",
+            "title": "The answer that reports a composition move on an unpinned binding is filed under the new composition: repeating that call after the move costs one trip in total.",
+            "covers": [
+                "C19"
+            ],
+            "capabilities": [
+                "scriptedResponses",
+                "quiesce"
+            ],
+            "client": {
+                "binding": "unpinned"
+            },
+            "steps": [
+                {
+                    "step": "call",
+                    "operation": "scheme.process",
+                    "case": "ctx-scheme-process.ok"
+                },
+                {
+                    "step": "respond",
+                    "synthetic": "resolved-composition",
+                    "composition": "5d8a3f1e9c2b7046a1e8d3c5b9f2e7a4c6d1b8e3f5a7c9d2e4b6f8a1c3e5d7b9",
+                    "version": "1.0.1"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.suggest",
+                    "case": "ctx-scheme-suggest.ok"
+                },
+                {
+                    "step": "quiesce"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.suggest",
+                    "case": "ctx-scheme-suggest.ok"
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-scheme-suggest.ok",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "composition-move.reporter-held",
+            "title": "Under an exact-version binding, a scheme resource read whose answer reports a composition move is held under the new composition: reading it again costs no trip, and the read sends no description request.",
+            "covers": [
+                "C19",
+                "C20"
+            ],
+            "capabilities": [
+                "scriptedResponses",
+                "quiesce"
+            ],
+            "client": {
+                "binding": "pinned",
+                "countConnect": true
+            },
+            "steps": [
+                {
+                    "step": "call",
+                    "operation": "context.describe",
+                    "case": "ctx-describe.ok"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.process",
+                    "case": "ctx-scheme-process.ok"
+                },
+                {
+                    "step": "respond",
+                    "synthetic": "resolved-composition",
+                    "composition": "5d8a3f1e9c2b7046a1e8d3c5b9f2e7a4c6d1b8e3f5a7c9d2e4b6f8a1c3e5d7b9"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.summary",
+                    "case": "ctx-scheme-summary.full"
+                },
+                {
+                    "step": "quiesce"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.summary",
+                    "case": "ctx-scheme-summary.full"
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-scheme-summary.full",
+                    "count": 1
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-describe.ok",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "composition-move.pinned-resource-reads-no-description",
+            "title": "Under an exact-version binding, a scheme resource read after a composition move is sent at the binding's version and reads no description of its own.",
+            "covers": [
+                "C20"
+            ],
+            "capabilities": [
+                "scriptedResponses",
+                "quiesce"
+            ],
+            "client": {
+                "binding": "pinned",
+                "countConnect": true
+            },
+            "steps": [
+                {
+                    "step": "call",
+                    "operation": "context.describe",
+                    "case": "ctx-describe.ok"
+                },
+                {
+                    "step": "respond",
+                    "synthetic": "resolved-composition",
+                    "composition": "5d8a3f1e9c2b7046a1e8d3c5b9f2e7a4c6d1b8e3f5a7c9d2e4b6f8a1c3e5d7b9"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.checkCoverage",
+                    "case": "ctx-scheme-check-coverage.ok"
+                },
+                {
+                    "step": "quiesce"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.summary",
+                    "case": "ctx-scheme-summary.full"
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-scheme-summary.full",
+                    "count": 1
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-describe.ok",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "composition-move.every-change-moves",
+            "title": "Every answer naming a composition other than the recorded one moves the binding, the one that names the composition held before it included: each of three moves empties the cache.",
+            "covers": [
+                "C12",
+                "C19"
+            ],
+            "capabilities": [
+                "scriptedResponses",
+                "quiesce"
+            ],
+            "client": {
+                "binding": "pinned"
+            },
+            "steps": [
+                {
+                    "step": "call",
+                    "operation": "scheme.process",
+                    "case": "ctx-scheme-process.ok"
+                },
+                {
+                    "step": "respond",
+                    "synthetic": "resolved-composition",
+                    "composition": "5d8a3f1e9c2b7046a1e8d3c5b9f2e7a4c6d1b8e3f5a7c9d2e4b6f8a1c3e5d7b9"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.checkCoverage",
+                    "case": "ctx-scheme-check-coverage.ok"
+                },
+                {
+                    "step": "quiesce"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.process",
+                    "case": "ctx-scheme-process.ok"
+                },
+                {
+                    "step": "respond",
+                    "synthetic": "resolved-composition",
+                    "composition": "9e4c2a7f1b8d3e6a5c0f9b2d7e4a1c8f6b3d0e9a2c5f8b1d4e7a0c3f6b9d2e5a"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.checkCoverage",
+                    "case": "ctx-scheme-check-coverage.ok"
+                },
+                {
+                    "step": "quiesce"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.process",
+                    "case": "ctx-scheme-process.ok"
+                },
+                {
+                    "step": "respond",
+                    "synthetic": "resolved-composition",
+                    "composition": "5d8a3f1e9c2b7046a1e8d3c5b9f2e7a4c6d1b8e3f5a7c9d2e4b6f8a1c3e5d7b9"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.checkCoverage",
+                    "case": "ctx-scheme-check-coverage.ok"
+                },
+                {
+                    "step": "quiesce"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.process",
+                    "case": "ctx-scheme-process.ok"
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-scheme-process.ok",
+                    "count": 4
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-scheme-check-coverage.ok",
+                    "count": 3
+                }
+            ]
+        },
+        {
+            "id": "composition-move.in-flight-not-installed",
+            "title": "A scheme resource read in flight when another answer reports a composition move answers its caller and is not held, even though its answer names the new composition: the next read goes to the server.",
+            "covers": [
+                "C16",
+                "C19"
+            ],
+            "capabilities": [
+                "responseGate",
+                "scriptedResponses",
+                "quiesce"
+            ],
+            "client": {
+                "binding": "pinned"
+            },
+            "steps": [
+                {
+                    "step": "gate",
+                    "case": "ctx-scheme-summary.full"
+                },
+                {
+                    "step": "concurrent",
+                    "operation": "scheme.summary",
+                    "case": "ctx-scheme-summary.full",
+                    "callers": [
+                        "a"
+                    ]
+                },
+                {
+                    "step": "respond",
+                    "synthetic": "resolved-composition",
+                    "composition": "5d8a3f1e9c2b7046a1e8d3c5b9f2e7a4c6d1b8e3f5a7c9d2e4b6f8a1c3e5d7b9"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.checkCoverage",
+                    "case": "ctx-scheme-check-coverage.ok"
+                },
+                {
+                    "step": "release",
+                    "case": "ctx-scheme-summary.full"
+                },
+                {
+                    "step": "expectOk",
+                    "callers": [
+                        "a"
+                    ]
+                },
+                {
+                    "step": "quiesce"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.summary",
+                    "case": "ctx-scheme-summary.full"
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-scheme-summary.full",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "concurrent-first-read.resource",
+            "title": "Three callers reading one scheme resource for the first time share one request, and all three are answered.",
+            "covers": [
+                "C21"
+            ],
+            "capabilities": [
+                "responseGate"
+            ],
+            "client": {
+                "binding": "pinned"
+            },
+            "steps": [
+                {
+                    "step": "gate",
+                    "case": "ctx-scheme-summary.full"
+                },
+                {
+                    "step": "concurrent",
+                    "operation": "scheme.summary",
+                    "case": "ctx-scheme-summary.full",
+                    "callers": [
+                        "a",
+                        "b",
+                        "c"
+                    ]
+                },
+                {
+                    "step": "release",
+                    "case": "ctx-scheme-summary.full"
+                },
+                {
+                    "step": "expectOk",
+                    "callers": [
+                        "a",
+                        "b",
+                        "c"
+                    ]
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-scheme-summary.full",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "concurrent-first-read.description",
+            "title": "After a composition move drops the description, three callers reading it share one request, and all three are answered.",
+            "covers": [
+                "C21"
+            ],
+            "capabilities": [
+                "responseGate",
+                "scriptedResponses",
+                "quiesce"
+            ],
+            "client": {
+                "binding": "unpinned"
+            },
+            "steps": [
+                {
+                    "step": "call",
+                    "operation": "scheme.process",
+                    "case": "ctx-scheme-process.ok"
+                },
+                {
+                    "step": "respond",
+                    "synthetic": "resolved-composition",
+                    "composition": "5d8a3f1e9c2b7046a1e8d3c5b9f2e7a4c6d1b8e3f5a7c9d2e4b6f8a1c3e5d7b9",
+                    "version": "1.0.1"
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.checkCoverage",
+                    "case": "ctx-scheme-check-coverage.ok"
+                },
+                {
+                    "step": "quiesce"
+                },
+                {
+                    "step": "gate",
+                    "case": "ctx-describe.ok"
+                },
+                {
+                    "step": "concurrent",
+                    "operation": "context.describe",
+                    "case": "ctx-describe.ok",
+                    "callers": [
+                        "a",
+                        "b",
+                        "c"
+                    ]
+                },
+                {
+                    "step": "release",
+                    "case": "ctx-describe.ok"
+                },
+                {
+                    "step": "expectOk",
+                    "callers": [
+                        "a",
+                        "b",
+                        "c"
+                    ]
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-describe.ok",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "guide-id-as-given",
+            "title": "An unknown and a blank guideId go to the server as given, every time: the 404 each answers is not cached and leaves the cache in place.",
+            "covers": [
+                "C22"
+            ],
+            "capabilities": [],
+            "client": {
+                "binding": "pinned"
+            },
+            "steps": [
+                {
+                    "step": "call",
+                    "operation": "scheme.process",
+                    "case": "ctx-scheme-process.ok"
+                },
+                {
+                    "step": "call",
+                    "operation": "guide.buildGuideView",
+                    "case": "ctx-guide-view.unknown-guide",
+                    "times": 2,
+                    "expect": {
+                        "error": {
+                            "kind": "http",
+                            "status": 404
+                        }
+                    }
+                },
+                {
+                    "step": "call",
+                    "operation": "guide.buildGuideView",
+                    "case": "ctx-guide-view.blank-guide",
+                    "times": 2,
+                    "expect": {
+                        "error": {
+                            "kind": "http",
+                            "status": 404
+                        }
+                    }
+                },
+                {
+                    "step": "call",
+                    "operation": "scheme.process",
+                    "case": "ctx-scheme-process.ok"
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-guide-view.unknown-guide",
+                    "count": 2
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-guide-view.blank-guide",
+                    "count": 2
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-scheme-process.ok",
                     "count": 1
                 }
             ]
