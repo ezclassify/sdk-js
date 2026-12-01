@@ -203,10 +203,10 @@ describe('SchemeState: load/unload bookkeeping', () => {
         expect((c as any)._conceptMapCache).toBe(cacheAfterCategory);
     });
 
-    it('getSchemeMeta throws when no profile is loaded', () => {
+    it('getSchemeMeta throws when the state holds no profile', () => {
         const c = new SchemeProfileState();
         expect(() => c.getSchemeMeta()).toThrow(EzClassifyError);
-        expect(() => c.getSchemeMeta()).toThrow(/No scheme profile loaded/);
+        expect(() => c.getSchemeMeta()).toThrow(/does not list a scheme/);
     });
 });
 

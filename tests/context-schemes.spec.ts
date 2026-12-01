@@ -394,7 +394,10 @@ describe('schemes.get', () => {
         await client.scheme.process('A').catch(() => undefined);
         await client.load();
 
-        expect(() => view.getScheme()).toThrow(/No scheme profile loaded/);
+        // Not a load it lacks: loading again would not give it a profile.
+        expect(() => view.getScheme()).toThrow(
+            expect.objectContaining({ code: 'INVALID_INPUT' }),
+        );
         expect(client.schemes.get('previous')).toBe(view);
         await expect(view.process('A')).rejects.toMatchObject({
             status: 404,

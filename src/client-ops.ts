@@ -329,6 +329,9 @@ function checkedSuggestionsByCategory(
 
 const NO_PROFILE_MESSAGE = 'No scheme profile loaded. Call load() first.';
 
+const UNLISTED_SCHEME_MESSAGE =
+    'No scheme profile for this key: the Context does not list a scheme under it.';
+
 const NO_GUIDE_META_MESSAGE = 'No guide metadata loaded. Call load() first.';
 
 /**
@@ -350,10 +353,13 @@ export class SchemeProfileState extends SchemeState {
     }
 
     protected _loadProfile(): SchemePublicView {
+        // Reached only once load() has settled (see SchemeOps._state), so a
+        // missing profile is a key the Context does not list, which loading
+        // again would not change.
         if (!this._profile) {
             throw new EzClassifyError(
-                NO_PROFILE_MESSAGE,
-                ErrorCodes.NOT_LOADED,
+                UNLISTED_SCHEME_MESSAGE,
+                ErrorCodes.INVALID_INPUT,
             );
         }
         return this._profile;
@@ -487,14 +493,15 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
      * once the client's `load()` has settled, and until an answer names a
      * different composition.
      *
-     * @throws {EzClassifyError} With `NOT_LOADED` before `load()` has settled
+     * @throws {EzClassifyError} With `NOT_LOADED` before `load()` has settled,
+     *   and `INVALID_INPUT` for a key the Context does not list
      */
     getScheme(): SchemePublicView {
         const profile = this._state._activeProfile;
         if (!profile) {
             throw new EzClassifyError(
-                NO_PROFILE_MESSAGE,
-                ErrorCodes.NOT_LOADED,
+                UNLISTED_SCHEME_MESSAGE,
+                ErrorCodes.INVALID_INPUT,
             );
         }
         return profile;
