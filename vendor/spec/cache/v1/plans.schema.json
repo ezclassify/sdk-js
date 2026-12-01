@@ -60,16 +60,17 @@
                         ]
                     },
                     "route": {
-                        "description": "Path under the Context binding, /v1/ctx/{ctxId}/{version}/.",
+                        "description": "Path under the Context binding, /v1/ctx/{ctxId}/{version}/. Empty for the binding's base path itself, the Context description.",
                         "type": "string",
-                        "pattern": "^[a-z-]+(/[a-z-]+)*$"
+                        "pattern": "^([a-z-]+(/[a-z-]+)*)?$"
                     },
                     "treatment": {
                         "enum": [
                             "cached",
                             "never",
                             "uncached",
-                            "resource"
+                            "resource",
+                            "connection"
                         ]
                     }
                 }
@@ -228,7 +229,7 @@
             ]
         },
         "client": {
-            "description": "The one cache-enabled client a plan's steps share, built and, where the port has a connect step, connected before the first step. It holds a static context carrier. pinned binds a concrete Context version, unpinned binds latest, and token-defaulted binds the Context id alone and lets the context token supply the version.",
+            "description": "The one cache-enabled client a plan's steps share, built and, where the port has a connect step, connected before the first step. Requests are counted from the connect unless countConnect is set. It holds a static context carrier. pinned binds a concrete Context version, unpinned binds latest, and token-defaulted binds the Context id alone and lets the context token supply the version.",
             "type": "object",
             "additionalProperties": false,
             "required": [
@@ -245,6 +246,10 @@
                 "context": {
                     "description": "Context id the client binds. Defaults to ez-full.",
                     "type": "string"
+                },
+                "countConnect": {
+                    "description": "Start counting requests when the client is built rather than once it is connected, so the plan can assert what connecting sent.",
+                    "const": true
                 }
             }
         },
@@ -321,6 +326,15 @@
                     "$ref": "#/$defs/quiesce"
                 },
                 {
+                    "$ref": "#/$defs/clearCache"
+                },
+                {
+                    "$ref": "#/$defs/load"
+                },
+                {
+                    "$ref": "#/$defs/readLoaded"
+                },
+                {
                     "$ref": "#/$defs/mutateResult"
                 },
                 {
@@ -331,6 +345,9 @@
                 },
                 {
                     "$ref": "#/$defs/expectWireCount"
+                },
+                {
+                    "$ref": "#/$defs/expectWireTotal"
                 },
                 {
                     "$ref": "#/$defs/expectWireAborted"
@@ -522,7 +539,7 @@
             }
         },
         "respond": {
-            "description": "Script a response derived from recorded bytes. malformed-success answers the next request matching case with its recorded response, the JSON pointers in removeMembers removed; each pointer names a member the contract requires. denial-404 answers the next request matching case with the denialCase response. resolved-version makes every later response carry version wherever the recorded bytes name the resolved Context version: the X-EzClassify-Resolved-Version header, /resolution/resolvedVersion, and the version of a Context description.",
+            "description": "Script a response derived from recorded bytes. malformed-success answers the next request matching case with its recorded response, the JSON pointers in removeMembers removed; each pointer names a member the contract requires. denial-404 answers the next request matching case with the denialCase response. resolved-composition makes every later response that carries X-EzClassify-Resolved-Version carry composition in X-EzClassify-Resolved-Composition instead of the recorded value. With version it also carries version wherever the recorded bytes name the resolved Context version: the X-EzClassify-Resolved-Version header, /resolution/resolvedVersion, and the version of a Context description. Without version the composition moves at the same resolved version.",
             "oneOf": [
                 {
                     "type": "object",
@@ -579,16 +596,22 @@
                     "required": [
                         "step",
                         "synthetic",
-                        "version"
+                        "composition"
                     ],
                     "properties": {
                         "step": {
                             "const": "respond"
                         },
                         "synthetic": {
-                            "const": "resolved-version"
+                            "const": "resolved-composition"
+                        },
+                        "composition": {
+                            "description": "The composition later responses name, an opaque SHA-256 hex digest no recorded response carries.",
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
                         },
                         "version": {
+                            "description": "The resolved version later responses name, when the move changes it.",
                             "type": "string",
                             "minLength": 1
                         }
@@ -606,6 +629,67 @@
             "properties": {
                 "step": {
                     "const": "quiesce"
+                }
+            }
+        },
+        "clearCache": {
+            "description": "Drop every response entry through the port's public clearCache(). Connection state, the loaded profile included, stays.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "step"
+            ],
+            "properties": {
+                "step": {
+                    "const": "clearCache"
+                }
+            }
+        },
+        "load": {
+            "description": "Call the port's load() times times and await every call. With together the calls start at once, before any has settled; otherwise each is awaited before the next starts. Each call must succeed.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "step"
+            ],
+            "properties": {
+                "step": {
+                    "const": "load"
+                },
+                "times": {
+                    "type": "integer",
+                    "minimum": 2
+                },
+                "together": {
+                    "const": true
+                }
+            },
+            "dependentRequired": {
+                "together": [
+                    "times"
+                ]
+            }
+        },
+        "readLoaded": {
+            "description": "Read source synchronously from what load() holds. schemeResources reads the primary scheme's held resources, such as getScheme() in the JavaScript client; guideMetadata reads the held guide metadata, such as listGuideMeta(). The read must answer without a request. With notLoaded it must throw instead, because nothing is loaded.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "step",
+                "source"
+            ],
+            "properties": {
+                "step": {
+                    "const": "readLoaded"
+                },
+                "source": {
+                    "enum": [
+                        "schemeResources",
+                        "guideMetadata"
+                    ]
+                },
+                "notLoaded": {
+                    "const": true
                 }
             }
         },
@@ -675,7 +759,7 @@
             }
         },
         "expectWireCount": {
-            "description": "The transport has received count requests matching case, or the case with variant applied, since the client was built and connected.",
+            "description": "The transport has received count requests matching case, or the case with variant applied, since counting started.",
             "type": "object",
             "additionalProperties": false,
             "required": [
@@ -708,6 +792,33 @@
                 "member": [
                     "variant"
                 ]
+            }
+        },
+        "expectWireTotal": {
+            "description": "Since counting started, the transport has received at most atMost requests in all, and each matched one of cases.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "step",
+                "atMost",
+                "cases"
+            ],
+            "properties": {
+                "step": {
+                    "const": "expectWireTotal"
+                },
+                "atMost": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "cases": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                        "$ref": "#/$defs/caseId"
+                    }
+                }
             }
         },
         "expectWireAborted": {

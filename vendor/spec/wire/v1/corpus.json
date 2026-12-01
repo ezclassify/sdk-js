@@ -157,7 +157,11 @@
                     "version": "1.0.0"
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"24582938fea639e1ddb8e671d66c58835c32633056b07b152dbefcdef24490e7\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -216,7 +220,11 @@
                     "version": "1.0.0"
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"cb7852d210ea0ced6880519e63d62f6b18069ae33f7309182d731bae27ae875b\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -287,7 +295,11 @@
                     "version": "1.0.0"
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"25108e7a3871b928d1f0bdc2edc22c2c3280f422472d46287dd1ee236cd4b143\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -432,6 +444,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -465,6 +478,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -507,13 +521,76 @@
                     "version": "1.0.0"
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"9e366c420d7465805765f6bc079b5149873dc9d91b8b2276dffe37689dfdce89\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
             "summary": "What the presets context resolves to. Recorded because a client warms its scheme profile at the concrete version this reports, so the seven reads below and this one are replayed as one exchange."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-describe.pinned",
+            "operationId": "ctxDescribe",
+            "request": {
+                "headers": {},
+                "method": "GET",
+                "path": "/v1/ctx/ez-exact/1.0.0",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}"
+            },
+            "response": {
+                "body": {
+                    "access": {
+                        "id": "ez-test",
+                        "resolvedVersion": "1.0.0",
+                        "version": "1.0.0"
+                    },
+                    "description": "Scheme, guide and access each named at an exact version, so an exact read of this Context may be reused for the freshness window.",
+                    "guides": [
+                        {
+                            "id": "ez-test",
+                            "resolvedVersion": "1.0.0",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "id": "ez-exact",
+                    "scheme": {
+                        "id": "ez-test",
+                        "resolvedVersion": "1.0.0",
+                        "version": "1.0.0"
+                    },
+                    "schemes": [
+                        {
+                            "id": "ez-test",
+                            "roles": [
+                                "primary"
+                            ],
+                            "selector": "ez-test",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "version": "1.0.0"
+                },
+                "headers": {
+                    "cache-control": "private, max-age=300",
+                    "content-type": "application/json",
+                    "etag": "\"dcd63050e86050978c7c479bbb349e382a09cad9a590c261ae180790d59bbb7b\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "d90216659fc12af0560c7e32c045266a671aa46805a9e8bd3dadaa1b5e8216fb",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 200,
+                "statusDeclaredInContract": true
+            },
+            "summary": "An exact version of a Context whose every component is pinned: the read may be reused for the freshness window."
         },
         {
             "auth": {
@@ -544,7 +621,11 @@
                     "version": "1.0.0"
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"33c16a3045c7dc9cbe1504e6ef6e2bc57aea0a027e6d0a49406b51f272080dca\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -601,7 +682,11 @@
                     }
                 ],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"4b40614949273a1aae3289206f5776605a55615d9c099d100f7d471c9c17c296\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -637,7 +722,11 @@
                     }
                 ],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"b61b5eb386cec425743c19fc454bd56c8f40e0808f6e464b0c02e181cbe9bf5b\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -674,7 +763,11 @@
                     "version": "1.0.0"
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"e66e4edba8e7792502f22630084908f4aed256ad57d5b01831cc6269fa01b5af\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "fddab065c0d3c693775a8056f4ee14441f345be25b5f87a46ec3e062f9b277b5",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -741,7 +834,11 @@
                     }
                 ],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"bd70659ab5861f5705f9fd1b782cf1a063a9fbabb3c715ddb5812bcd49514319\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "fddab065c0d3c693775a8056f4ee14441f345be25b5f87a46ec3e062f9b277b5",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -782,7 +879,11 @@
                     }
                 ],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"d2f0ee197d7c8fe1f108012de22af4b8e1efdefc3b71fd8a04eb6371bfe64ef4\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "fddab065c0d3c693775a8056f4ee14441f345be25b5f87a46ec3e062f9b277b5",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -833,7 +934,11 @@
                     }
                 ],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"d809b560c9c451c3d15a52c4dc033eb8b726bd25b3a0c7f9c27541390802e451\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -862,7 +967,11 @@
                     }
                 ],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"75cc699a1df62e1990b3f0abe52fb6d74188db2a82946d269d8d11318daa4d11\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -886,7 +995,11 @@
             "response": {
                 "body": [],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "aa410ce5aed5a45988ee58f0f5da638926a29955ac8dad39fdc47dda68f95238",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -917,7 +1030,11 @@
                     }
                 ],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"845d98c818d354126f4af2ae8facc599ad8c0798cf1a8f61e29a5f1e32c75033\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -999,6 +1116,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1030,6 +1148,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 404,
@@ -1066,13 +1185,46 @@
                     "version": "1.0.0"
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"14e58cd0f2ab65d666b4213f37475749c548c29d74a476405433de3dbca75451\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
             "summary": "Summary of the composition the browser consumer fixtures bind to."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-scheme-summary.not-modified",
+            "operationId": "ctxSchemeSummary",
+            "request": {
+                "headers": {
+                    "if-none-match": "\"14e58cd0f2ab65d666b4213f37475749c548c29d74a476405433de3dbca75451\""
+                },
+                "method": "GET",
+                "path": "/v1/ctx/ez-full/1.0.0/scheme",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme"
+            },
+            "response": {
+                "body": null,
+                "headers": {
+                    "cache-control": "private, no-cache",
+                    "etag": "\"14e58cd0f2ab65d666b4213f37475749c548c29d74a476405433de3dbca75451\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 304,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A read whose If-None-Match names the ETag of the answer the caller holds: 304 with no body and the same validators."
         },
         {
             "auth": {
@@ -1120,7 +1272,11 @@
                     }
                 ],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"49c0e796e5b7ddc2f4d8c1811a85ba41ef9147fc75943ea7651a60033fcd163c\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1153,7 +1309,11 @@
                     }
                 ],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"918dc1b4826d364428e688f6a7c23c83defbbdef22ac53b3ae7398c18cf1bf8b\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1191,7 +1351,11 @@
                     }
                 ],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"7b62c0f5a08f397869d36384d077f000e7c864dcb7aebac95e18620208d20f6b\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1220,7 +1384,11 @@
                     }
                 ],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"5c05c0c49e0454a0afbb467c2c17bf5d610b246e9a5a0859c3d256d0a14e8450\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1244,7 +1412,11 @@
             "response": {
                 "body": [],
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1340,6 +1512,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1422,6 +1595,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1572,6 +1746,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1664,6 +1839,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1757,6 +1933,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1796,6 +1973,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -1825,6 +2003,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -1859,6 +2038,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -1901,6 +2081,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -1964,7 +2145,7 @@
                             },
                             {
                                 "action": "recognize",
-                                "detail": "Recognition: complete as `default`; 20 transitions, 2 lookups",
+                                "detail": "Recognition: complete as `default`; 21 transitions, 3 lookups",
                                 "stage": "parse"
                             },
                             {
@@ -2001,6 +2182,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2080,6 +2262,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2148,6 +2331,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2225,6 +2409,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2240,11 +2425,8 @@
             "id": "ctx-scheme-view.ok",
             "operationId": "ctxSchemeView",
             "request": {
-                "body": {},
-                "headers": {
-                    "content-type": "application/json"
-                },
-                "method": "POST",
+                "headers": {},
+                "method": "GET",
                 "path": "/v1/ctx/ez-full/1.0.0/scheme/view",
                 "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/view"
             },
@@ -2322,13 +2504,17 @@
                     }
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"a0647eb6d6798c72a670141d5f19152ed2260e7522731c91f8489ef5eb50695a\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Structural view under the context envelope, from an empty body."
+            "summary": "Structural view under the context envelope."
         },
         {
             "auth": {
@@ -2338,11 +2524,8 @@
             "id": "ctx-scheme-view.marked",
             "operationId": "ctxSchemeView",
             "request": {
-                "body": {},
-                "headers": {
-                    "content-type": "application/json"
-                },
-                "method": "POST",
+                "headers": {},
+                "method": "GET",
                 "path": "/v1/ctx/ez-marked/1.0.0/scheme/view",
                 "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/view"
             },
@@ -2455,7 +2638,11 @@
                     }
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"dd3669ab659314645a331fe3515bcadaa44616f6b16c94b7f586577538ea4e93\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2521,6 +2708,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2586,6 +2774,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2663,6 +2852,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2754,6 +2944,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2842,6 +3033,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2894,6 +3086,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "ec3d38b9271bb42d9552e9780d6836a17caab813bd5f4360b8920ece3a5ad3b7",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2968,6 +3161,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "ec3d38b9271bb42d9552e9780d6836a17caab813bd5f4360b8920ece3a5ad3b7",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3050,6 +3244,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3089,6 +3284,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -3118,6 +3314,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -3158,6 +3355,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -3258,6 +3456,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3351,6 +3550,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3419,6 +3619,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3494,6 +3695,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "6853f57890387ab777171087a44f863eef8fdabe70ba48bda7c0f0cde000ca21",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3584,6 +3786,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "8e789160bb69d4dadfe73a4e0fc5912bdb3482be13e0fbe53612fe3096ec7c24",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3665,6 +3868,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "6b8965ae7ed849747c4998c77f32a7514111b3dc5dbdb99378fdbb73c05b0277",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3693,6 +3897,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 404,
@@ -3752,13 +3957,46 @@
                     }
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"16d0acba83c2099ed20362c1980615e08328224b5eee6e8e5f62a3d6d05aa694\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
             "summary": "Describe a concept: the one context operation whose inputs ride the query string."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-scheme-describe-concept.work-limit",
+            "operationId": "ctxSchemeDescribeConcept",
+            "request": {
+                "headers": {},
+                "method": "GET",
+                "path": "/v1/ctx/ez-full/1.0.0/scheme/describe-concept?conceptId=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&categoryId=level",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/describe-concept"
+            },
+            "response": {
+                "body": {
+                    "code": "WORK_LIMIT",
+                    "detail": "workLimit: input-length",
+                    "error": "The operation reached its \"input-length\" work limit before it finished, so it gives no answer."
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 413,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A concept id longer than an operation reads: refused with WORK_LIMIT and the limit it reached."
         },
         {
             "auth": {
@@ -3872,6 +4110,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3998,6 +4237,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4118,6 +4358,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4245,6 +4486,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4299,7 +4541,11 @@
                     ]
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"8c68267f6177b971b4ba3f524f9a8d952f59b837a52d14f7a6d9c300a51b7e67\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4355,7 +4601,11 @@
                     ]
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"d96d34b821772f8dd786dc801cc35e373e5325740f7615686736812789e653ac\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4382,6 +4632,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "aa410ce5aed5a45988ee58f0f5da638926a29955ac8dad39fdc47dda68f95238",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 422,
@@ -4465,6 +4716,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4582,6 +4834,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4700,6 +4953,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4715,14 +4969,9 @@
             "id": "ctx-guide-view.by-id",
             "operationId": "ctxGuideView",
             "request": {
-                "body": {
-                    "guideId": "ez-test"
-                },
-                "headers": {
-                    "content-type": "application/json"
-                },
-                "method": "POST",
-                "path": "/v1/ctx/ez-full/1.0.0/guide/view",
+                "headers": {},
+                "method": "GET",
+                "path": "/v1/ctx/ez-full/1.0.0/guide/view?guideId=ez-test",
                 "pathTemplate": "/v1/ctx/{ctxId}/{version}/guide/view"
             },
             "response": {
@@ -4779,7 +5028,11 @@
                     }
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"e08e5a548ac7898e7052503739ef70576d3e7a6db3cd46b35d524ec0336c4c6a\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4792,14 +5045,67 @@
                 "credential": "context-token",
                 "deployment": "open"
             },
+            "id": "ctx-guide-view.unknown-guide",
+            "operationId": "ctxGuideView",
+            "request": {
+                "headers": {},
+                "method": "GET",
+                "path": "/v1/ctx/ez-full/1.0.0/guide/view?guideId=no-such-guide",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/guide/view"
+            },
+            "response": {
+                "body": {
+                    "code": "guide_not_found",
+                    "error": "Guide not found in context: no-such-guide"
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 404,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A guideId the Context does not hold: a 404 with its own code, and no other guide answers."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-guide-view.blank-guide",
+            "operationId": "ctxGuideView",
+            "request": {
+                "headers": {},
+                "method": "GET",
+                "path": "/v1/ctx/ez-full/1.0.0/guide/view?guideId=",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/guide/view"
+            },
+            "response": {
+                "body": {
+                    "code": "guide_not_found",
+                    "error": "Guide not found in context: "
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 404,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A blank guideId is one more id the Context does not hold: the same 404, never the first guide."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
             "id": "ctx-guide-view.ok",
             "operationId": "ctxGuideView",
             "request": {
-                "body": {},
-                "headers": {
-                    "content-type": "application/json"
-                },
-                "method": "POST",
+                "headers": {},
+                "method": "GET",
                 "path": "/v1/ctx/ez-full/1.0.0/guide/view",
                 "pathTemplate": "/v1/ctx/{ctxId}/{version}/guide/view"
             },
@@ -4857,7 +5163,11 @@
                     }
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"e08e5a548ac7898e7052503739ef70576d3e7a6db3cd46b35d524ec0336c4c6a\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4873,11 +5183,8 @@
             "id": "ctx-guide-view.marked",
             "operationId": "ctxGuideView",
             "request": {
-                "body": {},
-                "headers": {
-                    "content-type": "application/json"
-                },
-                "method": "POST",
+                "headers": {},
+                "method": "GET",
                 "path": "/v1/ctx/ez-marked/1.0.0/guide/view",
                 "pathTemplate": "/v1/ctx/{ctxId}/{version}/guide/view"
             },
@@ -4945,7 +5252,11 @@
                     }
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"a227ef202b2ae233c40b548ec8ff61f5a480cf5fca46e1d8a3f68d7eabcce8c8\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5006,7 +5317,11 @@
                     ]
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"fc1f4afd7fb2261ffc2f659c3baefc59dc7659093433fc3b0976d12b6199f416\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5113,7 +5428,11 @@
                     ]
                 },
                 "headers": {
+                    "cache-control": "private, no-cache",
                     "content-type": "application/json",
+                    "etag": "\"612cd16a491b0a9d7b0b2941bb3002652567e8af92e7911afab455072760f506\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5311,6 +5630,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5470,6 +5790,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5606,6 +5927,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5638,6 +5960,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 422,
@@ -5677,6 +6000,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 422,
@@ -5717,6 +6041,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -5748,6 +6073,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -5853,6 +6179,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5955,6 +6282,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6038,6 +6366,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6070,6 +6399,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 404,
@@ -6114,6 +6444,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6158,6 +6489,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6194,6 +6526,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6232,6 +6565,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6276,6 +6610,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6322,6 +6657,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6366,6 +6702,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6413,6 +6750,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6464,6 +6802,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6508,6 +6847,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6556,6 +6896,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6595,6 +6936,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
