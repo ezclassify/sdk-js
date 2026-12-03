@@ -57,8 +57,9 @@ qualifying its source; forks and non-main dispatches cannot publish.
 
 Before dependency installation, the publisher requires a completed successful
 full `.github/workflows/ci.yml` run at the exact checked-out official main SHA.
-Dispatch that workflow manually with `full` set on the final merged source:
-pull request CI is not full qualification. The guard checks the `ci` and `full`
+The development signal workflow dispatches it with `full` set after merges to
+official `main`. Maintainers can also dispatch full CI to retry a failed run.
+The guard checks the `ci` and `full`
 (Node 24) jobs in the same run attempt. It refuses missing, skipped, failed,
 duplicate, or truncated evidence and a newer unsuccessful dispatched run.
 Immediately before publication it rechecks main and the same qualification
