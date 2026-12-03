@@ -3,36 +3,30 @@
 
 version: 2
 
-updates:
-  - package-ecosystem: npm
-    directory: /
+multi-ecosystem-groups:
+  routine:
     schedule:
       interval: cron
       cronjob: '17 3 * * *'
       timezone: America/New_York
+    open-pull-requests-limit: 1
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    patterns: ['*']
+    multi-ecosystem-group: routine
     cooldown:
       # The repository refuses any third-party release published inside a
       # seven-day window (`npm run check:dependency-age`). Without a matching
       # cooldown here, Dependabot opens a bump the moment it lands and the
       # pull request fails its own quarantine gate.
       default-days: 7
-    groups:
-      npm-production:
-        dependency-type: production
-        update-types:
-          - minor
-          - patch
-      npm-development:
-        dependency-type: development
-        update-types:
-          - minor
-          - patch
     ignore:
       - dependency-name: '*'
         update-types:
           - version-update:semver-major
       - dependency-name: '@ezclassify/*'
-    open-pull-requests-limit: 1
     labels:
       - dependencies
     allow:
@@ -44,21 +38,12 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: cron
-      cronjob: '17 3 * * *'
-      timezone: America/New_York
+    patterns: ['*']
+    multi-ecosystem-group: routine
     cooldown:
       # Same seven-day wait for action releases: a tag pushed minutes ago has
       # had no time to be reported if it was compromised.
       default-days: 7
-    groups:
-      github-actions:
-        patterns:
-          - '*'
-        update-types:
-          - minor
-          - patch
     ignore:
       - dependency-name: '*'
         update-types:
@@ -71,4 +56,3 @@ updates:
         update-types:
           - version-update:semver-minor
           - version-update:semver-patch
-    open-pull-requests-limit: 1
