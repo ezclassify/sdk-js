@@ -1,0 +1,33 @@
+{
+    "guide": {
+        "contact": "Reference Records Office help desk",
+        "description": "Conformance test guide with identity, references and a duration. One rule: rule-term (keyword: retention, outcome HIGH, lasts ten years). Tests: a duration in years needs the document's date.",
+        "id": "ref-guide-2",
+        "issued": "2026-06-02",
+        "issuer": "Reference Records Office",
+        "name": "Reference Guide 2",
+        "rules": [
+            {
+                "description": "Applies when a document discusses retention. Contributes HIGH and lasts ten years.",
+                "duration": {
+                    "years": 10
+                },
+                "id": "rule-term",
+                "keywords": [
+                    "retention"
+                ],
+                "name": "Retention",
+                "outcome": {
+                    "rendered": "HIGH"
+                },
+                "reference": "3.1"
+            }
+        ],
+        "target_schemes": [
+            {
+                "id": "ref-scheme-3"
+            }
+        ],
+        "version": "1.0.0"
+    }
+}

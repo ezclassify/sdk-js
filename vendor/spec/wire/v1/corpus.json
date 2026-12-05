@@ -368,6 +368,7 @@
                             "/result/guideAssessment/evaluation",
                             "/result/guideAssessment/evaluation/manualSelections/*/evidence/*/matched",
                             "/result/guideAssessment/evaluation/nominations/*/evidence/*/matched",
+                            "/result/guideAssessment/evaluation/nominations/*/passage/text",
                             "/result/guideAssessment/evaluation/supportCatalog/*/evidence/*/matched",
                             "/result/guideAssessment/evaluation/units/*/determined/detail",
                             "/result/guideAssessment/evaluation/units/*/projected/detail",
@@ -384,6 +385,16 @@
                             "determinedRequiredWhole": null,
                             "determinedWholeCoverage": null,
                             "evidenceSpanCount": 0,
+                            "guides": [
+                                {
+                                    "guide": {
+                                        "id": "ez-test",
+                                        "kind": "guide",
+                                        "version": "1.0.0"
+                                    },
+                                    "name": "EzTest Guide"
+                                }
+                            ],
                             "nominationCount": 0,
                             "projectedRequiredWhole": null,
                             "projectedWholeCoverage": null,
@@ -451,6 +462,406 @@
                 "statusDeclaredInContract": true
             },
             "summary": "Audit a document under the summary response profile."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-document-audit.guide-finding",
+            "operationId": "ctxDocumentAudit",
+            "request": {
+                "body": {
+                    "documentDate": "2026-12-05",
+                    "text": "OPEN\nThis paragraph is sensitive."
+                },
+                "headers": {
+                    "content-type": "application/json"
+                },
+                "method": "POST",
+                "path": "/v1/ctx/ez-full/1.0.0/document/audit",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/document/audit"
+            },
+            "response": {
+                "body": {
+                    "resolution": {
+                        "artifacts": [
+                            {
+                                "id": "ez-test",
+                                "kind": "scheme",
+                                "version": "1.0.0"
+                            },
+                            {
+                                "id": "ez-test",
+                                "kind": "guide",
+                                "version": "1.0.0"
+                            },
+                            {
+                                "id": "ez-test",
+                                "kind": "access",
+                                "version": "1.0.0"
+                            },
+                            {
+                                "id": "ez-full",
+                                "kind": "context",
+                                "version": "1.0.0"
+                            }
+                        ],
+                        "contextId": "ez-full",
+                        "requestedVersion": "1.0.0",
+                        "resolvedVersion": "1.0.0"
+                    },
+                    "responseProjection": {
+                        "counts": {
+                            "evidenceSpans": 1,
+                            "guideUnits": 1,
+                            "nominations": 1
+                        },
+                        "detailsComplete": false,
+                        "omittedFields": [
+                            "/result/guideAssessment/determinedRequiredWhole/detail",
+                            "/result/guideAssessment/evaluation/manualSelections/*/evidence/*/matched",
+                            "/result/guideAssessment/evaluation/nominations/*/evidence/*/matched",
+                            "/result/guideAssessment/evaluation/nominations/*/passage/text",
+                            "/result/guideAssessment/evaluation/supportCatalog/*/evidence/*/matched",
+                            "/result/guideAssessment/evaluation/units/*/determined/detail",
+                            "/result/guideAssessment/evaluation/units/*/projected/detail",
+                            "/result/guideAssessment/projectedRequiredWhole/detail",
+                            "/result/parts/*/text",
+                            "/result/unmarkedSpans/*/text"
+                        ],
+                        "profile": "standard"
+                    },
+                    "result": {
+                        "documentDigest": "sha256:972f505db08a5f03613c885a43c2692f3d15b026bd7c0f152198fcf0a461114e",
+                        "guideAssessment": {
+                            "acceptedCount": 0,
+                            "determinedRequiredWhole": null,
+                            "determinedWholeCoverage": null,
+                            "evaluation": {
+                                "acceptedFindingIds": [],
+                                "determinations": [],
+                                "documentDigest": "sha256:972f505db08a5f03613c885a43c2692f3d15b026bd7c0f152198fcf0a461114e",
+                                "limitations": [],
+                                "manualSelections": [],
+                                "nominations": [
+                                    {
+                                        "evidence": [
+                                            {
+                                                "end": 32,
+                                                "offsetEncoding": "utf-8-bytes",
+                                                "rule": {
+                                                    "artifact": {
+                                                        "id": "ez-test",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
+                                                    "ruleId": "rule-sensitive"
+                                                },
+                                                "start": 23
+                                            }
+                                        ],
+                                        "findingId": "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6",
+                                        "origin": "lexical",
+                                        "passage": {
+                                            "end": 33,
+                                            "offsetEncoding": "utf-8-bytes",
+                                            "start": 5
+                                        },
+                                        "proposedAssertions": [
+                                            {
+                                                "categoryId": "level",
+                                                "conceptId": "SENSITIVE"
+                                            }
+                                        ],
+                                        "proposedRendered": "SENSITIVE",
+                                        "rule": {
+                                            "artifact": {
+                                                "id": "ez-test",
+                                                "kind": "guide",
+                                                "version": "1.0.0"
+                                            },
+                                            "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
+                                            "ruleId": "rule-sensitive"
+                                        },
+                                        "ruleName": "Sensitive Content"
+                                    }
+                                ],
+                                "rejectedFindingIds": [],
+                                "supportCatalog": [
+                                    {
+                                        "assertion": {
+                                            "categoryId": "level",
+                                            "conceptId": "SENSITIVE"
+                                        },
+                                        "evidence": [
+                                            {
+                                                "end": 32,
+                                                "offsetEncoding": "utf-8-bytes",
+                                                "rule": {
+                                                    "artifact": {
+                                                        "id": "ez-test",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
+                                                    "ruleId": "rule-sensitive"
+                                                },
+                                                "start": 23
+                                            }
+                                        ],
+                                        "factReferences": [
+                                            {
+                                                "factId": "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6",
+                                                "kind": "projected-finding"
+                                            }
+                                        ],
+                                        "rules": [
+                                            {
+                                                "artifact": {
+                                                    "id": "ez-test",
+                                                    "kind": "guide",
+                                                    "version": "1.0.0"
+                                                },
+                                                "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
+                                                "ruleId": "rule-sensitive"
+                                            }
+                                        ],
+                                        "supportId": "sha256:7a9253519a7709a84f0f339ef226af9135ff469d3991f5bae27fcc1c1f0a1233"
+                                    }
+                                ],
+                                "units": [
+                                    {
+                                        "determined": null,
+                                        "end": 33,
+                                        "findingIds": [
+                                            "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6"
+                                        ],
+                                        "offsetEncoding": "utf-8-bytes",
+                                        "projected": {
+                                            "assertions": [
+                                                {
+                                                    "categoryId": "level",
+                                                    "conceptId": "SENSITIVE",
+                                                    "confidence": "certain",
+                                                    "source": "guide"
+                                                }
+                                            ],
+                                            "basis": [],
+                                            "computedRules": [],
+                                            "directRules": [
+                                                {
+                                                    "artifact": {
+                                                        "id": "ez-test",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
+                                                    "ruleId": "rule-sensitive"
+                                                }
+                                            ],
+                                            "errors": [],
+                                            "overriddenRules": [],
+                                            "rendered": "SENSITIVE",
+                                            "supportIds": [
+                                                "sha256:7a9253519a7709a84f0f339ef226af9135ff469d3991f5bae27fcc1c1f0a1233"
+                                            ],
+                                            "surfaces": [],
+                                            "valid": true,
+                                            "warnings": []
+                                        },
+                                        "scopeId": "document",
+                                        "start": 0
+                                    }
+                                ],
+                                "unresolvedFindingIds": [
+                                    "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6"
+                                ]
+                            },
+                            "evidenceSpanCount": 1,
+                            "guides": [
+                                {
+                                    "guide": {
+                                        "id": "ez-test",
+                                        "kind": "guide",
+                                        "version": "1.0.0"
+                                    },
+                                    "name": "EzTest Guide"
+                                }
+                            ],
+                            "nominationCount": 1,
+                            "projectedRequiredWhole": {
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "SENSITIVE",
+                                        "confidence": "certain",
+                                        "source": "guide"
+                                    }
+                                ],
+                                "basis": [],
+                                "computedRules": [],
+                                "directRules": [
+                                    {
+                                        "artifact": {
+                                            "id": "ez-test",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
+                                        "ruleId": "rule-sensitive"
+                                    }
+                                ],
+                                "errors": [],
+                                "overriddenRules": [],
+                                "rendered": "SENSITIVE",
+                                "supportIds": [
+                                    "sha256:7a9253519a7709a84f0f339ef226af9135ff469d3991f5bae27fcc1c1f0a1233"
+                                ],
+                                "surfaces": [],
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "projectedWholeCoverage": {
+                                "covered": false,
+                                "excess": [],
+                                "excessLabels": [],
+                                "missing": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "SENSITIVE",
+                                        "confidence": "certain",
+                                        "source": "aggregate"
+                                    }
+                                ],
+                                "missingLabels": [
+                                    "SENSITIVE"
+                                ],
+                                "rendered": "SENSITIVE"
+                            },
+                            "rejectedCount": 0,
+                            "status": "pending-determination",
+                            "unitCoverage": [
+                                {
+                                    "determinedCoverage": null,
+                                    "projectedCoverage": {
+                                        "covered": false,
+                                        "excess": [],
+                                        "excessLabels": [],
+                                        "missing": [
+                                            {
+                                                "categoryId": "level",
+                                                "conceptId": "SENSITIVE",
+                                                "confidence": "certain",
+                                                "source": "aggregate"
+                                            }
+                                        ],
+                                        "missingLabels": [
+                                            "SENSITIVE"
+                                        ],
+                                        "rendered": "SENSITIVE"
+                                    },
+                                    "scopeId": "document"
+                                }
+                            ],
+                            "unresolvedCount": 1
+                        },
+                        "limitations": [],
+                        "markingRequirements": {
+                            "part": false,
+                            "whole": false
+                        },
+                        "overallVerdict": "pass",
+                        "parts": [],
+                        "proceduralFlags": [],
+                        "unmarkedSpans": [],
+                        "vocabulary": null,
+                        "whole": "OPEN",
+                        "wholeCoversParts": null,
+                        "wholeValidation": {
+                            "appliedFixes": [],
+                            "assertions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "OPEN",
+                                    "confidence": "certain",
+                                    "source": "parse"
+                                }
+                            ],
+                            "errors": [],
+                            "inputWasValid": true,
+                            "proposedFixes": [],
+                            "recognition": {
+                                "inputFormat": "default",
+                                "status": "complete",
+                                "surface": "banner",
+                                "unmatched": []
+                            },
+                            "rendered": "OPEN",
+                            "valid": true
+                        },
+                        "wholes": [
+                            {
+                                "end": 4,
+                                "marking": "OPEN",
+                                "offsetEncoding": "utf-8-bytes",
+                                "start": 0
+                            }
+                        ]
+                    }
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 200,
+                "statusDeclaredInContract": true
+            },
+            "summary": "Audit a document a guide rule matches: the nomination a person is asked about, with the finding id a decision names."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-document-decision.unknown-finding",
+            "operationId": "ctxDocumentDecision",
+            "request": {
+                "body": {
+                    "actor": {
+                        "id": "reviewer-1",
+                        "name": "A. Reviewer"
+                    },
+                    "decision": {
+                        "decision": "accepted",
+                        "findingId": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    },
+                    "text": "OPEN\nThis paragraph is sensitive."
+                },
+                "headers": {
+                    "content-type": "application/json"
+                },
+                "method": "POST",
+                "path": "/v1/ctx/ez-full/1.0.0/document/decision",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/document/decision"
+            },
+            "response": {
+                "body": {
+                    "code": "INVALID_INPUT",
+                    "detail": "unknown-finding",
+                    "error": "invalid_input"
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 400,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A decision on a finding the document does not hold is refused with the stable detail unknown-finding."
         },
         {
             "auth": {

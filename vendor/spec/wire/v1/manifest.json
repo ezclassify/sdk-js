@@ -2,8 +2,8 @@
     "contractDivergences": [],
     "corpusVersion": "v1",
     "coverage": {
-        "cases": 116,
-        "operationsCovered": 34
+        "cases": 118,
+        "operationsCovered": 35
     },
     "determinism": {
         "objectKeyOrder": "Object keys are ordered on serialization, recursively, including inside recorded response bodies. Array order is the server's own and is preserved.",
@@ -40,13 +40,13 @@
     "generation": {
         "contractVersion": "1.0.0-dev.30",
         "generator": "ezclassify-wire-corpus-recorder",
-        "generatorDigest": "sha256:59f52a89d91df3d720d20463eb082bcdceaea462a7bc2ff4bae745e8146e89ec"
+        "generatorDigest": "sha256:7f9464bfad698a03ff9d929de4397e010f0a2b5ee2e4439aaa1ed5678c1229b5"
     },
     "runtime": {
         "engineVersion": "1.0.0-dev.30"
     },
     "spec": {
-        "digest": "sha256:85ffd6feb6e21f33bd9c6f0e9a220a2790469d63ccf9afca523a8dec00b1f3ff",
+        "digest": "sha256:87da8fa5389493faf2a12f2bf61057c4baa3556419f3dc66c8fb4f86cf43d748",
         "infoVersion": "1.0.0-dev.30",
         "package": "@ezclassify/openapi",
         "packageVersion": "1.0.0-dev.30"

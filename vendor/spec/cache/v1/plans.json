@@ -120,6 +120,12 @@
             "treatment": "never"
         },
         {
+            "name": "context.decide",
+            "method": "POST",
+            "route": "document/decision",
+            "treatment": "never"
+        },
+        {
             "name": "context.accessRequirements",
             "method": "POST",
             "route": "access/describe-requirements",
@@ -319,6 +325,11 @@
             "checklist": "C12",
             "operation": "scheme.process",
             "reason": "A plan holds one client bound once, so no plan can show that a composition move under one binding leaves the entries and held state of another binding in place."
+        },
+        {
+            "checklist": "C11",
+            "operation": "context.decide",
+            "reason": "A plan calls only exchanges the wire corpus records, and the corpus holds no document/decision exchange for a plan to call."
         },
         {
             "checklist": "C15",

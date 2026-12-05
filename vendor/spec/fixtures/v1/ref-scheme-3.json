@@ -1,0 +1,184 @@
+{
+  "scheme": {
+    "data": {
+      "categories": [
+        {
+          "id": "level",
+          "label": "Level",
+          "position": 0,
+          "required": true,
+          "rollup": "max",
+          "single": true
+        },
+        {
+          "id": "controls",
+          "label": "Controls",
+          "position": 1,
+          "required": false,
+          "rollup": "union",
+          "single": false
+        },
+        {
+          "id": "lasts",
+          "label": "Lasts until",
+          "position": 2,
+          "required": false,
+          "rollup": "first",
+          "single": true
+        }
+      ],
+      "concepts": [
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "LOW",
+          "name": "Low",
+          "parents": [],
+          "position": 0,
+          "rank": 0,
+          "views": {
+            "default": "LOW",
+            "portion": "L"
+          }
+        },
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "MED",
+          "name": "Med",
+          "parents": [],
+          "position": 1,
+          "rank": 1,
+          "views": {
+            "default": "MED",
+            "portion": "M"
+          }
+        },
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "HIGH",
+          "name": "High",
+          "parents": [],
+          "position": 2,
+          "rank": 2,
+          "views": {
+            "default": "HIGH",
+            "portion": "H"
+          }
+        },
+        {
+          "categories": [
+            "controls"
+          ],
+          "id": "CTRL-A",
+          "name": "Control A",
+          "parents": [
+            "HIGH"
+          ],
+          "position": 0,
+          "views": {
+            "default": "CTRL-A"
+          }
+        },
+        {
+          "categories": [
+            "lasts"
+          ],
+          "id": "LASTS_ON",
+          "name": "Lasts until a date",
+          "position": 0,
+          "text_input": {
+            "encoding": {
+              "accepts": [
+                "YYYYMMDD",
+                "YYYY-MM-DD"
+              ],
+              "canonical": "YYYY-MM-DD",
+              "type": "calendar-date",
+              "views": {
+                "default": "YYYYMMDD"
+              }
+            },
+            "label": "Date"
+          },
+          "views": {
+            "default": "LASTS {value}"
+          }
+        }
+      ]
+    },
+    "default_scope": "banner",
+    "description": "Conformance test scheme that records provenance. It holds ref-scheme-1's level and controls categories and adds a lasts category whose one concept takes a calendar date, which provenance names as the place a duration is recorded.",
+    "id": "ref-scheme-3",
+    "name": "Reference Scheme 3",
+    "parse": {
+      "normalize": []
+    },
+    "part": {
+      "required": false
+    },
+    "provenance": {
+      "duration": {
+        "date": "LASTS_ON"
+      }
+    },
+    "render": {
+      "default": "default",
+      "formats": [
+        {
+          "fields": [
+            {
+              "category": "level",
+              "separator": "/"
+            },
+            {
+              "category": "controls",
+              "separator": "/"
+            },
+            {
+              "category": "lasts",
+              "separator": "/"
+            }
+          ],
+          "id": "default",
+          "mode": "inline",
+          "separator": "/",
+          "surface": "banner"
+        },
+        {
+          "fields": [
+            {
+              "category": "level",
+              "separator": "/"
+            },
+            {
+              "category": "controls",
+              "separator": "/"
+            },
+            {
+              "category": "lasts",
+              "separator": "/"
+            }
+          ],
+          "id": "portion",
+          "mode": "inline",
+          "separator": "/",
+          "surface": "banner",
+          "view": "portion"
+        }
+      ]
+    },
+    "rules": [],
+    "scopes": [
+      {
+        "id": "banner",
+        "label": "Banner"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

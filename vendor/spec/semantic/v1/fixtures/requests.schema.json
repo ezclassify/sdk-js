@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object", "minProperties": 22, "maxProperties": 22,
+  "type": "object", "minProperties": 27, "maxProperties": 27,
   "patternProperties": {
     "^case-(?!(?:23|26)$)[0-9]{2}$": {
       "type": "object", "additionalProperties": false,
@@ -8,9 +8,11 @@
         "text": { "type": "string" }, "marking": { "type": "string" },
         "responseProfile": { "enum": ["summary", "standard", "full"] },
         "responseProfiles": { "type": "array", "items": { "enum": ["summary", "standard", "full"] }, "uniqueItems": true },
-        "assertions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/assertion" } }, "fixtureVariant": { "enum": ["no-guide", "share-list"] },
+        "assertions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/assertion" } }, "fixtureVariant": { "enum": ["no-guide", "share-list", "duration"] },
         "contextVersion": { "type": "string" },
         "guideDeterminations": { "$ref": "#/$defs/determinations" },
+        "documentDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "actor": { "$ref": "#/$defs/actor" }, "decision": { "$ref": "#/$defs/finding" },
         "projectedFindingIds": { "type": "array", "items": { "$ref": "#/$defs/sha" } },
         "computedOverrideFixture": { "type": "object", "required": ["computedRuleId", "overridesRuleId"], "additionalProperties": false, "properties": { "computedRuleId": { "type": "string" }, "overridesRuleId": { "type": "string" } } },
         "profileContract": { "$ref": "#/$defs/profileContract" },
@@ -36,10 +38,12 @@
     "artifact": { "type": "object", "additionalProperties": false, "required": ["kind", "id", "version"], "properties": { "kind": { "enum": ["scheme", "guide", "access", "context"] }, "id": { "type": "string" }, "version": { "type": "string" } } },
     "rule": { "type": "object", "additionalProperties": false, "required": ["artifact", "ruleId", "ruleDigest"], "properties": { "artifact": { "$ref": "#/$defs/artifact" }, "ruleId": { "type": "string" }, "ruleDigest": { "$ref": "#/$defs/sha" } } },
     "evidence": { "type": "object", "additionalProperties": false, "required": ["start", "end", "offsetEncoding", "rule"], "properties": { "start": { "type": "integer", "minimum": 0 }, "end": { "type": "integer", "minimum": 0 }, "offsetEncoding": { "const": "utf-8-bytes" }, "rule": { "$ref": "#/$defs/rule" } } },
+    "finding": { "type": "object", "additionalProperties": false, "required": ["findingId", "decision"], "properties": { "findingId": { "$ref": "#/$defs/sha" }, "decision": { "enum": ["accepted", "rejected"] }, "reason": { "type": "string", "minLength": 1 } } },
+    "actor": { "type": "object", "additionalProperties": false, "required": ["id", "name"], "properties": { "id": { "type": "string", "minLength": 1 }, "name": { "type": "string", "minLength": 1 } } },
     "determinations": {
       "type": "object", "additionalProperties": false, "required": ["findings", "manualSelections"],
       "properties": {
-        "findings": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["findingId", "documentDigest", "decision", "reason"], "properties": { "findingId": { "$ref": "#/$defs/sha" }, "documentDigest": { "$ref": "#/$defs/sha" }, "decision": { "enum": ["accepted", "rejected"] }, "reason": { "type": "string", "minLength": 1 } } } },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
         "manualSelections": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["documentDigest", "rule", "evidence", "reason"], "properties": { "documentDigest": { "$ref": "#/$defs/sha" }, "rule": { "$ref": "#/$defs/rule" }, "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }, "reason": { "type": "string", "minLength": 1 } } } }
       }
     },

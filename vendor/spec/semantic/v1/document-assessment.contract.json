@@ -162,8 +162,13 @@
             "assertions": [
                 {
                     "operator": "equals",
-                    "path": "error.detail",
-                    "value": "stale-guide-determination"
+                    "path": "result.guideAssessment.evaluation.determinations",
+                    "value": []
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.acceptedCount",
+                    "value": 0
                 }
             ],
             "implementation": "recorded",
@@ -171,7 +176,7 @@
             "operation": "auditDocument",
             "requestId": "case-07",
             "required": true,
-            "semanticId": "stale-determination"
+            "semanticId": "unknown-finding-ignored"
         },
         {
             "assertions": [
@@ -202,8 +207,13 @@
             "assertions": [
                 {
                     "operator": "equals",
-                    "path": "error.detail",
-                    "value": "stale-guide-determination"
+                    "path": "result.guideAssessment.evaluation.determinations",
+                    "value": []
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.unresolvedCount",
+                    "value": 1
                 }
             ],
             "implementation": "recorded",
@@ -211,7 +221,7 @@
             "operation": "auditDocument",
             "requestId": "case-15",
             "required": true,
-            "semanticId": "revised-document"
+            "semanticId": "revised-passage-asked-again"
         },
         {
             "assertions": [
@@ -400,7 +410,7 @@
                 {
                     "operator": "equals",
                     "path": "result.guideAssessment.evaluation.nominations[0].findingId",
-                    "value": "sha256:d76eea18ec73f4e1e8c1da9f8c0863ec49e3741fb54b7b3582048c9f23bc074b"
+                    "value": "sha256:8fedb87bc172a4596e1b007c7400138162e0c14fb35f3584bc9fa301e5ca9b11"
                 },
                 {
                     "operator": "equals",
@@ -461,6 +471,106 @@
             "requestId": "case-34",
             "required": true,
             "semanticId": "whole-carries-share-beyond-parts"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.acceptedCount",
+                    "value": 1
+                },
+                {
+                    "operator": "minItems",
+                    "path": "result.guideAssessment.evaluation.determinations",
+                    "value": 1
+                }
+            ],
+            "implementation": "recorded",
+            "number": 35,
+            "operation": "auditDocument",
+            "requestId": "case-35",
+            "required": true,
+            "semanticId": "decision-survives-edit-elsewhere"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "minItems",
+                    "path": "result.parts",
+                    "value": 1
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.acceptedCount",
+                    "value": 1
+                }
+            ],
+            "implementation": "recorded",
+            "number": 36,
+            "operation": "auditDocument",
+            "requestId": "case-36",
+            "required": true,
+            "semanticId": "marking-in-passage-keeps-decision"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.acceptedCount",
+                    "value": 1
+                },
+                {
+                    "operator": "minItems",
+                    "path": "result.guideAssessment.evaluation.determinations",
+                    "value": 1
+                }
+            ],
+            "implementation": "recorded",
+            "number": 37,
+            "operation": "auditDocument",
+            "requestId": "case-37",
+            "required": true,
+            "semanticId": "decision-without-reason"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.limitations[0].code",
+                    "value": "duration-not-resolved"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.limitations[0].scope",
+                    "value": "guide"
+                }
+            ],
+            "implementation": "recorded",
+            "number": 38,
+            "operation": "auditDocument",
+            "requestId": "case-38",
+            "required": true,
+            "semanticId": "missing-document-date"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "error.code",
+                    "value": "INVALID_INPUT"
+                },
+                {
+                    "operator": "equals",
+                    "path": "error.detail",
+                    "value": "unknown-finding"
+                }
+            ],
+            "implementation": "recorded",
+            "number": 39,
+            "operation": "documentDecision",
+            "requestId": "case-39",
+            "required": true,
+            "semanticId": "unknown-finding-refused"
         }
     ],
     "fixtureSet": "fixtures/context.json",

@@ -7,7 +7,8 @@
   "schemePart": { "embedded": [{ "pattern": "\\(([^)]*)\\)", "template": "({marking})" }], "required": true },
   "variants": {
     "no-guide": { "guideFixture": null },
-    "share-list": { "schemeFixture": "../../../fixtures/v1/ref-scheme-2.json", "guideFixture": null, "accessFixture": null, "schemePart": null }
+    "share-list": { "schemeFixture": "../../../fixtures/v1/ref-scheme-2.json", "guideFixture": null, "accessFixture": null, "schemePart": null },
+    "duration": { "schemeFixture": "../../../fixtures/v1/ref-scheme-3.json", "guideFixture": "../../../fixtures/v1/ref-guide-2.json", "accessFixture": null }
   },
   "artifacts": {
     "scheme": { "kind": "scheme", "id": "ref-scheme-1", "version": "1.0.0" },

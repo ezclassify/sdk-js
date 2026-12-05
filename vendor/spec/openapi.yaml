@@ -283,16 +283,18 @@ paths:
       summary: Audit a document for marking coverage in a context
       description: >-
         Audits authored document markings and evaluates guide nominations without treating lexical matches as
-        authoritative facts. Never accept a nomination without an explicit analyst decision bound to its finding ID and
-        document digest; revised text requires new decisions. Determined results include only accepted findings and
-        manual selections, while projected results assume unresolved nominations and remain advisory. This operation
-        answers authored correctness and guide review. The standard response profile is the default; summary suits only
-        an initial large-document overview, standard is needed before analyst decisions or remediation, and full only
-        when matched text or complete breakdowns are necessary. responseProjection counts and omittedFields state what
-        the profile left out; omitted detail is not absent evidence. A deployment bounds the request body and the work
-        one call may spend: a body over its size limit is refused with 413 and code `BODY_LIMIT`, and a call that
-        reaches its work ceiling is refused with 413 and code `WORK_LIMIT`, never answered with a partial or invalid
-        result.
+        authoritative facts. Never accept a nomination without an explicit analyst decision bound to its finding ID,
+        which names the rule and the passage it was found in and survives edits elsewhere in the document; a decision on
+        a passage whose words changed no longer applies, and one that names a finding the document no longer holds is
+        ignored. Send `documentDate` so a duration in years can be resolved, and `actor` so a marking can name the
+        person applying guidance. Determined results include only accepted findings and manual selections, while
+        projected results assume unresolved nominations and remain advisory. This operation answers authored correctness
+        and guide review. The standard response profile is the default; summary suits only an initial large-document
+        overview, standard is needed before analyst decisions or remediation, and full only when matched text or
+        complete breakdowns are necessary. responseProjection counts and omittedFields state what the profile left out;
+        omitted detail is not absent evidence. A deployment bounds the request body and the work one call may spend: a
+        body over its size limit is refused with 413 and code `BODY_LIMIT`, and a call that reaches its work ceiling is
+        refused with 413 and code `WORK_LIMIT`, never answered with a partial or invalid result.
       tags:
         - context
         - document
@@ -343,7 +345,91 @@ paths:
           $ref: "#/components/responses/MethodNotAllowed"
         "409":
           $ref: "#/components/responses/Conflict"
-          description: A supplied finding determination or manual selection is stale.
+          description: A supplied manual selection is stale.
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+  /v1/ctx/{ctxId}/{version}/document/decision:
+    post:
+      operationId: ctxDocumentDecision
+      summary: Record a decision on a guide finding in a context
+      description: >-
+        Applies one analyst decision to a guide finding and answers with the audit of the document that decision leads
+        to, as `document/audit` would for the same document with the decision added. `decision` replaces any
+        determination on the same finding. A decision on a finding the document does not hold is refused with 400
+        `INVALID_INPUT` and detail `unknown-finding`; `document/audit` ignores such a determination instead. A runtime
+        with an administrative audit log writes the decision there before it answers and reports `recorded: true`; one
+        without a log answers `recorded: false`, and a runtime that has a log but could not write the record answers 500
+        rather than claim it. The record is always returned in full, whatever the response profile, and when `recorded`
+        is false it is what the runtime would keep. It holds the person deciding, the rule and its reference, the
+        passage the finding was found in, the matched text, the document date and digest, and the marking the decision
+        led to. `actor` is the person as the host identified them: the runtime does not verify it, and its own audit
+        entry for the decision also binds the authenticated caller. It is a REST operation only and is not offered as an
+        MCP tool. The standard response profile is the default. A deployment bounds the request body and the work one
+        call may spend: a body over its size limit is refused with 413 and code `BODY_LIMIT`, and a call that reaches
+        its work ceiling is refused with 413 and code `WORK_LIMIT`, never answered with a partial or invalid result.
+      tags:
+        - context
+        - document
+      parameters:
+        - name: ctxId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: path
+          required: true
+          description: >-
+            A concrete semver version, or `latest`. The version served is reported in the X-EzClassify-Resolved-Version
+            response header. The segment may also be left out of the URL, which the server reads as `latest`.
+          schema:
+            type: string
+        - $ref: "#/components/parameters/ApplicationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CtxDocumentDecisionRequestBody"
+            example:
+              text: Document body text here.
+              documentDate: "2026-12-05"
+              actor:
+                id: jrivera@agency.example
+                name: J. Rivera, Program Analyst
+              decision:
+                findingId: sha256:9f1c0a6d2b7e4f83a5c1d9e07b3a62f48c5d1e9a7b0364f2d8c6a1e5b9f30472
+                decision: accepted
+              responseProfile: standard
+      responses:
+        "200":
+          description: Resolved Context document decision result
+          headers:
+            X-EzClassify-Resolved-Version:
+              $ref: "#/components/headers/ResolvedVersion"
+            X-EzClassify-Resolved-Composition:
+              $ref: "#/components/headers/ResolvedComposition"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContextDocumentDecisionResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "409":
+          $ref: "#/components/responses/Conflict"
+          description: A supplied manual selection is stale.
         "413":
           $ref: "#/components/responses/PayloadTooLarge"
         "429":
@@ -3871,6 +3957,22 @@ components:
         - resolution
         - result
       description: Resolved Context envelope returned by document audit operations.
+    ContextDocumentDecisionResult:
+      type: object
+      properties:
+        resolution:
+          $ref: "#/components/schemas/ContextResolution"
+          description: Single resolved composition used throughout the operation.
+        result:
+          $ref: "#/components/schemas/DocumentDecisionResult"
+          description: Typed operation result.
+        responseProjection:
+          $ref: "#/components/schemas/DocumentResponseProjection"
+          description: Projection metadata, present only for document operations.
+      required:
+        - resolution
+        - result
+      description: Resolved Context envelope returned by the document decision operation.
     ContextGuideEvaluationResult:
       type: object
       properties:
@@ -4755,10 +4857,49 @@ components:
         responseProfile:
           $ref: "#/components/schemas/DocumentResponseProfile"
           description: Detail projection applied after the complete audit is evaluated.
+        documentDate:
+          type: string
+          description: >-
+            The document's date, a real calendar date as YYYY-MM-DD, which a duration in years counts from. Absent, such
+            a duration is not resolved.
+          pattern: ^\d{4}-\d{2}-\d{2}$
+        actor:
+          $ref: "#/components/schemas/GuideActor"
+          description: The person applying guidance. Absent, no marking names them.
       required:
         - text
       additionalProperties: false
       description: POST /v1/ctx/{ctxId}/{version?}/document/audit
+    CtxDocumentDecisionRequestBody:
+      type: object
+      properties:
+        text:
+          type: string
+          description: Full document text the decision was made on.
+        guideDeterminations:
+          $ref: "#/components/schemas/GuideDeterminationInput"
+          description: Optional analyst decisions applied to nominations for this document.
+        responseProfile:
+          $ref: "#/components/schemas/DocumentResponseProfile"
+          description: Detail projection applied after the complete audit is evaluated.
+        documentDate:
+          type: string
+          description: >-
+            The document's date, a real calendar date as YYYY-MM-DD, which a duration in years counts from. Absent, such
+            a duration is not resolved.
+          pattern: ^\d{4}-\d{2}-\d{2}$
+        actor:
+          $ref: "#/components/schemas/GuideActor"
+          description: The person deciding, as the host identified them. The runtime does not verify it.
+        decision:
+          $ref: "#/components/schemas/GuideFindingDetermination"
+          description: The decision. It replaces any determination on the same finding.
+      required:
+        - text
+        - actor
+        - decision
+      additionalProperties: false
+      description: POST /v1/ctx/{ctxId}/{version?}/document/decision
     CtxGuideEvaluateRequestBody:
       type: object
       properties:
@@ -5335,7 +5476,12 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/AssessmentLimitation"
-          description: Document-level assessment limitations.
+          description: |-
+            Document-level assessment limitations. With scope `guide`, a code is one of:
+
+            - `duration-not-resolved`: a duration in years, and no `documentDate`.
+            - `duration-not-combined`: differing events, or a date and an event.
+            - `basis-not-combined`: several bases, and no concept for them.
       required:
         - markingRequirements
         - whole
@@ -5351,12 +5497,38 @@ components:
         - guideAssessment
         - limitations
       description: Authored structural and analyst-determined guide audit of one document.
+    DocumentDecisionResult:
+      type: object
+      properties:
+        recorded:
+          type: boolean
+          description: >-
+            True only when the runtime's audit log wrote and synced the record. An in-process engine and a runtime with
+            no audit log answer false.
+        record:
+          $ref: "#/components/schemas/GuideDecisionRecord"
+          description: >-
+            The record, always in full whatever the response profile. When `recorded` is false it is what the runtime
+            would keep.
+        report:
+          $ref: "#/components/schemas/DocumentAuditReport"
+          description: The audit with the decision applied.
+      required:
+        - recorded
+        - record
+        - report
+      description: The outcome of recording a decision on a guide finding.
     DocumentGuideAssessment:
       type: object
       properties:
         status:
           $ref: "#/components/schemas/GuideCompilationStatus"
           description: Conservative status of the determined compilation.
+        guides:
+          type: array
+          items:
+            $ref: "#/components/schemas/GuideSummary"
+          description: Every guide the audit searched, in the order the Context holds them.
         nominationCount:
           type: integer
           description: Number of lexical nominations.
@@ -5402,6 +5574,7 @@ components:
           description: Authored whole coverage of the projected requirement.
       required:
         - status
+        - guides
         - nominationCount
         - unresolvedCount
         - acceptedCount
@@ -5421,9 +5594,14 @@ components:
         - conflicting-guide-determination
         - conflicting-manual-selection
         - manual-selection-duplicates-finding
-        - stale-guide-determination
         - stale-manual-selection
-      description: Stable INVALID_INPUT detail values emitted by document operations.
+        - unknown-finding
+      description: >-
+        Stable INVALID_INPUT detail values emitted by document operations.
+
+
+        `unknown-finding` is answered only by the decision route, with status 400, when the decision names a finding the
+        document does not hold. The audit route ignores such a determination instead of refusing it.
     DocumentMarkingRequirements:
       type: object
       properties:
@@ -5499,6 +5677,27 @@ components:
         - scopeId
         - validation
       description: One authored part marking, the region it governs, and how it was judged, facts included.
+    DocumentPassage:
+      type: object
+      properties:
+        start:
+          type: integer
+          description: Zero-based inclusive UTF-8 byte offset.
+        end:
+          type: integer
+          description: Zero-based exclusive UTF-8 byte offset.
+        offsetEncoding:
+          type: string
+          const: utf-8-bytes
+          description: Frozen byte-offset encoding.
+        text:
+          type: string
+          description: The passage's text, present only in the full response profile.
+      required:
+        - start
+        - end
+        - offsetEncoding
+      description: The paragraph a finding was found in.
     DocumentResponseCounts:
       type: object
       properties:
@@ -6038,6 +6237,39 @@ components:
 
 
         The same shape whether a local engine or a remote client answers.
+    GuideActor:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The identifier the host knows the person by.
+          minLength: 1
+        name:
+          type: string
+          description: The person's name, and position where the host has it, as a marking writes it.
+          minLength: 1
+      required:
+        - id
+        - name
+      description: >-
+        The person the host identified as applying guidance. The host takes it from its sign-in; it is never typed into
+        the document. The runtime does not verify it: it is the person as the host identified them, and the runtime's
+        own audit entry for a decision also binds the authenticated caller.
+    GuideBasis:
+      type: object
+      properties:
+        citation:
+          type: string
+          description: >-
+            The basis as a marking cites it: the guide's citation, then its word for a rule and the rule's reference
+            when the rule has one.
+        rule:
+          $ref: "#/components/schemas/RuleReference"
+          description: The rule the basis came from.
+      required:
+        - citation
+        - rule
+      description: One basis a marking rests on, and the rule that supplied it.
     GuideBreakdownEntry:
       type: object
       properties:
@@ -6110,6 +6342,20 @@ components:
           items:
             $ref: "#/components/schemas/Warning"
           description: Non-fatal scheme-processing warnings.
+        surfaces:
+          type: array
+          items:
+            $ref: "#/components/schemas/RenderedSurface"
+          description: >-
+            The marking's other surfaces that hold facts, such as a record of authority, in scheme order. Empty when the
+            scheme records none.
+        basis:
+          type: array
+          items:
+            $ref: "#/components/schemas/GuideBasis"
+          description: >-
+            Each basis the marking rests on. More than one is the list a scheme's `several` wording points to. Empty
+            when the scheme records none.
         directRules:
           type: array
           items:
@@ -6118,8 +6364,8 @@ components:
         computedRules:
           type: array
           items:
-            $ref: "#/components/schemas/RuleReference"
-          description: Computed rules contributing to the result.
+            $ref: "#/components/schemas/GuideComputedRule"
+          description: The computed rules the decided rules activated, and which ones activated each.
         overriddenRules:
           type: array
           items:
@@ -6139,11 +6385,28 @@ components:
         - valid
         - errors
         - warnings
+        - surfaces
+        - basis
         - directRules
         - computedRules
         - overriddenRules
         - supportIds
       description: Deterministic guide compilation for one authority basis and unit.
+    GuideComputedRule:
+      type: object
+      properties:
+        rule:
+          $ref: "#/components/schemas/RuleReference"
+          description: The computed rule.
+        activatedBy:
+          type: array
+          items:
+            $ref: "#/components/schemas/RuleReference"
+          description: The decided rules whose conditions activated it.
+      required:
+        - rule
+        - activatedBy
+      description: A computed rule a compilation activated, and the rules that activated it.
     GuideContentEvaluation:
       type: object
       properties:
@@ -6159,7 +6422,9 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/GuideFindingDetermination"
-          description: Validated analyst decisions.
+          description: >-
+            The analyst decisions applied. One naming a finding the document no longer holds is not listed, so a host
+            prunes by comparing.
         manualSelections:
           type: array
           items:
@@ -6207,6 +6472,113 @@ components:
         - units
         - limitations
       description: Complete evidence and compilation result for document guide evaluation.
+    GuideDecisionRecord:
+      type: object
+      properties:
+        recordId:
+          type: string
+          description: >-
+            Content identifier of the decision and what it was decided about: the finding, decision, reason, proposal
+            origin, guide, rule, passage, evidence, document date and document digest. It leaves out `decidedAt`,
+            `actor` and `result`, so confirming the same decision again, by anyone, yields the same identifier, and a
+            copy of the record that hides the person carries the same one.
+        decidedAt:
+          type: string
+          description: When the runtime answered, as an ISO 8601 timestamp.
+        actor:
+          $ref: "#/components/schemas/GuideActor"
+          description: >-
+            The person who decided, as the host identified them. The runtime does not verify it; its own audit entry for
+            the decision also binds the authenticated caller.
+        findingId:
+          type: string
+          description: The finding decided on.
+        decision:
+          $ref: "#/components/schemas/GuideFindingDecision"
+          description: The decision.
+        reason:
+          type: string
+          description: The analyst's note, when one was given.
+        proposalOrigin:
+          $ref: "#/components/schemas/DecisionProposalOrigin"
+          description: How the decision proposal was drafted, when the host said.
+        guide:
+          $ref: "#/components/schemas/GuideSummary"
+          description: The guide the rule belongs to.
+        rule:
+          $ref: "#/components/schemas/RuleReference"
+          description: The rule decided on.
+        ruleName:
+          type: string
+          description: The rule's name.
+        reference:
+          type: string
+          description: The rule's reference in its guide, such as an item number.
+        passageText:
+          type: string
+          description: "The passage the finding was found in, cut on a character boundary at 8 KiB: 8192 bytes of UTF-8."
+        passageTruncated:
+          type: boolean
+          description: True when `passageText` was cut.
+        evidence:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContentEvidenceSpan"
+          description: The evidence the rule matched, with the matched text.
+        documentDate:
+          type: string
+          description: "The document's date, when the request gave one: a real calendar date, as YYYY-MM-DD."
+          pattern: ^\d{4}-\d{2}-\d{2}$
+        documentDigest:
+          type: string
+          description: SHA-256 digest of the exact accepted UTF-8 document bytes.
+        result:
+          anyOf:
+            - $ref: "#/components/schemas/GuideDecisionResult"
+            - type: "null"
+          description: The whole marking the decision led to. Null when nothing was decided into one.
+      required:
+        - recordId
+        - decidedAt
+        - actor
+        - findingId
+        - decision
+        - guide
+        - rule
+        - ruleName
+        - passageText
+        - passageTruncated
+        - evidence
+        - documentDigest
+        - result
+      description: What a decision on a guide finding was, as the runtime keeps it.
+    GuideDecisionResult:
+      type: object
+      properties:
+        rendered:
+          type: string
+          description: The marking, rendered.
+        assertions:
+          type: array
+          items:
+            $ref: "#/components/schemas/AssertionReference"
+          description: The facts the marking states.
+        surfaces:
+          type: array
+          items:
+            $ref: "#/components/schemas/RenderedSurface"
+          description: The marking's other surfaces that hold facts.
+        basis:
+          type: array
+          items:
+            $ref: "#/components/schemas/GuideBasis"
+          description: Each basis the marking rests on.
+      required:
+        - rendered
+        - assertions
+        - surfaces
+        - basis
+      description: The whole marking a decision led to.
     GuideDeterminationInput:
       type: object
       properties:
@@ -6225,6 +6597,22 @@ components:
         - manualSelections
       additionalProperties: false
       description: Set-semantic analyst input supplied to guide evaluation.
+    GuideDuration:
+      type: object
+      properties:
+        years:
+          type: integer
+          description: Whole years, counted from the date of the document the rule is applied to, never from the guide's date.
+          minimum: 1
+        until:
+          type: string
+          description: A fixed date, a real calendar date as YYYY-MM-DD.
+          pattern: ^\d{4}-\d{2}-\d{2}$
+        event:
+          type: string
+          description: An event, in the guide's words.
+          minLength: 1
+      description: How long a rule's outcome lasts, as the guide states it. Exactly one member is present.
     GuideFactKind:
       type: string
       enum:
@@ -6256,24 +6644,25 @@ components:
       properties:
         findingId:
           type: string
-          description: Stable identifier of the exact nominated occurrence.
-        documentDigest:
-          type: string
-          description: Digest of the exact document revision reviewed.
+          description: >-
+            The nominated occurrence decided on. Its identifier is the content address of the rule and the passage it
+            was found in. It depends on the rule and the passage's words only, so it stays the same while that passage
+            reads the same, wherever it moves, and a decision carries across revisions of the scheme and the
+            composition. It changes, and the finding is asked about again, when the rule itself or the passage's words
+            change. Markings in the passage do not count. The audit ignores a determination naming a finding the
+            document does not hold; the decision route refuses a decision on one with `unknown-finding`.
         decision:
           $ref: "#/components/schemas/GuideFindingDecision"
           description: Analyst decision for the nominated occurrence.
         reason:
           type: string
-          description: Analyst-supplied reason for the decision.
+          description: Optional note from the analyst on the decision.
         proposalOrigin:
           $ref: "#/components/schemas/DecisionProposalOrigin"
           description: Optional provenance for how the decision proposal was drafted.
       required:
         - findingId
-        - documentDigest
         - decision
-        - reason
       description: Records an explicit analyst decision about one lexical nomination.
     GuideMatchSpec:
       type: object
@@ -6312,10 +6701,12 @@ components:
       properties:
         findingId:
           type: string
-          description: Deterministic identity of this evidence occurrence.
-        documentDigest:
-          type: string
-          description: Digest of the exact scanned document bytes.
+          description: >-
+            Deterministic identity of this evidence occurrence: the content address of the rule and the passage it was
+            found in. It depends on the rule and the passage's words only, so it stays the same while that passage reads
+            the same, wherever it moves, and a decision carries across revisions of the scheme and the composition. It
+            changes, and the finding is asked about again, when the rule itself or the passage's words change. Markings
+            in the passage do not count.
         origin:
           type: string
           const: lexical
@@ -6331,6 +6722,24 @@ components:
         rule:
           $ref: "#/components/schemas/RuleReference"
           description: Qualified rule nominated by the evidence.
+        ruleName:
+          type: string
+          description: The rule's name.
+        reference:
+          type: string
+          description: The rule's reference in its guide, such as an item number.
+        description:
+          type: string
+          description: The rule's text, as written.
+        rationale:
+          type: string
+          description: The rule's remarks, as written.
+        duration:
+          $ref: "#/components/schemas/GuideDuration"
+          description: How long the rule's outcome lasts, as the guide states it.
+        passage:
+          $ref: "#/components/schemas/DocumentPassage"
+          description: "The paragraph the evidence was found in: what the author is asked about."
         evidence:
           type: array
           items:
@@ -6341,16 +6750,18 @@ components:
           items:
             $ref: "#/components/schemas/AssertionReference"
           description: Assertions the rule would propose if accepted.
-        rationale:
+        proposedRendered:
           type: string
-          description: Rule-authored explanation for the nomination.
+          description: What the rule's outcome reads as in the scheme, for display.
       required:
         - findingId
-        - documentDigest
         - origin
         - rule
+        - ruleName
+        - passage
         - evidence
         - proposedAssertions
+        - proposedRendered
       description: Evidence-preserving lexical nomination requiring analyst review.
     GuideRule:
       type: object
@@ -6358,6 +6769,11 @@ components:
         id:
           type: string
           description: Unique identifier within the guide.
+        reference:
+          type: string
+          description: >-
+            The rule's own reference in its guide, such as an item number. Shown with the guide's name when the rule may
+            apply.
         name:
           type: string
           description: Human-readable display name.
@@ -6387,6 +6803,9 @@ components:
         rationale:
           type: string
           description: Explanation of why this outcome applies.
+        duration:
+          $ref: "#/components/schemas/GuideDuration"
+          description: How long the rule's outcome lasts, as the guide states it.
         when:
           $ref: "#/components/schemas/GuideWhen"
           description: >-
@@ -6456,6 +6875,9 @@ components:
         name:
           type: string
           description: The rule's display name.
+        reference:
+          type: string
+          description: The rule's own reference in its guide, such as an item number.
         description:
           type: string
           description: The rule's description, when it declares one.
@@ -6508,6 +6930,9 @@ components:
         rationale:
           type: string
           description: Optional rationale text from the rule definition.
+        duration:
+          $ref: "#/components/schemas/GuideDuration"
+          description: How long the rule's outcome lasts, as the guide states it.
       required:
         - id
         - name
@@ -6590,6 +7015,32 @@ components:
         - determinedCoverage
         - projectedCoverage
       description: Coverage of one unit against determined and projected requirements.
+    GuideSummary:
+      type: object
+      properties:
+        guide:
+          $ref: "#/components/schemas/ArtifactReference"
+          description: The guide.
+        name:
+          type: string
+          description: The guide's name.
+        issuer:
+          type: string
+          description: Who issued the guide and owns the decisions in it.
+        issued:
+          type: string
+          description: The date the guide was issued or last reviewed, a real calendar date as YYYY-MM-DD.
+          pattern: ^\d{4}-\d{2}-\d{2}$
+        contact:
+          type: string
+          description: "Whom to ask about the guide. Shown only: nothing is ever sent to it."
+        vocabulary:
+          $ref: "#/components/schemas/Vocabulary"
+          description: The guide's display words, such as what it calls a rule.
+      required:
+        - guide
+        - name
+      description: A guide the audit searched, as a person cites it.
     GuideUnitEvaluation:
       type: object
       properties:
@@ -7913,6 +8364,33 @@ components:
         On a process result it holds exactly the outputs the request named in `outputs`. An output that was asked for
         and could not write the state says so in its assessment rather than being left out, because a missing key would
         mean nobody asked for it.
+    RenderedSurface:
+      type: object
+      properties:
+        surface:
+          type: string
+          description: The surface's scope id.
+        label:
+          type: string
+          description: The surface's display label.
+        rendered:
+          type: string
+          description: The surface rendered in its default view.
+        valid:
+          type: boolean
+          description: Whether the surface stands once settled, as `ValidateResult.valid` defines it.
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationError"
+          description: What the scheme's rules find wrong with the surface.
+      required:
+        - surface
+        - label
+        - rendered
+        - valid
+        - errors
+      description: One surface of a marking other than its default, with the facts it holds.
     Rollup:
       type: string
       enum:
