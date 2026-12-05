@@ -280,9 +280,12 @@ const { result } = await client.decide({
 // result.recorded is true only when the runtime's audit log kept the record
 ```
 
-A decision is sent once. If the connection fails, `decide` rejects instead of
-sending it again, because the server may already have written the record.
-Ask again only when you want a second record.
+A decision is sent once. Once the request has left, any rejection from
+`decide` (a dropped connection, a timeout or an answer the client cannot read)
+leaves it unknown whether the runtime wrote the record. A rejection that
+carries the runtime's own refusal (a 4xx status) means it wrote nothing.
+`decide` never sends the request again after a failure, so ask again only when
+you want a second record.
 
 `translate` applies a crosswalk:
 
