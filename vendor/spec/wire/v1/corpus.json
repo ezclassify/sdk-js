@@ -1295,28 +1295,12 @@
                                         "conceptId": "HIGH",
                                         "confidence": "certain",
                                         "source": "aggregate"
-                                    },
-                                    {
-                                        "categoryId": "basis",
-                                        "conceptId": "BASIS_ONE",
-                                        "confidence": "certain",
-                                        "source": "guide",
-                                        "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
-                                    },
-                                    {
-                                        "categoryId": "lasts",
-                                        "conceptId": "ENDS_ON",
-                                        "confidence": "certain",
-                                        "source": "guide",
-                                        "value": "2036-12-05"
                                     }
                                 ],
                                 "missingLabels": [
-                                    "HIGH",
-                                    "Basis:",
-                                    "Ends on"
+                                    "HIGH"
                                 ],
-                                "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | Ends on 2036-12-05"
+                                "rendered": "HIGH"
                             },
                             "rejectedCount": 0,
                             "status": "pending-determination",
@@ -1333,28 +1317,12 @@
                                                 "conceptId": "HIGH",
                                                 "confidence": "certain",
                                                 "source": "aggregate"
-                                            },
-                                            {
-                                                "categoryId": "basis",
-                                                "conceptId": "BASIS_ONE",
-                                                "confidence": "certain",
-                                                "source": "guide",
-                                                "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
-                                            },
-                                            {
-                                                "categoryId": "lasts",
-                                                "conceptId": "ENDS_ON",
-                                                "confidence": "certain",
-                                                "source": "guide",
-                                                "value": "2036-12-05"
                                             }
                                         ],
                                         "missingLabels": [
-                                            "HIGH",
-                                            "Basis:",
-                                            "Ends on"
+                                            "HIGH"
                                         ],
-                                        "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | Ends on 2036-12-05"
+                                        "rendered": "HIGH"
                                     },
                                     "scopeId": "document"
                                 }
@@ -1737,36 +1705,12 @@
                                             "conceptId": "HIGH",
                                             "confidence": "certain",
                                             "source": "aggregate"
-                                        },
-                                        {
-                                            "categoryId": "basis",
-                                            "conceptId": "BASIS_ONE",
-                                            "confidence": "certain",
-                                            "source": "guide",
-                                            "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
-                                        },
-                                        {
-                                            "categoryId": "who",
-                                            "conceptId": "WHO",
-                                            "confidence": "certain",
-                                            "source": "guide",
-                                            "value": "A. Reviewer"
-                                        },
-                                        {
-                                            "categoryId": "lasts",
-                                            "conceptId": "ENDS_ON",
-                                            "confidence": "certain",
-                                            "source": "guide",
-                                            "value": "2036-12-05"
                                         }
                                     ],
                                     "missingLabels": [
-                                        "HIGH",
-                                        "Basis:",
-                                        "By",
-                                        "Ends on"
+                                        "HIGH"
                                     ],
-                                    "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05"
+                                    "rendered": "HIGH"
                                 },
                                 "evaluation": {
                                     "acceptedFindingIds": [
@@ -2331,36 +2275,12 @@
                                             "conceptId": "HIGH",
                                             "confidence": "certain",
                                             "source": "aggregate"
-                                        },
-                                        {
-                                            "categoryId": "basis",
-                                            "conceptId": "BASIS_ONE",
-                                            "confidence": "certain",
-                                            "source": "guide",
-                                            "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
-                                        },
-                                        {
-                                            "categoryId": "who",
-                                            "conceptId": "WHO",
-                                            "confidence": "certain",
-                                            "source": "guide",
-                                            "value": "A. Reviewer"
-                                        },
-                                        {
-                                            "categoryId": "lasts",
-                                            "conceptId": "ENDS_ON",
-                                            "confidence": "certain",
-                                            "source": "guide",
-                                            "value": "2036-12-05"
                                         }
                                     ],
                                     "missingLabels": [
-                                        "HIGH",
-                                        "Basis:",
-                                        "By",
-                                        "Ends on"
+                                        "HIGH"
                                     ],
-                                    "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05"
+                                    "rendered": "HIGH"
                                 },
                                 "rejectedCount": 0,
                                 "status": "determined-insufficient",
@@ -2376,36 +2296,12 @@
                                                     "conceptId": "HIGH",
                                                     "confidence": "certain",
                                                     "source": "aggregate"
-                                                },
-                                                {
-                                                    "categoryId": "basis",
-                                                    "conceptId": "BASIS_ONE",
-                                                    "confidence": "certain",
-                                                    "source": "guide",
-                                                    "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
-                                                },
-                                                {
-                                                    "categoryId": "who",
-                                                    "conceptId": "WHO",
-                                                    "confidence": "certain",
-                                                    "source": "guide",
-                                                    "value": "A. Reviewer"
-                                                },
-                                                {
-                                                    "categoryId": "lasts",
-                                                    "conceptId": "ENDS_ON",
-                                                    "confidence": "certain",
-                                                    "source": "guide",
-                                                    "value": "2036-12-05"
                                                 }
                                             ],
                                             "missingLabels": [
-                                                "HIGH",
-                                                "Basis:",
-                                                "By",
-                                                "Ends on"
+                                                "HIGH"
                                             ],
-                                            "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05"
+                                            "rendered": "HIGH"
                                         },
                                         "projectedCoverage": {
                                             "covered": false,
@@ -2417,36 +2313,12 @@
                                                     "conceptId": "HIGH",
                                                     "confidence": "certain",
                                                     "source": "aggregate"
-                                                },
-                                                {
-                                                    "categoryId": "basis",
-                                                    "conceptId": "BASIS_ONE",
-                                                    "confidence": "certain",
-                                                    "source": "guide",
-                                                    "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
-                                                },
-                                                {
-                                                    "categoryId": "who",
-                                                    "conceptId": "WHO",
-                                                    "confidence": "certain",
-                                                    "source": "guide",
-                                                    "value": "A. Reviewer"
-                                                },
-                                                {
-                                                    "categoryId": "lasts",
-                                                    "conceptId": "ENDS_ON",
-                                                    "confidence": "certain",
-                                                    "source": "guide",
-                                                    "value": "2036-12-05"
                                                 }
                                             ],
                                             "missingLabels": [
-                                                "HIGH",
-                                                "Basis:",
-                                                "By",
-                                                "Ends on"
+                                                "HIGH"
                                             ],
-                                            "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05"
+                                            "rendered": "HIGH"
                                         },
                                         "scopeId": "document"
                                     }

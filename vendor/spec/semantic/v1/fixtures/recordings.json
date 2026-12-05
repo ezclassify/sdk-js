@@ -13873,18 +13873,10 @@
                   "conceptId": "HIGH",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCE",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
                 }
               ],
               "missingLabels": [
-                "High",
-                "One basis"
+                "High"
               ],
               "rendered": "HIGH"
             },
@@ -14560,18 +14552,10 @@
                   "conceptId": "HIGH",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCE",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
                 }
               ],
               "missingLabels": [
-                "High",
-                "One basis"
+                "High"
               ],
               "rendered": "HIGH"
             },
@@ -14589,18 +14573,10 @@
                       "conceptId": "HIGH",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
                     }
                   ],
                   "missingLabels": [
-                    "High",
-                    "One basis"
+                    "High"
                   ],
                   "rendered": "HIGH"
                 },
@@ -14614,18 +14590,10 @@
                       "conceptId": "HIGH",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
                     }
                   ],
                   "missingLabels": [
-                    "High",
-                    "One basis"
+                    "High"
                   ],
                   "rendered": "HIGH"
                 },
@@ -15015,34 +14983,10 @@
                     "conceptId": "HIGH",
                     "confidence": "certain",
                     "source": "guide"
-                  },
-                  {
-                    "categoryId": "source",
-                    "conceptId": "SOURCE",
-                    "confidence": "certain",
-                    "source": "guide",
-                    "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                  },
-                  {
-                    "categoryId": "by",
-                    "conceptId": "BY",
-                    "confidence": "certain",
-                    "source": "guide",
-                    "value": "J. Rivera, Program Analyst"
-                  },
-                  {
-                    "categoryId": "lasts",
-                    "conceptId": "ENDS_ON",
-                    "confidence": "certain",
-                    "source": "guide",
-                    "value": "2036-12-05"
                   }
                 ],
                 "missingLabels": [
-                  "High",
-                  "One basis",
-                  "Applier",
-                  "Ends on a date"
+                  "High"
                 ],
                 "rendered": "HIGH"
               },
@@ -15892,34 +15836,10 @@
                     "conceptId": "HIGH",
                     "confidence": "certain",
                     "source": "guide"
-                  },
-                  {
-                    "categoryId": "source",
-                    "conceptId": "SOURCE",
-                    "confidence": "certain",
-                    "source": "guide",
-                    "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                  },
-                  {
-                    "categoryId": "by",
-                    "conceptId": "BY",
-                    "confidence": "certain",
-                    "source": "guide",
-                    "value": "J. Rivera, Program Analyst"
-                  },
-                  {
-                    "categoryId": "lasts",
-                    "conceptId": "ENDS_ON",
-                    "confidence": "certain",
-                    "source": "guide",
-                    "value": "2036-12-05"
                   }
                 ],
                 "missingLabels": [
-                  "High",
-                  "One basis",
-                  "Applier",
-                  "Ends on a date"
+                  "High"
                 ],
                 "rendered": "HIGH"
               },
@@ -15937,34 +15857,10 @@
                         "conceptId": "HIGH",
                         "confidence": "certain",
                         "source": "guide"
-                      },
-                      {
-                        "categoryId": "source",
-                        "conceptId": "SOURCE",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                      },
-                      {
-                        "categoryId": "by",
-                        "conceptId": "BY",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "J. Rivera, Program Analyst"
-                      },
-                      {
-                        "categoryId": "lasts",
-                        "conceptId": "ENDS_ON",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "2036-12-05"
                       }
                     ],
                     "missingLabels": [
-                      "High",
-                      "One basis",
-                      "Applier",
-                      "Ends on a date"
+                      "High"
                     ],
                     "rendered": "HIGH"
                   },
@@ -15978,34 +15874,10 @@
                         "conceptId": "HIGH",
                         "confidence": "certain",
                         "source": "guide"
-                      },
-                      {
-                        "categoryId": "source",
-                        "conceptId": "SOURCE",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                      },
-                      {
-                        "categoryId": "by",
-                        "conceptId": "BY",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "J. Rivera, Program Analyst"
-                      },
-                      {
-                        "categoryId": "lasts",
-                        "conceptId": "ENDS_ON",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "2036-12-05"
                       }
                     ],
                     "missingLabels": [
-                      "High",
-                      "One basis",
-                      "Applier",
-                      "Ends on a date"
+                      "High"
                     ],
                     "rendered": "HIGH"
                   },
@@ -16259,26 +16131,10 @@
                   "conceptId": "MED",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCE",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2"
-                },
-                {
-                  "categoryId": "lasts",
-                  "conceptId": "ENDS_ON",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "2040-06-30"
                 }
               ],
               "missingLabels": [
-                "Med",
-                "One basis",
-                "Ends on a date"
+                "Med"
               ],
               "rendered": "MED"
             },
@@ -17041,26 +16897,10 @@
                   "conceptId": "MED",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCE",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2"
-                },
-                {
-                  "categoryId": "lasts",
-                  "conceptId": "ENDS_ON",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "2040-06-30"
                 }
               ],
               "missingLabels": [
-                "Med",
-                "One basis",
-                "Ends on a date"
+                "Med"
               ],
               "rendered": "MED"
             },
@@ -17078,26 +16918,10 @@
                       "conceptId": "MED",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
                     }
                   ],
                   "missingLabels": [
-                    "Med",
-                    "One basis",
-                    "Ends on a date"
+                    "Med"
                   ],
                   "rendered": "MED"
                 },
@@ -17111,26 +16935,10 @@
                       "conceptId": "MED",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
                     }
                   ],
                   "missingLabels": [
-                    "Med",
-                    "One basis",
-                    "Ends on a date"
+                    "Med"
                   ],
                   "rendered": "MED"
                 },
@@ -17383,26 +17191,10 @@
                   "conceptId": "MED",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCE",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3"
-                },
-                {
-                  "categoryId": "lasts",
-                  "conceptId": "ENDS_WHEN",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "completion of the relocation"
                 }
               ],
               "missingLabels": [
-                "Med",
-                "One basis",
-                "Ends at an event"
+                "Med"
               ],
               "rendered": "MED"
             },
@@ -18165,26 +17957,10 @@
                   "conceptId": "MED",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCE",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3"
-                },
-                {
-                  "categoryId": "lasts",
-                  "conceptId": "ENDS_WHEN",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "completion of the relocation"
                 }
               ],
               "missingLabels": [
-                "Med",
-                "One basis",
-                "Ends at an event"
+                "Med"
               ],
               "rendered": "MED"
             },
@@ -18202,26 +17978,10 @@
                       "conceptId": "MED",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_WHEN",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "completion of the relocation"
                     }
                   ],
                   "missingLabels": [
-                    "Med",
-                    "One basis",
-                    "Ends at an event"
+                    "Med"
                   ],
                   "rendered": "MED"
                 },
@@ -18235,26 +17995,10 @@
                       "conceptId": "MED",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_WHEN",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "completion of the relocation"
                     }
                   ],
                   "missingLabels": [
-                    "Med",
-                    "One basis",
-                    "Ends at an event"
+                    "Med"
                   ],
                   "rendered": "MED"
                 },
@@ -18574,25 +18318,10 @@
                   "conceptId": "HIGH",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCES",
-                  "confidence": "certain",
-                  "source": "guide"
-                },
-                {
-                  "categoryId": "lasts",
-                  "conceptId": "ENDS_ON",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "2040-06-30"
                 }
               ],
               "missingLabels": [
-                "High",
-                "Several bases",
-                "Ends on a date"
+                "High"
               ],
               "rendered": "HIGH"
             },
@@ -19638,25 +19367,10 @@
                   "conceptId": "HIGH",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCES",
-                  "confidence": "certain",
-                  "source": "guide"
-                },
-                {
-                  "categoryId": "lasts",
-                  "conceptId": "ENDS_ON",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "2040-06-30"
                 }
               ],
               "missingLabels": [
-                "High",
-                "Several bases",
-                "Ends on a date"
+                "High"
               ],
               "rendered": "HIGH"
             },
@@ -19674,25 +19388,10 @@
                       "conceptId": "HIGH",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCES",
-                      "confidence": "certain",
-                      "source": "guide"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
                     }
                   ],
                   "missingLabels": [
-                    "High",
-                    "Several bases",
-                    "Ends on a date"
+                    "High"
                   ],
                   "rendered": "HIGH"
                 },
@@ -19706,25 +19405,10 @@
                       "conceptId": "HIGH",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCES",
-                      "confidence": "certain",
-                      "source": "guide"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
                     }
                   ],
                   "missingLabels": [
-                    "High",
-                    "Several bases",
-                    "Ends on a date"
+                    "High"
                   ],
                   "rendered": "HIGH"
                 },
@@ -20026,17 +19710,10 @@
                   "conceptId": "HIGH",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCES",
-                  "confidence": "certain",
-                  "source": "guide"
                 }
               ],
               "missingLabels": [
-                "High",
-                "Several bases"
+                "High"
               ],
               "rendered": "HIGH"
             },
@@ -20983,17 +20660,10 @@
                   "conceptId": "HIGH",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCES",
-                  "confidence": "certain",
-                  "source": "guide"
                 }
               ],
               "missingLabels": [
-                "High",
-                "Several bases"
+                "High"
               ],
               "rendered": "HIGH"
             },
@@ -21011,17 +20681,10 @@
                       "conceptId": "HIGH",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCES",
-                      "confidence": "certain",
-                      "source": "guide"
                     }
                   ],
                   "missingLabels": [
-                    "High",
-                    "Several bases"
+                    "High"
                   ],
                   "rendered": "HIGH"
                 },
@@ -21035,17 +20698,10 @@
                       "conceptId": "HIGH",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCES",
-                      "confidence": "certain",
-                      "source": "guide"
                     }
                   ],
                   "missingLabels": [
-                    "High",
-                    "Several bases"
+                    "High"
                   ],
                   "rendered": "HIGH"
                 },
@@ -21434,26 +21090,10 @@
                   "conceptId": "HIGH",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCE",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.6"
-                },
-                {
-                  "categoryId": "lasts",
-                  "conceptId": "ENDS_ON",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "2051-12-05"
                 }
               ],
               "missingLabels": [
-                "High",
-                "One basis",
-                "Ends on a date"
+                "High"
               ],
               "rendered": "HIGH"
             },
@@ -22769,26 +22409,10 @@
                   "conceptId": "HIGH",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCE",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.6"
-                },
-                {
-                  "categoryId": "lasts",
-                  "conceptId": "ENDS_ON",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "2051-12-05"
                 }
               ],
               "missingLabels": [
-                "High",
-                "One basis",
-                "Ends on a date"
+                "High"
               ],
               "rendered": "HIGH"
             },
@@ -22806,26 +22430,10 @@
                       "conceptId": "HIGH",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.6"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2051-12-05"
                     }
                   ],
                   "missingLabels": [
-                    "High",
-                    "One basis",
-                    "Ends on a date"
+                    "High"
                   ],
                   "rendered": "HIGH"
                 },
@@ -22839,26 +22447,10 @@
                       "conceptId": "HIGH",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.6"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2051-12-05"
                     }
                   ],
                   "missingLabels": [
-                    "High",
-                    "One basis",
-                    "Ends on a date"
+                    "High"
                   ],
                   "rendered": "HIGH"
                 },
@@ -24254,18 +23846,10 @@
                   "conceptId": "LOW",
                   "confidence": "certain",
                   "source": "guide"
-                },
-                {
-                  "categoryId": "source",
-                  "conceptId": "SOURCE",
-                  "confidence": "certain",
-                  "source": "guide",
-                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.5"
                 }
               ],
               "missingLabels": [
-                "Low",
-                "One basis"
+                "Low"
               ],
               "rendered": "LOW"
             },
@@ -24284,18 +23868,10 @@
                       "conceptId": "LOW",
                       "confidence": "certain",
                       "source": "guide"
-                    },
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.5"
                     }
                   ],
                   "missingLabels": [
-                    "Low",
-                    "One basis"
+                    "Low"
                   ],
                   "rendered": "LOW"
                 },
