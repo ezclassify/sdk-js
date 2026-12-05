@@ -671,6 +671,28 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         },
     ),
 
+    'ctx-document-decision.accepted': {
+        binding: 'ctx:ez-full',
+        cases: ['ctx-document-decision.accepted'],
+        run: (client) =>
+            client.context.decide({
+                text: 'OPEN\nThis paragraph is sensitive.',
+                actor: { id: 'reviewer-1', name: 'A. Reviewer' },
+                decision: {
+                    findingId:
+                        'sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6',
+                    decision: 'accepted',
+                    reason: 'The paragraph states what the rule describes.',
+                },
+            }),
+        verify: (outcome, recorded) =>
+            equals(
+                resolved(outcome),
+                body(recorded, 'ctx-document-decision.accepted'),
+                'a decision keeps the recorded decision and the resulting report whole',
+            ),
+    },
+
     'ctx-document-decision.unknown-finding': recordedRefusal(
         'ctx-document-decision.unknown-finding',
         (client) =>

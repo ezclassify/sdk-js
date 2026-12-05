@@ -318,6 +318,18 @@ const DRIVERS: Readonly<Record<string, CaseDriver>> = {
             text: 'OPEN\nThis document is releasable.',
         }),
     ),
+    'context.decide|ctx-document-decision.accepted': noSignal((client) =>
+        client.context.decide({
+            text: 'OPEN\nThis paragraph is sensitive.',
+            actor: { id: 'reviewer-1', name: 'A. Reviewer' },
+            decision: {
+                findingId:
+                    'sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6',
+                decision: 'accepted',
+                reason: 'The paragraph states what the rule describes.',
+            },
+        }),
+    ),
     'context.accessRequirements|ctx-access-describe-requirements.ok': noSignal(
         (client) => client.context.accessRequirements({ marking: 'OPEN' }),
     ),
