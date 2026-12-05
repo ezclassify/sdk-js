@@ -605,6 +605,20 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         },
     },
 
+    // The describe exchange the guide record cases connect through.
+    'ctx-describe.record': {
+        binding: 'ctx:ez-record',
+        cases: ['ctx-describe.record'],
+        run: (client) => client.describeContext(),
+        verify: (outcome, recorded) => {
+            const description = resolved(outcome) as Record<string, unknown>;
+            const wire = body(recorded, 'ctx-describe.record');
+            for (const member of ['id', 'version', 'guides'] as const) {
+                equals(description[member], wire[member], `the ${member}`);
+            }
+        },
+    },
+
     // A Context whose every component is pinned: its description is the read
     // a transport cache may reuse, and the client reads it like any other.
     'ctx-describe.pinned': {
