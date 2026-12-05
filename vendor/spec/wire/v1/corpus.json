@@ -2594,6 +2594,60 @@
                 "credential": "context-token",
                 "deployment": "open"
             },
+            "id": "ctx-describe.record",
+            "operationId": "ctxDescribe",
+            "request": {
+                "headers": {},
+                "method": "GET",
+                "path": "/v1/ctx/ez-record/1.0.0",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}"
+            },
+            "response": {
+                "body": {
+                    "description": "Scheme that records provenance on a second scope, with a guide rule that lasts ten years, so the corpus records a decision whose record names who applied it, on what basis and until when.",
+                    "guides": [
+                        {
+                            "id": "ez-record",
+                            "resolvedVersion": "1.0.0",
+                            "version": "latest"
+                        }
+                    ],
+                    "id": "ez-record",
+                    "scheme": {
+                        "id": "ez-record",
+                        "resolvedVersion": "1.0.0",
+                        "version": "latest"
+                    },
+                    "schemes": [
+                        {
+                            "id": "ez-record",
+                            "roles": [
+                                "primary"
+                            ],
+                            "selector": "ez-record",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "version": "1.0.0"
+                },
+                "headers": {
+                    "cache-control": "private, no-cache",
+                    "content-type": "application/json",
+                    "etag": "\"365f2fd99a5c7df963487be20f1902b14de570256d142e3459470a2820282732\"",
+                    "vary": "x-ezclassify-context-token",
+                    "x-ezclassify-resolved-composition": "5fc9f54110a41cbd75c8a5ce65bf719ae7e8881be90d31f26214671db6e5c8c6",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 200,
+                "statusDeclaredInContract": true
+            },
+            "summary": "What the provenance context resolves to. Recorded because a client connects to a Context before it decides on a finding, and the connect reads this."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
             "id": "ctx-describe.pinned",
             "operationId": "ctxDescribe",
             "request": {
