@@ -147,12 +147,12 @@ cached responses; call it when the thing that owns the client goes away.
 
 Operations are grouped by what they act on:
 
-| Group            | Examples                                                         |
-| ---------------- | ---------------------------------------------------------------- |
-| `client.scheme`  | `validate`, `process`, `explain`, `suggest`, `aggregate`, `scan` |
-| `client.guide`   | `scan`, `evaluate`, `evaluateMany`, `buildGuideViews`            |
-| `client.access`  | `check`, `describeAllAccessRules`, `describeAccessMarking`       |
-| `client.context` | `audit`, `checkAccess`, `translate`, `describeCrosswalks`        |
+| Group            | Examples                                                            |
+| ---------------- | ------------------------------------------------------------------- |
+| `client.scheme`  | `validate`, `process`, `explain`, `suggest`, `aggregate`, `scan`    |
+| `client.guide`   | `scan`, `evaluate`, `evaluateMany`, `buildGuideViews`               |
+| `client.access`  | `check`, `describeAllAccessRules`, `describeAccessMarking`          |
+| `client.context` | `audit`, `decide`, `checkAccess`, `translate`, `describeCrosswalks` |
 
 Each group is also the adapter contract for its family, so a component that
 only marks text can take `client.scheme` and never learn a REST client is
@@ -263,7 +263,28 @@ auth-failure hook both work from this entry point. See
 
 A Context also owns the operations no single family can answer alone. `audit`
 uses the scheme and guides together, and
-`translate` applies a crosswalk the Context declares:
+`translate` applies a crosswalk the Context declares.
+
+`audit` takes the document's `documentDate` (`YYYY-MM-DD`, which a guide's
+duration in years counts from) and the `actor` applying guidance, as your
+application identified them. `decide` records one person's decision on a guide
+finding and answers with the audit that decision leads to:
+
+```ts
+const { result } = await client.decide({
+    text: documentText,
+    documentDate: '2026-12-05',
+    actor: { id: 'jrivera@agency.example', name: 'J. Rivera, Program Analyst' },
+    decision: { findingId, decision: 'accepted' },
+});
+// result.recorded is true only when the runtime's audit log kept the record
+```
+
+A decision is sent once. If the connection fails, `decide` rejects instead of
+sending it again, because the server may already have written the record.
+Ask again only when you want a second record.
+
+`translate` applies a crosswalk:
 
 ```ts
 const { result, resolution } = await client.translate({
@@ -757,7 +778,8 @@ either can resolve to a newer version on a later request.
 That is not an oversight. The request is what puts the decision in the
 deployment's audit record, against the exact artifact versions that answered it,
 and a decision served out of client memory is one the deployment cannot show
-anyone later. There is no option to change that.
+anyone later. There is no option to change that. `client.context.decide` works
+the same way: a recorded decision always goes to the server.
 
 The whole contract, written for anyone porting these semantics to another
 language, is in the [cache contract](https://github.com/ezclassify/contracts/blob/main/libs/conformance/cache/v1/CACHE-SEMANTICS.md).

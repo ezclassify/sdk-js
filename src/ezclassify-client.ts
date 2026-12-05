@@ -22,6 +22,8 @@ import type {
     CrosswalkTranslationResult,
     DocumentAssessmentInput,
     DocumentAuditReport,
+    DocumentDecisionInput,
+    DocumentDecisionResult,
     AccessRequirementsInput,
     AccessRequirementsDescription,
     SchemePublicView,
@@ -1278,6 +1280,17 @@ export class EzClassifyClient implements RemoteContextAdapter {
         return this.context.audit(input);
     }
 
+    /**
+     * Record one decision on a guide finding through the bound remote Context
+     * and answer with the audit it leads to. Never cached, and never sent twice
+     * for one call.
+     */
+    async decide(
+        input: DocumentDecisionInput,
+    ): Promise<ContextOperationResult<DocumentDecisionResult>> {
+        return this.context.decide(input);
+    }
+
     /** Evaluate a trusted target and retain the resolved Context envelope. */
     async checkContextAccess(
         target: string | Assertion[],
@@ -1671,6 +1684,26 @@ export class EzClassifyClient implements RemoteContextAdapter {
     }
 
     /**
+     * {@link _request} for an operation whose effect the server keeps, such as a
+     * recorded decision.
+     *
+     * A transport failure leaves it unknown whether the server acted, so this
+     * request is not replayed after one. It is still replayed once with a fresh
+     * credential when the server answered with the constant denial, because
+     * that answer is sent before the operation runs.
+     *
+     * @internal
+     */
+    async _requestRecording<T>(
+        path: string,
+        body: unknown,
+        signal?: AbortSignal,
+    ): Promise<T> {
+        return (await this._requestOnce<T>('POST', path, body, signal, false))
+            .body;
+    }
+
+    /**
      * {@link _request}, also reporting the composition generation the answer
      * belongs to, for a caller that holds it as connection state: the
      * generation the request was sent in, or the new one when this answer
@@ -1691,12 +1724,18 @@ export class EzClassifyClient implements RemoteContextAdapter {
         return { body: answer.body, generation: answer.movedTo ?? sentIn };
     }
 
-    /** One request with its single replay; see {@link _request}. */
+    /**
+     * One request with its single replay; see {@link _request}.
+     *
+     * `replayAfterTransportFailure` is false for a request that must not reach
+     * the server twice.
+     */
     private async _requestOnce<T>(
         method: 'GET' | 'POST',
         path: string,
         body?: unknown,
         signal?: AbortSignal,
+        replayAfterTransportFailure = true,
     ): Promise<Attempted<T>> {
         // Read before the attempt: the replay decision is about the state the
         // request started from.
@@ -1715,7 +1754,15 @@ export class EzClassifyClient implements RemoteContextAdapter {
                     signal,
                 );
             } catch (err: unknown) {
-                if (!this._isSuspectedAuthFailure(err, wasWorking)) throw err;
+                if (
+                    !this._isSuspectedAuthFailure(
+                        err,
+                        wasWorking,
+                        replayAfterTransportFailure,
+                    )
+                ) {
+                    throw err;
+                }
                 if (!this._canReplayWithFreshToken()) throw err;
                 // The credential the host is about to hand back may belong to
                 // a different caller than the one the held entries were
@@ -1753,13 +1800,14 @@ export class EzClassifyClient implements RemoteContextAdapter {
     private _isSuspectedAuthFailure(
         err: unknown,
         wasWorking: boolean,
+        countTransportFailure: boolean,
     ): boolean {
         if (!wasWorking) return false;
         if (!this._authConfigured) return false;
         if (!(err instanceof EzClassifyError)) return false;
         return (
             err.possiblyUnauthenticated === true ||
-            err.code === ErrorCodes.NETWORK
+            (countTransportFailure && err.code === ErrorCodes.NETWORK)
         );
     }
 

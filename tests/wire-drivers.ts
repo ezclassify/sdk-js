@@ -637,6 +637,22 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
             ),
     },
 
+    'ctx-document-audit.guide-finding': {
+        binding: 'ctx:ez-full',
+        cases: ['ctx-document-audit.guide-finding'],
+        run: (client) =>
+            client.context.audit({
+                documentDate: '2026-12-05',
+                text: 'OPEN\nThis paragraph is sensitive.',
+            }),
+        verify: (outcome, recorded) =>
+            equals(
+                resolved(outcome),
+                body(recorded, 'ctx-document-audit.guide-finding'),
+                'audit keeps the nomination a decision names, whole',
+            ),
+    },
+
     'ctx-document-audit.empty-text': failure(
         'ctx:ez-full',
         'ctx-document-audit.empty-text',
@@ -653,6 +669,20 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
                 'the refusal keeps the wire detail',
             );
         },
+    ),
+
+    'ctx-document-decision.unknown-finding': recordedRefusal(
+        'ctx-document-decision.unknown-finding',
+        (client) =>
+            client.context.decide({
+                text: 'OPEN\nThis paragraph is sensitive.',
+                actor: { id: 'reviewer-1', name: 'A. Reviewer' },
+                decision: {
+                    findingId:
+                        'sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+                    decision: 'accepted',
+                },
+            }),
     ),
 
     // -- scheme resources under a Context ----------------------------------
