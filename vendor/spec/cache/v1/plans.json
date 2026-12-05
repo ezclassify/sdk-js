@@ -327,11 +327,6 @@
             "reason": "A plan holds one client bound once, so no plan can show that a composition move under one binding leaves the entries and held state of another binding in place."
         },
         {
-            "checklist": "C11",
-            "operation": "context.decide",
-            "reason": "A plan calls only exchanges the wire corpus records, and the corpus holds no document/decision exchange for a plan to call."
-        },
-        {
             "checklist": "C15",
             "operation": "context.describe",
             "reason": "Calling a port's connect or resolve step again once the description is held costs no trip. No plan step calls that step after the client is built, so no plan can count what calling it again sends."
@@ -2154,7 +2149,7 @@
         },
         {
             "id": "never-cached",
-            "title": "The audit and the access-requirements description reach the wire on every call.",
+            "title": "The audit, a decision on a guide finding and the access-requirements description reach the wire on every call.",
             "covers": [
                 "C11"
             ],
@@ -2172,6 +2167,17 @@
                 {
                     "step": "expectWireCount",
                     "case": "ctx-document-audit.ok",
+                    "count": 2
+                },
+                {
+                    "step": "call",
+                    "operation": "context.decide",
+                    "case": "ctx-document-decision.accepted",
+                    "times": 2
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-document-decision.accepted",
                     "count": 2
                 },
                 {
