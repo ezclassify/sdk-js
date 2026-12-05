@@ -320,13 +320,14 @@ const DRIVERS: Readonly<Record<string, CaseDriver>> = {
     ),
     'context.decide|ctx-document-decision.accepted': noSignal((client) =>
         client.context.decide({
-            text: 'OPEN\nThis paragraph is sensitive.',
+            documentDate: '2026-12-05',
+            text: 'LOW\nThe launch date is in the handbook.',
             actor: { id: 'reviewer-1', name: 'A. Reviewer' },
-            decision: {
+            determination: {
                 findingId:
-                    'sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6',
+                    'sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7',
                 decision: 'accepted',
-                reason: 'The paragraph states what the rule describes.',
+                reason: 'The handbook item covers this passage.',
             },
         }),
     ),

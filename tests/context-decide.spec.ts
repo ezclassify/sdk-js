@@ -28,7 +28,7 @@ const input: DocumentDecisionInput = {
     text: 'OPEN\nThis paragraph is sensitive.',
     documentDate: '2026-12-05',
     actor,
-    decision: {
+    determination: {
         findingId:
             'sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         decision: 'accepted',
@@ -50,18 +50,16 @@ function decisionResult(recorded: boolean): DocumentDecisionResult {
     return {
         recorded,
         record: {
-            recordId:
+            decisionDigest:
                 'sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
             decidedAt: '2026-12-05T16:02:11.402Z',
             actor,
-            findingId: input.decision.findingId,
+            findingId: input.determination.findingId,
             decision: 'accepted',
             guide: {
-                guide: {
-                    id: 'notional-guide',
-                    kind: 'guide',
-                    version: '1.0.0',
-                },
+                id: 'notional-guide',
+                kind: 'guide',
+                version: '1.0.0',
                 name: 'Notional guide',
             },
             rule: {
@@ -153,7 +151,7 @@ describe('context.decide', () => {
         ).context.decide(input);
 
         expect(result.result.recorded).toBe(false);
-        expect(result.result.record.recordId).toMatch(/^sha256:/);
+        expect(result.result.record.decisionDigest).toMatch(/^sha256:/);
     });
 
     it('sends every decision to the wire, even with the cache on', async () => {

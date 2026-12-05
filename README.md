@@ -275,7 +275,7 @@ const { result } = await client.decide({
     text: documentText,
     documentDate: '2026-12-05',
     actor: { id: 'jrivera@agency.example', name: 'J. Rivera, Program Analyst' },
-    decision: { findingId, decision: 'accepted' },
+    determination: { findingId, decision: 'accepted' },
 });
 // result.recorded is true only when the runtime's audit log kept the record
 ```

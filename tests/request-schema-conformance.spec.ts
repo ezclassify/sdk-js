@@ -578,7 +578,7 @@ const CASES: Record<
                 responseProfile: 'full',
                 documentDate: '2026-12-05',
                 actor,
-                decision: determinations.findings[0]!,
+                determination: determinations.findings[0]!,
             }),
     ],
 
@@ -748,7 +748,7 @@ const CASES: Record<
                 responseProfile: 'full',
                 documentDate: '2026-12-05',
                 actor,
-                decision: determinations.findings[0]!,
+                determination: determinations.findings[0]!,
             }),
     ],
 };

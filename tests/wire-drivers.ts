@@ -67,6 +67,7 @@ export type BindingName =
     | 'ctx:ez-marked'
     | 'ctx:ez-minimal'
     | 'ctx:ez-presets'
+    | 'ctx:ez-record'
     | 'ctx:ez-release'
     | 'ctx:ez-share';
 
@@ -158,6 +159,13 @@ export function buildClient(
             return new EzClassifyClient(baseUrl, {
                 ...shared,
                 contextId: 'ez-presets',
+                contextToken: CONTEXT_CARRIER,
+                contextVersion: '1.0.0',
+            });
+        case 'ctx:ez-record':
+            return new EzClassifyClient(baseUrl, {
+                ...shared,
+                contextId: 'ez-record',
                 contextToken: CONTEXT_CARRIER,
                 contextVersion: '1.0.0',
             });
@@ -671,18 +679,35 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         },
     ),
 
+    'ctx-document-audit.guide-finding-provenance': {
+        binding: 'ctx:ez-record',
+        cases: ['ctx-document-audit.guide-finding-provenance'],
+        run: (client) =>
+            client.context.audit({
+                documentDate: '2026-12-05',
+                text: 'LOW\nThe launch date is in the handbook.',
+            }),
+        verify: (outcome, recorded) =>
+            equals(
+                resolved(outcome),
+                body(recorded, 'ctx-document-audit.guide-finding-provenance'),
+                'audit keeps the guide, the rule and the passage a finding rests on, whole',
+            ),
+    },
+
     'ctx-document-decision.accepted': {
-        binding: 'ctx:ez-full',
+        binding: 'ctx:ez-record',
         cases: ['ctx-document-decision.accepted'],
         run: (client) =>
             client.context.decide({
-                text: 'OPEN\nThis paragraph is sensitive.',
+                documentDate: '2026-12-05',
+                text: 'LOW\nThe launch date is in the handbook.',
                 actor: { id: 'reviewer-1', name: 'A. Reviewer' },
-                decision: {
+                determination: {
                     findingId:
-                        'sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6',
+                        'sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7',
                     decision: 'accepted',
-                    reason: 'The paragraph states what the rule describes.',
+                    reason: 'The handbook item covers this passage.',
                 },
             }),
         verify: (outcome, recorded) =>
@@ -699,7 +724,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
             client.context.decide({
                 text: 'OPEN\nThis paragraph is sensitive.',
                 actor: { id: 'reviewer-1', name: 'A. Reviewer' },
-                decision: {
+                determination: {
                     findingId:
                         'sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
                     decision: 'accepted',
