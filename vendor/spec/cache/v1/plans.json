@@ -2149,7 +2149,7 @@
         },
         {
             "id": "never-cached",
-            "title": "The audit, a decision on a guide finding and the access-requirements description reach the wire on every call.",
+            "title": "The audit and the access-requirements description reach the wire on every call.",
             "covers": [
                 "C11"
             ],
@@ -2171,17 +2171,6 @@
                 },
                 {
                     "step": "call",
-                    "operation": "context.decide",
-                    "case": "ctx-document-decision.accepted",
-                    "times": 2
-                },
-                {
-                    "step": "expectWireCount",
-                    "case": "ctx-document-decision.accepted",
-                    "count": 2
-                },
-                {
-                    "step": "call",
                     "operation": "context.accessRequirements",
                     "case": "ctx-access-describe-requirements.ok",
                     "times": 2
@@ -2189,6 +2178,31 @@
                 {
                     "step": "expectWireCount",
                     "case": "ctx-access-describe-requirements.ok",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "never-cached.decision",
+            "title": "A decision on a guide finding reaches the wire on every call.",
+            "covers": [
+                "C11"
+            ],
+            "capabilities": [],
+            "client": {
+                "binding": "pinned",
+                "context": "ez-record"
+            },
+            "steps": [
+                {
+                    "step": "call",
+                    "operation": "context.decide",
+                    "case": "ctx-document-decision.accepted",
+                    "times": 2
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-document-decision.accepted",
                     "count": 2
                 }
             ]

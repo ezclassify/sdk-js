@@ -49,7 +49,7 @@
                         "const": "recorded"
                     },
                     "number": {
-                        "maximum": 39,
+                        "maximum": 51,
                         "minimum": 1,
                         "type": "integer"
                     },
@@ -82,8 +82,8 @@
                 ],
                 "type": "object"
             },
-            "maxItems": 27,
-            "minItems": 27,
+            "maxItems": 39,
+            "minItems": 39,
             "type": "array"
         },
         "fixtureSet": { "minLength": 1, "type": "string" },

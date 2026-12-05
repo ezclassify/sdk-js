@@ -290,11 +290,12 @@ paths:
         person applying guidance. Determined results include only accepted findings and manual selections, while
         projected results assume unresolved nominations and remain advisory. This operation answers authored correctness
         and guide review. The standard response profile is the default; summary suits only an initial large-document
-        overview, standard is needed before analyst decisions or remediation, and full only when matched text or
-        complete breakdowns are necessary. responseProjection counts and omittedFields state what the profile left out;
-        omitted detail is not absent evidence. A deployment bounds the request body and the work one call may spend: a
-        body over its size limit is refused with 413 and code `BODY_LIMIT`, and a call that reaches its work ceiling is
-        refused with 413 and code `WORK_LIMIT`, never answered with a partial or invalid result.
+        overview, standard is needed before analyst decisions or remediation, and full only when the matched text of
+        every evidence span, part text or complete breakdowns are necessary; the passage text of every nomination is
+        already in standard. responseProjection counts and omittedFields state what the profile left out; omitted detail
+        is not absent evidence. A deployment bounds the request body and the work one call may spend: a body over its
+        size limit is refused with 413 and code `BODY_LIMIT`, and a call that reaches its work ceiling is refused with
+        413 and code `WORK_LIMIT`, never answered with a partial or invalid result.
       tags:
         - context
         - document
@@ -362,19 +363,23 @@ paths:
       summary: Record a decision on a guide finding in a context
       description: >-
         Applies one analyst decision to a guide finding and answers with the audit of the document that decision leads
-        to, as `document/audit` would for the same document with the decision added. `decision` replaces any
-        determination on the same finding. A decision on a finding the document does not hold is refused with 400
-        `INVALID_INPUT` and detail `unknown-finding`; `document/audit` ignores such a determination instead. A runtime
-        with an administrative audit log writes the decision there before it answers and reports `recorded: true`; one
-        without a log answers `recorded: false`, and a runtime that has a log but could not write the record answers 500
-        rather than claim it. The record is always returned in full, whatever the response profile, and when `recorded`
-        is false it is what the runtime would keep. It holds the person deciding, the rule and its reference, the
-        passage the finding was found in, the matched text, the document date and digest, and the marking the decision
-        led to. `actor` is the person as the host identified them: the runtime does not verify it, and its own audit
-        entry for the decision also binds the authenticated caller. It is a REST operation only and is not offered as an
-        MCP tool. The standard response profile is the default. A deployment bounds the request body and the work one
-        call may spend: a body over its size limit is refused with 413 and code `BODY_LIMIT`, and a call that reaches
-        its work ceiling is refused with 413 and code `WORK_LIMIT`, never answered with a partial or invalid result.
+        to, as `document/audit` would for the same document with the decision added. `determination` replaces any
+        determination on the same finding. A determination on a finding the document does not hold is refused with 400
+        `INVALID_INPUT` and detail `unknown-finding`; `document/audit` ignores such a determination instead. A
+        `documentDate` that is not a real calendar date, an `actor` whose `id` or `name` is empty after trimming or
+        holds a control character or line break, and a `reason` holding a control character other than a line break or
+        tab are refused with 400 `INVALID_INPUT` and the details `invalid-document-date`, `invalid-actor` and
+        `invalid-reason`. A runtime with an administrative audit log writes the decision there before it answers and
+        reports `recorded: true`; one without a log answers `recorded: false`, and a runtime that has a log but could
+        not write the record answers 500 rather than claim it. The record is always returned in full, whatever the
+        response profile, and when `recorded` is false it is what the runtime would keep. It holds the person deciding,
+        the rule and its reference, the passage the finding was found in, the matched text, the document date and
+        digest, and the marking the decision led to. `actor` is the person as the host identified them: the runtime does
+        not verify it, and its own audit entry for the decision also binds the authenticated caller. It is a REST
+        operation only and is not offered as an MCP tool. The standard response profile is the default. A deployment
+        bounds the request body and the work one call may spend: a body over its size limit is refused with 413 and code
+        `BODY_LIMIT`, and a call that reaches its work ceiling is refused with 413 and code `WORK_LIMIT`, never answered
+        with a partial or invalid result.
       tags:
         - context
         - document
@@ -405,7 +410,7 @@ paths:
               actor:
                 id: jrivera@agency.example
                 name: J. Rivera, Program Analyst
-              decision:
+              determination:
                 findingId: sha256:9f1c0a6d2b7e4f83a5c1d9e07b3a62f48c5d1e9a7b0364f2d8c6a1e5b9f30472
                 decision: accepted
               responseProfile: standard
@@ -4861,11 +4866,15 @@ components:
           type: string
           description: >-
             The document's date, a real calendar date as YYYY-MM-DD, which a duration in years counts from. Absent, such
-            a duration is not resolved.
+            a duration is not resolved. A date that is not a real calendar date is refused with 400 `INVALID_INPUT` and
+            the detail `invalid-document-date`.
           pattern: ^\d{4}-\d{2}-\d{2}$
         actor:
           $ref: "#/components/schemas/GuideActor"
-          description: The person applying guidance. Absent, no marking names them.
+          description: >-
+            The person applying guidance. Absent, no marking names them. An actor with an `id` or `name` that is empty
+            after trimming, or that contains a control character or a line break, is refused with 400 `INVALID_INPUT`
+            and the detail `invalid-actor`.
       required:
         - text
       additionalProperties: false
@@ -4875,7 +4884,7 @@ components:
       properties:
         text:
           type: string
-          description: Full document text the decision was made on.
+          description: Full document text to scan for markings.
         guideDeterminations:
           $ref: "#/components/schemas/GuideDeterminationInput"
           description: Optional analyst decisions applied to nominations for this document.
@@ -4886,20 +4895,23 @@ components:
           type: string
           description: >-
             The document's date, a real calendar date as YYYY-MM-DD, which a duration in years counts from. Absent, such
-            a duration is not resolved.
+            a duration is not resolved. A date that is not a real calendar date is refused with 400 `INVALID_INPUT` and
+            the detail `invalid-document-date`.
           pattern: ^\d{4}-\d{2}-\d{2}$
         actor:
           $ref: "#/components/schemas/GuideActor"
           description: The person deciding, as the host identified them. The runtime does not verify it.
-        decision:
+        determination:
           $ref: "#/components/schemas/GuideFindingDetermination"
-          description: The decision. It replaces any determination on the same finding.
+          description: The determination. It replaces any determination on the same finding.
       required:
-        - text
         - actor
-        - decision
+        - determination
+        - text
       additionalProperties: false
-      description: POST /v1/ctx/{ctxId}/{version?}/document/decision
+      description: >-
+        POST /v1/ctx/{ctxId}/{version?}/document/decision. The audit's members, with the person deciding required, and
+        the determination to record.
     CtxGuideEvaluateRequestBody:
       type: object
       properties:
@@ -5476,11 +5488,16 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/AssessmentLimitation"
-          description: |-
+          description: >-
             Document-level assessment limitations. With scope `guide`, a code is one of:
 
-            - `duration-not-resolved`: a duration in years, and no `documentDate`.
-            - `duration-not-combined`: differing events, or a date and an event.
+
+            - `duration-not-resolved`: a duration in years and no `documentDate`, or   an end date that cannot be
+            represented.
+
+            - `duration-not-combined`: differing events, a date and an event, or   contributing rules that do not all
+            state a duration.
+
             - `basis-not-combined`: several bases, and no concept for them.
       required:
         - markingRequirements
@@ -5596,12 +5613,22 @@ components:
         - manual-selection-duplicates-finding
         - stale-manual-selection
         - unknown-finding
+        - invalid-document-date
+        - invalid-actor
+        - invalid-reason
       description: >-
         Stable INVALID_INPUT detail values emitted by document operations.
 
 
-        `unknown-finding` is answered only by the decision route, with status 400, when the decision names a finding the
-        document does not hold. The audit route ignores such a determination instead of refusing it.
+        - `unknown-finding`: answered only by the decision route, with status 400,   when the decision names a finding
+        the document does not hold. The audit   route ignores such a determination instead of refusing it.
+
+        - `invalid-document-date`: the `documentDate` is not a real calendar date.
+
+        - `invalid-actor`: the `actor` has an `id` or `name` that is empty after   trimming, or that contains a control
+        character or a line break.
+
+        - `invalid-reason`: a determination's `reason` contains a control character   other than a line break or a tab.
     DocumentMarkingRequirements:
       type: object
       properties:
@@ -5692,12 +5719,14 @@ components:
           description: Frozen byte-offset encoding.
         text:
           type: string
-          description: The passage's text, present only in the full response profile.
+          description: The passage's text, present in the standard and full response profiles.
       required:
         - start
         - end
         - offsetEncoding
-      description: The paragraph a finding was found in.
+      description: >-
+        The passage a finding was found in: one or more whole paragraphs holding the evidence. Findings of one rule
+        whose passages overlap are one finding.
     DocumentResponseCounts:
       type: object
       properties:
@@ -5721,7 +5750,17 @@ components:
         - summary
         - standard
         - full
-      description: Controls how much evidence detail a document operation returns.
+      description: >-
+        Controls how much evidence detail a document operation returns.
+
+
+        - `summary`: statuses and counts, without the guide evaluation.
+
+        - `standard`: the default. Each nomination carries its passage and the   passage's text, which is all a caller
+        needs to show a match to a person.
+
+        - `full`: also the matched text of every evidence span, the text of every   authored part, and the complete
+        guide and scheme breakdowns.
     DocumentResponseProjection:
       type: object
       properties:
@@ -6255,6 +6294,11 @@ components:
         The person the host identified as applying guidance. The host takes it from its sign-in; it is never typed into
         the document. The runtime does not verify it: it is the person as the host identified them, and the runtime's
         own audit entry for a decision also binds the authenticated caller.
+
+
+        The runtime refuses an actor whose `id` or `name` is empty after trimming, or contains a control character or a
+        line break, with 400 `INVALID_INPUT` and the detail `invalid-actor`. It sets no limit on their length beyond the
+        deployment's request body limit.
     GuideBasis:
       type: object
       properties:
@@ -6475,13 +6519,16 @@ components:
     GuideDecisionRecord:
       type: object
       properties:
-        recordId:
+        decisionDigest:
           type: string
           description: >-
-            Content identifier of the decision and what it was decided about: the finding, decision, reason, proposal
-            origin, guide, rule, passage, evidence, document date and document digest. It leaves out `decidedAt`,
-            `actor` and `result`, so confirming the same decision again, by anyone, yields the same identifier, and a
-            copy of the record that hides the person carries the same one.
+            Digest of the decision and what it was decided about: `findingId`, `decision`, `proposalOrigin`, `guide`,
+            `rule`, `ruleName`, `reference`, `passageText`, `passageTruncated`, `evidence`, `documentDate` and
+            `documentDigest`. It does not cover the time, the person, the person's `reason` or the `result`.
+
+
+            It is not unique per record. The same decision confirmed again, or by another person, has the same digest. A
+            record is told apart by who decided and when.
         decidedAt:
           type: string
           description: When the runtime answered, as an ISO 8601 timestamp.
@@ -6538,7 +6585,7 @@ components:
             - type: "null"
           description: The whole marking the decision led to. Null when nothing was decided into one.
       required:
-        - recordId
+        - decisionDigest
         - decidedAt
         - actor
         - findingId
@@ -6613,6 +6660,8 @@ components:
           description: An event, in the guide's words.
           minLength: 1
       description: How long a rule's outcome lasts, as the guide states it. Exactly one member is present.
+      minProperties: 1
+      maxProperties: 1
     GuideFactKind:
       type: string
       enum:
@@ -6648,15 +6697,19 @@ components:
             The nominated occurrence decided on. Its identifier is the content address of the rule and the passage it
             was found in. It depends on the rule and the passage's words only, so it stays the same while that passage
             reads the same, wherever it moves, and a decision carries across revisions of the scheme and the
-            composition. It changes, and the finding is asked about again, when the rule itself or the passage's words
-            change. Markings in the passage do not count. The audit ignores a determination naming a finding the
-            document does not hold; the decision route refuses a decision on one with `unknown-finding`.
+            composition. Identical passages of one rule are told apart by their order in the document. It changes, and
+            the finding is asked about again, when the rule itself or the passage's words change. Markings in the
+            passage do not count. The audit ignores a determination naming a finding the document does not hold; the
+            decision route refuses a decision on one with `unknown-finding`.
         decision:
           $ref: "#/components/schemas/GuideFindingDecision"
           description: Analyst decision for the nominated occurrence.
         reason:
           type: string
-          description: Optional note from the analyst on the decision.
+          description: >-
+            Optional note from the analyst on the decision. It may run to several lines. The runtime refuses a reason
+            that contains a control character other than a line break or a tab, with 400 `INVALID_INPUT` and the detail
+            `invalid-reason`. It sets no limit on its length beyond the deployment's request body limit.
         proposalOrigin:
           $ref: "#/components/schemas/DecisionProposalOrigin"
           description: Optional provenance for how the decision proposal was drafted.
@@ -6702,11 +6755,11 @@ components:
         findingId:
           type: string
           description: >-
-            Deterministic identity of this evidence occurrence: the content address of the rule and the passage it was
-            found in. It depends on the rule and the passage's words only, so it stays the same while that passage reads
-            the same, wherever it moves, and a decision carries across revisions of the scheme and the composition. It
-            changes, and the finding is asked about again, when the rule itself or the passage's words change. Markings
-            in the passage do not count.
+            Deterministic identity of this finding: the content address of the rule and the passage it was found in. It
+            depends on the rule and the passage's words only, so it stays the same while that passage reads the same,
+            wherever it moves, and a decision carries across revisions of the scheme and the composition. Identical
+            passages of one rule are told apart by their order in the document. It changes, and the finding is asked
+            about again, when the rule itself or the passage's words change. Markings in the passage do not count.
         origin:
           type: string
           const: lexical
@@ -6739,7 +6792,7 @@ components:
           description: How long the rule's outcome lasts, as the guide states it.
         passage:
           $ref: "#/components/schemas/DocumentPassage"
-          description: "The paragraph the evidence was found in: what the author is asked about."
+          description: "The passage the evidence was found in: what the author is asked about."
         evidence:
           type: array
           items:
@@ -7018,9 +7071,18 @@ components:
     GuideSummary:
       type: object
       properties:
-        guide:
-          $ref: "#/components/schemas/ArtifactReference"
-          description: The guide.
+        kind:
+          $ref: "#/components/schemas/ArtifactKind"
+          description: Artifact family.
+        id:
+          type: string
+          description: Artifact identifier.
+        version:
+          type: string
+          description: Resolved immutable artifact version.
+        digest:
+          type: string
+          description: Content digest when the resolver can supply one.
         name:
           type: string
           description: The guide's name.
@@ -7038,8 +7100,10 @@ components:
           $ref: "#/components/schemas/Vocabulary"
           description: The guide's display words, such as what it calls a rule.
       required:
-        - guide
+        - id
+        - kind
         - name
+        - version
       description: A guide the audit searched, as a person cites it.
     GuideUnitEvaluation:
       type: object
@@ -8367,9 +8431,9 @@ components:
     RenderedSurface:
       type: object
       properties:
-        surface:
+        scopeId:
           type: string
-          description: The surface's scope id.
+          description: The scope id of the surface.
         label:
           type: string
           description: The surface's display label.
@@ -8385,7 +8449,7 @@ components:
             $ref: "#/components/schemas/ValidationError"
           description: What the scheme's rules find wrong with the surface.
       required:
-        - surface
+        - scopeId
         - label
         - rendered
         - valid

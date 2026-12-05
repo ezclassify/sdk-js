@@ -368,7 +368,6 @@
                             "/result/guideAssessment/evaluation",
                             "/result/guideAssessment/evaluation/manualSelections/*/evidence/*/matched",
                             "/result/guideAssessment/evaluation/nominations/*/evidence/*/matched",
-                            "/result/guideAssessment/evaluation/nominations/*/passage/text",
                             "/result/guideAssessment/evaluation/supportCatalog/*/evidence/*/matched",
                             "/result/guideAssessment/evaluation/units/*/determined/detail",
                             "/result/guideAssessment/evaluation/units/*/projected/detail",
@@ -387,12 +386,10 @@
                             "evidenceSpanCount": 0,
                             "guides": [
                                 {
-                                    "guide": {
-                                        "id": "ez-test",
-                                        "kind": "guide",
-                                        "version": "1.0.0"
-                                    },
-                                    "name": "EzTest Guide"
+                                    "id": "ez-test",
+                                    "kind": "guide",
+                                    "name": "EzTest Guide",
+                                    "version": "1.0.0"
                                 }
                             ],
                             "nominationCount": 0,
@@ -522,7 +519,6 @@
                             "/result/guideAssessment/determinedRequiredWhole/detail",
                             "/result/guideAssessment/evaluation/manualSelections/*/evidence/*/matched",
                             "/result/guideAssessment/evaluation/nominations/*/evidence/*/matched",
-                            "/result/guideAssessment/evaluation/nominations/*/passage/text",
                             "/result/guideAssessment/evaluation/supportCatalog/*/evidence/*/matched",
                             "/result/guideAssessment/evaluation/units/*/determined/detail",
                             "/result/guideAssessment/evaluation/units/*/projected/detail",
@@ -567,7 +563,8 @@
                                         "passage": {
                                             "end": 33,
                                             "offsetEncoding": "utf-8-bytes",
-                                            "start": 5
+                                            "start": 5,
+                                            "text": "This paragraph is sensitive."
                                         },
                                         "proposedAssertions": [
                                             {
@@ -682,12 +679,10 @@
                             "evidenceSpanCount": 1,
                             "guides": [
                                 {
-                                    "guide": {
-                                        "id": "ez-test",
-                                        "kind": "guide",
-                                        "version": "1.0.0"
-                                    },
-                                    "name": "EzTest Guide"
+                                    "id": "ez-test",
+                                    "kind": "guide",
+                                    "name": "EzTest Guide",
+                                    "version": "1.0.0"
                                 }
                             ],
                             "nominationCount": 1,
@@ -826,6 +821,605 @@
                 "credential": "context-token",
                 "deployment": "open"
             },
+            "id": "ctx-document-audit.guide-finding-provenance",
+            "operationId": "ctxDocumentAudit",
+            "request": {
+                "body": {
+                    "documentDate": "2026-12-05",
+                    "text": "LOW\nThe launch date is in the handbook."
+                },
+                "headers": {
+                    "content-type": "application/json"
+                },
+                "method": "POST",
+                "path": "/v1/ctx/ez-record/1.0.0/document/audit",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/document/audit"
+            },
+            "response": {
+                "body": {
+                    "resolution": {
+                        "artifacts": [
+                            {
+                                "id": "ez-record",
+                                "kind": "scheme",
+                                "version": "1.0.0"
+                            },
+                            {
+                                "id": "ez-record",
+                                "kind": "guide",
+                                "version": "1.0.0"
+                            },
+                            {
+                                "id": "ez-record",
+                                "kind": "context",
+                                "version": "1.0.0"
+                            }
+                        ],
+                        "contextId": "ez-record",
+                        "requestedVersion": "1.0.0",
+                        "resolvedVersion": "1.0.0"
+                    },
+                    "responseProjection": {
+                        "counts": {
+                            "evidenceSpans": 2,
+                            "guideUnits": 1,
+                            "nominations": 1
+                        },
+                        "detailsComplete": false,
+                        "omittedFields": [
+                            "/result/guideAssessment/determinedRequiredWhole/detail",
+                            "/result/guideAssessment/evaluation/manualSelections/*/evidence/*/matched",
+                            "/result/guideAssessment/evaluation/nominations/*/evidence/*/matched",
+                            "/result/guideAssessment/evaluation/supportCatalog/*/evidence/*/matched",
+                            "/result/guideAssessment/evaluation/units/*/determined/detail",
+                            "/result/guideAssessment/evaluation/units/*/projected/detail",
+                            "/result/guideAssessment/projectedRequiredWhole/detail",
+                            "/result/parts/*/text",
+                            "/result/unmarkedSpans/*/text"
+                        ],
+                        "profile": "standard"
+                    },
+                    "result": {
+                        "documentDigest": "sha256:b7384aaf623b940e778574607e75f539810829a0a6880bd3388e48e4f0bf35ed",
+                        "guideAssessment": {
+                            "acceptedCount": 0,
+                            "determinedRequiredWhole": null,
+                            "determinedWholeCoverage": null,
+                            "evaluation": {
+                                "acceptedFindingIds": [],
+                                "determinations": [],
+                                "documentDigest": "sha256:b7384aaf623b940e778574607e75f539810829a0a6880bd3388e48e4f0bf35ed",
+                                "limitations": [],
+                                "manualSelections": [],
+                                "nominations": [
+                                    {
+                                        "duration": {
+                                            "years": 10
+                                        },
+                                        "evidence": [
+                                            {
+                                                "end": 14,
+                                                "offsetEncoding": "utf-8-bytes",
+                                                "rule": {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                },
+                                                "start": 8
+                                            },
+                                            {
+                                                "end": 38,
+                                                "offsetEncoding": "utf-8-bytes",
+                                                "rule": {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                },
+                                                "start": 30
+                                            }
+                                        ],
+                                        "findingId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
+                                        "origin": "lexical",
+                                        "passage": {
+                                            "end": 39,
+                                            "offsetEncoding": "utf-8-bytes",
+                                            "start": 4,
+                                            "text": "The launch date is in the handbook."
+                                        },
+                                        "proposedAssertions": [
+                                            {
+                                                "categoryId": "level",
+                                                "conceptId": "HIGH"
+                                            }
+                                        ],
+                                        "proposedRendered": "HIGH",
+                                        "reference": "4.2",
+                                        "rule": {
+                                            "artifact": {
+                                                "id": "ez-record",
+                                                "kind": "guide",
+                                                "version": "1.0.0"
+                                            },
+                                            "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                            "ruleId": "rule-launch"
+                                        },
+                                        "ruleName": "Launch dates"
+                                    }
+                                ],
+                                "rejectedFindingIds": [],
+                                "supportCatalog": [
+                                    {
+                                        "assertion": {
+                                            "categoryId": "level",
+                                            "conceptId": "HIGH"
+                                        },
+                                        "evidence": [
+                                            {
+                                                "end": 14,
+                                                "offsetEncoding": "utf-8-bytes",
+                                                "rule": {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                },
+                                                "start": 8
+                                            },
+                                            {
+                                                "end": 38,
+                                                "offsetEncoding": "utf-8-bytes",
+                                                "rule": {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                },
+                                                "start": 30
+                                            }
+                                        ],
+                                        "factReferences": [
+                                            {
+                                                "factId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
+                                                "kind": "projected-finding"
+                                            }
+                                        ],
+                                        "rules": [
+                                            {
+                                                "artifact": {
+                                                    "id": "ez-record",
+                                                    "kind": "guide",
+                                                    "version": "1.0.0"
+                                                },
+                                                "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                "ruleId": "rule-launch"
+                                            }
+                                        ],
+                                        "supportId": "sha256:3510102a1edec5a15c548ff18972cfaf169485f541402bd7b49dea14c5921713"
+                                    },
+                                    {
+                                        "assertion": {
+                                            "categoryId": "lasts",
+                                            "conceptId": "ENDS_ON",
+                                            "value": "2036-12-05"
+                                        },
+                                        "evidence": [
+                                            {
+                                                "end": 14,
+                                                "offsetEncoding": "utf-8-bytes",
+                                                "rule": {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                },
+                                                "start": 8
+                                            },
+                                            {
+                                                "end": 38,
+                                                "offsetEncoding": "utf-8-bytes",
+                                                "rule": {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                },
+                                                "start": 30
+                                            }
+                                        ],
+                                        "factReferences": [
+                                            {
+                                                "factId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
+                                                "kind": "projected-finding"
+                                            }
+                                        ],
+                                        "rules": [
+                                            {
+                                                "artifact": {
+                                                    "id": "ez-record",
+                                                    "kind": "guide",
+                                                    "version": "1.0.0"
+                                                },
+                                                "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                "ruleId": "rule-launch"
+                                            }
+                                        ],
+                                        "supportId": "sha256:6e23f7bb02bbc8b4cbff992b8d548be268521ef40c65d9cb5fb7309dbcf5e58e"
+                                    },
+                                    {
+                                        "assertion": {
+                                            "categoryId": "basis",
+                                            "conceptId": "BASIS_ONE",
+                                            "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                        },
+                                        "evidence": [
+                                            {
+                                                "end": 14,
+                                                "offsetEncoding": "utf-8-bytes",
+                                                "rule": {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                },
+                                                "start": 8
+                                            },
+                                            {
+                                                "end": 38,
+                                                "offsetEncoding": "utf-8-bytes",
+                                                "rule": {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                },
+                                                "start": 30
+                                            }
+                                        ],
+                                        "factReferences": [
+                                            {
+                                                "factId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
+                                                "kind": "projected-finding"
+                                            }
+                                        ],
+                                        "rules": [
+                                            {
+                                                "artifact": {
+                                                    "id": "ez-record",
+                                                    "kind": "guide",
+                                                    "version": "1.0.0"
+                                                },
+                                                "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                "ruleId": "rule-launch"
+                                            }
+                                        ],
+                                        "supportId": "sha256:d7086deb63206db11cb4431f2b3308f1bcab4338766e8568b3b4cd8f94d5223b"
+                                    }
+                                ],
+                                "units": [
+                                    {
+                                        "determined": null,
+                                        "end": 39,
+                                        "findingIds": [
+                                            "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7"
+                                        ],
+                                        "offsetEncoding": "utf-8-bytes",
+                                        "projected": {
+                                            "assertions": [
+                                                {
+                                                    "categoryId": "level",
+                                                    "conceptId": "HIGH",
+                                                    "confidence": "certain",
+                                                    "source": "guide"
+                                                },
+                                                {
+                                                    "categoryId": "basis",
+                                                    "conceptId": "BASIS_ONE",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                                },
+                                                {
+                                                    "categoryId": "lasts",
+                                                    "conceptId": "ENDS_ON",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "2036-12-05"
+                                                }
+                                            ],
+                                            "basis": [
+                                                {
+                                                    "citation": "EzRecord Handbook, EzRecord Office, rule 4.2",
+                                                    "rule": {
+                                                        "artifact": {
+                                                            "id": "ez-record",
+                                                            "kind": "guide",
+                                                            "version": "1.0.0"
+                                                        },
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
+                                                    }
+                                                }
+                                            ],
+                                            "computedRules": [],
+                                            "directRules": [
+                                                {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                }
+                                            ],
+                                            "errors": [],
+                                            "overriddenRules": [],
+                                            "rendered": "HIGH",
+                                            "supportIds": [
+                                                "sha256:3510102a1edec5a15c548ff18972cfaf169485f541402bd7b49dea14c5921713",
+                                                "sha256:6e23f7bb02bbc8b4cbff992b8d548be268521ef40c65d9cb5fb7309dbcf5e58e",
+                                                "sha256:d7086deb63206db11cb4431f2b3308f1bcab4338766e8568b3b4cd8f94d5223b"
+                                            ],
+                                            "surfaces": [
+                                                {
+                                                    "errors": [],
+                                                    "label": "Record",
+                                                    "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | Ends on 2036-12-05",
+                                                    "scopeId": "record",
+                                                    "valid": true
+                                                }
+                                            ],
+                                            "valid": true,
+                                            "warnings": []
+                                        },
+                                        "scopeId": "document",
+                                        "start": 0
+                                    }
+                                ],
+                                "unresolvedFindingIds": [
+                                    "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7"
+                                ]
+                            },
+                            "evidenceSpanCount": 2,
+                            "guides": [
+                                {
+                                    "id": "ez-record",
+                                    "kind": "guide",
+                                    "name": "EzRecord Guide",
+                                    "version": "1.0.0"
+                                }
+                            ],
+                            "nominationCount": 1,
+                            "projectedRequiredWhole": {
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "HIGH",
+                                        "confidence": "certain",
+                                        "source": "guide"
+                                    },
+                                    {
+                                        "categoryId": "basis",
+                                        "conceptId": "BASIS_ONE",
+                                        "confidence": "certain",
+                                        "source": "guide",
+                                        "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                    },
+                                    {
+                                        "categoryId": "lasts",
+                                        "conceptId": "ENDS_ON",
+                                        "confidence": "certain",
+                                        "source": "guide",
+                                        "value": "2036-12-05"
+                                    }
+                                ],
+                                "basis": [
+                                    {
+                                        "citation": "EzRecord Handbook, EzRecord Office, rule 4.2",
+                                        "rule": {
+                                            "artifact": {
+                                                "id": "ez-record",
+                                                "kind": "guide",
+                                                "version": "1.0.0"
+                                            },
+                                            "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                            "ruleId": "rule-launch"
+                                        }
+                                    }
+                                ],
+                                "computedRules": [],
+                                "directRules": [
+                                    {
+                                        "artifact": {
+                                            "id": "ez-record",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                        "ruleId": "rule-launch"
+                                    }
+                                ],
+                                "errors": [],
+                                "overriddenRules": [],
+                                "rendered": "HIGH",
+                                "supportIds": [
+                                    "sha256:3510102a1edec5a15c548ff18972cfaf169485f541402bd7b49dea14c5921713",
+                                    "sha256:6e23f7bb02bbc8b4cbff992b8d548be268521ef40c65d9cb5fb7309dbcf5e58e",
+                                    "sha256:d7086deb63206db11cb4431f2b3308f1bcab4338766e8568b3b4cd8f94d5223b"
+                                ],
+                                "surfaces": [
+                                    {
+                                        "errors": [],
+                                        "label": "Record",
+                                        "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | Ends on 2036-12-05",
+                                        "scopeId": "record",
+                                        "valid": true
+                                    }
+                                ],
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "projectedWholeCoverage": {
+                                "covered": false,
+                                "excess": [],
+                                "excessLabels": [],
+                                "missing": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "HIGH",
+                                        "confidence": "certain",
+                                        "source": "aggregate"
+                                    },
+                                    {
+                                        "categoryId": "basis",
+                                        "conceptId": "BASIS_ONE",
+                                        "confidence": "certain",
+                                        "source": "guide",
+                                        "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                    },
+                                    {
+                                        "categoryId": "lasts",
+                                        "conceptId": "ENDS_ON",
+                                        "confidence": "certain",
+                                        "source": "guide",
+                                        "value": "2036-12-05"
+                                    }
+                                ],
+                                "missingLabels": [
+                                    "HIGH",
+                                    "Basis:",
+                                    "Ends on"
+                                ],
+                                "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | Ends on 2036-12-05"
+                            },
+                            "rejectedCount": 0,
+                            "status": "pending-determination",
+                            "unitCoverage": [
+                                {
+                                    "determinedCoverage": null,
+                                    "projectedCoverage": {
+                                        "covered": false,
+                                        "excess": [],
+                                        "excessLabels": [],
+                                        "missing": [
+                                            {
+                                                "categoryId": "level",
+                                                "conceptId": "HIGH",
+                                                "confidence": "certain",
+                                                "source": "aggregate"
+                                            },
+                                            {
+                                                "categoryId": "basis",
+                                                "conceptId": "BASIS_ONE",
+                                                "confidence": "certain",
+                                                "source": "guide",
+                                                "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                            },
+                                            {
+                                                "categoryId": "lasts",
+                                                "conceptId": "ENDS_ON",
+                                                "confidence": "certain",
+                                                "source": "guide",
+                                                "value": "2036-12-05"
+                                            }
+                                        ],
+                                        "missingLabels": [
+                                            "HIGH",
+                                            "Basis:",
+                                            "Ends on"
+                                        ],
+                                        "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | Ends on 2036-12-05"
+                                    },
+                                    "scopeId": "document"
+                                }
+                            ],
+                            "unresolvedCount": 1
+                        },
+                        "limitations": [],
+                        "markingRequirements": {
+                            "part": false,
+                            "whole": false
+                        },
+                        "overallVerdict": "pass",
+                        "parts": [],
+                        "proceduralFlags": [],
+                        "unmarkedSpans": [],
+                        "vocabulary": null,
+                        "whole": "LOW",
+                        "wholeCoversParts": null,
+                        "wholeValidation": {
+                            "appliedFixes": [],
+                            "assertions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "LOW",
+                                    "confidence": "certain",
+                                    "source": "parse"
+                                }
+                            ],
+                            "errors": [],
+                            "inputWasValid": true,
+                            "proposedFixes": [],
+                            "recognition": {
+                                "inputFormat": "marking/line",
+                                "status": "complete",
+                                "surface": "marking",
+                                "unmatched": []
+                            },
+                            "rendered": "LOW",
+                            "valid": true
+                        },
+                        "wholes": [
+                            {
+                                "end": 3,
+                                "marking": "LOW",
+                                "offsetEncoding": "utf-8-bytes",
+                                "start": 0
+                            }
+                        ]
+                    }
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "5fc9f54110a41cbd75c8a5ce65bf719ae7e8881be90d31f26214671db6e5c8c6",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 200,
+                "statusDeclaredInContract": true
+            },
+            "summary": "Audit a document a rule matches under a scheme that records provenance: the nomination carries the duration the rule declares."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
             "id": "ctx-document-decision.unknown-finding",
             "operationId": "ctxDocumentDecision",
             "request": {
@@ -834,7 +1428,7 @@
                         "id": "reviewer-1",
                         "name": "A. Reviewer"
                     },
-                    "decision": {
+                    "determination": {
                         "decision": "accepted",
                         "findingId": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
                     },
@@ -880,18 +1474,19 @@
                         "id": "reviewer-1",
                         "name": "A. Reviewer"
                     },
-                    "decision": {
+                    "determination": {
                         "decision": "accepted",
-                        "findingId": "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6",
-                        "reason": "The paragraph states what the rule describes."
+                        "findingId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
+                        "reason": "The handbook item covers this passage."
                     },
-                    "text": "OPEN\nThis paragraph is sensitive."
+                    "documentDate": "2026-12-05",
+                    "text": "LOW\nThe launch date is in the handbook."
                 },
                 "headers": {
                     "content-type": "application/json"
                 },
                 "method": "POST",
-                "path": "/v1/ctx/ez-full/1.0.0/document/decision",
+                "path": "/v1/ctx/ez-record/1.0.0/document/decision",
                 "pathTemplate": "/v1/ctx/{ctxId}/{version}/document/decision"
             },
             "response": {
@@ -899,33 +1494,28 @@
                     "resolution": {
                         "artifacts": [
                             {
-                                "id": "ez-test",
+                                "id": "ez-record",
                                 "kind": "scheme",
                                 "version": "1.0.0"
                             },
                             {
-                                "id": "ez-test",
+                                "id": "ez-record",
                                 "kind": "guide",
                                 "version": "1.0.0"
                             },
                             {
-                                "id": "ez-test",
-                                "kind": "access",
-                                "version": "1.0.0"
-                            },
-                            {
-                                "id": "ez-full",
+                                "id": "ez-record",
                                 "kind": "context",
                                 "version": "1.0.0"
                             }
                         ],
-                        "contextId": "ez-full",
+                        "contextId": "ez-record",
                         "requestedVersion": "1.0.0",
                         "resolvedVersion": "1.0.0"
                     },
                     "responseProjection": {
                         "counts": {
-                            "evidenceSpans": 1,
+                            "evidenceSpans": 2,
                             "guideUnits": 1,
                             "nominations": 1
                         },
@@ -934,7 +1524,6 @@
                             "/result/guideAssessment/determinedRequiredWhole/detail",
                             "/result/guideAssessment/evaluation/manualSelections/*/evidence/*/matched",
                             "/result/guideAssessment/evaluation/nominations/*/evidence/*/matched",
-                            "/result/guideAssessment/evaluation/nominations/*/passage/text",
                             "/result/guideAssessment/evaluation/supportCatalog/*/evidence/*/matched",
                             "/result/guideAssessment/evaluation/units/*/determined/detail",
                             "/result/guideAssessment/evaluation/units/*/projected/detail",
@@ -952,93 +1541,189 @@
                             },
                             "decidedAt": "2026-01-01T00:00:00.000Z",
                             "decision": "accepted",
-                            "documentDigest": "sha256:972f505db08a5f03613c885a43c2692f3d15b026bd7c0f152198fcf0a461114e",
+                            "decisionDigest": "sha256:03efa14de2d2aae9a0e398d823cbe1ce0838db179089759c804aad43605004e3",
+                            "documentDate": "2026-12-05",
+                            "documentDigest": "sha256:b7384aaf623b940e778574607e75f539810829a0a6880bd3388e48e4f0bf35ed",
                             "evidence": [
                                 {
-                                    "end": 32,
-                                    "matched": "sensitive",
+                                    "end": 14,
+                                    "matched": "launch",
                                     "offsetEncoding": "utf-8-bytes",
                                     "rule": {
                                         "artifact": {
-                                            "id": "ez-test",
+                                            "id": "ez-record",
                                             "kind": "guide",
                                             "version": "1.0.0"
                                         },
-                                        "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                        "ruleId": "rule-sensitive"
+                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                        "ruleId": "rule-launch"
                                     },
-                                    "start": 23
+                                    "start": 8
+                                },
+                                {
+                                    "end": 38,
+                                    "matched": "handbook",
+                                    "offsetEncoding": "utf-8-bytes",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "ez-record",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                        "ruleId": "rule-launch"
+                                    },
+                                    "start": 30
                                 }
                             ],
-                            "findingId": "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6",
+                            "findingId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
                             "guide": {
-                                "guide": {
-                                    "id": "ez-test",
-                                    "kind": "guide",
-                                    "version": "1.0.0"
-                                },
-                                "name": "EzTest Guide"
+                                "id": "ez-record",
+                                "kind": "guide",
+                                "name": "EzRecord Guide",
+                                "version": "1.0.0"
                             },
-                            "passageText": "This paragraph is sensitive.",
+                            "passageText": "The launch date is in the handbook.",
                             "passageTruncated": false,
-                            "reason": "The paragraph states what the rule describes.",
-                            "recordId": "sha256:d49623a02b87589352a113379464616002f61b5ed4472bd389eb56c34f3dcd46",
+                            "reason": "The handbook item covers this passage.",
+                            "reference": "4.2",
                             "result": {
                                 "assertions": [
                                     {
                                         "categoryId": "level",
-                                        "conceptId": "SENSITIVE"
+                                        "conceptId": "HIGH"
+                                    },
+                                    {
+                                        "categoryId": "basis",
+                                        "conceptId": "BASIS_ONE",
+                                        "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                    },
+                                    {
+                                        "categoryId": "who",
+                                        "conceptId": "WHO",
+                                        "value": "A. Reviewer"
+                                    },
+                                    {
+                                        "categoryId": "lasts",
+                                        "conceptId": "ENDS_ON",
+                                        "value": "2036-12-05"
                                     }
                                 ],
-                                "basis": [],
-                                "rendered": "SENSITIVE",
-                                "surfaces": []
+                                "basis": [
+                                    {
+                                        "citation": "EzRecord Handbook, EzRecord Office, rule 4.2",
+                                        "rule": {
+                                            "artifact": {
+                                                "id": "ez-record",
+                                                "kind": "guide",
+                                                "version": "1.0.0"
+                                            },
+                                            "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                            "ruleId": "rule-launch"
+                                        }
+                                    }
+                                ],
+                                "rendered": "HIGH",
+                                "surfaces": [
+                                    {
+                                        "errors": [],
+                                        "label": "Record",
+                                        "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
+                                        "scopeId": "record",
+                                        "valid": true
+                                    }
+                                ]
                             },
                             "rule": {
                                 "artifact": {
-                                    "id": "ez-test",
+                                    "id": "ez-record",
                                     "kind": "guide",
                                     "version": "1.0.0"
                                 },
-                                "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                "ruleId": "rule-sensitive"
+                                "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                "ruleId": "rule-launch"
                             },
-                            "ruleName": "Sensitive Content"
+                            "ruleName": "Launch dates"
                         },
                         "recorded": false,
                         "report": {
-                            "documentDigest": "sha256:972f505db08a5f03613c885a43c2692f3d15b026bd7c0f152198fcf0a461114e",
+                            "documentDigest": "sha256:b7384aaf623b940e778574607e75f539810829a0a6880bd3388e48e4f0bf35ed",
                             "guideAssessment": {
                                 "acceptedCount": 1,
                                 "determinedRequiredWhole": {
                                     "assertions": [
                                         {
                                             "categoryId": "level",
-                                            "conceptId": "SENSITIVE",
+                                            "conceptId": "HIGH",
                                             "confidence": "certain",
                                             "source": "guide"
+                                        },
+                                        {
+                                            "categoryId": "basis",
+                                            "conceptId": "BASIS_ONE",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                        },
+                                        {
+                                            "categoryId": "who",
+                                            "conceptId": "WHO",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "A. Reviewer"
+                                        },
+                                        {
+                                            "categoryId": "lasts",
+                                            "conceptId": "ENDS_ON",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "2036-12-05"
                                         }
                                     ],
-                                    "basis": [],
+                                    "basis": [
+                                        {
+                                            "citation": "EzRecord Handbook, EzRecord Office, rule 4.2",
+                                            "rule": {
+                                                "artifact": {
+                                                    "id": "ez-record",
+                                                    "kind": "guide",
+                                                    "version": "1.0.0"
+                                                },
+                                                "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                "ruleId": "rule-launch"
+                                            }
+                                        }
+                                    ],
                                     "computedRules": [],
                                     "directRules": [
                                         {
                                             "artifact": {
-                                                "id": "ez-test",
+                                                "id": "ez-record",
                                                 "kind": "guide",
                                                 "version": "1.0.0"
                                             },
-                                            "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                            "ruleId": "rule-sensitive"
+                                            "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                            "ruleId": "rule-launch"
                                         }
                                     ],
                                     "errors": [],
                                     "overriddenRules": [],
-                                    "rendered": "SENSITIVE",
+                                    "rendered": "HIGH",
                                     "supportIds": [
-                                        "sha256:7a9253519a7709a84f0f339ef226af9135ff469d3991f5bae27fcc1c1f0a1233"
+                                        "sha256:3510102a1edec5a15c548ff18972cfaf169485f541402bd7b49dea14c5921713",
+                                        "sha256:6e23f7bb02bbc8b4cbff992b8d548be268521ef40c65d9cb5fb7309dbcf5e58e",
+                                        "sha256:ac5a1f7bb78eb244d6b3dc34799cb30854248babf7a6798af0e5e2f5750afbbc",
+                                        "sha256:d7086deb63206db11cb4431f2b3308f1bcab4338766e8568b3b4cd8f94d5223b"
                                     ],
-                                    "surfaces": [],
+                                    "surfaces": [
+                                        {
+                                            "errors": [],
+                                            "label": "Record",
+                                            "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
+                                            "scopeId": "record",
+                                            "valid": true
+                                        }
+                                    ],
                                     "valid": true,
                                     "warnings": []
                                 },
@@ -1049,72 +1734,115 @@
                                     "missing": [
                                         {
                                             "categoryId": "level",
-                                            "conceptId": "SENSITIVE",
+                                            "conceptId": "HIGH",
                                             "confidence": "certain",
                                             "source": "aggregate"
+                                        },
+                                        {
+                                            "categoryId": "basis",
+                                            "conceptId": "BASIS_ONE",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                        },
+                                        {
+                                            "categoryId": "who",
+                                            "conceptId": "WHO",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "A. Reviewer"
+                                        },
+                                        {
+                                            "categoryId": "lasts",
+                                            "conceptId": "ENDS_ON",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "2036-12-05"
                                         }
                                     ],
                                     "missingLabels": [
-                                        "SENSITIVE"
+                                        "HIGH",
+                                        "Basis:",
+                                        "By",
+                                        "Ends on"
                                     ],
-                                    "rendered": "SENSITIVE"
+                                    "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05"
                                 },
                                 "evaluation": {
                                     "acceptedFindingIds": [
-                                        "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6"
+                                        "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7"
                                     ],
                                     "determinations": [
                                         {
                                             "decision": "accepted",
-                                            "findingId": "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6",
-                                            "reason": "The paragraph states what the rule describes."
+                                            "findingId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
+                                            "reason": "The handbook item covers this passage."
                                         }
                                     ],
-                                    "documentDigest": "sha256:972f505db08a5f03613c885a43c2692f3d15b026bd7c0f152198fcf0a461114e",
+                                    "documentDigest": "sha256:b7384aaf623b940e778574607e75f539810829a0a6880bd3388e48e4f0bf35ed",
                                     "limitations": [],
                                     "manualSelections": [],
                                     "nominations": [
                                         {
+                                            "duration": {
+                                                "years": 10
+                                            },
                                             "evidence": [
                                                 {
-                                                    "end": 32,
+                                                    "end": 14,
                                                     "offsetEncoding": "utf-8-bytes",
                                                     "rule": {
                                                         "artifact": {
-                                                            "id": "ez-test",
+                                                            "id": "ez-record",
                                                             "kind": "guide",
                                                             "version": "1.0.0"
                                                         },
-                                                        "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                                        "ruleId": "rule-sensitive"
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
                                                     },
-                                                    "start": 23
+                                                    "start": 8
+                                                },
+                                                {
+                                                    "end": 38,
+                                                    "offsetEncoding": "utf-8-bytes",
+                                                    "rule": {
+                                                        "artifact": {
+                                                            "id": "ez-record",
+                                                            "kind": "guide",
+                                                            "version": "1.0.0"
+                                                        },
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
+                                                    },
+                                                    "start": 30
                                                 }
                                             ],
-                                            "findingId": "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6",
+                                            "findingId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
                                             "origin": "lexical",
                                             "passage": {
-                                                "end": 33,
+                                                "end": 39,
                                                 "offsetEncoding": "utf-8-bytes",
-                                                "start": 5
+                                                "start": 4,
+                                                "text": "The launch date is in the handbook."
                                             },
                                             "proposedAssertions": [
                                                 {
                                                     "categoryId": "level",
-                                                    "conceptId": "SENSITIVE"
+                                                    "conceptId": "HIGH"
                                                 }
                                             ],
-                                            "proposedRendered": "SENSITIVE",
+                                            "proposedRendered": "HIGH",
+                                            "reference": "4.2",
                                             "rule": {
                                                 "artifact": {
-                                                    "id": "ez-test",
+                                                    "id": "ez-record",
                                                     "kind": "guide",
                                                     "version": "1.0.0"
                                                 },
-                                                "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                                "ruleId": "rule-sensitive"
+                                                "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                "ruleId": "rule-launch"
                                             },
-                                            "ruleName": "Sensitive Content"
+                                            "ruleName": "Launch dates"
                                         }
                                     ],
                                     "rejectedFindingIds": [],
@@ -1122,42 +1850,221 @@
                                         {
                                             "assertion": {
                                                 "categoryId": "level",
-                                                "conceptId": "SENSITIVE"
+                                                "conceptId": "HIGH"
                                             },
                                             "evidence": [
                                                 {
-                                                    "end": 32,
+                                                    "end": 14,
                                                     "offsetEncoding": "utf-8-bytes",
                                                     "rule": {
                                                         "artifact": {
-                                                            "id": "ez-test",
+                                                            "id": "ez-record",
                                                             "kind": "guide",
                                                             "version": "1.0.0"
                                                         },
-                                                        "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                                        "ruleId": "rule-sensitive"
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
                                                     },
-                                                    "start": 23
+                                                    "start": 8
+                                                },
+                                                {
+                                                    "end": 38,
+                                                    "offsetEncoding": "utf-8-bytes",
+                                                    "rule": {
+                                                        "artifact": {
+                                                            "id": "ez-record",
+                                                            "kind": "guide",
+                                                            "version": "1.0.0"
+                                                        },
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
+                                                    },
+                                                    "start": 30
                                                 }
                                             ],
                                             "factReferences": [
                                                 {
-                                                    "factId": "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6",
+                                                    "factId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
                                                     "kind": "accepted-finding"
                                                 }
                                             ],
                                             "rules": [
                                                 {
                                                     "artifact": {
-                                                        "id": "ez-test",
+                                                        "id": "ez-record",
                                                         "kind": "guide",
                                                         "version": "1.0.0"
                                                     },
-                                                    "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                                    "ruleId": "rule-sensitive"
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
                                                 }
                                             ],
-                                            "supportId": "sha256:7a9253519a7709a84f0f339ef226af9135ff469d3991f5bae27fcc1c1f0a1233"
+                                            "supportId": "sha256:3510102a1edec5a15c548ff18972cfaf169485f541402bd7b49dea14c5921713"
+                                        },
+                                        {
+                                            "assertion": {
+                                                "categoryId": "lasts",
+                                                "conceptId": "ENDS_ON",
+                                                "value": "2036-12-05"
+                                            },
+                                            "evidence": [
+                                                {
+                                                    "end": 14,
+                                                    "offsetEncoding": "utf-8-bytes",
+                                                    "rule": {
+                                                        "artifact": {
+                                                            "id": "ez-record",
+                                                            "kind": "guide",
+                                                            "version": "1.0.0"
+                                                        },
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
+                                                    },
+                                                    "start": 8
+                                                },
+                                                {
+                                                    "end": 38,
+                                                    "offsetEncoding": "utf-8-bytes",
+                                                    "rule": {
+                                                        "artifact": {
+                                                            "id": "ez-record",
+                                                            "kind": "guide",
+                                                            "version": "1.0.0"
+                                                        },
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
+                                                    },
+                                                    "start": 30
+                                                }
+                                            ],
+                                            "factReferences": [
+                                                {
+                                                    "factId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
+                                                    "kind": "accepted-finding"
+                                                }
+                                            ],
+                                            "rules": [
+                                                {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                }
+                                            ],
+                                            "supportId": "sha256:6e23f7bb02bbc8b4cbff992b8d548be268521ef40c65d9cb5fb7309dbcf5e58e"
+                                        },
+                                        {
+                                            "assertion": {
+                                                "categoryId": "who",
+                                                "conceptId": "WHO",
+                                                "value": "A. Reviewer"
+                                            },
+                                            "evidence": [
+                                                {
+                                                    "end": 14,
+                                                    "offsetEncoding": "utf-8-bytes",
+                                                    "rule": {
+                                                        "artifact": {
+                                                            "id": "ez-record",
+                                                            "kind": "guide",
+                                                            "version": "1.0.0"
+                                                        },
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
+                                                    },
+                                                    "start": 8
+                                                },
+                                                {
+                                                    "end": 38,
+                                                    "offsetEncoding": "utf-8-bytes",
+                                                    "rule": {
+                                                        "artifact": {
+                                                            "id": "ez-record",
+                                                            "kind": "guide",
+                                                            "version": "1.0.0"
+                                                        },
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
+                                                    },
+                                                    "start": 30
+                                                }
+                                            ],
+                                            "factReferences": [
+                                                {
+                                                    "factId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
+                                                    "kind": "accepted-finding"
+                                                }
+                                            ],
+                                            "rules": [
+                                                {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                }
+                                            ],
+                                            "supportId": "sha256:ac5a1f7bb78eb244d6b3dc34799cb30854248babf7a6798af0e5e2f5750afbbc"
+                                        },
+                                        {
+                                            "assertion": {
+                                                "categoryId": "basis",
+                                                "conceptId": "BASIS_ONE",
+                                                "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                            },
+                                            "evidence": [
+                                                {
+                                                    "end": 14,
+                                                    "offsetEncoding": "utf-8-bytes",
+                                                    "rule": {
+                                                        "artifact": {
+                                                            "id": "ez-record",
+                                                            "kind": "guide",
+                                                            "version": "1.0.0"
+                                                        },
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
+                                                    },
+                                                    "start": 8
+                                                },
+                                                {
+                                                    "end": 38,
+                                                    "offsetEncoding": "utf-8-bytes",
+                                                    "rule": {
+                                                        "artifact": {
+                                                            "id": "ez-record",
+                                                            "kind": "guide",
+                                                            "version": "1.0.0"
+                                                        },
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
+                                                    },
+                                                    "start": 30
+                                                }
+                                            ],
+                                            "factReferences": [
+                                                {
+                                                    "factId": "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7",
+                                                    "kind": "accepted-finding"
+                                                }
+                                            ],
+                                            "rules": [
+                                                {
+                                                    "artifact": {
+                                                        "id": "ez-record",
+                                                        "kind": "guide",
+                                                        "version": "1.0.0"
+                                                    },
+                                                    "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                    "ruleId": "rule-launch"
+                                                }
+                                            ],
+                                            "supportId": "sha256:d7086deb63206db11cb4431f2b3308f1bcab4338766e8568b3b4cd8f94d5223b"
                                         }
                                     ],
                                     "units": [
@@ -1166,68 +2073,158 @@
                                                 "assertions": [
                                                     {
                                                         "categoryId": "level",
-                                                        "conceptId": "SENSITIVE",
+                                                        "conceptId": "HIGH",
                                                         "confidence": "certain",
                                                         "source": "guide"
+                                                    },
+                                                    {
+                                                        "categoryId": "basis",
+                                                        "conceptId": "BASIS_ONE",
+                                                        "confidence": "certain",
+                                                        "source": "guide",
+                                                        "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                                    },
+                                                    {
+                                                        "categoryId": "who",
+                                                        "conceptId": "WHO",
+                                                        "confidence": "certain",
+                                                        "source": "guide",
+                                                        "value": "A. Reviewer"
+                                                    },
+                                                    {
+                                                        "categoryId": "lasts",
+                                                        "conceptId": "ENDS_ON",
+                                                        "confidence": "certain",
+                                                        "source": "guide",
+                                                        "value": "2036-12-05"
                                                     }
                                                 ],
-                                                "basis": [],
+                                                "basis": [
+                                                    {
+                                                        "citation": "EzRecord Handbook, EzRecord Office, rule 4.2",
+                                                        "rule": {
+                                                            "artifact": {
+                                                                "id": "ez-record",
+                                                                "kind": "guide",
+                                                                "version": "1.0.0"
+                                                            },
+                                                            "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                            "ruleId": "rule-launch"
+                                                        }
+                                                    }
+                                                ],
                                                 "computedRules": [],
                                                 "directRules": [
                                                     {
                                                         "artifact": {
-                                                            "id": "ez-test",
+                                                            "id": "ez-record",
                                                             "kind": "guide",
                                                             "version": "1.0.0"
                                                         },
-                                                        "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                                        "ruleId": "rule-sensitive"
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
                                                     }
                                                 ],
                                                 "errors": [],
                                                 "overriddenRules": [],
-                                                "rendered": "SENSITIVE",
+                                                "rendered": "HIGH",
                                                 "supportIds": [
-                                                    "sha256:7a9253519a7709a84f0f339ef226af9135ff469d3991f5bae27fcc1c1f0a1233"
+                                                    "sha256:3510102a1edec5a15c548ff18972cfaf169485f541402bd7b49dea14c5921713",
+                                                    "sha256:6e23f7bb02bbc8b4cbff992b8d548be268521ef40c65d9cb5fb7309dbcf5e58e",
+                                                    "sha256:ac5a1f7bb78eb244d6b3dc34799cb30854248babf7a6798af0e5e2f5750afbbc",
+                                                    "sha256:d7086deb63206db11cb4431f2b3308f1bcab4338766e8568b3b4cd8f94d5223b"
                                                 ],
-                                                "surfaces": [],
+                                                "surfaces": [
+                                                    {
+                                                        "errors": [],
+                                                        "label": "Record",
+                                                        "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
+                                                        "scopeId": "record",
+                                                        "valid": true
+                                                    }
+                                                ],
                                                 "valid": true,
                                                 "warnings": []
                                             },
-                                            "end": 33,
+                                            "end": 39,
                                             "findingIds": [
-                                                "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6"
+                                                "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7"
                                             ],
                                             "offsetEncoding": "utf-8-bytes",
                                             "projected": {
                                                 "assertions": [
                                                     {
                                                         "categoryId": "level",
-                                                        "conceptId": "SENSITIVE",
+                                                        "conceptId": "HIGH",
                                                         "confidence": "certain",
                                                         "source": "guide"
+                                                    },
+                                                    {
+                                                        "categoryId": "basis",
+                                                        "conceptId": "BASIS_ONE",
+                                                        "confidence": "certain",
+                                                        "source": "guide",
+                                                        "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                                    },
+                                                    {
+                                                        "categoryId": "who",
+                                                        "conceptId": "WHO",
+                                                        "confidence": "certain",
+                                                        "source": "guide",
+                                                        "value": "A. Reviewer"
+                                                    },
+                                                    {
+                                                        "categoryId": "lasts",
+                                                        "conceptId": "ENDS_ON",
+                                                        "confidence": "certain",
+                                                        "source": "guide",
+                                                        "value": "2036-12-05"
                                                     }
                                                 ],
-                                                "basis": [],
+                                                "basis": [
+                                                    {
+                                                        "citation": "EzRecord Handbook, EzRecord Office, rule 4.2",
+                                                        "rule": {
+                                                            "artifact": {
+                                                                "id": "ez-record",
+                                                                "kind": "guide",
+                                                                "version": "1.0.0"
+                                                            },
+                                                            "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                            "ruleId": "rule-launch"
+                                                        }
+                                                    }
+                                                ],
                                                 "computedRules": [],
                                                 "directRules": [
                                                     {
                                                         "artifact": {
-                                                            "id": "ez-test",
+                                                            "id": "ez-record",
                                                             "kind": "guide",
                                                             "version": "1.0.0"
                                                         },
-                                                        "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                                        "ruleId": "rule-sensitive"
+                                                        "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                        "ruleId": "rule-launch"
                                                     }
                                                 ],
                                                 "errors": [],
                                                 "overriddenRules": [],
-                                                "rendered": "SENSITIVE",
+                                                "rendered": "HIGH",
                                                 "supportIds": [
-                                                    "sha256:7a9253519a7709a84f0f339ef226af9135ff469d3991f5bae27fcc1c1f0a1233"
+                                                    "sha256:3510102a1edec5a15c548ff18972cfaf169485f541402bd7b49dea14c5921713",
+                                                    "sha256:6e23f7bb02bbc8b4cbff992b8d548be268521ef40c65d9cb5fb7309dbcf5e58e",
+                                                    "sha256:ac5a1f7bb78eb244d6b3dc34799cb30854248babf7a6798af0e5e2f5750afbbc",
+                                                    "sha256:d7086deb63206db11cb4431f2b3308f1bcab4338766e8568b3b4cd8f94d5223b"
                                                 ],
-                                                "surfaces": [],
+                                                "surfaces": [
+                                                    {
+                                                        "errors": [],
+                                                        "label": "Record",
+                                                        "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
+                                                        "scopeId": "record",
+                                                        "valid": true
+                                                    }
+                                                ],
                                                 "valid": true,
                                                 "warnings": []
                                             },
@@ -1237,15 +2234,13 @@
                                     ],
                                     "unresolvedFindingIds": []
                                 },
-                                "evidenceSpanCount": 1,
+                                "evidenceSpanCount": 2,
                                 "guides": [
                                     {
-                                        "guide": {
-                                            "id": "ez-test",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "name": "EzTest Guide"
+                                        "id": "ez-record",
+                                        "kind": "guide",
+                                        "name": "EzRecord Guide",
+                                        "version": "1.0.0"
                                     }
                                 ],
                                 "nominationCount": 1,
@@ -1253,31 +2248,76 @@
                                     "assertions": [
                                         {
                                             "categoryId": "level",
-                                            "conceptId": "SENSITIVE",
+                                            "conceptId": "HIGH",
                                             "confidence": "certain",
                                             "source": "guide"
+                                        },
+                                        {
+                                            "categoryId": "basis",
+                                            "conceptId": "BASIS_ONE",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                        },
+                                        {
+                                            "categoryId": "who",
+                                            "conceptId": "WHO",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "A. Reviewer"
+                                        },
+                                        {
+                                            "categoryId": "lasts",
+                                            "conceptId": "ENDS_ON",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "2036-12-05"
                                         }
                                     ],
-                                    "basis": [],
+                                    "basis": [
+                                        {
+                                            "citation": "EzRecord Handbook, EzRecord Office, rule 4.2",
+                                            "rule": {
+                                                "artifact": {
+                                                    "id": "ez-record",
+                                                    "kind": "guide",
+                                                    "version": "1.0.0"
+                                                },
+                                                "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                                "ruleId": "rule-launch"
+                                            }
+                                        }
+                                    ],
                                     "computedRules": [],
                                     "directRules": [
                                         {
                                             "artifact": {
-                                                "id": "ez-test",
+                                                "id": "ez-record",
                                                 "kind": "guide",
                                                 "version": "1.0.0"
                                             },
-                                            "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                            "ruleId": "rule-sensitive"
+                                            "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
+                                            "ruleId": "rule-launch"
                                         }
                                     ],
                                     "errors": [],
                                     "overriddenRules": [],
-                                    "rendered": "SENSITIVE",
+                                    "rendered": "HIGH",
                                     "supportIds": [
-                                        "sha256:7a9253519a7709a84f0f339ef226af9135ff469d3991f5bae27fcc1c1f0a1233"
+                                        "sha256:3510102a1edec5a15c548ff18972cfaf169485f541402bd7b49dea14c5921713",
+                                        "sha256:6e23f7bb02bbc8b4cbff992b8d548be268521ef40c65d9cb5fb7309dbcf5e58e",
+                                        "sha256:ac5a1f7bb78eb244d6b3dc34799cb30854248babf7a6798af0e5e2f5750afbbc",
+                                        "sha256:d7086deb63206db11cb4431f2b3308f1bcab4338766e8568b3b4cd8f94d5223b"
                                     ],
-                                    "surfaces": [],
+                                    "surfaces": [
+                                        {
+                                            "errors": [],
+                                            "label": "Record",
+                                            "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
+                                            "scopeId": "record",
+                                            "valid": true
+                                        }
+                                    ],
                                     "valid": true,
                                     "warnings": []
                                 },
@@ -1288,15 +2328,39 @@
                                     "missing": [
                                         {
                                             "categoryId": "level",
-                                            "conceptId": "SENSITIVE",
+                                            "conceptId": "HIGH",
                                             "confidence": "certain",
                                             "source": "aggregate"
+                                        },
+                                        {
+                                            "categoryId": "basis",
+                                            "conceptId": "BASIS_ONE",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                        },
+                                        {
+                                            "categoryId": "who",
+                                            "conceptId": "WHO",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "A. Reviewer"
+                                        },
+                                        {
+                                            "categoryId": "lasts",
+                                            "conceptId": "ENDS_ON",
+                                            "confidence": "certain",
+                                            "source": "guide",
+                                            "value": "2036-12-05"
                                         }
                                     ],
                                     "missingLabels": [
-                                        "SENSITIVE"
+                                        "HIGH",
+                                        "Basis:",
+                                        "By",
+                                        "Ends on"
                                     ],
-                                    "rendered": "SENSITIVE"
+                                    "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05"
                                 },
                                 "rejectedCount": 0,
                                 "status": "determined-insufficient",
@@ -1309,15 +2373,39 @@
                                             "missing": [
                                                 {
                                                     "categoryId": "level",
-                                                    "conceptId": "SENSITIVE",
+                                                    "conceptId": "HIGH",
                                                     "confidence": "certain",
                                                     "source": "aggregate"
+                                                },
+                                                {
+                                                    "categoryId": "basis",
+                                                    "conceptId": "BASIS_ONE",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                                },
+                                                {
+                                                    "categoryId": "who",
+                                                    "conceptId": "WHO",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "A. Reviewer"
+                                                },
+                                                {
+                                                    "categoryId": "lasts",
+                                                    "conceptId": "ENDS_ON",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "2036-12-05"
                                                 }
                                             ],
                                             "missingLabels": [
-                                                "SENSITIVE"
+                                                "HIGH",
+                                                "Basis:",
+                                                "By",
+                                                "Ends on"
                                             ],
-                                            "rendered": "SENSITIVE"
+                                            "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05"
                                         },
                                         "projectedCoverage": {
                                             "covered": false,
@@ -1326,15 +2414,39 @@
                                             "missing": [
                                                 {
                                                     "categoryId": "level",
-                                                    "conceptId": "SENSITIVE",
+                                                    "conceptId": "HIGH",
                                                     "confidence": "certain",
                                                     "source": "aggregate"
+                                                },
+                                                {
+                                                    "categoryId": "basis",
+                                                    "conceptId": "BASIS_ONE",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                                },
+                                                {
+                                                    "categoryId": "who",
+                                                    "conceptId": "WHO",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "A. Reviewer"
+                                                },
+                                                {
+                                                    "categoryId": "lasts",
+                                                    "conceptId": "ENDS_ON",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "2036-12-05"
                                                 }
                                             ],
                                             "missingLabels": [
-                                                "SENSITIVE"
+                                                "HIGH",
+                                                "Basis:",
+                                                "By",
+                                                "Ends on"
                                             ],
-                                            "rendered": "SENSITIVE"
+                                            "rendered": "HIGH\nBasis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05"
                                         },
                                         "scopeId": "document"
                                     }
@@ -1351,14 +2463,14 @@
                             "proceduralFlags": [],
                             "unmarkedSpans": [],
                             "vocabulary": null,
-                            "whole": "OPEN",
+                            "whole": "LOW",
                             "wholeCoversParts": null,
                             "wholeValidation": {
                                 "appliedFixes": [],
                                 "assertions": [
                                     {
                                         "categoryId": "level",
-                                        "conceptId": "OPEN",
+                                        "conceptId": "LOW",
                                         "confidence": "certain",
                                         "source": "parse"
                                     }
@@ -1367,18 +2479,18 @@
                                 "inputWasValid": true,
                                 "proposedFixes": [],
                                 "recognition": {
-                                    "inputFormat": "default",
+                                    "inputFormat": "marking/line",
                                     "status": "complete",
-                                    "surface": "banner",
+                                    "surface": "marking",
                                     "unmatched": []
                                 },
-                                "rendered": "OPEN",
+                                "rendered": "LOW",
                                 "valid": true
                             },
                             "wholes": [
                                 {
-                                    "end": 4,
-                                    "marking": "OPEN",
+                                    "end": 3,
+                                    "marking": "LOW",
                                     "offsetEncoding": "utf-8-bytes",
                                     "start": 0
                                 }
@@ -1388,13 +2500,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "5fc9f54110a41cbd75c8a5ce65bf719ae7e8881be90d31f26214671db6e5c8c6",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "A person accepts the guide finding the audit nominated. The answer carries the decision record; the recording deployment keeps no decision audit, so it answers recorded false."
+            "summary": "A person accepts the guide finding the audit nominated. Under a scheme that records provenance the answer carries the decision record and the marking with its second scope: who applied it, on what basis and until when. The recording deployment keeps no decision audit, so it answers recorded false."
         },
         {
             "auth": {

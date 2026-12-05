@@ -212,8 +212,18 @@
                 },
                 {
                     "operator": "equals",
+                    "path": "result.guideAssessment.acceptedCount",
+                    "value": 0
+                },
+                {
+                    "operator": "equals",
                     "path": "result.guideAssessment.unresolvedCount",
-                    "value": 1
+                    "value": 2
+                },
+                {
+                    "operator": "contains",
+                    "path": "result.guideAssessment.evaluation.unresolvedFindingIds",
+                    "value": "sha256:a6664a2ff0d46129f5702f4d153e13c8169586b0fbbca7663fa184764ccaeadc"
                 }
             ],
             "implementation": "recorded",
@@ -278,6 +288,10 @@
                     "operator": "minItems",
                     "path": "result.guideAssessment.evaluation.supportCatalog",
                     "value": 1
+                },
+                {
+                    "operator": "present",
+                    "path": "result.guideAssessment.evaluation.nominations[0].passage.text"
                 }
             ],
             "implementation": "recorded",
@@ -571,6 +585,478 @@
             "requestId": "case-39",
             "required": true,
             "semanticId": "unknown-finding-refused"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.recorded",
+                    "value": false
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.decision",
+                    "value": "accepted"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.findingId",
+                    "value": "sha256:ff4db712c42bf2129600c60b5e8b317aac0d0a67dd7e653ee0467ea9a3fabb9d"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.actor.name",
+                    "value": "J. Rivera, Program Analyst"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.documentDate",
+                    "value": "2026-12-05"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.guide.id",
+                    "value": "ref-guide-2"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.reference",
+                    "value": "3.1"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.result.rendered",
+                    "value": "HIGH"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.result.basis[0].citation",
+                    "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.result.surfaces[0].scopeId",
+                    "value": "authority"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.result.surfaces[0].label",
+                    "value": "Authority"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.result.surfaces[0].rendered",
+                    "value": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.1 | By J. Rivera, Program Analyst | Ends on 2036-12-05"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.result.surfaces[0].valid",
+                    "value": true
+                }
+            ],
+            "implementation": "recorded",
+            "number": 40,
+            "operation": "documentDecision",
+            "requestId": "case-40",
+            "required": true,
+            "semanticId": "accepted-decision-records-authority"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.acceptedCount",
+                    "value": 1
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.basis[0].citation",
+                    "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].scopeId",
+                    "value": "authority"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].rendered",
+                    "value": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.2 | Ends on 2040-06-30"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.limitations",
+                    "value": []
+                }
+            ],
+            "implementation": "recorded",
+            "number": 41,
+            "operation": "auditDocument",
+            "requestId": "case-41",
+            "required": true,
+            "semanticId": "fixed-date-duration"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.acceptedCount",
+                    "value": 1
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.basis[0].citation",
+                    "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].rendered",
+                    "value": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.3 | Ends when completion of the relocation"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.limitations",
+                    "value": []
+                }
+            ],
+            "implementation": "recorded",
+            "number": 42,
+            "operation": "auditDocument",
+            "requestId": "case-42",
+            "required": true,
+            "semanticId": "event-duration"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.acceptedCount",
+                    "value": 2
+                },
+                {
+                    "operator": "minItems",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.basis",
+                    "value": 2
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.basis[0].citation",
+                    "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.basis[1].citation",
+                    "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].rendered",
+                    "value": "Several sources | Ends on 2040-06-30"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.limitations",
+                    "value": []
+                }
+            ],
+            "implementation": "recorded",
+            "number": 43,
+            "operation": "auditDocument",
+            "requestId": "case-43",
+            "required": true,
+            "semanticId": "several-bases-latest-date"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.limitations[0].code",
+                    "value": "duration-not-combined"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.limitations[0].scope",
+                    "value": "guide"
+                },
+                {
+                    "operator": "minItems",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.basis",
+                    "value": 2
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].rendered",
+                    "value": "Several sources"
+                }
+            ],
+            "implementation": "recorded",
+            "number": 44,
+            "operation": "auditDocument",
+            "requestId": "case-44",
+            "required": true,
+            "semanticId": "durations-not-combined"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.computedRules[0].rule.ruleId",
+                    "value": "rule-both"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.computedRules[0].activatedBy[0].ruleId",
+                    "value": "rule-event"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.computedRules[0].activatedBy[1].ruleId",
+                    "value": "rule-open"
+                },
+                {
+                    "operator": "minItems",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.overriddenRules",
+                    "value": 2
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.basis[0].citation",
+                    "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.6"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].rendered",
+                    "value": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.6 | Ends on 2051-12-05"
+                }
+            ],
+            "implementation": "recorded",
+            "number": 45,
+            "operation": "auditDocument",
+            "requestId": "case-45",
+            "required": true,
+            "semanticId": "computed-rule-activated-by"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.recorded",
+                    "value": false
+                },
+                {
+                    "operator": "present",
+                    "path": "result.record.decisionDigest"
+                },
+                {
+                    "operator": "present",
+                    "path": "result.record.decidedAt"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.decision",
+                    "value": "accepted"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.findingId",
+                    "value": "sha256:8fedb87bc172a4596e1b007c7400138162e0c14fb35f3584bc9fa301e5ca9b11"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.reason",
+                    "value": "The critical-content rule applies to this occurrence."
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.actor.id",
+                    "value": "jrivera@agency.example"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.guide.id",
+                    "value": "ref-guide-1"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.guide.name",
+                    "value": "Reference Guide 1"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.rule.ruleId",
+                    "value": "rule-high"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.ruleName",
+                    "value": "High Sensitivity"
+                },
+                {
+                    "operator": "absent",
+                    "path": "result.record.reference"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.passageText",
+                    "value": "critical public data"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.passageTruncated",
+                    "value": false
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.result.rendered",
+                    "value": "HIGH"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.result.surfaces",
+                    "value": []
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.result.basis",
+                    "value": []
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.report.guideAssessment.acceptedCount",
+                    "value": 1
+                }
+            ],
+            "implementation": "recorded",
+            "number": 46,
+            "operation": "documentDecision",
+            "requestId": "case-46",
+            "required": true,
+            "semanticId": "decision-record"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.recorded",
+                    "value": false
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.decision",
+                    "value": "rejected"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.record.result",
+                    "value": null
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.report.guideAssessment.rejectedCount",
+                    "value": 1
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.report.guideAssessment.acceptedCount",
+                    "value": 0
+                }
+            ],
+            "implementation": "recorded",
+            "number": 47,
+            "operation": "documentDecision",
+            "requestId": "case-47",
+            "required": true,
+            "semanticId": "rejected-decision"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "error.code",
+                    "value": "INVALID_INPUT"
+                },
+                {
+                    "operator": "equals",
+                    "path": "error.detail",
+                    "value": "invalid-actor"
+                }
+            ],
+            "implementation": "recorded",
+            "number": 48,
+            "operation": "documentDecision",
+            "requestId": "case-48",
+            "required": true,
+            "semanticId": "actor-with-line-break-refused"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "error.code",
+                    "value": "INVALID_INPUT"
+                },
+                {
+                    "operator": "equals",
+                    "path": "error.detail",
+                    "value": "invalid-document-date"
+                }
+            ],
+            "implementation": "recorded",
+            "number": 49,
+            "operation": "documentDecision",
+            "requestId": "case-49",
+            "required": true,
+            "semanticId": "invalid-document-date-refused"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "error.code",
+                    "value": "INVALID_INPUT"
+                },
+                {
+                    "operator": "equals",
+                    "path": "error.detail",
+                    "value": "invalid-reason"
+                }
+            ],
+            "implementation": "recorded",
+            "number": 50,
+            "operation": "documentDecision",
+            "requestId": "case-50",
+            "required": true,
+            "semanticId": "invalid-reason-refused"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.nominationCount",
+                    "value": 1
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.unresolvedCount",
+                    "value": 1
+                },
+                {
+                    "operator": "minItems",
+                    "path": "result.guideAssessment.evaluation.nominations[0].evidence",
+                    "value": 2
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.nominations[0].passage.text",
+                    "value": "The harbor lies to the north.\n\nA warehouse stands beside it."
+                }
+            ],
+            "implementation": "recorded",
+            "number": 51,
+            "operation": "auditDocument",
+            "requestId": "case-51",
+            "required": true,
+            "semanticId": "overlapping-passages-one-finding"
         }
     ],
     "fixtureSet": "fixtures/context.json",

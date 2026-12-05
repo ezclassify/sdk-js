@@ -103,6 +103,8 @@
         },
         "GuideDuration": {
             "description": "How long a rule's outcome lasts, as the guide states it. Exactly one member is present.",
+            "maxProperties": 1,
+            "minProperties": 1,
             "properties": {
                 "event": {
                     "description": "An event, in the guide's words.",

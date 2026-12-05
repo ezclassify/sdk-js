@@ -19,11 +19,36 @@
           "single": false
         },
         {
-          "id": "lasts",
-          "label": "Lasts until",
+          "id": "source",
+          "label": "Basis",
           "position": 2,
           "required": false,
-          "rollup": "first",
+          "rollup": "union",
+          "scopes": [
+            "authority"
+          ],
+          "single": true
+        },
+        {
+          "id": "by",
+          "label": "Applied by",
+          "position": 3,
+          "required": false,
+          "rollup": "union",
+          "scopes": [
+            "authority"
+          ],
+          "single": true
+        },
+        {
+          "id": "lasts",
+          "label": "Lasts until",
+          "position": 4,
+          "required": false,
+          "rollup": "union",
+          "scopes": [
+            "authority"
+          ],
           "single": true
         }
       ],
@@ -86,33 +111,82 @@
         },
         {
           "categories": [
+            "source"
+          ],
+          "id": "SOURCE",
+          "name": "One basis",
+          "position": 0,
+          "text_input": {
+            "label": "Basis"
+          },
+          "views": {
+            "default": "Basis: {value}"
+          }
+        },
+        {
+          "categories": [
+            "source"
+          ],
+          "id": "SOURCES",
+          "name": "Several bases",
+          "position": 1,
+          "views": {
+            "default": "Several sources"
+          }
+        },
+        {
+          "categories": [
+            "by"
+          ],
+          "id": "BY",
+          "name": "Applier",
+          "position": 0,
+          "text_input": {
+            "label": "Name"
+          },
+          "views": {
+            "default": "By {value}"
+          }
+        },
+        {
+          "categories": [
             "lasts"
           ],
-          "id": "LASTS_ON",
-          "name": "Lasts until a date",
+          "id": "ENDS_ON",
+          "name": "Ends on a date",
           "position": 0,
           "text_input": {
             "encoding": {
               "accepts": [
-                "YYYYMMDD",
                 "YYYY-MM-DD"
               ],
               "canonical": "YYYY-MM-DD",
-              "type": "calendar-date",
-              "views": {
-                "default": "YYYYMMDD"
-              }
+              "type": "calendar-date"
             },
             "label": "Date"
           },
           "views": {
-            "default": "LASTS {value}"
+            "default": "Ends on {value}"
+          }
+        },
+        {
+          "categories": [
+            "lasts"
+          ],
+          "id": "ENDS_WHEN",
+          "name": "Ends at an event",
+          "position": 1,
+          "text_input": {
+            "label": "Event"
+          },
+          "views": {
+            "default": "Ends when {value}"
           }
         }
       ]
     },
     "default_scope": "banner",
-    "description": "Conformance test scheme that records provenance. It holds ref-scheme-1's level and controls categories and adds a lasts category whose one concept takes a calendar date, which provenance names as the place a duration is recorded.",
+    "description": "Conformance test scheme that records provenance. It holds ref-scheme-1's level and controls categories on the banner, and an authority scope whose categories take what guidance supplies: the basis a marking rests on (one text concept, or one that stands for several), the person applying it, and how long it lasts (a calendar date, or an event in words).",
     "id": "ref-scheme-3",
     "name": "Reference Scheme 3",
     "parse": {
@@ -122,12 +196,17 @@
       "required": false
     },
     "provenance": {
+      "applied_by": "BY",
+      "basis": {
+        "one": "SOURCE",
+        "several": "SOURCES"
+      },
       "duration": {
-        "date": "LASTS_ON"
+        "date": "ENDS_ON",
+        "event": "ENDS_WHEN"
       }
     },
     "render": {
-      "default": "default",
       "formats": [
         {
           "fields": [
@@ -137,10 +216,6 @@
             },
             {
               "category": "controls",
-              "separator": "/"
-            },
-            {
-              "category": "lasts",
               "separator": "/"
             }
           ],
@@ -158,10 +233,6 @@
             {
               "category": "controls",
               "separator": "/"
-            },
-            {
-              "category": "lasts",
-              "separator": "/"
             }
           ],
           "id": "portion",
@@ -169,6 +240,55 @@
           "separator": "/",
           "surface": "banner",
           "view": "portion"
+        },
+        {
+          "fields": [
+            {
+              "category": "source"
+            },
+            {
+              "category": "by"
+            },
+            {
+              "category": "lasts"
+            }
+          ],
+          "id": "authority_block",
+          "mode": "block",
+          "separator": " | ",
+          "surface": "authority"
+        }
+      ],
+      "surface_separator": "\n",
+      "surfaces": [
+        {
+          "default": {
+            "part": "part",
+            "whole": "whole"
+          },
+          "surface": "banner",
+          "views": [
+            {
+              "format": "default",
+              "id": "whole",
+              "role": "whole"
+            },
+            {
+              "format": "portion",
+              "id": "part",
+              "role": "part"
+            }
+          ]
+        },
+        {
+          "default": "block",
+          "surface": "authority",
+          "views": [
+            {
+              "format": "authority_block",
+              "id": "block"
+            }
+          ]
         }
       ]
     },
@@ -177,6 +297,10 @@
       {
         "id": "banner",
         "label": "Banner"
+      },
+      {
+        "id": "authority",
+        "label": "Authority"
       }
     ],
     "version": "1.0.0"

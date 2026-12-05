@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object", "minProperties": 27, "maxProperties": 27,
+  "type": "object", "minProperties": 39, "maxProperties": 39,
   "patternProperties": {
     "^case-(?!(?:23|26)$)[0-9]{2}$": {
       "type": "object", "additionalProperties": false,
@@ -12,7 +12,7 @@
         "contextVersion": { "type": "string" },
         "guideDeterminations": { "$ref": "#/$defs/determinations" },
         "documentDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
-        "actor": { "$ref": "#/$defs/actor" }, "decision": { "$ref": "#/$defs/finding" },
+        "actor": { "$ref": "#/$defs/actor" }, "determination": { "$ref": "#/$defs/finding" },
         "projectedFindingIds": { "type": "array", "items": { "$ref": "#/$defs/sha" } },
         "computedOverrideFixture": { "type": "object", "required": ["computedRuleId", "overridesRuleId"], "additionalProperties": false, "properties": { "computedRuleId": { "type": "string" }, "overridesRuleId": { "type": "string" } } },
         "profileContract": { "$ref": "#/$defs/profileContract" },
