@@ -7,7 +7,7 @@ multi-ecosystem-groups:
   routine:
     schedule:
       interval: cron
-      cronjob: '17 3 * * *'
+      cronjob: '17 3 1,15 * *'
       timezone: America/New_York
     open-pull-requests-limit: 1
 
