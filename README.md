@@ -287,6 +287,17 @@ carries the runtime's own refusal (a 4xx status) means it wrote nothing.
 `decide` never sends the request again after a failure, so ask again only when
 you want a second record.
 
+A compiled guide result, such as the requirement an audit reports, separates
+what the marking's own text must carry from what the scheme writes elsewhere.
+`rendered` is only the text the marking's own output writes, and it is an empty
+string when the guidance requires nothing of the marking itself. A fact the
+scheme writes on another declared surface, such as a record of authority, is
+in `surfaces`, each entry judged as its own surface. Coverage compares the
+authored marking with the marking's own facts only, and a nomination's
+`proposedRendered` follows the same rule. A fact that no output the scheme
+declares can write is reported as the `fact-not-written` limitation on the
+audit, and its reason names the category.
+
 `translate` applies a crosswalk:
 
 ```ts

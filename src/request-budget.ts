@@ -38,8 +38,8 @@ export class RequestBudget {
     private _timedOut = false;
 
     /**
-     * @param path - Request path, for the error a spent budget reports
-     * @param timeoutMs - The client's request timeout
+     * @param _path - Request path, for the error a spent budget reports
+     * @param _timeoutMs - The client's request timeout
      * @param callerSignal - The caller's own signal, if it passed one
      */
     constructor(

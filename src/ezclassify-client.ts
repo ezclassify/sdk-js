@@ -1159,7 +1159,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
 
     /**
      * Open the Context binding: read the Context description, and nothing else.
-     * Called by {@link connectContext}.
+     * Called by `connectContext()`.
      *
      * @throws {EzClassifyError} If the description cannot be read.
      * @internal
@@ -1198,7 +1198,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
 
     /**
      * One load, started over when the composition moves while it reads, up to
-     * {@link LOAD_ATTEMPTS} times so a binding that never settles still ends.
+     * `LOAD_ATTEMPTS` times so a binding that never settles still ends.
      */
     private async _runLoad(): Promise<void> {
         for (let attempt = 0; attempt < LOAD_ATTEMPTS; attempt += 1) {
