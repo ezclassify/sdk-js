@@ -6372,15 +6372,20 @@ components:
           description: Effective compiled assertions, listed in print order as a validate result's are.
         rendered:
           type: string
-          description: Scheme-rendered marking for the compiled assertions.
+          description: >-
+            The marking's own text: the facts on the scheme's default scope, written on its default surface alone. Facts
+            on any other scope are in `surfaces`. For a scheme that declares fewer than two render surfaces it is the
+            whole marking. Empty when no fact is on the default scope.
         valid:
           type: boolean
-          description: Whether the compiled marking stands once settled, as `ValidateResult.valid` defines it.
+          description: >-
+            Whether the marking stands on the surface `rendered` is written on, as `ValidateResult.valid` defines it.
+            Each entry of `surfaces` carries its own.
         errors:
           type: array
           items:
             $ref: "#/components/schemas/ValidationError"
-          description: Validation errors from scheme processing.
+          description: What the scheme's rules find wrong with the surface `rendered` is written on.
         warnings:
           type: array
           items:
@@ -6391,8 +6396,9 @@ components:
           items:
             $ref: "#/components/schemas/RenderedSurface"
           description: >-
-            The marking's other surfaces that hold facts, such as a record of authority, in scheme order. Empty when the
-            scheme records none.
+            Each other scope of the scheme that holds a fact of the marking, such as a record of authority, written in
+            its default view and judged as that surface, in scheme order. Empty when no other scope holds a fact, and
+            for a scheme that declares fewer than two render surfaces and records none.
         basis:
           type: array
           items:
@@ -6604,7 +6610,7 @@ components:
       properties:
         rendered:
           type: string
-          description: The marking, rendered.
+          description: The marking's own text, as `GuideCompiledResult.rendered` defines it.
         assertions:
           type: array
           items:
@@ -6614,7 +6620,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/RenderedSurface"
-          description: The marking's other surfaces that hold facts.
+          description: The marking's other surfaces that hold facts, as `GuideCompiledResult.surfaces` defines them.
         basis:
           type: array
           items:
@@ -6805,7 +6811,10 @@ components:
           description: Assertions the rule would propose if accepted.
         proposedRendered:
           type: string
-          description: What the rule's outcome reads as in the scheme, for display.
+          description: >-
+            What the rule's outcome reads as in the scheme, for display. A rule that states a marking shows it as
+            stated. Facts the rule names are written as the marking's own text: on the default surface alone for a
+            scheme that declares more than one render surface.
       required:
         - findingId
         - origin
