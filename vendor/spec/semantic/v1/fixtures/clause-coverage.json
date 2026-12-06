@@ -1071,6 +1071,45 @@
       "operation": "auditDocument",
       "fixtureScope": "case-52",
       "expectedOutcome": "an authored marking that carries the marking's own facts covers the rule"
+    },
+    {
+      "clauseId": "case-52-clause-03",
+      "expectedAssertionId": "case-52-expected-03",
+      "operation": "auditDocument",
+      "fixtureScope": "case-52",
+      "expectedOutcome": "the rules' effective marking is the marking's own text alone"
+    }
+  ],
+  "case-53": [
+    {
+      "clauseId": "case-53-clause-01",
+      "expectedAssertionId": "case-53-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-53",
+      "expectedOutcome": "an authored marking below the level the rule states does not cover it"
+    },
+    {
+      "clauseId": "case-53-clause-02",
+      "expectedAssertionId": "case-53-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-53",
+      "expectedOutcome": "the missing label is spelled as the marking's own output writes it"
+    }
+  ],
+  "case-54": [
+    {
+      "clauseId": "case-54-clause-01",
+      "expectedAssertionId": "case-54-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-54",
+      "expectedOutcome": "where one format writes every marking, a fact a rule states on a scope another declared format writes is written through that format beside the marking's own text"
+    },
+    {
+      "clauseId": "case-54-clause-02",
+      "expectedAssertionId": "case-54-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-54",
+      "expectedOutcome": "a fact a declared format writes is not reported as a limitation"
     }
   ]
 }

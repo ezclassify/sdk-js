@@ -1,0 +1,277 @@
+{
+  "scheme": {
+    "data": {
+      "categories": [
+        {
+          "id": "level",
+          "label": "Level",
+          "position": 0,
+          "required": true,
+          "rollup": "max",
+          "single": true
+        },
+        {
+          "id": "controls",
+          "label": "Controls",
+          "position": 1,
+          "required": false,
+          "rollup": "union",
+          "single": false
+        },
+        {
+          "id": "source",
+          "label": "Basis",
+          "position": 2,
+          "required": false,
+          "rollup": "union",
+          "scopes": [
+            "record"
+          ],
+          "single": true
+        },
+        {
+          "id": "by",
+          "label": "Applied by",
+          "position": 3,
+          "required": false,
+          "rollup": "union",
+          "scopes": [
+            "record"
+          ],
+          "single": true
+        },
+        {
+          "id": "lasts",
+          "label": "Lasts until",
+          "position": 4,
+          "required": false,
+          "rollup": "union",
+          "scopes": [
+            "record"
+          ],
+          "single": true
+        }
+      ],
+      "concepts": [
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "LOW",
+          "name": "Low",
+          "parents": [],
+          "position": 0,
+          "rank": 0,
+          "views": {
+            "default": "LOW",
+            "short": "L"
+          }
+        },
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "MED",
+          "name": "Med",
+          "parents": [],
+          "position": 1,
+          "rank": 1,
+          "views": {
+            "default": "MED",
+            "short": "M"
+          }
+        },
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "HIGH",
+          "name": "High",
+          "parents": [],
+          "position": 2,
+          "rank": 2,
+          "views": {
+            "default": "HIGH",
+            "short": "H"
+          }
+        },
+        {
+          "categories": [
+            "controls"
+          ],
+          "id": "CTRL-A",
+          "name": "Control A",
+          "parents": [
+            "HIGH"
+          ],
+          "position": 0,
+          "views": {
+            "default": "CTRL-A"
+          }
+        },
+        {
+          "categories": [
+            "source"
+          ],
+          "id": "SOURCE",
+          "name": "One basis",
+          "position": 0,
+          "text_input": {
+            "label": "Basis"
+          },
+          "views": {
+            "default": "Basis: {value}"
+          }
+        },
+        {
+          "categories": [
+            "source"
+          ],
+          "id": "SOURCES",
+          "name": "Several bases",
+          "position": 1,
+          "views": {
+            "default": "Several sources"
+          }
+        },
+        {
+          "categories": [
+            "by"
+          ],
+          "id": "BY",
+          "name": "Applier",
+          "position": 0,
+          "text_input": {
+            "label": "Name"
+          },
+          "views": {
+            "default": "By {value}"
+          }
+        },
+        {
+          "categories": [
+            "lasts"
+          ],
+          "id": "ENDS_ON",
+          "name": "Ends on a date",
+          "position": 0,
+          "text_input": {
+            "encoding": {
+              "accepts": [
+                "YYYY-MM-DD"
+              ],
+              "canonical": "YYYY-MM-DD",
+              "type": "calendar-date"
+            },
+            "label": "Date"
+          },
+          "views": {
+            "default": "Ends on {value}"
+          }
+        },
+        {
+          "categories": [
+            "lasts"
+          ],
+          "id": "ENDS_WHEN",
+          "name": "Ends at an event",
+          "position": 1,
+          "text_input": {
+            "label": "Event"
+          },
+          "views": {
+            "default": "Ends when {value}"
+          }
+        }
+      ]
+    },
+    "default_scope": "line",
+    "description": "Conformance test scheme that records provenance through one output format for every marking. It holds ref-scheme-3's categories with its outputs declared as formats alone: the line format writes the level and controls on the line scope, and the record block writes the basis, the person applying guidance and how long it lasts on the record scope.",
+    "id": "ref-scheme-4",
+    "name": "Reference Scheme 4",
+    "parse": {
+      "normalize": []
+    },
+    "part": {
+      "required": false
+    },
+    "provenance": {
+      "applied_by": "BY",
+      "basis": {
+        "one": "SOURCE",
+        "several": "SOURCES"
+      },
+      "duration": {
+        "date": "ENDS_ON",
+        "event": "ENDS_WHEN"
+      }
+    },
+    "render": {
+      "default": "line",
+      "formats": [
+        {
+          "fields": [
+            {
+              "category": "level",
+              "separator": "/"
+            },
+            {
+              "category": "controls",
+              "separator": "/"
+            }
+          ],
+          "id": "line",
+          "mode": "inline",
+          "separator": "/",
+          "surface": "line"
+        },
+        {
+          "fields": [
+            {
+              "category": "level",
+              "separator": "/"
+            },
+            {
+              "category": "controls",
+              "separator": "/"
+            }
+          ],
+          "id": "short_line",
+          "mode": "inline",
+          "separator": "/",
+          "surface": "line",
+          "view": "short"
+        },
+        {
+          "fields": [
+            {
+              "category": "source"
+            },
+            {
+              "category": "by"
+            },
+            {
+              "category": "lasts"
+            }
+          ],
+          "id": "record_block",
+          "mode": "block",
+          "separator": " | ",
+          "surface": "record"
+        }
+      ]
+    },
+    "rules": [],
+    "scopes": [
+      {
+        "id": "line",
+        "label": "Line"
+      },
+      {
+        "id": "record",
+        "label": "Record"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}
