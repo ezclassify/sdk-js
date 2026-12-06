@@ -609,7 +609,7 @@
             "type": "array"
         },
         "effectiveMarkings": {
-            "description": "The marking each contributing rule's outcome resolves to. Overridden rules contribute none.",
+            "description": "The marking each contributing rule's outcome resolves to. Overridden rules contribute none. In the detail of a guide compiled result, each is written as the marking's own text, as `aggregatedMarking` is there.",
             "items": {
                 "type": "string"
             },

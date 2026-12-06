@@ -1056,5 +1056,21 @@
       "fixtureScope": "case-51",
       "expectedOutcome": "the passage is the whole paragraphs that hold the evidence"
     }
+  ],
+  "case-52": [
+    {
+      "clauseId": "case-52-clause-01",
+      "expectedAssertionId": "case-52-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-52",
+      "expectedOutcome": "a fact a rule states on another scope is written on that scope's surface, not in the marking's own text"
+    },
+    {
+      "clauseId": "case-52-clause-02",
+      "expectedAssertionId": "case-52-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-52",
+      "expectedOutcome": "an authored marking that carries the marking's own facts covers the rule"
+    }
   ]
 }

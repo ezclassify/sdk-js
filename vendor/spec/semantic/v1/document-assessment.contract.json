@@ -1057,6 +1057,41 @@
             "requestId": "case-51",
             "required": true,
             "semanticId": "overlapping-passages-one-finding"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.rendered",
+                    "value": "MED"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].scopeId",
+                    "value": "authority"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].rendered",
+                    "value": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedWholeCoverage.covered",
+                    "value": true
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.status",
+                    "value": "determined-sufficient"
+                }
+            ],
+            "implementation": "recorded",
+            "number": 52,
+            "operation": "auditDocument",
+            "requestId": "case-52",
+            "required": true,
+            "semanticId": "rule-fact-on-another-surface"
         }
     ],
     "fixtureSet": "fixtures/context.json",

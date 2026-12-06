@@ -2,7 +2,7 @@
     "guide": {
         "cited_as": "Reference Records Guide, Reference Records Office, dated 20260602",
         "contact": "Reference Records Office help desk",
-        "description": "Conformance test guide with identity, references and durations. Rules: rule-term (keyword: retention, outcome HIGH, lasts ten years), rule-until (keyword: archive, outcome MED, lasts until a fixed date), rule-event (keyword: relocation, outcome MED, lasts until an event), rule-open (keyword: bulletin, outcome LOW, no duration), rule-pair (keyword: harbor, and the harbor near a warehouse, outcome LOW), and rule-both, a computed rule that applies when rule-event and rule-open both do and lasts twenty-five years. Tests: a duration in years needs the document's date, the longest of several durations is the one recorded, durations that cannot be told apart are reported, and findings of one rule in overlapping passages are one finding.",
+        "description": "Conformance test guide with identity, references and durations. Rules: rule-term (keyword: retention, outcome HIGH, lasts ten years), rule-until (keyword: archive, outcome MED, lasts until a fixed date), rule-event (keyword: relocation, outcome MED, lasts until an event), rule-open (keyword: bulletin, outcome LOW, no duration), rule-pair (keyword: harbor, and the harbor near a warehouse, outcome LOW), rule-both, a computed rule that applies when rule-event and rule-open both do and lasts twenty-five years, and rule-custodian (keyword: custodian, outcome MED and the person applying it on the authority scope, no duration). Tests: a duration in years needs the document's date, the longest of several durations is the one recorded, durations that cannot be told apart are reported, findings of one rule in overlapping passages are one finding, and a fact a rule states on another scope is written on that scope's surface and not in the marking's own text.",
         "id": "ref-guide-2",
         "issued": "2026-06-02",
         "issuer": "Reference Records Office",
@@ -120,6 +120,28 @@
                         }
                     ]
                 }
+            },
+            {
+                "description": "Applies when a document names the custodian. Contributes MED, and names the custodian as the person applying it.",
+                "id": "rule-custodian",
+                "keywords": [
+                    "custodian"
+                ],
+                "name": "Custodian",
+                "outcome": {
+                    "concepts": [
+                        {
+                            "category": "level",
+                            "id": "MED"
+                        },
+                        {
+                            "category": "by",
+                            "id": "BY",
+                            "value": "Records Custodian"
+                        }
+                    ]
+                },
+                "reference": "3.7"
             }
         ],
         "target_schemes": [

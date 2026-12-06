@@ -37,5 +37,6 @@
   "case-48": {"text": "critical public data", "responseProfile": "standard", "actor": {"id": "jrivera@agency.example", "name": "J. Rivera,\nProgram Analyst"}, "determination": {"findingId": "sha256:8fedb87bc172a4596e1b007c7400138162e0c14fb35f3584bc9fa301e5ca9b11", "decision": "accepted"}},
   "case-49": {"text": "critical public data", "responseProfile": "standard", "documentDate": "2026-02-30", "actor": {"id": "jrivera@agency.example", "name": "J. Rivera, Program Analyst"}, "determination": {"findingId": "sha256:8fedb87bc172a4596e1b007c7400138162e0c14fb35f3584bc9fa301e5ca9b11", "decision": "accepted"}},
   "case-50": {"text": "critical public data", "responseProfile": "standard", "actor": {"id": "jrivera@agency.example", "name": "J. Rivera, Program Analyst"}, "determination": {"findingId": "sha256:8fedb87bc172a4596e1b007c7400138162e0c14fb35f3584bc9fa301e5ca9b11", "decision": "accepted", "reason": "Applies.\u0007"}},
-  "case-51": {"text": "The harbor lies to the north.\n\nA warehouse stands beside it.", "responseProfile": "standard", "fixtureVariant": "duration"}
+  "case-51": {"text": "The harbor lies to the north.\n\nA warehouse stands beside it.", "responseProfile": "standard", "fixtureVariant": "duration"},
+  "case-52": {"text": "MED\nThe custodian keeps the file.", "responseProfile": "standard", "fixtureVariant": "duration", "documentDate": "2026-12-05", "guideDeterminations": {"findings": [{"findingId": "sha256:319392126c37403d65763d9e60829b551047742833c4be66dc27bd6c05e34b09", "decision": "accepted"}], "manualSelections": []}}
 }

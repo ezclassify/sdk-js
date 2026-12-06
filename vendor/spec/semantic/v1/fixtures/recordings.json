@@ -23904,6 +23904,642 @@
           "wholes": []
         }
       }
+    },
+    "case-52": {
+      "execution": "rust-engine:auditDocument",
+      "output": {
+        "resolution": {
+          "artifacts": [
+            {
+              "id": "ref-scheme-3",
+              "kind": "scheme",
+              "version": "1.0.0"
+            },
+            {
+              "id": "ref-guide-2",
+              "kind": "guide",
+              "version": "1.0.0"
+            }
+          ],
+          "contextId": "ref-scheme-3",
+          "resolvedVersion": "1.0.0"
+        },
+        "responseProjection": {
+          "counts": {
+            "evidenceSpans": 1,
+            "guideUnits": 1,
+            "nominations": 1
+          },
+          "detailsComplete": false,
+          "omittedFields": [
+            "/result/guideAssessment/determinedRequiredWhole/detail",
+            "/result/guideAssessment/evaluation/manualSelections/*/evidence/*/matched",
+            "/result/guideAssessment/evaluation/nominations/*/evidence/*/matched",
+            "/result/guideAssessment/evaluation/supportCatalog/*/evidence/*/matched",
+            "/result/guideAssessment/evaluation/units/*/determined/detail",
+            "/result/guideAssessment/evaluation/units/*/projected/detail",
+            "/result/guideAssessment/projectedRequiredWhole/detail",
+            "/result/parts/*/text",
+            "/result/unmarkedSpans/*/text"
+          ],
+          "profile": "standard"
+        },
+        "result": {
+          "documentDigest": "sha256:0c910c2c697f3b05542c78b22bfa4863d51b07b04ad6497d14da837a5d477649",
+          "guideAssessment": {
+            "acceptedCount": 1,
+            "determinedRequiredWhole": {
+              "assertions": [
+                {
+                  "categoryId": "level",
+                  "conceptId": "MED",
+                  "confidence": "certain",
+                  "source": "guide"
+                },
+                {
+                  "categoryId": "source",
+                  "conceptId": "SOURCE",
+                  "confidence": "certain",
+                  "source": "guide",
+                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
+                },
+                {
+                  "categoryId": "by",
+                  "conceptId": "BY",
+                  "confidence": "certain",
+                  "source": "guide",
+                  "value": "Records Custodian"
+                }
+              ],
+              "basis": [
+                {
+                  "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7",
+                  "rule": {
+                    "artifact": {
+                      "id": "ref-guide-2",
+                      "kind": "guide",
+                      "version": "1.0.0"
+                    },
+                    "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                    "ruleId": "rule-custodian"
+                  }
+                }
+              ],
+              "computedRules": [],
+              "directRules": [
+                {
+                  "artifact": {
+                    "id": "ref-guide-2",
+                    "kind": "guide",
+                    "version": "1.0.0"
+                  },
+                  "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                  "ruleId": "rule-custodian"
+                }
+              ],
+              "errors": [],
+              "overriddenRules": [],
+              "rendered": "MED",
+              "supportIds": [
+                "sha256:0ccfd958ce454b67751bca57fee41afa6d2293bfda07df67acb7100a39c42da5",
+                "sha256:a8985284b5f4992205a2b7a65005a6f64e0b16a3cc76cf5288e3524a949866da",
+                "sha256:ac2bf72fc6e14c01c7df116044d13598043cb16b07a9a705e1774c65da5b2cbf"
+              ],
+              "surfaces": [
+                {
+                  "errors": [],
+                  "label": "Authority",
+                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian",
+                  "scopeId": "authority",
+                  "valid": true
+                }
+              ],
+              "valid": true,
+              "warnings": []
+            },
+            "determinedWholeCoverage": {
+              "covered": true,
+              "excess": [],
+              "excessLabels": [],
+              "missing": [],
+              "missingLabels": [],
+              "rendered": "MED"
+            },
+            "evaluation": {
+              "acceptedFindingIds": [
+                "sha256:319392126c37403d65763d9e60829b551047742833c4be66dc27bd6c05e34b09"
+              ],
+              "determinations": [
+                {
+                  "decision": "accepted",
+                  "findingId": "sha256:319392126c37403d65763d9e60829b551047742833c4be66dc27bd6c05e34b09"
+                }
+              ],
+              "documentDigest": "sha256:0c910c2c697f3b05542c78b22bfa4863d51b07b04ad6497d14da837a5d477649",
+              "limitations": [],
+              "manualSelections": [],
+              "nominations": [
+                {
+                  "description": "Applies when a document names the custodian. Contributes MED, and names the custodian as the person applying it.",
+                  "evidence": [
+                    {
+                      "end": 17,
+                      "offsetEncoding": "utf-8-bytes",
+                      "rule": {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                        "ruleId": "rule-custodian"
+                      },
+                      "start": 8
+                    }
+                  ],
+                  "findingId": "sha256:319392126c37403d65763d9e60829b551047742833c4be66dc27bd6c05e34b09",
+                  "origin": "lexical",
+                  "passage": {
+                    "end": 33,
+                    "offsetEncoding": "utf-8-bytes",
+                    "start": 4,
+                    "text": "The custodian keeps the file."
+                  },
+                  "proposedAssertions": [
+                    {
+                      "categoryId": "by",
+                      "conceptId": "BY",
+                      "value": "Records Custodian"
+                    },
+                    {
+                      "categoryId": "level",
+                      "conceptId": "MED"
+                    }
+                  ],
+                  "proposedRendered": "MED",
+                  "reference": "3.7",
+                  "rule": {
+                    "artifact": {
+                      "id": "ref-guide-2",
+                      "kind": "guide",
+                      "version": "1.0.0"
+                    },
+                    "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                    "ruleId": "rule-custodian"
+                  },
+                  "ruleName": "Custodian"
+                }
+              ],
+              "rejectedFindingIds": [],
+              "supportCatalog": [
+                {
+                  "assertion": {
+                    "categoryId": "by",
+                    "conceptId": "BY",
+                    "value": "Records Custodian"
+                  },
+                  "evidence": [
+                    {
+                      "end": 17,
+                      "offsetEncoding": "utf-8-bytes",
+                      "rule": {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                        "ruleId": "rule-custodian"
+                      },
+                      "start": 8
+                    }
+                  ],
+                  "factReferences": [
+                    {
+                      "factId": "sha256:319392126c37403d65763d9e60829b551047742833c4be66dc27bd6c05e34b09",
+                      "kind": "accepted-finding"
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "artifact": {
+                        "id": "ref-guide-2",
+                        "kind": "guide",
+                        "version": "1.0.0"
+                      },
+                      "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                      "ruleId": "rule-custodian"
+                    }
+                  ],
+                  "supportId": "sha256:0ccfd958ce454b67751bca57fee41afa6d2293bfda07df67acb7100a39c42da5"
+                },
+                {
+                  "assertion": {
+                    "categoryId": "level",
+                    "conceptId": "MED"
+                  },
+                  "evidence": [
+                    {
+                      "end": 17,
+                      "offsetEncoding": "utf-8-bytes",
+                      "rule": {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                        "ruleId": "rule-custodian"
+                      },
+                      "start": 8
+                    }
+                  ],
+                  "factReferences": [
+                    {
+                      "factId": "sha256:319392126c37403d65763d9e60829b551047742833c4be66dc27bd6c05e34b09",
+                      "kind": "accepted-finding"
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "artifact": {
+                        "id": "ref-guide-2",
+                        "kind": "guide",
+                        "version": "1.0.0"
+                      },
+                      "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                      "ruleId": "rule-custodian"
+                    }
+                  ],
+                  "supportId": "sha256:a8985284b5f4992205a2b7a65005a6f64e0b16a3cc76cf5288e3524a949866da"
+                },
+                {
+                  "assertion": {
+                    "categoryId": "source",
+                    "conceptId": "SOURCE",
+                    "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
+                  },
+                  "evidence": [
+                    {
+                      "end": 17,
+                      "offsetEncoding": "utf-8-bytes",
+                      "rule": {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                        "ruleId": "rule-custodian"
+                      },
+                      "start": 8
+                    }
+                  ],
+                  "factReferences": [
+                    {
+                      "factId": "sha256:319392126c37403d65763d9e60829b551047742833c4be66dc27bd6c05e34b09",
+                      "kind": "accepted-finding"
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "artifact": {
+                        "id": "ref-guide-2",
+                        "kind": "guide",
+                        "version": "1.0.0"
+                      },
+                      "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                      "ruleId": "rule-custodian"
+                    }
+                  ],
+                  "supportId": "sha256:ac2bf72fc6e14c01c7df116044d13598043cb16b07a9a705e1774c65da5b2cbf"
+                }
+              ],
+              "units": [
+                {
+                  "determined": {
+                    "assertions": [
+                      {
+                        "categoryId": "level",
+                        "conceptId": "MED",
+                        "confidence": "certain",
+                        "source": "guide"
+                      },
+                      {
+                        "categoryId": "source",
+                        "conceptId": "SOURCE",
+                        "confidence": "certain",
+                        "source": "guide",
+                        "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
+                      },
+                      {
+                        "categoryId": "by",
+                        "conceptId": "BY",
+                        "confidence": "certain",
+                        "source": "guide",
+                        "value": "Records Custodian"
+                      }
+                    ],
+                    "basis": [
+                      {
+                        "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7",
+                        "rule": {
+                          "artifact": {
+                            "id": "ref-guide-2",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                          },
+                          "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                          "ruleId": "rule-custodian"
+                        }
+                      }
+                    ],
+                    "computedRules": [],
+                    "directRules": [
+                      {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                        "ruleId": "rule-custodian"
+                      }
+                    ],
+                    "errors": [],
+                    "overriddenRules": [],
+                    "rendered": "MED",
+                    "supportIds": [
+                      "sha256:0ccfd958ce454b67751bca57fee41afa6d2293bfda07df67acb7100a39c42da5",
+                      "sha256:a8985284b5f4992205a2b7a65005a6f64e0b16a3cc76cf5288e3524a949866da",
+                      "sha256:ac2bf72fc6e14c01c7df116044d13598043cb16b07a9a705e1774c65da5b2cbf"
+                    ],
+                    "surfaces": [
+                      {
+                        "errors": [],
+                        "label": "Authority",
+                        "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian",
+                        "scopeId": "authority",
+                        "valid": true
+                      }
+                    ],
+                    "valid": true,
+                    "warnings": []
+                  },
+                  "end": 33,
+                  "findingIds": [
+                    "sha256:319392126c37403d65763d9e60829b551047742833c4be66dc27bd6c05e34b09"
+                  ],
+                  "offsetEncoding": "utf-8-bytes",
+                  "projected": {
+                    "assertions": [
+                      {
+                        "categoryId": "level",
+                        "conceptId": "MED",
+                        "confidence": "certain",
+                        "source": "guide"
+                      },
+                      {
+                        "categoryId": "source",
+                        "conceptId": "SOURCE",
+                        "confidence": "certain",
+                        "source": "guide",
+                        "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
+                      },
+                      {
+                        "categoryId": "by",
+                        "conceptId": "BY",
+                        "confidence": "certain",
+                        "source": "guide",
+                        "value": "Records Custodian"
+                      }
+                    ],
+                    "basis": [
+                      {
+                        "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7",
+                        "rule": {
+                          "artifact": {
+                            "id": "ref-guide-2",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                          },
+                          "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                          "ruleId": "rule-custodian"
+                        }
+                      }
+                    ],
+                    "computedRules": [],
+                    "directRules": [
+                      {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                        "ruleId": "rule-custodian"
+                      }
+                    ],
+                    "errors": [],
+                    "overriddenRules": [],
+                    "rendered": "MED",
+                    "supportIds": [
+                      "sha256:0ccfd958ce454b67751bca57fee41afa6d2293bfda07df67acb7100a39c42da5",
+                      "sha256:a8985284b5f4992205a2b7a65005a6f64e0b16a3cc76cf5288e3524a949866da",
+                      "sha256:ac2bf72fc6e14c01c7df116044d13598043cb16b07a9a705e1774c65da5b2cbf"
+                    ],
+                    "surfaces": [
+                      {
+                        "errors": [],
+                        "label": "Authority",
+                        "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian",
+                        "scopeId": "authority",
+                        "valid": true
+                      }
+                    ],
+                    "valid": true,
+                    "warnings": []
+                  },
+                  "scopeId": "document",
+                  "start": 0
+                }
+              ],
+              "unresolvedFindingIds": []
+            },
+            "evidenceSpanCount": 1,
+            "guides": [
+              {
+                "contact": "Reference Records Office help desk",
+                "id": "ref-guide-2",
+                "issued": "2026-06-02",
+                "issuer": "Reference Records Office",
+                "kind": "guide",
+                "name": "Reference Guide 2",
+                "version": "1.0.0",
+                "vocabulary": {
+                  "rule": {
+                    "plural": "items",
+                    "singular": "item"
+                  }
+                }
+              }
+            ],
+            "nominationCount": 1,
+            "projectedRequiredWhole": {
+              "assertions": [
+                {
+                  "categoryId": "level",
+                  "conceptId": "MED",
+                  "confidence": "certain",
+                  "source": "guide"
+                },
+                {
+                  "categoryId": "source",
+                  "conceptId": "SOURCE",
+                  "confidence": "certain",
+                  "source": "guide",
+                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
+                },
+                {
+                  "categoryId": "by",
+                  "conceptId": "BY",
+                  "confidence": "certain",
+                  "source": "guide",
+                  "value": "Records Custodian"
+                }
+              ],
+              "basis": [
+                {
+                  "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7",
+                  "rule": {
+                    "artifact": {
+                      "id": "ref-guide-2",
+                      "kind": "guide",
+                      "version": "1.0.0"
+                    },
+                    "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                    "ruleId": "rule-custodian"
+                  }
+                }
+              ],
+              "computedRules": [],
+              "directRules": [
+                {
+                  "artifact": {
+                    "id": "ref-guide-2",
+                    "kind": "guide",
+                    "version": "1.0.0"
+                  },
+                  "ruleDigest": "sha256:3f4635cb16de3a99a30f462c54d8306454ebf093bee3aef7f9a6c9ae7de394fd",
+                  "ruleId": "rule-custodian"
+                }
+              ],
+              "errors": [],
+              "overriddenRules": [],
+              "rendered": "MED",
+              "supportIds": [
+                "sha256:0ccfd958ce454b67751bca57fee41afa6d2293bfda07df67acb7100a39c42da5",
+                "sha256:a8985284b5f4992205a2b7a65005a6f64e0b16a3cc76cf5288e3524a949866da",
+                "sha256:ac2bf72fc6e14c01c7df116044d13598043cb16b07a9a705e1774c65da5b2cbf"
+              ],
+              "surfaces": [
+                {
+                  "errors": [],
+                  "label": "Authority",
+                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian",
+                  "scopeId": "authority",
+                  "valid": true
+                }
+              ],
+              "valid": true,
+              "warnings": []
+            },
+            "projectedWholeCoverage": {
+              "covered": true,
+              "excess": [],
+              "excessLabels": [],
+              "missing": [],
+              "missingLabels": [],
+              "rendered": "MED"
+            },
+            "rejectedCount": 0,
+            "status": "determined-sufficient",
+            "unitCoverage": [
+              {
+                "determinedCoverage": {
+                  "covered": true,
+                  "excess": [],
+                  "excessLabels": [],
+                  "missing": [],
+                  "missingLabels": [],
+                  "rendered": "MED"
+                },
+                "projectedCoverage": {
+                  "covered": true,
+                  "excess": [],
+                  "excessLabels": [],
+                  "missing": [],
+                  "missingLabels": [],
+                  "rendered": "MED"
+                },
+                "scopeId": "document"
+              }
+            ],
+            "unresolvedCount": 0
+          },
+          "limitations": [],
+          "markingRequirements": {
+            "part": true,
+            "whole": false
+          },
+          "overallVerdict": "procedural-gap",
+          "parts": [],
+          "proceduralFlags": [
+            "unmarked-text-present"
+          ],
+          "unmarkedSpans": [
+            {
+              "end": 33,
+              "offsetEncoding": "utf-8-bytes",
+              "start": 3
+            }
+          ],
+          "vocabulary": null,
+          "whole": "MED",
+          "wholeCoversParts": null,
+          "wholeValidation": {
+            "appliedFixes": [],
+            "assertions": [
+              {
+                "categoryId": "level",
+                "conceptId": "MED",
+                "confidence": "certain",
+                "source": "parse"
+              }
+            ],
+            "errors": [],
+            "inputWasValid": true,
+            "proposedFixes": [],
+            "recognition": {
+              "inputFormat": "banner/whole",
+              "role": "whole",
+              "status": "complete",
+              "surface": "banner",
+              "unmatched": []
+            },
+            "rendered": "MED",
+            "valid": true
+          },
+          "wholes": [
+            {
+              "end": 3,
+              "marking": "MED",
+              "offsetEncoding": "utf-8-bytes",
+              "start": 0
+            }
+          ]
+        }
+      }
     }
   },
   "status": "recorded-operation-output"
