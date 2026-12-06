@@ -2,14 +2,17 @@
     "guide": {
         "cited_as": "Reference Records Guide, Reference Records Office, dated 20260602",
         "contact": "Reference Records Office help desk",
-        "description": "Conformance test guide for a scheme that declares one output format for every marking. Rules: rule-custodian (keyword: custodian, outcome MED and the person applying it on the record scope, no duration). Tests: a fact a rule states on a scope another declared format writes is written through that format beside the marking's own text, and not reported as unwritten.",
+        "description": "Conformance test guide for a scheme that declares one output format for every marking. Rules: rule-custodian (keyword: custodian, outcome MED and the person applying it on the record scope, lasts until a fixed date). Tests: a fact a rule states on a scope another declared format writes is written through that format beside the marking's own text, and not reported as unwritten.",
         "id": "ref-guide-3",
         "issued": "2026-06-02",
         "issuer": "Reference Records Office",
         "name": "Reference Guide 3",
         "rules": [
             {
-                "description": "Applies when a document names the custodian. Contributes MED, and names the custodian as the person applying it.",
+                "description": "Applies when a document names the custodian. Contributes MED, names the custodian as the person applying it, and lasts until a fixed date.",
+                "duration": {
+                    "until": "2040-06-30"
+                },
                 "id": "rule-custodian",
                 "keywords": [
                     "custodian"

@@ -805,6 +805,13 @@
       "operation": "auditDocument",
       "fixtureScope": "case-38",
       "expectedOutcome": "the limitation names the guide scope"
+    },
+    {
+      "clauseId": "case-38-clause-03",
+      "expectedAssertionId": "case-38-expected-03",
+      "operation": "auditDocument",
+      "fixtureScope": "case-38",
+      "expectedOutcome": "the surface that writes how long the marking lasts is not valid"
     }
   ],
   "case-39": [
@@ -891,14 +898,14 @@
       "expectedAssertionId": "case-43-expected-01",
       "operation": "auditDocument",
       "fixtureScope": "case-43",
-      "expectedOutcome": "two accepted rules with different citations are several bases"
+      "expectedOutcome": "two accepted rules of one guide cite the guide once, with both references in its order"
     },
     {
       "clauseId": "case-43-clause-02",
       "expectedAssertionId": "case-43-expected-02",
       "operation": "auditDocument",
       "fixtureScope": "case-43",
-      "expectedOutcome": "both citations are listed in rule order"
+      "expectedOutcome": "each accepted rule is listed in the basis"
     },
     {
       "clauseId": "case-43-clause-03",
@@ -914,7 +921,7 @@
       "expectedAssertionId": "case-44-expected-01",
       "operation": "auditDocument",
       "fixtureScope": "case-44",
-      "expectedOutcome": "a rule with a duration and one without cannot be combined"
+      "expectedOutcome": "a rule that states no end is reported"
     },
     {
       "clauseId": "case-44-clause-02",
@@ -928,7 +935,7 @@
       "expectedAssertionId": "case-44-expected-03",
       "operation": "auditDocument",
       "fixtureScope": "case-44",
-      "expectedOutcome": "no end date is recorded"
+      "expectedOutcome": "the surface that writes how long the marking lasts is not valid"
     }
   ],
   "case-45": [
@@ -1110,6 +1117,54 @@
       "operation": "auditDocument",
       "fixtureScope": "case-54",
       "expectedOutcome": "a fact a declared format writes is not reported as a limitation"
+    }
+  ],
+  "case-55": [
+    {
+      "clauseId": "case-55-clause-01",
+      "expectedAssertionId": "case-55-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-55",
+      "expectedOutcome": "a part whose marking lacks a fact a rule states in it is not covered, whatever the whole states"
+    },
+    {
+      "clauseId": "case-55-clause-02",
+      "expectedAssertionId": "case-55-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-55",
+      "expectedOutcome": "a part that is not covered leaves the guidance short though the whole covers its own requirement"
+    }
+  ],
+  "case-56": [
+    {
+      "clauseId": "case-56-clause-01",
+      "expectedAssertionId": "case-56-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-56",
+      "expectedOutcome": "an end a rule states and an end worked out from another rule's duration are compared"
+    },
+    {
+      "clauseId": "case-56-clause-02",
+      "expectedAssertionId": "case-56-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-56",
+      "expectedOutcome": "the later end is recorded and the surface is valid"
+    }
+  ],
+  "case-57": [
+    {
+      "clauseId": "case-57-clause-01",
+      "expectedAssertionId": "case-57-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-57",
+      "expectedOutcome": "rules of two guides are recorded as several bases"
+    },
+    {
+      "clauseId": "case-57-clause-02",
+      "expectedAssertionId": "case-57-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-57",
+      "expectedOutcome": "each citation is listed in the order of the basis"
     }
   ]
 }

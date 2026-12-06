@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object", "minProperties": 42, "maxProperties": 42,
+  "type": "object", "minProperties": 45, "maxProperties": 45,
   "patternProperties": {
     "^case-(?!(?:23|26)$)[0-9]{2}$": {
       "type": "object", "additionalProperties": false,
@@ -8,7 +8,7 @@
         "text": { "type": "string" }, "marking": { "type": "string" },
         "responseProfile": { "enum": ["summary", "standard", "full"] },
         "responseProfiles": { "type": "array", "items": { "enum": ["summary", "standard", "full"] }, "uniqueItems": true },
-        "assertions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/assertion" } }, "fixtureVariant": { "enum": ["no-guide", "share-list", "duration", "one-format"] },
+        "assertions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/assertion" } }, "fixtureVariant": { "enum": ["no-guide", "share-list", "duration", "one-format", "two-guides"] },
         "contextVersion": { "type": "string" },
         "guideDeterminations": { "$ref": "#/$defs/determinations" },
         "documentDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },

@@ -9,7 +9,8 @@
     "no-guide": { "guideFixture": null },
     "share-list": { "schemeFixture": "../../../fixtures/v1/ref-scheme-2.json", "guideFixture": null, "accessFixture": null, "schemePart": null },
     "duration": { "schemeFixture": "../../../fixtures/v1/ref-scheme-3.json", "guideFixture": "../../../fixtures/v1/ref-guide-2.json", "accessFixture": null },
-    "one-format": { "schemeFixture": "../../../fixtures/v1/ref-scheme-4.json", "guideFixture": "../../../fixtures/v1/ref-guide-3.json", "accessFixture": null }
+    "one-format": { "schemeFixture": "../../../fixtures/v1/ref-scheme-4.json", "guideFixture": "../../../fixtures/v1/ref-guide-3.json", "accessFixture": null },
+    "two-guides": { "schemeFixture": "../../../fixtures/v1/ref-scheme-3.json", "guideFixture": ["../../../fixtures/v1/ref-guide-2.json", "../../../fixtures/v1/ref-guide-4.json"], "accessFixture": null }
   },
   "artifacts": {
     "scheme": { "kind": "scheme", "id": "ref-scheme-1", "version": "1.0.0" },

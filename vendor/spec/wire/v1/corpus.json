@@ -727,7 +727,7 @@
                                         "categoryId": "level",
                                         "conceptId": "SENSITIVE",
                                         "confidence": "certain",
-                                        "source": "aggregate"
+                                        "source": "guide"
                                     }
                                 ],
                                 "missingLabels": [
@@ -749,7 +749,7 @@
                                                 "categoryId": "level",
                                                 "conceptId": "SENSITIVE",
                                                 "confidence": "certain",
-                                                "source": "aggregate"
+                                                "source": "guide"
                                             }
                                         ],
                                         "missingLabels": [
@@ -1294,7 +1294,7 @@
                                         "categoryId": "level",
                                         "conceptId": "HIGH",
                                         "confidence": "certain",
-                                        "source": "aggregate"
+                                        "source": "guide"
                                     }
                                 ],
                                 "missingLabels": [
@@ -1316,7 +1316,7 @@
                                                 "categoryId": "level",
                                                 "conceptId": "HIGH",
                                                 "confidence": "certain",
-                                                "source": "aggregate"
+                                                "source": "guide"
                                             }
                                         ],
                                         "missingLabels": [
@@ -1704,7 +1704,7 @@
                                             "categoryId": "level",
                                             "conceptId": "HIGH",
                                             "confidence": "certain",
-                                            "source": "aggregate"
+                                            "source": "guide"
                                         }
                                     ],
                                     "missingLabels": [
@@ -2274,7 +2274,7 @@
                                             "categoryId": "level",
                                             "conceptId": "HIGH",
                                             "confidence": "certain",
-                                            "source": "aggregate"
+                                            "source": "guide"
                                         }
                                     ],
                                     "missingLabels": [
@@ -2295,7 +2295,7 @@
                                                     "categoryId": "level",
                                                     "conceptId": "HIGH",
                                                     "confidence": "certain",
-                                                    "source": "aggregate"
+                                                    "source": "guide"
                                                 }
                                             ],
                                             "missingLabels": [
@@ -2312,7 +2312,7 @@
                                                     "categoryId": "level",
                                                     "conceptId": "HIGH",
                                                     "confidence": "certain",
-                                                    "source": "aggregate"
+                                                    "source": "guide"
                                                 }
                                             ],
                                             "missingLabels": [

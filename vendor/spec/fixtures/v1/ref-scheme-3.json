@@ -45,11 +45,22 @@
           "label": "Lasts until",
           "position": 4,
           "required": false,
-          "rollup": "union",
+          "rollup": "pipeline",
           "scopes": [
             "authority"
           ],
           "single": true
+        },
+        {
+          "id": "cited",
+          "label": "Sources",
+          "position": 5,
+          "required": false,
+          "rollup": "union",
+          "scopes": [
+            "authority"
+          ],
+          "single": false
         }
       ],
       "concepts": [
@@ -182,11 +193,25 @@
           "views": {
             "default": "Ends when {value}"
           }
+        },
+        {
+          "categories": [
+            "cited"
+          ],
+          "id": "CITATION",
+          "name": "Each basis",
+          "position": 0,
+          "text_input": {
+            "label": "Citation"
+          },
+          "views": {
+            "default": "{value}"
+          }
         }
       ]
     },
     "default_scope": "banner",
-    "description": "Conformance test scheme that records provenance. It holds ref-scheme-1's level and controls categories on the banner, and an authority scope whose categories take what guidance supplies: the basis a marking rests on (one text concept, or one that stands for several), the person applying it, and how long it lasts (a calendar date, or an event in words).",
+    "description": "Conformance test scheme that records provenance. It holds ref-scheme-1's level and controls categories on the banner, and an authority scope whose categories take what guidance supplies: the basis a marking rests on (one text concept, or one that stands for several with each citation listed), the person applying it, and how long it lasts (a calendar date, or an event in words), the latest end winning.",
     "id": "ref-scheme-3",
     "name": "Reference Scheme 3",
     "parse": {
@@ -198,6 +223,7 @@
     "provenance": {
       "applied_by": "BY",
       "basis": {
+        "list": "CITATION",
         "one": "SOURCE",
         "several": "SOURCES"
       },
@@ -247,6 +273,10 @@
               "category": "source"
             },
             {
+              "category": "cited",
+              "separator": "; "
+            },
+            {
               "category": "by"
             },
             {
@@ -292,6 +322,26 @@
         }
       ]
     },
+    "rollup_pipelines": [
+      {
+        "categories": [
+          "lasts"
+        ],
+        "explanation": "The rule that lasts longest decides how long the marking lasts.",
+        "id": "lasts",
+        "steps": [
+          {
+            "then": {
+              "latest": {
+                "ends": [
+                  "ENDS_ON"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ],
     "rules": [],
     "scopes": [
       {

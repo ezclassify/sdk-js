@@ -2,7 +2,7 @@
     "guide": {
         "cited_as": "Reference Records Guide, Reference Records Office, dated 20260602",
         "contact": "Reference Records Office help desk",
-        "description": "Conformance test guide with identity, references and durations. Rules: rule-term (keyword: retention, outcome HIGH, lasts ten years), rule-until (keyword: archive, outcome MED, lasts until a fixed date), rule-event (keyword: relocation, outcome MED, lasts until an event), rule-open (keyword: bulletin, outcome LOW, no duration), rule-pair (keyword: harbor, and the harbor near a warehouse, outcome LOW), rule-both, a computed rule that applies when rule-event and rule-open both do and lasts twenty-five years, and rule-custodian (keyword: custodian, outcome MED and the person applying it on the authority scope, no duration). Tests: a duration in years needs the document's date, the longest of several durations is the one recorded, durations that cannot be told apart are reported, findings of one rule in overlapping passages are one finding, and a fact a rule states on another scope is written on that scope's surface and not in the marking's own text.",
+        "description": "Conformance test guide with identity, references and durations. Rules: rule-term (keyword: retention, outcome HIGH, lasts ten years), rule-until (keyword: archive, outcome MED, lasts until a fixed date), rule-event (keyword: relocation, outcome MED, lasts until an event), rule-open (keyword: bulletin, outcome LOW, no duration), rule-pair (keyword: harbor, and the harbor near a warehouse, outcome LOW), rule-both, a computed rule that applies when rule-event and rule-open both do and lasts twenty-five years, rule-custodian (keyword: custodian, outcome MED and the person applying it on the authority scope, lasts until a fixed date), and rule-ledger (keyword: ledger, outcome MED and its own end on the authority scope, no duration). Tests: a duration in years needs the document's date, the latest of several ends is the one recorded, an end a rule states is compared with one worked out from another rule's duration, a rule that states no end is reported, findings of one rule in overlapping passages are one finding, and a fact a rule states on another scope is written on that scope's surface and not in the marking's own text.",
         "id": "ref-guide-2",
         "issued": "2026-06-02",
         "issuer": "Reference Records Office",
@@ -122,7 +122,10 @@
                 }
             },
             {
-                "description": "Applies when a document names the custodian. Contributes MED, and names the custodian as the person applying it.",
+                "description": "Applies when a document names the custodian. Contributes MED, names the custodian as the person applying it, and lasts until a fixed date.",
+                "duration": {
+                    "until": "2040-06-30"
+                },
                 "id": "rule-custodian",
                 "keywords": [
                     "custodian"
@@ -142,6 +145,28 @@
                     ]
                 },
                 "reference": "3.7"
+            },
+            {
+                "description": "Applies when a document cites the ledger. Contributes MED and states its own end.",
+                "id": "rule-ledger",
+                "keywords": [
+                    "ledger"
+                ],
+                "name": "Ledger",
+                "outcome": {
+                    "concepts": [
+                        {
+                            "category": "level",
+                            "id": "MED"
+                        },
+                        {
+                            "category": "lasts",
+                            "id": "ENDS_ON",
+                            "value": "2045-01-01"
+                        }
+                    ]
+                },
+                "reference": "3.8"
             }
         ],
         "target_schemes": [
