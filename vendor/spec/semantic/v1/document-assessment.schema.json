@@ -82,8 +82,8 @@
                 ],
                 "type": "object"
             },
-            "maxItems": 45,
-            "minItems": 45,
+            "maxItems": 46,
+            "minItems": 46,
             "type": "array"
         },
         "fixtureSet": { "minLength": 1, "type": "string" },

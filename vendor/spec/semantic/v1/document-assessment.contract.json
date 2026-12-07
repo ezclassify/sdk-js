@@ -1301,6 +1301,46 @@
             "requestId": "case-57",
             "required": true,
             "semanticId": "two-guides-listed"
+        },
+        {
+            "assertions": [
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.rendered",
+                    "value": "HIGH"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.valid",
+                    "value": true
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.errors",
+                    "value": []
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].scopeId",
+                    "value": "authority"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].valid",
+                    "value": false
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].errors[0].constraintId",
+                    "value": "_single-category:lasts"
+                }
+            ],
+            "implementation": "recorded",
+            "number": 58,
+            "operation": "auditDocument",
+            "requestId": "case-58",
+            "required": true,
+            "semanticId": "conflict-on-another-surface-only"
         }
     ],
     "fixtureSet": "fixtures/context.json",

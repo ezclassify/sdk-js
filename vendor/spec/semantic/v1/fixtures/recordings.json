@@ -30844,6 +30844,941 @@
           "wholes": []
         }
       }
+    },
+    "case-58": {
+      "execution": "rust-engine:auditDocument",
+      "output": {
+        "resolution": {
+          "artifacts": [
+            {
+              "id": "ref-scheme-3",
+              "kind": "scheme",
+              "version": "1.0.0"
+            },
+            {
+              "id": "ref-guide-2",
+              "kind": "guide",
+              "version": "1.0.0"
+            }
+          ],
+          "contextId": "ref-scheme-3",
+          "resolvedVersion": "1.0.0"
+        },
+        "responseProjection": {
+          "counts": {
+            "evidenceSpans": 2,
+            "guideUnits": 1,
+            "nominations": 2
+          },
+          "detailsComplete": false,
+          "omittedFields": [
+            "/result/guideAssessment/determinedRequiredWhole/detail",
+            "/result/guideAssessment/evaluation/manualSelections/*/evidence/*/matched",
+            "/result/guideAssessment/evaluation/nominations/*/evidence/*/matched",
+            "/result/guideAssessment/evaluation/supportCatalog/*/evidence/*/matched",
+            "/result/guideAssessment/evaluation/units/*/determined/detail",
+            "/result/guideAssessment/evaluation/units/*/projected/detail",
+            "/result/guideAssessment/projectedRequiredWhole/detail",
+            "/result/parts/*/text",
+            "/result/unmarkedSpans/*/text"
+          ],
+          "profile": "standard"
+        },
+        "result": {
+          "documentDigest": "sha256:29e2d2270d7ca3bf5a8c67d7b3a5ea78a50b53371a93b7e39eb899a965c0989d",
+          "guideAssessment": {
+            "acceptedCount": 2,
+            "determinedRequiredWhole": {
+              "assertions": [
+                {
+                  "categoryId": "level",
+                  "conceptId": "HIGH",
+                  "confidence": "certain",
+                  "source": "guide"
+                },
+                {
+                  "categoryId": "source",
+                  "conceptId": "SOURCE",
+                  "confidence": "certain",
+                  "source": "guide",
+                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
+                },
+                {
+                  "categoryId": "lasts",
+                  "conceptId": "ENDS_ON",
+                  "confidence": "certain",
+                  "source": "guide",
+                  "value": "2036-12-05"
+                },
+                {
+                  "categoryId": "lasts",
+                  "conceptId": "ENDS_WHEN",
+                  "confidence": "certain",
+                  "source": "guide",
+                  "value": "completion of the relocation"
+                }
+              ],
+              "basis": [
+                {
+                  "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1",
+                  "rule": {
+                    "artifact": {
+                      "id": "ref-guide-2",
+                      "kind": "guide",
+                      "version": "1.0.0"
+                    },
+                    "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                    "ruleId": "rule-term"
+                  }
+                },
+                {
+                  "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3",
+                  "rule": {
+                    "artifact": {
+                      "id": "ref-guide-2",
+                      "kind": "guide",
+                      "version": "1.0.0"
+                    },
+                    "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                    "ruleId": "rule-event"
+                  }
+                }
+              ],
+              "computedRules": [],
+              "directRules": [
+                {
+                  "artifact": {
+                    "id": "ref-guide-2",
+                    "kind": "guide",
+                    "version": "1.0.0"
+                  },
+                  "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                  "ruleId": "rule-event"
+                },
+                {
+                  "artifact": {
+                    "id": "ref-guide-2",
+                    "kind": "guide",
+                    "version": "1.0.0"
+                  },
+                  "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                  "ruleId": "rule-term"
+                }
+              ],
+              "errors": [],
+              "overriddenRules": [],
+              "rendered": "HIGH",
+              "supportIds": [
+                "sha256:274b542ce493318d59e1f881290b1646e1875193c34c47793d97a4d8575a43bb",
+                "sha256:2868d8c80046289af7b6a4ecc0ed0773814a449f1f46371069106221e77d9c7b",
+                "sha256:2dcd2bfd02c163a885ce44888439d59285808ae41bae970d736eba7cdccee77d",
+                "sha256:5121681ddcbdd5848a96c3c11ca59609d74d66075e2f0264fcbe8b47a2948a19"
+              ],
+              "surfaces": [
+                {
+                  "errors": [
+                    {
+                      "affectedConcepts": [
+                        "ENDS_ON",
+                        "ENDS_WHEN"
+                      ],
+                      "categoryId": "lasts",
+                      "constraintId": "_single-category:lasts",
+                      "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
+                    },
+                    {
+                      "constraintId": "_invalid_render",
+                      "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
+                    }
+                  ],
+                  "label": "Authority",
+                  "rendered": "[unrepresentable:unframable]",
+                  "scopeId": "authority",
+                  "valid": false
+                }
+              ],
+              "valid": true,
+              "warnings": []
+            },
+            "determinedWholeCoverage": {
+              "covered": false,
+              "excess": [],
+              "excessLabels": [],
+              "missing": [
+                {
+                  "categoryId": "level",
+                  "conceptId": "HIGH",
+                  "confidence": "certain",
+                  "source": "guide"
+                }
+              ],
+              "missingLabels": [
+                "HIGH"
+              ],
+              "rendered": "HIGH"
+            },
+            "evaluation": {
+              "acceptedFindingIds": [
+                "sha256:bdb7fafb7f4777c22ea26b68858cca6cab3da806ea4f1d18ccc2e4f38cb8db82",
+                "sha256:bcf6b344041b5d4d0b231919fc77c426418695eba21c733acd31451225ed1a0b"
+              ],
+              "determinations": [
+                {
+                  "decision": "accepted",
+                  "findingId": "sha256:bdb7fafb7f4777c22ea26b68858cca6cab3da806ea4f1d18ccc2e4f38cb8db82"
+                },
+                {
+                  "decision": "accepted",
+                  "findingId": "sha256:bcf6b344041b5d4d0b231919fc77c426418695eba21c733acd31451225ed1a0b"
+                }
+              ],
+              "documentDigest": "sha256:29e2d2270d7ca3bf5a8c67d7b3a5ea78a50b53371a93b7e39eb899a965c0989d",
+              "limitations": [],
+              "manualSelections": [],
+              "nominations": [
+                {
+                  "description": "Applies when a document discusses the relocation. Contributes MED and lasts until the relocation is complete.",
+                  "duration": {
+                    "event": "completion of the relocation"
+                  },
+                  "evidence": [
+                    {
+                      "end": 10,
+                      "offsetEncoding": "utf-8-bytes",
+                      "rule": {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                        "ruleId": "rule-event"
+                      },
+                      "start": 0
+                    }
+                  ],
+                  "findingId": "sha256:bdb7fafb7f4777c22ea26b68858cca6cab3da806ea4f1d18ccc2e4f38cb8db82",
+                  "origin": "lexical",
+                  "passage": {
+                    "end": 17,
+                    "offsetEncoding": "utf-8-bytes",
+                    "start": 0,
+                    "text": "relocation notice"
+                  },
+                  "proposedAssertions": [
+                    {
+                      "categoryId": "level",
+                      "conceptId": "MED"
+                    }
+                  ],
+                  "proposedRendered": "MED",
+                  "reference": "3.3",
+                  "rule": {
+                    "artifact": {
+                      "id": "ref-guide-2",
+                      "kind": "guide",
+                      "version": "1.0.0"
+                    },
+                    "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                    "ruleId": "rule-event"
+                  },
+                  "ruleName": "Relocation"
+                },
+                {
+                  "description": "Applies when a document discusses retention. Contributes HIGH and lasts ten years.",
+                  "duration": {
+                    "years": 10
+                  },
+                  "evidence": [
+                    {
+                      "end": 28,
+                      "offsetEncoding": "utf-8-bytes",
+                      "rule": {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                        "ruleId": "rule-term"
+                      },
+                      "start": 19
+                    }
+                  ],
+                  "findingId": "sha256:bcf6b344041b5d4d0b231919fc77c426418695eba21c733acd31451225ed1a0b",
+                  "origin": "lexical",
+                  "passage": {
+                    "end": 37,
+                    "offsetEncoding": "utf-8-bytes",
+                    "start": 19,
+                    "text": "retention schedule"
+                  },
+                  "proposedAssertions": [
+                    {
+                      "categoryId": "level",
+                      "conceptId": "HIGH"
+                    }
+                  ],
+                  "proposedRendered": "HIGH",
+                  "reference": "3.1",
+                  "rule": {
+                    "artifact": {
+                      "id": "ref-guide-2",
+                      "kind": "guide",
+                      "version": "1.0.0"
+                    },
+                    "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                    "ruleId": "rule-term"
+                  },
+                  "ruleName": "Retention"
+                }
+              ],
+              "rejectedFindingIds": [],
+              "supportCatalog": [
+                {
+                  "assertion": {
+                    "categoryId": "lasts",
+                    "conceptId": "ENDS_WHEN",
+                    "value": "completion of the relocation"
+                  },
+                  "evidence": [
+                    {
+                      "end": 10,
+                      "offsetEncoding": "utf-8-bytes",
+                      "rule": {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                        "ruleId": "rule-event"
+                      },
+                      "start": 0
+                    }
+                  ],
+                  "factReferences": [
+                    {
+                      "factId": "sha256:bdb7fafb7f4777c22ea26b68858cca6cab3da806ea4f1d18ccc2e4f38cb8db82",
+                      "kind": "accepted-finding"
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "artifact": {
+                        "id": "ref-guide-2",
+                        "kind": "guide",
+                        "version": "1.0.0"
+                      },
+                      "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                      "ruleId": "rule-event"
+                    }
+                  ],
+                  "supportId": "sha256:274b542ce493318d59e1f881290b1646e1875193c34c47793d97a4d8575a43bb"
+                },
+                {
+                  "assertion": {
+                    "categoryId": "level",
+                    "conceptId": "HIGH"
+                  },
+                  "evidence": [
+                    {
+                      "end": 28,
+                      "offsetEncoding": "utf-8-bytes",
+                      "rule": {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                        "ruleId": "rule-term"
+                      },
+                      "start": 19
+                    }
+                  ],
+                  "factReferences": [
+                    {
+                      "factId": "sha256:bcf6b344041b5d4d0b231919fc77c426418695eba21c733acd31451225ed1a0b",
+                      "kind": "accepted-finding"
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "artifact": {
+                        "id": "ref-guide-2",
+                        "kind": "guide",
+                        "version": "1.0.0"
+                      },
+                      "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                      "ruleId": "rule-term"
+                    }
+                  ],
+                  "supportId": "sha256:2868d8c80046289af7b6a4ecc0ed0773814a449f1f46371069106221e77d9c7b"
+                },
+                {
+                  "assertion": {
+                    "categoryId": "lasts",
+                    "conceptId": "ENDS_ON",
+                    "value": "2036-12-05"
+                  },
+                  "evidence": [
+                    {
+                      "end": 28,
+                      "offsetEncoding": "utf-8-bytes",
+                      "rule": {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                        "ruleId": "rule-term"
+                      },
+                      "start": 19
+                    }
+                  ],
+                  "factReferences": [
+                    {
+                      "factId": "sha256:bcf6b344041b5d4d0b231919fc77c426418695eba21c733acd31451225ed1a0b",
+                      "kind": "accepted-finding"
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "artifact": {
+                        "id": "ref-guide-2",
+                        "kind": "guide",
+                        "version": "1.0.0"
+                      },
+                      "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                      "ruleId": "rule-term"
+                    }
+                  ],
+                  "supportId": "sha256:2dcd2bfd02c163a885ce44888439d59285808ae41bae970d736eba7cdccee77d"
+                },
+                {
+                  "assertion": {
+                    "categoryId": "source",
+                    "conceptId": "SOURCE",
+                    "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
+                  },
+                  "evidence": [
+                    {
+                      "end": 10,
+                      "offsetEncoding": "utf-8-bytes",
+                      "rule": {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                        "ruleId": "rule-event"
+                      },
+                      "start": 0
+                    },
+                    {
+                      "end": 28,
+                      "offsetEncoding": "utf-8-bytes",
+                      "rule": {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                        "ruleId": "rule-term"
+                      },
+                      "start": 19
+                    }
+                  ],
+                  "factReferences": [
+                    {
+                      "factId": "sha256:bcf6b344041b5d4d0b231919fc77c426418695eba21c733acd31451225ed1a0b",
+                      "kind": "accepted-finding"
+                    },
+                    {
+                      "factId": "sha256:bdb7fafb7f4777c22ea26b68858cca6cab3da806ea4f1d18ccc2e4f38cb8db82",
+                      "kind": "accepted-finding"
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "artifact": {
+                        "id": "ref-guide-2",
+                        "kind": "guide",
+                        "version": "1.0.0"
+                      },
+                      "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                      "ruleId": "rule-event"
+                    },
+                    {
+                      "artifact": {
+                        "id": "ref-guide-2",
+                        "kind": "guide",
+                        "version": "1.0.0"
+                      },
+                      "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                      "ruleId": "rule-term"
+                    }
+                  ],
+                  "supportId": "sha256:5121681ddcbdd5848a96c3c11ca59609d74d66075e2f0264fcbe8b47a2948a19"
+                }
+              ],
+              "units": [
+                {
+                  "determined": {
+                    "assertions": [
+                      {
+                        "categoryId": "level",
+                        "conceptId": "HIGH",
+                        "confidence": "certain",
+                        "source": "guide"
+                      },
+                      {
+                        "categoryId": "source",
+                        "conceptId": "SOURCE",
+                        "confidence": "certain",
+                        "source": "guide",
+                        "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
+                      },
+                      {
+                        "categoryId": "lasts",
+                        "conceptId": "ENDS_ON",
+                        "confidence": "certain",
+                        "source": "guide",
+                        "value": "2036-12-05"
+                      },
+                      {
+                        "categoryId": "lasts",
+                        "conceptId": "ENDS_WHEN",
+                        "confidence": "certain",
+                        "source": "guide",
+                        "value": "completion of the relocation"
+                      }
+                    ],
+                    "basis": [
+                      {
+                        "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1",
+                        "rule": {
+                          "artifact": {
+                            "id": "ref-guide-2",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                          },
+                          "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                          "ruleId": "rule-term"
+                        }
+                      },
+                      {
+                        "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3",
+                        "rule": {
+                          "artifact": {
+                            "id": "ref-guide-2",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                          },
+                          "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                          "ruleId": "rule-event"
+                        }
+                      }
+                    ],
+                    "computedRules": [],
+                    "directRules": [
+                      {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                        "ruleId": "rule-event"
+                      },
+                      {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                        "ruleId": "rule-term"
+                      }
+                    ],
+                    "errors": [],
+                    "overriddenRules": [],
+                    "rendered": "HIGH",
+                    "supportIds": [
+                      "sha256:274b542ce493318d59e1f881290b1646e1875193c34c47793d97a4d8575a43bb",
+                      "sha256:2868d8c80046289af7b6a4ecc0ed0773814a449f1f46371069106221e77d9c7b",
+                      "sha256:2dcd2bfd02c163a885ce44888439d59285808ae41bae970d736eba7cdccee77d",
+                      "sha256:5121681ddcbdd5848a96c3c11ca59609d74d66075e2f0264fcbe8b47a2948a19"
+                    ],
+                    "surfaces": [
+                      {
+                        "errors": [
+                          {
+                            "affectedConcepts": [
+                              "ENDS_ON",
+                              "ENDS_WHEN"
+                            ],
+                            "categoryId": "lasts",
+                            "constraintId": "_single-category:lasts",
+                            "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
+                          },
+                          {
+                            "constraintId": "_invalid_render",
+                            "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
+                          }
+                        ],
+                        "label": "Authority",
+                        "rendered": "[unrepresentable:unframable]",
+                        "scopeId": "authority",
+                        "valid": false
+                      }
+                    ],
+                    "valid": true,
+                    "warnings": []
+                  },
+                  "end": 37,
+                  "findingIds": [
+                    "sha256:bdb7fafb7f4777c22ea26b68858cca6cab3da806ea4f1d18ccc2e4f38cb8db82",
+                    "sha256:bcf6b344041b5d4d0b231919fc77c426418695eba21c733acd31451225ed1a0b"
+                  ],
+                  "offsetEncoding": "utf-8-bytes",
+                  "projected": {
+                    "assertions": [
+                      {
+                        "categoryId": "level",
+                        "conceptId": "HIGH",
+                        "confidence": "certain",
+                        "source": "guide"
+                      },
+                      {
+                        "categoryId": "source",
+                        "conceptId": "SOURCE",
+                        "confidence": "certain",
+                        "source": "guide",
+                        "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
+                      },
+                      {
+                        "categoryId": "lasts",
+                        "conceptId": "ENDS_ON",
+                        "confidence": "certain",
+                        "source": "guide",
+                        "value": "2036-12-05"
+                      },
+                      {
+                        "categoryId": "lasts",
+                        "conceptId": "ENDS_WHEN",
+                        "confidence": "certain",
+                        "source": "guide",
+                        "value": "completion of the relocation"
+                      }
+                    ],
+                    "basis": [
+                      {
+                        "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1",
+                        "rule": {
+                          "artifact": {
+                            "id": "ref-guide-2",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                          },
+                          "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                          "ruleId": "rule-term"
+                        }
+                      },
+                      {
+                        "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3",
+                        "rule": {
+                          "artifact": {
+                            "id": "ref-guide-2",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                          },
+                          "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                          "ruleId": "rule-event"
+                        }
+                      }
+                    ],
+                    "computedRules": [],
+                    "directRules": [
+                      {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                        "ruleId": "rule-event"
+                      },
+                      {
+                        "artifact": {
+                          "id": "ref-guide-2",
+                          "kind": "guide",
+                          "version": "1.0.0"
+                        },
+                        "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                        "ruleId": "rule-term"
+                      }
+                    ],
+                    "errors": [],
+                    "overriddenRules": [],
+                    "rendered": "HIGH",
+                    "supportIds": [
+                      "sha256:274b542ce493318d59e1f881290b1646e1875193c34c47793d97a4d8575a43bb",
+                      "sha256:2868d8c80046289af7b6a4ecc0ed0773814a449f1f46371069106221e77d9c7b",
+                      "sha256:2dcd2bfd02c163a885ce44888439d59285808ae41bae970d736eba7cdccee77d",
+                      "sha256:5121681ddcbdd5848a96c3c11ca59609d74d66075e2f0264fcbe8b47a2948a19"
+                    ],
+                    "surfaces": [
+                      {
+                        "errors": [
+                          {
+                            "affectedConcepts": [
+                              "ENDS_ON",
+                              "ENDS_WHEN"
+                            ],
+                            "categoryId": "lasts",
+                            "constraintId": "_single-category:lasts",
+                            "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
+                          },
+                          {
+                            "constraintId": "_invalid_render",
+                            "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
+                          }
+                        ],
+                        "label": "Authority",
+                        "rendered": "[unrepresentable:unframable]",
+                        "scopeId": "authority",
+                        "valid": false
+                      }
+                    ],
+                    "valid": true,
+                    "warnings": []
+                  },
+                  "scopeId": "document",
+                  "start": 0
+                }
+              ],
+              "unresolvedFindingIds": []
+            },
+            "evidenceSpanCount": 2,
+            "guides": [
+              {
+                "contact": "Reference Records Office help desk",
+                "id": "ref-guide-2",
+                "issued": "2026-06-02",
+                "issuer": "Reference Records Office",
+                "kind": "guide",
+                "name": "Reference Guide 2",
+                "version": "1.0.0",
+                "vocabulary": {
+                  "rule": {
+                    "plural": "items",
+                    "singular": "item"
+                  }
+                }
+              }
+            ],
+            "nominationCount": 2,
+            "projectedRequiredWhole": {
+              "assertions": [
+                {
+                  "categoryId": "level",
+                  "conceptId": "HIGH",
+                  "confidence": "certain",
+                  "source": "guide"
+                },
+                {
+                  "categoryId": "source",
+                  "conceptId": "SOURCE",
+                  "confidence": "certain",
+                  "source": "guide",
+                  "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
+                },
+                {
+                  "categoryId": "lasts",
+                  "conceptId": "ENDS_ON",
+                  "confidence": "certain",
+                  "source": "guide",
+                  "value": "2036-12-05"
+                },
+                {
+                  "categoryId": "lasts",
+                  "conceptId": "ENDS_WHEN",
+                  "confidence": "certain",
+                  "source": "guide",
+                  "value": "completion of the relocation"
+                }
+              ],
+              "basis": [
+                {
+                  "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1",
+                  "rule": {
+                    "artifact": {
+                      "id": "ref-guide-2",
+                      "kind": "guide",
+                      "version": "1.0.0"
+                    },
+                    "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                    "ruleId": "rule-term"
+                  }
+                },
+                {
+                  "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3",
+                  "rule": {
+                    "artifact": {
+                      "id": "ref-guide-2",
+                      "kind": "guide",
+                      "version": "1.0.0"
+                    },
+                    "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                    "ruleId": "rule-event"
+                  }
+                }
+              ],
+              "computedRules": [],
+              "directRules": [
+                {
+                  "artifact": {
+                    "id": "ref-guide-2",
+                    "kind": "guide",
+                    "version": "1.0.0"
+                  },
+                  "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
+                  "ruleId": "rule-event"
+                },
+                {
+                  "artifact": {
+                    "id": "ref-guide-2",
+                    "kind": "guide",
+                    "version": "1.0.0"
+                  },
+                  "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
+                  "ruleId": "rule-term"
+                }
+              ],
+              "errors": [],
+              "overriddenRules": [],
+              "rendered": "HIGH",
+              "supportIds": [
+                "sha256:274b542ce493318d59e1f881290b1646e1875193c34c47793d97a4d8575a43bb",
+                "sha256:2868d8c80046289af7b6a4ecc0ed0773814a449f1f46371069106221e77d9c7b",
+                "sha256:2dcd2bfd02c163a885ce44888439d59285808ae41bae970d736eba7cdccee77d",
+                "sha256:5121681ddcbdd5848a96c3c11ca59609d74d66075e2f0264fcbe8b47a2948a19"
+              ],
+              "surfaces": [
+                {
+                  "errors": [
+                    {
+                      "affectedConcepts": [
+                        "ENDS_ON",
+                        "ENDS_WHEN"
+                      ],
+                      "categoryId": "lasts",
+                      "constraintId": "_single-category:lasts",
+                      "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
+                    },
+                    {
+                      "constraintId": "_invalid_render",
+                      "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
+                    }
+                  ],
+                  "label": "Authority",
+                  "rendered": "[unrepresentable:unframable]",
+                  "scopeId": "authority",
+                  "valid": false
+                }
+              ],
+              "valid": true,
+              "warnings": []
+            },
+            "projectedWholeCoverage": {
+              "covered": false,
+              "excess": [],
+              "excessLabels": [],
+              "missing": [
+                {
+                  "categoryId": "level",
+                  "conceptId": "HIGH",
+                  "confidence": "certain",
+                  "source": "guide"
+                }
+              ],
+              "missingLabels": [
+                "HIGH"
+              ],
+              "rendered": "HIGH"
+            },
+            "rejectedCount": 0,
+            "status": "determined-insufficient",
+            "unitCoverage": [
+              {
+                "determinedCoverage": {
+                  "covered": false,
+                  "excess": [],
+                  "excessLabels": [],
+                  "missing": [
+                    {
+                      "categoryId": "level",
+                      "conceptId": "HIGH",
+                      "confidence": "certain",
+                      "source": "guide"
+                    }
+                  ],
+                  "missingLabels": [
+                    "HIGH"
+                  ],
+                  "rendered": "HIGH"
+                },
+                "projectedCoverage": {
+                  "covered": false,
+                  "excess": [],
+                  "excessLabels": [],
+                  "missing": [
+                    {
+                      "categoryId": "level",
+                      "conceptId": "HIGH",
+                      "confidence": "certain",
+                      "source": "guide"
+                    }
+                  ],
+                  "missingLabels": [
+                    "HIGH"
+                  ],
+                  "rendered": "HIGH"
+                },
+                "scopeId": "document"
+              }
+            ],
+            "unresolvedCount": 0
+          },
+          "limitations": [],
+          "markingRequirements": {
+            "part": true,
+            "whole": false
+          },
+          "overallVerdict": "unmarked",
+          "parts": [],
+          "proceduralFlags": [
+            "unmarked-text-present"
+          ],
+          "unmarkedSpans": [
+            {
+              "end": 37,
+              "offsetEncoding": "utf-8-bytes",
+              "start": 0
+            }
+          ],
+          "vocabulary": null,
+          "whole": null,
+          "wholeCoversParts": null,
+          "wholeValidation": null,
+          "wholes": []
+        }
+      }
     }
   },
   "status": "recorded-operation-output"

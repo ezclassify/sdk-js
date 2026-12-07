@@ -1166,5 +1166,21 @@
       "fixtureScope": "case-57",
       "expectedOutcome": "each citation is listed in the order of the basis"
     }
+  ],
+  "case-58": [
+    {
+      "clauseId": "case-58-clause-01",
+      "expectedAssertionId": "case-58-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-58",
+      "expectedOutcome": "a conflict in a category only another surface writes leaves the marking's own text valid"
+    },
+    {
+      "clauseId": "case-58-clause-02",
+      "expectedAssertionId": "case-58-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-58",
+      "expectedOutcome": "the surface that writes the category is not valid and names the conflict"
+    }
   ]
 }
