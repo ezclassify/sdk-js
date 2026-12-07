@@ -122,8 +122,7 @@ paths:
         context it names, and an API-key caller without a token lists the contexts the deployment approves for its
         organization, when the deployment accepts API keys. A standalone runtime takes no Context token: installation is
         the grant, and it lists every installed context it can serve now, leaving out one whose latest version does not
-        resolve or whose content the license does not cover. The list is unpaginated. On a managed deployment, returns
-        404 when authorization is denied.
+        resolve. The list is unpaginated. On a managed deployment, returns 404 when authorization is denied.
       tags:
         - context
       responses:
@@ -160,8 +159,8 @@ paths:
       description: >-
         Lists every installed version of one context id that the caller may use, highest semver first. On a managed
         deployment, these are the versions its Context token or API key admits. A standalone runtime takes no Context
-        token: installation is the grant, and it lists every installed version it can serve, leaving out one whose
-        content the license does not cover. Returns 404 when the id is not installed or authorization is denied.
+        token: installation is the grant, and it lists every installed version. Returns 404 when the id is not installed
+        or authorization is denied.
       tags:
         - context
       parameters:
@@ -8079,6 +8078,7 @@ components:
         - application-allowance-exceeded
         - generation-refused
         - desired-state-stale
+        - content-refused
       description: >-
         Readiness warning codes a runtime replica reports on its readiness probe.
 
@@ -8104,6 +8104,11 @@ components:
         `desired-state-stale`: a managed runtime has no current signed statement from its control plane that the
         generation it serves is still the desired one. The control plane may be unreachable, or newer generations may be
         withheld on the way to the runtime. It keeps serving the generation it holds.
+
+
+        `content-refused`: at start the runtime refused one or more content files, or a Context names a document that
+        did not load, so that Context is not served. Every other Context is served. The audit log and the start log name
+        each refused file and the reason.
     ReadyResponse:
       type: object
       properties:
