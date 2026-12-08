@@ -5564,7 +5564,9 @@ components:
           description: Number of lexical nominations.
         unresolvedCount:
           type: integer
-          description: Number of unresolved nominations.
+          description: >-
+            Number of nominations the author still has to answer, as `GuideContentEvaluation.unresolvedFindingIds`
+            defines them.
         acceptedCount:
           type: integer
           description: Number of accepted nominations.
@@ -5604,6 +5606,13 @@ components:
             - $ref: "#/components/schemas/CheckCoverageResult"
             - type: "null"
           description: Authored whole coverage of the projected requirement, compared as `determinedWholeCoverage` is.
+        proposedWhole:
+          anyOf:
+            - $ref: "#/components/schemas/ProposedWholeMarking"
+            - type: "null"
+          description: >-
+            The authored whole raised to cover `determinedRequiredWhole` and every part as proposed. Null when nothing
+            is determined, and for a scheme that declares no whole.
       required:
         - status
         - guides
@@ -5617,6 +5626,7 @@ components:
         - projectedRequiredWhole
         - determinedWholeCoverage
         - projectedWholeCoverage
+        - proposedWhole
       description: Guide dimension of a document audit.
     DocumentInputErrorDetail:
       type: string
@@ -5802,6 +5812,11 @@ components:
     DocumentUnmarkedSpan:
       type: object
       properties:
+        scopeId:
+          type: string
+          description: >-
+            `unmarked-` followed by the span's one-based position among the unmarked spans. Guide results for the span
+            carry the same id.
         start:
           type: integer
           description: Zero-based inclusive offset in the accepted document.
@@ -5816,10 +5831,13 @@ components:
           type: string
           description: Authored text, omitted outside the full response profile.
       required:
+        - scopeId
         - start
         - end
         - offsetEncoding
-      description: A document range not governed by an authored marking.
+      description: >-
+        A document range not governed by an authored marking: the text one part marking would govern, so a host writes
+        one mark per span.
     DocumentWholeOccurrence:
       type: object
       properties:
@@ -6327,9 +6345,17 @@ components:
         rule:
           $ref: "#/components/schemas/RuleReference"
           description: The rule the basis came from.
+        statedOn:
+          type: array
+          items:
+            type: string
+          description: >-
+            The scope ids of the entries of `surfaces` that write the fact recording this basis. Empty when no surface
+            states it.
       required:
         - citation
         - rule
+        - statedOn
       description: One basis a marking rests on, and the rule that supplied it.
     GuideBreakdownEntry:
       type: object
@@ -6513,7 +6539,10 @@ components:
           type: array
           items:
             type: string
-          description: Nomination IDs awaiting analyst decision.
+          description: >-
+            Nomination IDs the author still has to answer: those with no decision whose unit's marking does not already
+            cover them. A covered nomination without a decision is in none of the accepted, rejected and unresolved
+            lists.
         acceptedFindingIds:
           type: array
           items:
@@ -6844,6 +6873,18 @@ components:
             What the rule's outcome reads as in the scheme, for display. A rule that states a marking shows it as
             stated. Facts the rule names are written as a marking's own text is, as `GuideCompiledResult.rendered`
             describes.
+        scopeId:
+          type: string
+          description: >-
+            The scope id of the unit its answer writes to: the part or unmarked span that holds all of its evidence,
+            else `document`. A nomination whose evidence spans more than one unit belongs to `document`.
+        covered:
+          type: boolean
+          description: >-
+            Whether the authored marking of its unit already holds what its rule requires. It is true only when the unit
+            has a marking read in full that covers the rule's outcome on its own, no computed rule's condition names the
+            rule, and the rule states no duration while the scheme records durations. When in doubt it is false and the
+            author is asked.
       required:
         - findingId
         - origin
@@ -6853,6 +6894,8 @@ components:
         - evidence
         - proposedAssertions
         - proposedRendered
+        - scopeId
+        - covered
       description: Evidence-preserving lexical nomination requiring analyst review.
     GuideRule:
       type: object
@@ -7166,11 +7209,6 @@ components:
           type: string
           const: utf-8-bytes
           description: Frozen byte-offset encoding.
-        findingIds:
-          type: array
-          items:
-            type: string
-          description: Nomination IDs whose evidence belongs to this unit.
         determined:
           anyOf:
             - $ref: "#/components/schemas/GuideCompiledResult"
@@ -7181,12 +7219,17 @@ components:
             - $ref: "#/components/schemas/GuideCompiledResult"
             - type: "null"
           description: Advisory compilation additionally assuming unresolved nominations.
+        proposed:
+          anyOf:
+            - $ref: "#/components/schemas/ProposedMarking"
+            - type: "null"
+          description: The unit's authored marking raised to cover `determined`. Null when `determined` is null.
       required:
         - determined
         - end
-        - findingIds
         - offsetEncoding
         - projected
+        - proposed
         - scopeId
         - start
       description: Determined and projected compilation for one document unit.
@@ -8058,6 +8101,90 @@ components:
         - whole
         - part
       description: Structural role of a marking within a processing operation.
+    ProposalStatus:
+      type: string
+      enum:
+        - unchanged
+        - raised
+        - needs-review
+        - not-combined
+      description: What writing the accepted guidance does to one marking.
+    ProposedMarking:
+      type: object
+      properties:
+        status:
+          $ref: "#/components/schemas/ProposalStatus"
+          description: >-
+            What writing the guidance does to the marking:
+
+
+            - `unchanged`: the authored marking already covers the minimum, so there   is nothing to write.
+
+            - `raised`: `rendered` is the authored marking, or none for an unmarked   span, rolled up with the minimum.
+            It stands and covers the minimum, and   it is the only status a host writes.
+
+            - `needs-review`: the rollup was computed but does not stand, does not   cover the minimum, or leaves out
+            something the author wrote.   `rendered` and `errors` say why. A host does not write it.
+
+            - `not-combined`: the authored marking could not be read in full, so   nothing was combined. `rendered` is
+            empty and the minimum is   `determined.rendered`. A host does not write it.
+        rendered:
+          type: string
+          description: >-
+            The marking to write, in the role the unit has, part or whole. Empty unless the status is `raised` or
+            `needs-review`.
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationError"
+          description: The errors that stand against it. Empty when the status is `raised` or `unchanged`.
+      required:
+        - status
+        - rendered
+        - errors
+      description: The authored marking of one unit raised to cover what the accepted guidance requires.
+    ProposedWholeMarking:
+      type: object
+      properties:
+        status:
+          $ref: "#/components/schemas/ProposalStatus"
+          description: >-
+            What writing the guidance does to the marking:
+
+
+            - `unchanged`: the authored marking already covers the minimum, so there   is nothing to write.
+
+            - `raised`: `rendered` is the authored marking, or none for an unmarked   span, rolled up with the minimum.
+            It stands and covers the minimum, and   it is the only status a host writes.
+
+            - `needs-review`: the rollup was computed but does not stand, does not   cover the minimum, or leaves out
+            something the author wrote.   `rendered` and `errors` say why. A host does not write it.
+
+            - `not-combined`: the authored marking could not be read in full, so   nothing was combined. `rendered` is
+            empty and the minimum is   `determined.rendered`. A host does not write it.
+        rendered:
+          type: string
+          description: >-
+            The marking to write, in the role the unit has, part or whole. Empty unless the status is `raised` or
+            `needs-review`.
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationError"
+          description: The errors that stand against it. Empty when the status is `raised` or `unchanged`.
+        surfaces:
+          type: array
+          items:
+            $ref: "#/components/schemas/RenderedSurface"
+          description: Each other surface of the proposed whole, as `GuideCompiledResult.surfaces` defines them.
+      required:
+        - errors
+        - rendered
+        - status
+        - surfaces
+      description: >-
+        The proposal for the whole marking. It also carries every other surface written from the proposed facts and the
+        guidance's record, so a surface such as a record of authority is judged beside the marking it is written with.
     RateLimitError:
       type: object
       properties:
@@ -8491,6 +8618,11 @@ components:
         rendered:
           type: string
           description: The surface rendered in its default view.
+        assertions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Assertion"
+          description: The facts this surface writes, in print order.
         valid:
           type: boolean
           description: >-
@@ -8509,6 +8641,7 @@ components:
         - scopeId
         - label
         - rendered
+        - assertions
         - valid
         - errors
       description: One surface of a marking other than its default, with the facts it holds.
