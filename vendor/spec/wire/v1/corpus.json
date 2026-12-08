@@ -395,6 +395,7 @@
                             "nominationCount": 0,
                             "projectedRequiredWhole": null,
                             "projectedWholeCoverage": null,
+                            "proposedWhole": null,
                             "rejectedCount": 0,
                             "status": "no-findings",
                             "unitCoverage": [
@@ -542,6 +543,7 @@
                                 "manualSelections": [],
                                 "nominations": [
                                     {
+                                        "covered": false,
                                         "evidence": [
                                             {
                                                 "end": 32,
@@ -582,7 +584,8 @@
                                             "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
                                             "ruleId": "rule-sensitive"
                                         },
-                                        "ruleName": "Sensitive Content"
+                                        "ruleName": "Sensitive Content",
+                                        "scopeId": "document"
                                     }
                                 ],
                                 "rejectedFindingIds": [],
@@ -632,9 +635,6 @@
                                     {
                                         "determined": null,
                                         "end": 33,
-                                        "findingIds": [
-                                            "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6"
-                                        ],
                                         "offsetEncoding": "utf-8-bytes",
                                         "projected": {
                                             "assertions": [
@@ -668,6 +668,7 @@
                                             "valid": true,
                                             "warnings": []
                                         },
+                                        "proposed": null,
                                         "scopeId": "document",
                                         "start": 0
                                     }
@@ -735,6 +736,7 @@
                                 ],
                                 "rendered": "SENSITIVE"
                             },
+                            "proposedWhole": null,
                             "rejectedCount": 0,
                             "status": "pending-determination",
                             "unitCoverage": [
@@ -893,6 +895,7 @@
                                 "manualSelections": [],
                                 "nominations": [
                                     {
+                                        "covered": false,
                                         "duration": {
                                             "years": 10
                                         },
@@ -951,7 +954,8 @@
                                             "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
                                             "ruleId": "rule-launch"
                                         },
-                                        "ruleName": "Launch dates"
+                                        "ruleName": "Launch dates",
+                                        "scopeId": "document"
                                     }
                                 ],
                                 "rejectedFindingIds": [],
@@ -1125,9 +1129,6 @@
                                     {
                                         "determined": null,
                                         "end": 39,
-                                        "findingIds": [
-                                            "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7"
-                                        ],
                                         "offsetEncoding": "utf-8-bytes",
                                         "projected": {
                                             "assertions": [
@@ -1163,7 +1164,10 @@
                                                         },
                                                         "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
                                                         "ruleId": "rule-launch"
-                                                    }
+                                                    },
+                                                    "statedOn": [
+                                                        "record"
+                                                    ]
                                                 }
                                             ],
                                             "computedRules": [],
@@ -1188,6 +1192,22 @@
                                             ],
                                             "surfaces": [
                                                 {
+                                                    "assertions": [
+                                                        {
+                                                            "categoryId": "basis",
+                                                            "conceptId": "BASIS_ONE",
+                                                            "confidence": "certain",
+                                                            "source": "guide",
+                                                            "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                                        },
+                                                        {
+                                                            "categoryId": "lasts",
+                                                            "conceptId": "ENDS_ON",
+                                                            "confidence": "certain",
+                                                            "source": "guide",
+                                                            "value": "2036-12-05"
+                                                        }
+                                                    ],
                                                     "errors": [],
                                                     "label": "Record",
                                                     "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | Ends on 2036-12-05",
@@ -1198,6 +1218,7 @@
                                             "valid": true,
                                             "warnings": []
                                         },
+                                        "proposed": null,
                                         "scopeId": "document",
                                         "start": 0
                                     }
@@ -1250,7 +1271,10 @@
                                             },
                                             "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
                                             "ruleId": "rule-launch"
-                                        }
+                                        },
+                                        "statedOn": [
+                                            "record"
+                                        ]
                                     }
                                 ],
                                 "computedRules": [],
@@ -1275,6 +1299,22 @@
                                 ],
                                 "surfaces": [
                                     {
+                                        "assertions": [
+                                            {
+                                                "categoryId": "basis",
+                                                "conceptId": "BASIS_ONE",
+                                                "confidence": "certain",
+                                                "source": "guide",
+                                                "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                            },
+                                            {
+                                                "categoryId": "lasts",
+                                                "conceptId": "ENDS_ON",
+                                                "confidence": "certain",
+                                                "source": "guide",
+                                                "value": "2036-12-05"
+                                            }
+                                        ],
                                         "errors": [],
                                         "label": "Record",
                                         "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | Ends on 2036-12-05",
@@ -1302,6 +1342,7 @@
                                 ],
                                 "rendered": "HIGH"
                             },
+                            "proposedWhole": null,
                             "rejectedCount": 0,
                             "status": "pending-determination",
                             "unitCoverage": [
@@ -1588,12 +1629,38 @@
                                             },
                                             "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
                                             "ruleId": "rule-launch"
-                                        }
+                                        },
+                                        "statedOn": [
+                                            "record"
+                                        ]
                                     }
                                 ],
                                 "rendered": "HIGH",
                                 "surfaces": [
                                     {
+                                        "assertions": [
+                                            {
+                                                "categoryId": "basis",
+                                                "conceptId": "BASIS_ONE",
+                                                "confidence": "certain",
+                                                "source": "guide",
+                                                "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                            },
+                                            {
+                                                "categoryId": "who",
+                                                "conceptId": "WHO",
+                                                "confidence": "certain",
+                                                "source": "guide",
+                                                "value": "A. Reviewer"
+                                            },
+                                            {
+                                                "categoryId": "lasts",
+                                                "conceptId": "ENDS_ON",
+                                                "confidence": "certain",
+                                                "source": "guide",
+                                                "value": "2036-12-05"
+                                            }
+                                        ],
                                         "errors": [],
                                         "label": "Record",
                                         "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
@@ -1659,7 +1726,10 @@
                                                 },
                                                 "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
                                                 "ruleId": "rule-launch"
-                                            }
+                                            },
+                                            "statedOn": [
+                                                "record"
+                                            ]
                                         }
                                     ],
                                     "computedRules": [],
@@ -1685,6 +1755,29 @@
                                     ],
                                     "surfaces": [
                                         {
+                                            "assertions": [
+                                                {
+                                                    "categoryId": "basis",
+                                                    "conceptId": "BASIS_ONE",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                                },
+                                                {
+                                                    "categoryId": "who",
+                                                    "conceptId": "WHO",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "A. Reviewer"
+                                                },
+                                                {
+                                                    "categoryId": "lasts",
+                                                    "conceptId": "ENDS_ON",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "2036-12-05"
+                                                }
+                                            ],
                                             "errors": [],
                                             "label": "Record",
                                             "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
@@ -1728,6 +1821,7 @@
                                     "manualSelections": [],
                                     "nominations": [
                                         {
+                                            "covered": false,
                                             "duration": {
                                                 "years": 10
                                             },
@@ -1786,7 +1880,8 @@
                                                 "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
                                                 "ruleId": "rule-launch"
                                             },
-                                            "ruleName": "Launch dates"
+                                            "ruleName": "Launch dates",
+                                            "scopeId": "document"
                                         }
                                     ],
                                     "rejectedFindingIds": [],
@@ -2054,7 +2149,10 @@
                                                             },
                                                             "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
                                                             "ruleId": "rule-launch"
-                                                        }
+                                                        },
+                                                        "statedOn": [
+                                                            "record"
+                                                        ]
                                                     }
                                                 ],
                                                 "computedRules": [],
@@ -2080,6 +2178,29 @@
                                                 ],
                                                 "surfaces": [
                                                     {
+                                                        "assertions": [
+                                                            {
+                                                                "categoryId": "basis",
+                                                                "conceptId": "BASIS_ONE",
+                                                                "confidence": "certain",
+                                                                "source": "guide",
+                                                                "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                                            },
+                                                            {
+                                                                "categoryId": "who",
+                                                                "conceptId": "WHO",
+                                                                "confidence": "certain",
+                                                                "source": "guide",
+                                                                "value": "A. Reviewer"
+                                                            },
+                                                            {
+                                                                "categoryId": "lasts",
+                                                                "conceptId": "ENDS_ON",
+                                                                "confidence": "certain",
+                                                                "source": "guide",
+                                                                "value": "2036-12-05"
+                                                            }
+                                                        ],
                                                         "errors": [],
                                                         "label": "Record",
                                                         "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
@@ -2091,9 +2212,6 @@
                                                 "warnings": []
                                             },
                                             "end": 39,
-                                            "findingIds": [
-                                                "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7"
-                                            ],
                                             "offsetEncoding": "utf-8-bytes",
                                             "projected": {
                                                 "assertions": [
@@ -2136,7 +2254,10 @@
                                                             },
                                                             "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
                                                             "ruleId": "rule-launch"
-                                                        }
+                                                        },
+                                                        "statedOn": [
+                                                            "record"
+                                                        ]
                                                     }
                                                 ],
                                                 "computedRules": [],
@@ -2162,6 +2283,29 @@
                                                 ],
                                                 "surfaces": [
                                                     {
+                                                        "assertions": [
+                                                            {
+                                                                "categoryId": "basis",
+                                                                "conceptId": "BASIS_ONE",
+                                                                "confidence": "certain",
+                                                                "source": "guide",
+                                                                "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                                            },
+                                                            {
+                                                                "categoryId": "who",
+                                                                "conceptId": "WHO",
+                                                                "confidence": "certain",
+                                                                "source": "guide",
+                                                                "value": "A. Reviewer"
+                                                            },
+                                                            {
+                                                                "categoryId": "lasts",
+                                                                "conceptId": "ENDS_ON",
+                                                                "confidence": "certain",
+                                                                "source": "guide",
+                                                                "value": "2036-12-05"
+                                                            }
+                                                        ],
                                                         "errors": [],
                                                         "label": "Record",
                                                         "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
@@ -2171,6 +2315,11 @@
                                                 ],
                                                 "valid": true,
                                                 "warnings": []
+                                            },
+                                            "proposed": {
+                                                "errors": [],
+                                                "rendered": "HIGH",
+                                                "status": "raised"
                                             },
                                             "scopeId": "document",
                                             "start": 0
@@ -2229,7 +2378,10 @@
                                                 },
                                                 "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
                                                 "ruleId": "rule-launch"
-                                            }
+                                            },
+                                            "statedOn": [
+                                                "record"
+                                            ]
                                         }
                                     ],
                                     "computedRules": [],
@@ -2255,6 +2407,29 @@
                                     ],
                                     "surfaces": [
                                         {
+                                            "assertions": [
+                                                {
+                                                    "categoryId": "basis",
+                                                    "conceptId": "BASIS_ONE",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                                },
+                                                {
+                                                    "categoryId": "who",
+                                                    "conceptId": "WHO",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "A. Reviewer"
+                                                },
+                                                {
+                                                    "categoryId": "lasts",
+                                                    "conceptId": "ENDS_ON",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "2036-12-05"
+                                                }
+                                            ],
                                             "errors": [],
                                             "label": "Record",
                                             "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
@@ -2281,6 +2456,43 @@
                                         "HIGH"
                                     ],
                                     "rendered": "HIGH"
+                                },
+                                "proposedWhole": {
+                                    "errors": [],
+                                    "rendered": "HIGH",
+                                    "status": "raised",
+                                    "surfaces": [
+                                        {
+                                            "assertions": [
+                                                {
+                                                    "categoryId": "basis",
+                                                    "conceptId": "BASIS_ONE",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "EzRecord Handbook, EzRecord Office, rule 4.2"
+                                                },
+                                                {
+                                                    "categoryId": "who",
+                                                    "conceptId": "WHO",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "A. Reviewer"
+                                                },
+                                                {
+                                                    "categoryId": "lasts",
+                                                    "conceptId": "ENDS_ON",
+                                                    "confidence": "certain",
+                                                    "source": "guide",
+                                                    "value": "2036-12-05"
+                                                }
+                                            ],
+                                            "errors": [],
+                                            "label": "Record",
+                                            "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
+                                            "scopeId": "record",
+                                            "valid": true
+                                        }
+                                    ]
                                 },
                                 "rejectedCount": 0,
                                 "status": "determined-insufficient",

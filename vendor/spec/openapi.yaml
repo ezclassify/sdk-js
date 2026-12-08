@@ -8118,21 +8118,30 @@ components:
             What writing the guidance does to the marking:
 
 
-            - `unchanged`: the authored marking already covers the minimum, so there   is nothing to write.
+            - `unchanged`: the authored marking already meets the minimum. It reads   in full without errors, holds
+            every fact the minimum requires, states   no more than the minimum allows in a category that rolls up by  
+            `intersection` or a `pipeline`, and, for the whole, covers every part.   There is nothing to write.
 
-            - `raised`: `rendered` is the authored marking, or none for an unmarked   span, rolled up with the minimum.
-            It stands and covers the minimum, and   it is the only status a host writes.
+            - `raised`: `rendered` is the authored marking, or none for an unmarked   span, with what the accepted
+            guidance requires added to it. The text   reads back in full and is valid in its role, holds every fact
+            the   guidance requires, and keeps every fact the author wrote. Where the   guidance narrows a list the
+            author shares with it, in a category that   rolls up by `intersection`, the narrowed list is kept. For the
+            whole,   it also covers every part as it will stand, and a part reads the same   beside the whole it will
+            stand beside. It is the only status a host   writes, and it needs no further check.
 
-            - `needs-review`: the rollup was computed but does not stand, does not   cover the minimum, or leaves out
-            something the author wrote.   `rendered` and `errors` say why. A host does not write it.
+            - `needs-review`: the result does not stand, does not hold what it must,   or leaves out something the
+            author wrote. `rendered` and `errors` say   why. A host does not write it.
 
             - `not-combined`: the authored marking could not be read in full, so   nothing was combined. `rendered` is
-            empty and the minimum is   `determined.rendered`. A host does not write it.
+            empty and the minimum is   `determined.rendered`. For the whole, it also holds when the wholes   the
+            document carries disagree or one was not read in full, and when   the document carries no whole and a part
+            mark was not read in full. A   host does not write it.
         rendered:
           type: string
           description: >-
             The marking to write, in the role the unit has, part or whole. Empty unless the status is `raised` or
-            `needs-review`.
+            `needs-review`. For a part it is the marking's own text, without the wrapper the scheme writes around a part
+            mark in running text, as `determined.rendered` is.
         errors:
           type: array
           items:
@@ -8152,21 +8161,30 @@ components:
             What writing the guidance does to the marking:
 
 
-            - `unchanged`: the authored marking already covers the minimum, so there   is nothing to write.
+            - `unchanged`: the authored marking already meets the minimum. It reads   in full without errors, holds
+            every fact the minimum requires, states   no more than the minimum allows in a category that rolls up by  
+            `intersection` or a `pipeline`, and, for the whole, covers every part.   There is nothing to write.
 
-            - `raised`: `rendered` is the authored marking, or none for an unmarked   span, rolled up with the minimum.
-            It stands and covers the minimum, and   it is the only status a host writes.
+            - `raised`: `rendered` is the authored marking, or none for an unmarked   span, with what the accepted
+            guidance requires added to it. The text   reads back in full and is valid in its role, holds every fact
+            the   guidance requires, and keeps every fact the author wrote. Where the   guidance narrows a list the
+            author shares with it, in a category that   rolls up by `intersection`, the narrowed list is kept. For the
+            whole,   it also covers every part as it will stand, and a part reads the same   beside the whole it will
+            stand beside. It is the only status a host   writes, and it needs no further check.
 
-            - `needs-review`: the rollup was computed but does not stand, does not   cover the minimum, or leaves out
-            something the author wrote.   `rendered` and `errors` say why. A host does not write it.
+            - `needs-review`: the result does not stand, does not hold what it must,   or leaves out something the
+            author wrote. `rendered` and `errors` say   why. A host does not write it.
 
             - `not-combined`: the authored marking could not be read in full, so   nothing was combined. `rendered` is
-            empty and the minimum is   `determined.rendered`. A host does not write it.
+            empty and the minimum is   `determined.rendered`. For the whole, it also holds when the wholes   the
+            document carries disagree or one was not read in full, and when   the document carries no whole and a part
+            mark was not read in full. A   host does not write it.
         rendered:
           type: string
           description: >-
             The marking to write, in the role the unit has, part or whole. Empty unless the status is `raised` or
-            `needs-review`.
+            `needs-review`. For a part it is the marking's own text, without the wrapper the scheme writes around a part
+            mark in running text, as `determined.rendered` is.
         errors:
           type: array
           items:
@@ -8176,7 +8194,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/RenderedSurface"
-          description: Each other surface of the proposed whole, as `GuideCompiledResult.surfaces` defines them.
+          description: >-
+            Each other surface of the proposed whole, as `GuideCompiledResult.surfaces` defines them. A surface for a
+            scope the document already carries keeps every fact written there; one that would not is not valid, and its
+            errors say it differs from what is written.
       required:
         - errors
         - rendered
