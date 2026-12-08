@@ -5606,13 +5606,6 @@ components:
             - $ref: "#/components/schemas/CheckCoverageResult"
             - type: "null"
           description: Authored whole coverage of the projected requirement, compared as `determinedWholeCoverage` is.
-        proposedWhole:
-          anyOf:
-            - $ref: "#/components/schemas/ProposedWholeMarking"
-            - type: "null"
-          description: >-
-            The authored whole raised to cover `determinedRequiredWhole` and every part as proposed. Null when nothing
-            is determined, and for a scheme that declares no whole.
       required:
         - status
         - guides
@@ -5626,7 +5619,6 @@ components:
         - projectedRequiredWhole
         - determinedWholeCoverage
         - projectedWholeCoverage
-        - proposedWhole
       description: Guide dimension of a document audit.
     DocumentInputErrorDetail:
       type: string
@@ -5835,9 +5827,7 @@ components:
         - start
         - end
         - offsetEncoding
-      description: >-
-        A document range not governed by an authored marking: the text one part marking would govern, so a host writes
-        one mark per span.
+      description: "A document range not governed by an authored marking: the text one part marking would govern."
     DocumentWholeOccurrence:
       type: object
       properties:
@@ -6345,17 +6335,9 @@ components:
         rule:
           $ref: "#/components/schemas/RuleReference"
           description: The rule the basis came from.
-        statedOn:
-          type: array
-          items:
-            type: string
-          description: >-
-            The scope ids of the entries of `surfaces` that write the fact recording this basis. Empty when no surface
-            states it.
       required:
         - citation
         - rule
-        - statedOn
       description: One basis a marking rests on, and the rule that supplied it.
     GuideBreakdownEntry:
       type: object
@@ -6389,7 +6371,10 @@ components:
         - pending-determination
         - determined-sufficient
         - determined-insufficient
-      description: Closed status of the analyst-determined guide compilation dimension.
+      description: >-
+        Closed status of the analyst-determined guide compilation dimension. `determined-sufficient` means every
+        accepted finding's unit meets what is called for and the whole meets what the guidance calls for on the
+        document, as the audit's coverage reports state.
     GuideCompiledDetail:
       type: object
       properties:
@@ -6427,7 +6412,7 @@ components:
           type: boolean
           description: >-
             Whether the marking's own text stands: no entry of `errors` is an error, as `ValidateResult.valid` defines
-            it. Each entry of `surfaces` carries its own, so a host can write an output that stands while another does
+            it. Each entry of `surfaces` carries its own, so a host can tell an output that stands from one that does
             not. `detail.process` judges every fact and keeps every error.
         errors:
           type: array
@@ -6876,16 +6861,13 @@ components:
         scopeId:
           type: string
           description: >-
-            The scope id of the unit its answer writes to: the part or unmarked span that holds all of its evidence,
+            The scope id of the unit the finding is about: the part or unmarked span that holds all of its evidence,
             else `document`. A nomination whose evidence spans more than one unit belongs to `document`.
         covered:
           type: boolean
           description: >-
-            Whether the authored marking of its unit already meets what its rule requires, decided by the marking alone:
-            it reads in full without errors and its own text states the rule's outcome, value for value and, in a
-            category that rolls up by intersection or a pipeline, no more than it; and no computed rule depends on the
-            rule. A covered finding asks nothing of the author. Accepting it cites the rule, which adds its basis and
-            duration to the record and leaves the marking as it is.
+            Whether the authored marking of the finding's unit already meets what its rule calls for there. A covered
+            finding is not a question; accepting it cites the rule.
       required:
         - findingId
         - origin
@@ -7220,17 +7202,11 @@ components:
             - $ref: "#/components/schemas/GuideCompiledResult"
             - type: "null"
           description: Advisory compilation additionally assuming unresolved nominations.
-        proposed:
-          anyOf:
-            - $ref: "#/components/schemas/ProposedMarking"
-            - type: "null"
-          description: The unit's authored marking raised to cover `determined`. Null when `determined` is null.
       required:
         - determined
         - end
         - offsetEncoding
         - projected
-        - proposed
         - scopeId
         - start
       description: Determined and projected compilation for one document unit.
@@ -8102,112 +8078,6 @@ components:
         - whole
         - part
       description: Structural role of a marking within a processing operation.
-    ProposalStatus:
-      type: string
-      enum:
-        - unchanged
-        - raised
-        - needs-review
-        - not-combined
-      description: What writing the accepted guidance does to one marking.
-    ProposedMarking:
-      type: object
-      properties:
-        status:
-          $ref: "#/components/schemas/ProposalStatus"
-          description: >-
-            What writing the guidance does to the marking:
-
-
-            - `unchanged`: the authored marking already meets the minimum. It reads   in full without errors, holds
-            every fact the minimum requires, states   no more than the minimum allows in a category that rolls up by  
-            `intersection` or a `pipeline`, and, for the whole, covers every part.   There is nothing to write.
-
-            - `raised`: `rendered` is the authored marking, or none for an unmarked   span, with what the accepted
-            guidance requires added to it. The text   reads back in full and is valid in its role, holds every fact
-            the   guidance requires, and keeps every fact the author wrote. Where the   guidance narrows a list the
-            author shares with it, in a category that   rolls up by `intersection`, the narrowed list is kept. For the
-            whole,   it also covers every part as it will stand, and a part reads the same   beside the whole it will
-            stand beside. It is the only status a host   writes, and it needs no further check.
-
-            - `needs-review`: the result does not stand, does not hold what it must,   or leaves out something the
-            author wrote. `rendered` and `errors` say   why. A host does not write it.
-
-            - `not-combined`: the authored marking could not be read in full, so   nothing was combined. `rendered` is
-            empty and the minimum is   `determined.rendered`. For the whole, it also holds when the wholes   the
-            document carries disagree or one was not read in full, and when   the document carries no whole and a part
-            mark was not read in full. A   host does not write it.
-        rendered:
-          type: string
-          description: >-
-            The marking to write, in the role the unit has, part or whole. Empty unless the status is `raised` or
-            `needs-review`. For a part it is the marking's own text, without the wrapper the scheme writes around a part
-            mark in running text, as `determined.rendered` is.
-        errors:
-          type: array
-          items:
-            $ref: "#/components/schemas/ValidationError"
-          description: The errors that stand against it. Empty when the status is `raised` or `unchanged`.
-      required:
-        - status
-        - rendered
-        - errors
-      description: The authored marking of one unit raised to cover what the accepted guidance requires.
-    ProposedWholeMarking:
-      type: object
-      properties:
-        status:
-          $ref: "#/components/schemas/ProposalStatus"
-          description: >-
-            What writing the guidance does to the marking:
-
-
-            - `unchanged`: the authored marking already meets the minimum. It reads   in full without errors, holds
-            every fact the minimum requires, states   no more than the minimum allows in a category that rolls up by  
-            `intersection` or a `pipeline`, and, for the whole, covers every part.   There is nothing to write.
-
-            - `raised`: `rendered` is the authored marking, or none for an unmarked   span, with what the accepted
-            guidance requires added to it. The text   reads back in full and is valid in its role, holds every fact
-            the   guidance requires, and keeps every fact the author wrote. Where the   guidance narrows a list the
-            author shares with it, in a category that   rolls up by `intersection`, the narrowed list is kept. For the
-            whole,   it also covers every part as it will stand, and a part reads the same   beside the whole it will
-            stand beside. It is the only status a host   writes, and it needs no further check.
-
-            - `needs-review`: the result does not stand, does not hold what it must,   or leaves out something the
-            author wrote. `rendered` and `errors` say   why. A host does not write it.
-
-            - `not-combined`: the authored marking could not be read in full, so   nothing was combined. `rendered` is
-            empty and the minimum is   `determined.rendered`. For the whole, it also holds when the wholes   the
-            document carries disagree or one was not read in full, and when   the document carries no whole and a part
-            mark was not read in full. A   host does not write it.
-        rendered:
-          type: string
-          description: >-
-            The marking to write, in the role the unit has, part or whole. Empty unless the status is `raised` or
-            `needs-review`. For a part it is the marking's own text, without the wrapper the scheme writes around a part
-            mark in running text, as `determined.rendered` is.
-        errors:
-          type: array
-          items:
-            $ref: "#/components/schemas/ValidationError"
-          description: The errors that stand against it. Empty when the status is `raised` or `unchanged`.
-        surfaces:
-          type: array
-          items:
-            $ref: "#/components/schemas/RenderedSurface"
-          description: >-
-            Each other surface to write beside the whole marking that will stand, as `GuideCompiledResult.surfaces`
-            holds them: beside the raised marking when `raised`, beside the authored marking when `unchanged`, and none
-            when `needs-review` or `not-combined`. A surface for a scope the document already carries keeps every fact
-            written there; one that would not is not valid, and its errors say it differs from what is written.
-      required:
-        - errors
-        - rendered
-        - status
-        - surfaces
-      description: >-
-        The proposal for the whole marking. It also carries every other surface written from the proposed facts and the
-        guidance's record, so a surface such as a record of authority is judged beside the marking it is written with.
     RateLimitError:
       type: object
       properties:
@@ -8641,11 +8511,6 @@ components:
         rendered:
           type: string
           description: The surface rendered in its default view.
-        assertions:
-          type: array
-          items:
-            $ref: "#/components/schemas/Assertion"
-          description: The facts this surface writes, in print order.
         valid:
           type: boolean
           description: >-
@@ -8664,7 +8529,6 @@ components:
         - scopeId
         - label
         - rendered
-        - assertions
         - valid
         - errors
       description: One surface of a marking other than its default, with the facts it holds.
