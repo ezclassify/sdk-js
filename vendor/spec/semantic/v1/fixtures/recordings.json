@@ -239,7 +239,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "document",
                   "start": 0
                 },
@@ -288,7 +287,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "part-1",
                   "start": 4
                 }
@@ -365,7 +363,6 @@
               ],
               "rendered": "HIGH"
             },
-            "proposedWhole": null,
             "rejectedCount": 0,
             "status": "pending-determination",
             "unitCoverage": [
@@ -1126,11 +1123,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "document",
                   "start": 0
                 },
@@ -1433,11 +1425,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "part-1",
                   "start": 4
                 }
@@ -1645,12 +1632,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": []
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -2599,11 +2580,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "document",
                   "start": 0
                 },
@@ -2978,11 +2954,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "part-1",
                   "start": 4
                 }
@@ -3255,12 +3226,6 @@
               "missing": [],
               "missingLabels": [],
               "rendered": "LOW"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": []
             },
             "rejectedCount": 0,
             "status": "pending-determination",
@@ -3591,7 +3556,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "document",
                   "start": 0
                 },
@@ -3631,7 +3595,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "part-1",
                   "start": 4
                 }
@@ -3699,7 +3662,6 @@
               ],
               "rendered": "HIGH"
             },
-            "proposedWhole": null,
             "rejectedCount": 0,
             "status": "pending-determination",
             "unitCoverage": [
@@ -4333,11 +4295,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "document",
                   "start": 0
                 },
@@ -4586,11 +4543,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -4744,12 +4696,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": []
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -5441,11 +5387,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "document",
                   "start": 0
                 },
@@ -5694,11 +5635,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "part-1",
                   "start": 4
                 },
@@ -5707,7 +5643,6 @@
                   "end": 41,
                   "offsetEncoding": "utf-8-bytes",
                   "projected": null,
-                  "proposed": null,
                   "scopeId": "unmarked-1",
                   "start": 26
                 }
@@ -5861,12 +5796,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": []
             },
             "rejectedCount": 1,
             "status": "determined-insufficient",
@@ -6412,7 +6341,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "document",
                   "start": 0
                 },
@@ -6595,7 +6523,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -6807,7 +6734,6 @@
               ],
               "rendered": "HIGH"
             },
-            "proposedWhole": null,
             "rejectedCount": 0,
             "status": "pending-determination",
             "unitCoverage": [
@@ -7153,11 +7079,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "LOW",
-                    "status": "raised"
-                  },
                   "scopeId": "document",
                   "start": 0
                 },
@@ -7228,11 +7149,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "LOW",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -7297,12 +7213,6 @@
                 "LOW"
               ],
               "rendered": "LOW"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "LOW",
-              "status": "raised",
-              "surfaces": []
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -7776,7 +7686,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "document",
                   "start": 0
                 },
@@ -7959,7 +7868,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -8171,7 +8079,6 @@
               ],
               "rendered": "HIGH"
             },
-            "proposedWhole": null,
             "rejectedCount": 0,
             "status": "pending-determination",
             "unitCoverage": [
@@ -8511,7 +8418,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "document",
                   "start": 0
                 },
@@ -8551,7 +8457,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -8619,7 +8524,6 @@
               ],
               "rendered": "HIGH"
             },
-            "proposedWhole": null,
             "rejectedCount": 0,
             "status": "pending-determination",
             "unitCoverage": [
@@ -8878,7 +8782,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "document",
                   "start": 0
                 },
@@ -8918,7 +8821,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -8986,7 +8888,6 @@
               ],
               "rendered": "HIGH"
             },
-            "proposedWhole": null,
             "rejectedCount": 0,
             "status": "pending-determination",
             "unitCoverage": [
@@ -9421,7 +9322,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "document",
                   "start": 0
                 },
@@ -9550,7 +9450,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -9707,7 +9606,6 @@
               ],
               "rendered": "HIGH"
             },
-            "proposedWhole": null,
             "rejectedCount": 0,
             "status": "pending-determination",
             "unitCoverage": [
@@ -9848,7 +9746,6 @@
                   "end": 19,
                   "offsetEncoding": "utf-8-bytes",
                   "projected": null,
-                  "proposed": null,
                   "scopeId": "document",
                   "start": 0
                 },
@@ -9857,7 +9754,6 @@
                   "end": 19,
                   "offsetEncoding": "utf-8-bytes",
                   "projected": null,
-                  "proposed": null,
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -9876,7 +9772,6 @@
             "nominationCount": 0,
             "projectedRequiredWhole": null,
             "projectedWholeCoverage": null,
-            "proposedWhole": null,
             "rejectedCount": 0,
             "status": "no-findings",
             "unitCoverage": [
@@ -10549,11 +10444,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "document",
                   "start": 0
                 },
@@ -10856,11 +10746,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -11070,12 +10955,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": []
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -11453,7 +11332,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "document",
                   "start": 0
                 },
@@ -11502,7 +11380,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -11580,7 +11457,6 @@
               ],
               "rendered": "HIGH"
             },
-            "proposedWhole": null,
             "rejectedCount": 0,
             "status": "pending-determination",
             "unitCoverage": [
@@ -11839,7 +11715,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "document",
                   "start": 0
                 },
@@ -11879,7 +11754,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -11947,7 +11821,6 @@
               ],
               "rendered": "HIGH"
             },
-            "proposedWhole": null,
             "rejectedCount": 0,
             "status": "pending-determination",
             "unitCoverage": [
@@ -12899,11 +12772,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "document",
                   "start": 0
                 },
@@ -12912,7 +12780,6 @@
                   "end": 26,
                   "offsetEncoding": "utf-8-bytes",
                   "projected": null,
-                  "proposed": null,
                   "scopeId": "unmarked-1",
                   "start": 0
                 },
@@ -13215,11 +13082,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-2",
                   "start": 28
                 }
@@ -13429,12 +13291,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": []
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -14185,11 +14041,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "document",
                   "start": 0
                 },
@@ -14492,11 +14343,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "",
-                    "status": "unchanged"
-                  },
                   "scopeId": "part-1",
                   "start": 0
                 }
@@ -14704,12 +14550,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": []
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -15450,11 +15290,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "document",
                   "start": 0
                 },
@@ -15757,11 +15592,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -15972,12 +15802,6 @@
               ],
               "rendered": "HIGH"
             },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": []
-            },
             "rejectedCount": 0,
             "status": "determined-insufficient",
             "unitCoverage": [
@@ -16145,10 +15969,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -16271,15 +16092,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                    }
-                  ],
                   "errors": [
                     {
                       "categoryId": "lasts",
@@ -16494,10 +16306,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -16620,15 +16429,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                          }
-                        ],
                         "errors": [
                           {
                             "categoryId": "lasts",
@@ -16674,10 +16474,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -16800,15 +16597,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                          }
-                        ],
                         "errors": [
                           {
                             "categoryId": "lasts",
@@ -16824,11 +16612,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -17084,11 +16867,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "H",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -17141,10 +16919,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -17267,15 +17042,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                    }
-                  ],
                   "errors": [
                     {
                       "categoryId": "lasts",
@@ -17308,35 +17074,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                    }
-                  ],
-                  "errors": [
-                    {
-                      "categoryId": "lasts",
-                      "constraintId": "_provenance.duration-not-recorded",
-                      "message": "A rule states its duration in years, which count from the document's date, and no document date was given, so its duration was not recorded."
-                    }
-                  ],
-                  "label": "Authority",
-                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.1",
-                  "scopeId": "authority",
-                  "valid": false
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -17570,38 +17307,12 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "rendered": "HIGH",
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                    },
-                    {
-                      "categoryId": "by",
-                      "conceptId": "BY",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "J. Rivera, Program Analyst"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2036-12-05"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.1 | By J. Rivera, Program Analyst | Ends on 2036-12-05",
@@ -17667,10 +17378,7 @@
                       },
                       "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                       "ruleId": "rule-term"
-                    },
-                    "statedOn": [
-                      "authority"
-                    ]
+                    }
                   }
                 ],
                 "computedRules": [],
@@ -17815,29 +17523,6 @@
                 ],
                 "surfaces": [
                   {
-                    "assertions": [
-                      {
-                        "categoryId": "source",
-                        "conceptId": "SOURCE",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                      },
-                      {
-                        "categoryId": "by",
-                        "conceptId": "BY",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "J. Rivera, Program Analyst"
-                      },
-                      {
-                        "categoryId": "lasts",
-                        "conceptId": "ENDS_ON",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "2036-12-05"
-                      }
-                    ],
                     "errors": [],
                     "label": "Authority",
                     "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.1 | By J. Rivera, Program Analyst | Ends on 2036-12-05",
@@ -18144,10 +17829,7 @@
                             },
                             "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                             "ruleId": "rule-term"
-                          },
-                          "statedOn": [
-                            "authority"
-                          ]
+                          }
                         }
                       ],
                       "computedRules": [],
@@ -18292,29 +17974,6 @@
                       ],
                       "surfaces": [
                         {
-                          "assertions": [
-                            {
-                              "categoryId": "source",
-                              "conceptId": "SOURCE",
-                              "confidence": "certain",
-                              "source": "guide",
-                              "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                            },
-                            {
-                              "categoryId": "by",
-                              "conceptId": "BY",
-                              "confidence": "certain",
-                              "source": "guide",
-                              "value": "J. Rivera, Program Analyst"
-                            },
-                            {
-                              "categoryId": "lasts",
-                              "conceptId": "ENDS_ON",
-                              "confidence": "certain",
-                              "source": "guide",
-                              "value": "2036-12-05"
-                            }
-                          ],
                           "errors": [],
                           "label": "Authority",
                           "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.1 | By J. Rivera, Program Analyst | Ends on 2036-12-05",
@@ -18368,10 +18027,7 @@
                             },
                             "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                             "ruleId": "rule-term"
-                          },
-                          "statedOn": [
-                            "authority"
-                          ]
+                          }
                         }
                       ],
                       "computedRules": [],
@@ -18516,29 +18172,6 @@
                       ],
                       "surfaces": [
                         {
-                          "assertions": [
-                            {
-                              "categoryId": "source",
-                              "conceptId": "SOURCE",
-                              "confidence": "certain",
-                              "source": "guide",
-                              "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                            },
-                            {
-                              "categoryId": "by",
-                              "conceptId": "BY",
-                              "confidence": "certain",
-                              "source": "guide",
-                              "value": "J. Rivera, Program Analyst"
-                            },
-                            {
-                              "categoryId": "lasts",
-                              "conceptId": "ENDS_ON",
-                              "confidence": "certain",
-                              "source": "guide",
-                              "value": "2036-12-05"
-                            }
-                          ],
                           "errors": [],
                           "label": "Authority",
                           "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.1 | By J. Rivera, Program Analyst | Ends on 2036-12-05",
@@ -18548,11 +18181,6 @@
                       ],
                       "valid": true,
                       "warnings": []
-                    },
-                    "proposed": {
-                      "errors": [],
-                      "rendered": "HIGH",
-                      "status": "raised"
                     },
                     "scopeId": "document",
                     "start": 0
@@ -18808,11 +18436,6 @@
                       "valid": true,
                       "warnings": []
                     },
-                    "proposed": {
-                      "errors": [],
-                      "rendered": "H",
-                      "status": "raised"
-                    },
                     "scopeId": "unmarked-1",
                     "start": 0
                   }
@@ -18879,10 +18502,7 @@
                       },
                       "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                       "ruleId": "rule-term"
-                    },
-                    "statedOn": [
-                      "authority"
-                    ]
+                    }
                   }
                 ],
                 "computedRules": [],
@@ -19027,29 +18647,6 @@
                 ],
                 "surfaces": [
                   {
-                    "assertions": [
-                      {
-                        "categoryId": "source",
-                        "conceptId": "SOURCE",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                      },
-                      {
-                        "categoryId": "by",
-                        "conceptId": "BY",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "J. Rivera, Program Analyst"
-                      },
-                      {
-                        "categoryId": "lasts",
-                        "conceptId": "ENDS_ON",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "2036-12-05"
-                      }
-                    ],
                     "errors": [],
                     "label": "Authority",
                     "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.1 | By J. Rivera, Program Analyst | Ends on 2036-12-05",
@@ -19076,43 +18673,6 @@
                   "HIGH"
                 ],
                 "rendered": "HIGH"
-              },
-              "proposedWhole": {
-                "errors": [],
-                "rendered": "HIGH",
-                "status": "raised",
-                "surfaces": [
-                  {
-                    "assertions": [
-                      {
-                        "categoryId": "source",
-                        "conceptId": "SOURCE",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                      },
-                      {
-                        "categoryId": "by",
-                        "conceptId": "BY",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "J. Rivera, Program Analyst"
-                      },
-                      {
-                        "categoryId": "lasts",
-                        "conceptId": "ENDS_ON",
-                        "confidence": "certain",
-                        "source": "guide",
-                        "value": "2036-12-05"
-                      }
-                    ],
-                    "errors": [],
-                    "label": "Authority",
-                    "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.1 | By J. Rivera, Program Analyst | Ends on 2036-12-05",
-                    "scopeId": "authority",
-                    "valid": true
-                  }
-                ]
               },
               "rejectedCount": 0,
               "status": "determined-insufficient",
@@ -19289,10 +18849,7 @@
                     },
                     "ruleDigest": "sha256:87316d0cac8cb8728aeaa0074b2ee1fdde62330c478ad66ccd5ee587e64e331e",
                     "ruleId": "rule-until"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -19429,22 +18986,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.2 | Ends on 2040-06-30",
@@ -19702,10 +19243,7 @@
                           },
                           "ruleDigest": "sha256:87316d0cac8cb8728aeaa0074b2ee1fdde62330c478ad66ccd5ee587e64e331e",
                           "ruleId": "rule-until"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -19842,22 +19380,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2040-06-30"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.2 | Ends on 2040-06-30",
@@ -19904,10 +19426,7 @@
                           },
                           "ruleDigest": "sha256:87316d0cac8cb8728aeaa0074b2ee1fdde62330c478ad66ccd5ee587e64e331e",
                           "ruleId": "rule-until"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -20044,22 +19563,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2040-06-30"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.2 | Ends on 2040-06-30",
@@ -20069,11 +19572,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "MED",
-                    "status": "raised"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -20329,11 +19827,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "M",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -20393,10 +19886,7 @@
                     },
                     "ruleDigest": "sha256:87316d0cac8cb8728aeaa0074b2ee1fdde62330c478ad66ccd5ee587e64e331e",
                     "ruleId": "rule-until"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -20533,22 +20023,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.2 | Ends on 2040-06-30",
@@ -20575,36 +20049,6 @@
                 "MED"
               ],
               "rendered": "MED"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "MED",
-              "status": "raised",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
-                  "errors": [],
-                  "label": "Authority",
-                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.2 | Ends on 2040-06-30",
-                  "scopeId": "authority",
-                  "valid": true
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -20780,10 +20224,7 @@
                     },
                     "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
                     "ruleId": "rule-event"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -20920,22 +20361,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_WHEN",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "completion of the relocation"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.3 | Ends when completion of the relocation",
@@ -21193,10 +20618,7 @@
                           },
                           "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
                           "ruleId": "rule-event"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -21333,22 +20755,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_WHEN",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "completion of the relocation"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.3 | Ends when completion of the relocation",
@@ -21395,10 +20801,7 @@
                           },
                           "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
                           "ruleId": "rule-event"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -21535,22 +20938,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_WHEN",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "completion of the relocation"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.3 | Ends when completion of the relocation",
@@ -21560,11 +20947,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "MED",
-                    "status": "raised"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -21820,11 +21202,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "M",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 }
@@ -21884,10 +21261,7 @@
                     },
                     "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
                     "ruleId": "rule-event"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -22024,22 +21398,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_WHEN",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "completion of the relocation"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.3 | Ends when completion of the relocation",
@@ -22066,36 +21424,6 @@
                 "MED"
               ],
               "rendered": "MED"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "MED",
-              "status": "raised",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_WHEN",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "completion of the relocation"
-                    }
-                  ],
-                  "errors": [],
-                  "label": "Authority",
-                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.3 | Ends when completion of the relocation",
-                  "scopeId": "authority",
-                  "valid": true
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -22271,10 +21599,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 },
                 {
                   "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2",
@@ -22286,10 +21611,7 @@
                     },
                     "ruleDigest": "sha256:87316d0cac8cb8728aeaa0074b2ee1fdde62330c478ad66ccd5ee587e64e331e",
                     "ruleId": "rule-until"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -22483,22 +21805,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.2"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.2 | Ends on 2040-06-30",
@@ -22881,10 +22187,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       },
                       {
                         "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2",
@@ -22896,10 +22199,7 @@
                           },
                           "ruleDigest": "sha256:87316d0cac8cb8728aeaa0074b2ee1fdde62330c478ad66ccd5ee587e64e331e",
                           "ruleId": "rule-until"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -23093,22 +22393,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.2"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2040-06-30"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.2 | Ends on 2040-06-30",
@@ -23155,10 +22439,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       },
                       {
                         "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2",
@@ -23170,10 +22451,7 @@
                           },
                           "ruleDigest": "sha256:87316d0cac8cb8728aeaa0074b2ee1fdde62330c478ad66ccd5ee587e64e331e",
                           "ruleId": "rule-until"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -23367,22 +22645,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.2"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2040-06-30"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.2 | Ends on 2040-06-30",
@@ -23392,11 +22654,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -23652,11 +22909,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "H",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 },
@@ -23911,11 +23163,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "M",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-2",
                   "start": 20
                 }
@@ -23975,10 +23222,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 },
                 {
                   "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.2",
@@ -23990,10 +23234,7 @@
                     },
                     "ruleDigest": "sha256:87316d0cac8cb8728aeaa0074b2ee1fdde62330c478ad66ccd5ee587e64e331e",
                     "ruleId": "rule-until"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -24187,22 +23428,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.2"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.2 | Ends on 2040-06-30",
@@ -24229,36 +23454,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.2"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
-                  "errors": [],
-                  "label": "Authority",
-                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.2 | Ends on 2040-06-30",
-                  "scopeId": "authority",
-                  "valid": true
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -24478,10 +23673,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 },
                 {
                   "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.4",
@@ -24493,10 +23685,7 @@
                     },
                     "ruleDigest": "sha256:ff2bfa24250e3475832af44ebcee3ccd58bdaa4eaa66b0159a0fa30d300df97f",
                     "ruleId": "rule-open"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -24687,22 +23876,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.4"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2036-12-05"
-                    }
-                  ],
                   "errors": [
                     {
                       "categoryId": "lasts",
@@ -25088,10 +24261,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       },
                       {
                         "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.4",
@@ -25103,10 +24273,7 @@
                           },
                           "ruleDigest": "sha256:ff2bfa24250e3475832af44ebcee3ccd58bdaa4eaa66b0159a0fa30d300df97f",
                           "ruleId": "rule-open"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -25297,22 +24464,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.4"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2036-12-05"
-                          }
-                        ],
                         "errors": [
                           {
                             "categoryId": "lasts",
@@ -25365,10 +24516,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       },
                       {
                         "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.4",
@@ -25380,10 +24528,7 @@
                           },
                           "ruleDigest": "sha256:ff2bfa24250e3475832af44ebcee3ccd58bdaa4eaa66b0159a0fa30d300df97f",
                           "ruleId": "rule-open"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -25574,22 +24719,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.4"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2036-12-05"
-                          }
-                        ],
                         "errors": [
                           {
                             "categoryId": "lasts",
@@ -25605,11 +24734,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -25865,11 +24989,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "H",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 },
@@ -26118,11 +25237,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "L",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-2",
                   "start": 20
                 }
@@ -26182,10 +25296,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 },
                 {
                   "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.4",
@@ -26197,10 +25308,7 @@
                     },
                     "ruleDigest": "sha256:ff2bfa24250e3475832af44ebcee3ccd58bdaa4eaa66b0159a0fa30d300df97f",
                     "ruleId": "rule-open"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -26391,22 +25499,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.4"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2036-12-05"
-                    }
-                  ],
                   "errors": [
                     {
                       "categoryId": "lasts",
@@ -26439,42 +25531,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.4"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2036-12-05"
-                    }
-                  ],
-                  "errors": [
-                    {
-                      "categoryId": "lasts",
-                      "constraintId": "_provenance.duration-not-recorded",
-                      "message": "A rule that applies states no duration and its outcome states no end, so how long the marking lasts cannot be worked out."
-                    }
-                  ],
-                  "label": "Authority",
-                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.4 | Ends on 2036-12-05",
-                  "scopeId": "authority",
-                  "valid": false
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -26700,10 +25756,7 @@
                     },
                     "ruleDigest": "sha256:a15d0b62f7cf3cf38744027c636c6d5743fd04323c6b7215543858156644bac9",
                     "ruleId": "rule-both"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [
@@ -26970,22 +26023,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.6"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2051-12-05"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.6 | Ends on 2051-12-05",
@@ -27489,10 +26526,7 @@
                           },
                           "ruleDigest": "sha256:a15d0b62f7cf3cf38744027c636c6d5743fd04323c6b7215543858156644bac9",
                           "ruleId": "rule-both"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [
@@ -27759,22 +26793,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.6"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2051-12-05"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.6 | Ends on 2051-12-05",
@@ -27821,10 +26839,7 @@
                           },
                           "ruleDigest": "sha256:a15d0b62f7cf3cf38744027c636c6d5743fd04323c6b7215543858156644bac9",
                           "ruleId": "rule-both"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [
@@ -28091,22 +27106,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.6"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2051-12-05"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.6 | Ends on 2051-12-05",
@@ -28116,11 +27115,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -28376,11 +27370,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "M",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 },
@@ -28629,11 +27618,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "L",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-2",
                   "start": 19
                 }
@@ -28693,10 +27677,7 @@
                     },
                     "ruleDigest": "sha256:a15d0b62f7cf3cf38744027c636c6d5743fd04323c6b7215543858156644bac9",
                     "ruleId": "rule-both"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [
@@ -28963,22 +27944,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.6"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2051-12-05"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.6 | Ends on 2051-12-05",
@@ -29005,36 +27970,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.6"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2051-12-05"
-                    }
-                  ],
-                  "errors": [],
-                  "label": "Authority",
-                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.6 | Ends on 2051-12-05",
-                  "scopeId": "authority",
-                  "valid": true
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -29573,11 +28508,6 @@
                       "valid": true,
                       "warnings": []
                     },
-                    "proposed": {
-                      "errors": [],
-                      "rendered": "HIGH",
-                      "status": "raised"
-                    },
                     "scopeId": "document",
                     "start": 0
                   },
@@ -29657,11 +28587,6 @@
                       "valid": true,
                       "warnings": []
                     },
-                    "proposed": {
-                      "errors": [],
-                      "rendered": "HIGH",
-                      "status": "raised"
-                    },
                     "scopeId": "unmarked-1",
                     "start": 0
                   }
@@ -29737,12 +28662,6 @@
                   "HIGH"
                 ],
                 "rendered": "HIGH"
-              },
-              "proposedWhole": {
-                "errors": [],
-                "rendered": "HIGH",
-                "status": "raised",
-                "surfaces": []
               },
               "rejectedCount": 0,
               "status": "determined-insufficient",
@@ -30140,7 +29059,6 @@
                       "valid": true,
                       "warnings": []
                     },
-                    "proposed": null,
                     "scopeId": "document",
                     "start": 0
                   },
@@ -30180,7 +29098,6 @@
                       "valid": true,
                       "warnings": []
                     },
-                    "proposed": null,
                     "scopeId": "unmarked-1",
                     "start": 0
                   }
@@ -30248,7 +29165,6 @@
                 ],
                 "rendered": "LOW"
               },
-              "proposedWhole": null,
               "rejectedCount": 1,
               "status": "pending-determination",
               "unitCoverage": [
@@ -30612,10 +29528,7 @@
                           },
                           "ruleDigest": "sha256:d6d5028141631df30d48a38bd5684bda3475a9134f09b5391fefd0d44b0f0aa4",
                           "ruleId": "rule-pair"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -30639,15 +29552,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.5"
-                          }
-                        ],
                         "errors": [
                           {
                             "categoryId": "lasts",
@@ -30664,7 +29568,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": null,
                   "scopeId": "document",
                   "start": 0
                 },
@@ -30673,7 +29576,6 @@
                   "end": 29,
                   "offsetEncoding": "utf-8-bytes",
                   "projected": null,
-                  "proposed": null,
                   "scopeId": "unmarked-1",
                   "start": 0
                 },
@@ -30682,7 +29584,6 @@
                   "end": 60,
                   "offsetEncoding": "utf-8-bytes",
                   "projected": null,
-                  "proposed": null,
                   "scopeId": "unmarked-2",
                   "start": 31
                 }
@@ -30737,10 +29638,7 @@
                     },
                     "ruleDigest": "sha256:d6d5028141631df30d48a38bd5684bda3475a9134f09b5391fefd0d44b0f0aa4",
                     "ruleId": "rule-pair"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -30764,15 +29662,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.5"
-                    }
-                  ],
                   "errors": [
                     {
                       "categoryId": "lasts",
@@ -30806,7 +29695,6 @@
               ],
               "rendered": "LOW"
             },
-            "proposedWhole": null,
             "rejectedCount": 0,
             "status": "pending-determination",
             "unitCoverage": [
@@ -30950,10 +29838,7 @@
                     },
                     "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                     "ruleId": "rule-custodian"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -31133,29 +30018,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                    },
-                    {
-                      "categoryId": "by",
-                      "conceptId": "BY",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Records Custodian"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -31458,10 +30320,7 @@
                           },
                           "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                           "ruleId": "rule-custodian"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -31641,29 +30500,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                          },
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2040-06-30"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -31717,10 +30553,7 @@
                           },
                           "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                           "ruleId": "rule-custodian"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -31900,29 +30733,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                          },
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2040-06-30"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -31932,11 +30742,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "",
-                    "status": "unchanged"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -32115,15 +30920,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "By Records Custodian",
@@ -32309,15 +31105,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "By Records Custodian",
@@ -32327,11 +31114,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "M",
-                    "status": "raised"
                   },
                   "scopeId": "unmarked-1",
                   "start": 4
@@ -32399,10 +31181,7 @@
                     },
                     "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                     "ruleId": "rule-custodian"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -32582,29 +31361,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                    },
-                    {
-                      "categoryId": "by",
-                      "conceptId": "BY",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Records Custodian"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -32622,43 +31378,6 @@
               "missing": [],
               "missingLabels": [],
               "rendered": "MED"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "",
-              "status": "unchanged",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                    },
-                    {
-                      "categoryId": "by",
-                      "conceptId": "BY",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Records Custodian"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
-                  "errors": [],
-                  "label": "Authority",
-                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
-                  "scopeId": "authority",
-                  "valid": true
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -32862,10 +31581,7 @@
                     },
                     "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                     "ruleId": "rule-custodian"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -32891,29 +31607,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                    },
-                    {
-                      "categoryId": "by",
-                      "conceptId": "BY",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Records Custodian"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -33220,10 +31913,7 @@
                           },
                           "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                           "ruleId": "rule-custodian"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -33249,29 +31939,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                          },
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2040-06-30"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -33325,10 +31992,7 @@
                           },
                           "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                           "ruleId": "rule-custodian"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -33354,29 +32018,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                          },
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2040-06-30"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -33386,11 +32027,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "MED",
-                    "status": "raised"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -33434,15 +32070,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "By Records Custodian",
@@ -33493,15 +32120,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "By Records Custodian",
@@ -33511,11 +32129,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "M",
-                    "status": "raised"
                   },
                   "scopeId": "unmarked-1",
                   "start": 4
@@ -33583,10 +32196,7 @@
                     },
                     "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                     "ruleId": "rule-custodian"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -33612,29 +32222,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                    },
-                    {
-                      "categoryId": "by",
-                      "conceptId": "BY",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Records Custodian"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -33661,43 +32248,6 @@
                 "MED"
               ],
               "rendered": "MED"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "MED",
-              "status": "raised",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                    },
-                    {
-                      "categoryId": "by",
-                      "conceptId": "BY",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Records Custodian"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
-                  "errors": [],
-                  "label": "Authority",
-                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
-                  "scopeId": "authority",
-                  "valid": true
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -33918,10 +32468,7 @@
                     },
                     "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                     "ruleId": "rule-custodian"
-                  },
-                  "statedOn": [
-                    "record"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -33947,29 +32494,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                    },
-                    {
-                      "categoryId": "by",
-                      "conceptId": "BY",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Records Custodian"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
                   "errors": [],
                   "label": "Record",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -34267,10 +32791,7 @@
                           },
                           "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                           "ruleId": "rule-custodian"
-                        },
-                        "statedOn": [
-                          "record"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -34296,29 +32817,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                          },
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2040-06-30"
-                          }
-                        ],
                         "errors": [],
                         "label": "Record",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -34372,10 +32870,7 @@
                           },
                           "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                           "ruleId": "rule-custodian"
-                        },
-                        "statedOn": [
-                          "record"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -34401,29 +32896,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                          },
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2040-06-30"
-                          }
-                        ],
                         "errors": [],
                         "label": "Record",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -34433,11 +32905,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "",
-                    "status": "unchanged"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -34481,15 +32948,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          }
-                        ],
                         "errors": [],
                         "label": "Record",
                         "rendered": "By Records Custodian",
@@ -34540,15 +32998,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "by",
-                            "conceptId": "BY",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Records Custodian"
-                          }
-                        ],
                         "errors": [],
                         "label": "Record",
                         "rendered": "By Records Custodian",
@@ -34558,11 +33007,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "MED",
-                    "status": "raised"
                   },
                   "scopeId": "unmarked-1",
                   "start": 4
@@ -34630,10 +33074,7 @@
                     },
                     "ruleDigest": "sha256:082b0e38d87918defac210bcb1780f531dbbd7fb317e1b0733bbdb008ee73922",
                     "ruleId": "rule-custodian"
-                  },
-                  "statedOn": [
-                    "record"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -34659,29 +33100,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                    },
-                    {
-                      "categoryId": "by",
-                      "conceptId": "BY",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Records Custodian"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
                   "errors": [],
                   "label": "Record",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
@@ -34699,43 +33117,6 @@
               "missing": [],
               "missingLabels": [],
               "rendered": "MED"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "",
-              "status": "unchanged",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
-                    },
-                    {
-                      "categoryId": "by",
-                      "conceptId": "BY",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Records Custodian"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2040-06-30"
-                    }
-                  ],
-                  "errors": [],
-                  "label": "Record",
-                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
-                  "scopeId": "record",
-                  "valid": true
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -35178,11 +33559,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "",
-                    "status": "unchanged"
-                  },
                   "scopeId": "document",
                   "start": 0
                 },
@@ -35267,11 +33643,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH/CTRL-A",
-                    "status": "raised"
-                  },
                   "scopeId": "part-1",
                   "start": 12
                 }
@@ -35334,12 +33705,6 @@
               "missing": [],
               "missingLabels": [],
               "rendered": "HIGH/CTRL-A"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "",
-              "status": "unchanged",
-              "surfaces": []
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -35558,10 +33923,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 },
                 {
                   "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.8",
@@ -35573,10 +33935,7 @@
                     },
                     "ruleDigest": "sha256:a493a5fa5d0a301f3121c9014dc4e04b8a277df9c3f78b41a04f604fa740f9e1",
                     "ruleId": "rule-ledger"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -35797,22 +34156,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.8"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2050-01-01"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.8 | Ends on 2050-01-01",
@@ -36239,10 +34582,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       },
                       {
                         "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.8",
@@ -36254,10 +34594,7 @@
                           },
                           "ruleDigest": "sha256:a493a5fa5d0a301f3121c9014dc4e04b8a277df9c3f78b41a04f604fa740f9e1",
                           "ruleId": "rule-ledger"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -36478,22 +34815,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.8"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2050-01-01"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.8 | Ends on 2050-01-01",
@@ -36540,10 +34861,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       },
                       {
                         "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.8",
@@ -36555,10 +34873,7 @@
                           },
                           "ruleDigest": "sha256:a493a5fa5d0a301f3121c9014dc4e04b8a277df9c3f78b41a04f604fa740f9e1",
                           "ruleId": "rule-ledger"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -36779,22 +35094,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.8"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2050-01-01"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.8 | Ends on 2050-01-01",
@@ -36804,11 +35103,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -37064,11 +35358,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "H",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 },
@@ -37243,15 +35532,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2045-01-01"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Ends on 2045-01-01",
@@ -37434,15 +35714,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2045-01-01"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Ends on 2045-01-01",
@@ -37452,11 +35723,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "M",
-                    "status": "raised"
                   },
                   "scopeId": "unmarked-2",
                   "start": 20
@@ -37517,10 +35783,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 },
                 {
                   "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.8",
@@ -37532,10 +35795,7 @@
                     },
                     "ruleDigest": "sha256:a493a5fa5d0a301f3121c9014dc4e04b8a277df9c3f78b41a04f604fa740f9e1",
                     "ruleId": "rule-ledger"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -37756,22 +36016,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.8"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2050-01-01"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.8 | Ends on 2050-01-01",
@@ -37798,36 +36042,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.8"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2050-01-01"
-                    }
-                  ],
-                  "errors": [],
-                  "label": "Authority",
-                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.8 | Ends on 2050-01-01",
-                  "scopeId": "authority",
-                  "valid": true
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -38065,10 +36279,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 },
                 {
                   "citation": "Reference Annex, Reference Records Office, dated 20260901, item A.1",
@@ -38080,10 +36291,7 @@
                     },
                     "ruleDigest": "sha256:7664e34e5815424f7b257ecbfdba23bb89181ac1e90e2bc705e91cfe2c89b836",
                     "ruleId": "rule-annex"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -38291,35 +36499,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCES",
-                      "confidence": "certain",
-                      "source": "guide"
-                    },
-                    {
-                      "categoryId": "cited",
-                      "conceptId": "CITATION",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                    },
-                    {
-                      "categoryId": "cited",
-                      "conceptId": "CITATION",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Annex, Reference Records Office, dated 20260901, item A.1"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2045-01-01"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Several sources | Reference Records Guide, Reference Records Office, dated 20260602, item 3.1; Reference Annex, Reference Records Office, dated 20260901, item A.1 | Ends on 2045-01-01",
@@ -38798,10 +36977,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       },
                       {
                         "citation": "Reference Annex, Reference Records Office, dated 20260901, item A.1",
@@ -38813,10 +36989,7 @@
                           },
                           "ruleDigest": "sha256:7664e34e5815424f7b257ecbfdba23bb89181ac1e90e2bc705e91cfe2c89b836",
                           "ruleId": "rule-annex"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -39024,35 +37197,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCES",
-                            "confidence": "certain",
-                            "source": "guide"
-                          },
-                          {
-                            "categoryId": "cited",
-                            "conceptId": "CITATION",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                          },
-                          {
-                            "categoryId": "cited",
-                            "conceptId": "CITATION",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Annex, Reference Records Office, dated 20260901, item A.1"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2045-01-01"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Several sources | Reference Records Guide, Reference Records Office, dated 20260602, item 3.1; Reference Annex, Reference Records Office, dated 20260901, item A.1 | Ends on 2045-01-01",
@@ -39112,10 +37256,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       },
                       {
                         "citation": "Reference Annex, Reference Records Office, dated 20260901, item A.1",
@@ -39127,10 +37268,7 @@
                           },
                           "ruleDigest": "sha256:7664e34e5815424f7b257ecbfdba23bb89181ac1e90e2bc705e91cfe2c89b836",
                           "ruleId": "rule-annex"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -39338,35 +37476,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCES",
-                            "confidence": "certain",
-                            "source": "guide"
-                          },
-                          {
-                            "categoryId": "cited",
-                            "conceptId": "CITATION",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                          },
-                          {
-                            "categoryId": "cited",
-                            "conceptId": "CITATION",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Annex, Reference Records Office, dated 20260901, item A.1"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2045-01-01"
-                          }
-                        ],
                         "errors": [],
                         "label": "Authority",
                         "rendered": "Several sources | Reference Records Guide, Reference Records Office, dated 20260602, item 3.1; Reference Annex, Reference Records Office, dated 20260901, item A.1 | Ends on 2045-01-01",
@@ -39376,11 +37485,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -39636,11 +37740,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "H",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 },
@@ -39895,11 +37994,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "M",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-2",
                   "start": 20
                 }
@@ -39987,10 +38081,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 },
                 {
                   "citation": "Reference Annex, Reference Records Office, dated 20260901, item A.1",
@@ -40002,10 +38093,7 @@
                     },
                     "ruleDigest": "sha256:7664e34e5815424f7b257ecbfdba23bb89181ac1e90e2bc705e91cfe2c89b836",
                     "ruleId": "rule-annex"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -40213,35 +38301,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCES",
-                      "confidence": "certain",
-                      "source": "guide"
-                    },
-                    {
-                      "categoryId": "cited",
-                      "conceptId": "CITATION",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                    },
-                    {
-                      "categoryId": "cited",
-                      "conceptId": "CITATION",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Annex, Reference Records Office, dated 20260901, item A.1"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2045-01-01"
-                    }
-                  ],
                   "errors": [],
                   "label": "Authority",
                   "rendered": "Several sources | Reference Records Guide, Reference Records Office, dated 20260602, item 3.1; Reference Annex, Reference Records Office, dated 20260901, item A.1 | Ends on 2045-01-01",
@@ -40268,49 +38327,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCES",
-                      "confidence": "certain",
-                      "source": "guide"
-                    },
-                    {
-                      "categoryId": "cited",
-                      "conceptId": "CITATION",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.1"
-                    },
-                    {
-                      "categoryId": "cited",
-                      "conceptId": "CITATION",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Annex, Reference Records Office, dated 20260901, item A.1"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2045-01-01"
-                    }
-                  ],
-                  "errors": [],
-                  "label": "Authority",
-                  "rendered": "Several sources | Reference Records Guide, Reference Records Office, dated 20260602, item 3.1; Reference Annex, Reference Records Office, dated 20260901, item A.1 | Ends on 2045-01-01",
-                  "scopeId": "authority",
-                  "valid": true
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -40547,10 +38563,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 },
                 {
                   "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3",
@@ -40562,10 +38575,7 @@
                     },
                     "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
                     "ruleId": "rule-event"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -40600,29 +38610,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2036-12-05"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_WHEN",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "completion of the relocation"
-                    }
-                  ],
                   "errors": [
                     {
                       "affectedConcepts": [
@@ -41060,10 +39047,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       },
                       {
                         "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3",
@@ -41075,10 +39059,7 @@
                           },
                           "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
                           "ruleId": "rule-event"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -41113,29 +39094,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2036-12-05"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_WHEN",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "completion of the relocation"
-                          }
-                        ],
                         "errors": [
                           {
                             "affectedConcepts": [
@@ -41203,10 +39161,7 @@
                           },
                           "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                           "ruleId": "rule-term"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       },
                       {
                         "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3",
@@ -41218,10 +39173,7 @@
                           },
                           "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
                           "ruleId": "rule-event"
-                        },
-                        "statedOn": [
-                          "authority"
-                        ]
+                        }
                       }
                     ],
                     "computedRules": [],
@@ -41256,29 +39208,6 @@
                     ],
                     "surfaces": [
                       {
-                        "assertions": [
-                          {
-                            "categoryId": "source",
-                            "conceptId": "SOURCE",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_ON",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "2036-12-05"
-                          },
-                          {
-                            "categoryId": "lasts",
-                            "conceptId": "ENDS_WHEN",
-                            "confidence": "certain",
-                            "source": "guide",
-                            "value": "completion of the relocation"
-                          }
-                        ],
                         "errors": [
                           {
                             "affectedConcepts": [
@@ -41302,11 +39231,6 @@
                     ],
                     "valid": true,
                     "warnings": []
-                  },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "HIGH",
-                    "status": "raised"
                   },
                   "scopeId": "document",
                   "start": 0
@@ -41378,11 +39302,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "M",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-1",
                   "start": 0
                 },
@@ -41453,11 +39372,6 @@
                     "valid": true,
                     "warnings": []
                   },
-                  "proposed": {
-                    "errors": [],
-                    "rendered": "H",
-                    "status": "raised"
-                  },
                   "scopeId": "unmarked-2",
                   "start": 19
                 }
@@ -41524,10 +39438,7 @@
                     },
                     "ruleDigest": "sha256:c3b982971008fd4bed050ddeca4b80f32814c5951eb3656e62c14b961106689c",
                     "ruleId": "rule-term"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 },
                 {
                   "citation": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.3",
@@ -41539,10 +39450,7 @@
                     },
                     "ruleDigest": "sha256:b6538fd3a0579bd5e677e4a72534f9126478e8c0c36c345a26cba413d0079092",
                     "ruleId": "rule-event"
-                  },
-                  "statedOn": [
-                    "authority"
-                  ]
+                  }
                 }
               ],
               "computedRules": [],
@@ -41577,29 +39485,6 @@
               ],
               "surfaces": [
                 {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2036-12-05"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_WHEN",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "completion of the relocation"
-                    }
-                  ],
                   "errors": [
                     {
                       "affectedConcepts": [
@@ -41640,57 +39525,6 @@
                 "HIGH"
               ],
               "rendered": "HIGH"
-            },
-            "proposedWhole": {
-              "errors": [],
-              "rendered": "HIGH",
-              "status": "raised",
-              "surfaces": [
-                {
-                  "assertions": [
-                    {
-                      "categoryId": "source",
-                      "conceptId": "SOURCE",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_ON",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "2036-12-05"
-                    },
-                    {
-                      "categoryId": "lasts",
-                      "conceptId": "ENDS_WHEN",
-                      "confidence": "certain",
-                      "source": "guide",
-                      "value": "completion of the relocation"
-                    }
-                  ],
-                  "errors": [
-                    {
-                      "affectedConcepts": [
-                        "ENDS_ON",
-                        "ENDS_WHEN"
-                      ],
-                      "categoryId": "lasts",
-                      "constraintId": "_single-category:lasts",
-                      "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
-                    },
-                    {
-                      "constraintId": "_invalid_render",
-                      "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
-                    }
-                  ],
-                  "label": "Authority",
-                  "rendered": "[unrepresentable:unframable]",
-                  "scopeId": "authority",
-                  "valid": false
-                }
-              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
