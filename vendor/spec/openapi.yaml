@@ -6881,10 +6881,11 @@ components:
         covered:
           type: boolean
           description: >-
-            Whether the authored marking of its unit already holds what its rule requires. It is true only when the unit
-            has a marking read in full that covers the rule's outcome on its own, no computed rule's condition names the
-            rule, and the rule states no duration while the scheme records durations. When in doubt it is false and the
-            author is asked.
+            Whether the authored marking of its unit already meets what its rule requires, decided by the marking alone:
+            it reads in full without errors and its own text states the rule's outcome, value for value and, in a
+            category that rolls up by intersection or a pipeline, no more than it; and no computed rule depends on the
+            rule. A covered finding asks nothing of the author. Accepting it cites the rule, which adds its basis and
+            duration to the record and leaves the marking as it is.
       required:
         - findingId
         - origin
@@ -8195,9 +8196,10 @@ components:
           items:
             $ref: "#/components/schemas/RenderedSurface"
           description: >-
-            Each other surface of the proposed whole, as `GuideCompiledResult.surfaces` defines them. A surface for a
-            scope the document already carries keeps every fact written there; one that would not is not valid, and its
-            errors say it differs from what is written.
+            Each other surface to write beside the whole marking that will stand, as `GuideCompiledResult.surfaces`
+            holds them: beside the raised marking when `raised`, beside the authored marking when `unchanged`, and none
+            when `needs-review` or `not-combined`. A surface for a scope the document already carries keeps every fact
+            written there; one that would not is not valid, and its errors say it differs from what is written.
       required:
         - errors
         - rendered

@@ -32627,7 +32627,38 @@
               "errors": [],
               "rendered": "",
               "status": "unchanged",
-              "surfaces": []
+              "surfaces": [
+                {
+                  "assertions": [
+                    {
+                      "categoryId": "source",
+                      "conceptId": "SOURCE",
+                      "confidence": "certain",
+                      "source": "guide",
+                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
+                    },
+                    {
+                      "categoryId": "by",
+                      "conceptId": "BY",
+                      "confidence": "certain",
+                      "source": "guide",
+                      "value": "Records Custodian"
+                    },
+                    {
+                      "categoryId": "lasts",
+                      "conceptId": "ENDS_ON",
+                      "confidence": "certain",
+                      "source": "guide",
+                      "value": "2040-06-30"
+                    }
+                  ],
+                  "errors": [],
+                  "label": "Authority",
+                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
+                  "scopeId": "authority",
+                  "valid": true
+                }
+              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
@@ -34673,7 +34704,38 @@
               "errors": [],
               "rendered": "",
               "status": "unchanged",
-              "surfaces": []
+              "surfaces": [
+                {
+                  "assertions": [
+                    {
+                      "categoryId": "source",
+                      "conceptId": "SOURCE",
+                      "confidence": "certain",
+                      "source": "guide",
+                      "value": "Reference Records Guide, Reference Records Office, dated 20260602, item 3.7"
+                    },
+                    {
+                      "categoryId": "by",
+                      "conceptId": "BY",
+                      "confidence": "certain",
+                      "source": "guide",
+                      "value": "Records Custodian"
+                    },
+                    {
+                      "categoryId": "lasts",
+                      "conceptId": "ENDS_ON",
+                      "confidence": "certain",
+                      "source": "guide",
+                      "value": "2040-06-30"
+                    }
+                  ],
+                  "errors": [],
+                  "label": "Record",
+                  "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
+                  "scopeId": "record",
+                  "valid": true
+                }
+              ]
             },
             "rejectedCount": 0,
             "status": "determined-insufficient",
