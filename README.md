@@ -902,6 +902,11 @@ malformed body, run the Apache-2.0
 developer runtime does not produce. Clear the client response cache or create
 a new client between runs so an earlier answer does not hide the scenario.
 
+The client never follows a redirect: an answer such as 307 or 308 rejects with
+an `EzClassifyError` instead of repeating the request, so a guide decision is
+not sent twice. If you supply your own `fetchImpl`, it is used as given, and
+keeping redirects off is your transport's responsibility.
+
 ## Contributing and security
 
 For contributor setup and the contribution process, see

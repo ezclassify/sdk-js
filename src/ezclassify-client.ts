@@ -466,7 +466,16 @@ export interface EzClassifyClientOptions {
     disableCache?: boolean;
     /**
      * Override the fetch implementation, for tests or for a host that needs its
-     * own transport. Defaults to `globalThis.fetch`.
+     * own transport. Defaults to `globalThis.fetch`, which the client calls
+     * with redirects set to manual so a redirect is reported as an error rather
+     * than followed.
+     *
+     * A supplied implementation is used as given. The client reports a redirect
+     * answer as an error and never follows it, but it cannot stop a transport
+     * that follows redirects itself. A redirect with status 307 or 308 repeats
+     * the request and its body, so a supplied implementation that follows one
+     * can send a recorded guide decision twice. Configure it to refuse
+     * redirects.
      */
     fetchImpl?: typeof fetch;
 }
@@ -909,7 +918,13 @@ export class EzClassifyClient implements RemoteContextAdapter {
         const fetchImpl = options?.fetchImpl;
         this._fetch = fetchImpl
             ? (url, init) => fetchImpl(url, init)
-            : (url, init) => globalThis.fetch(url, init);
+            : // A redirect is never followed: 307 and 308 repeat the request
+              // and its body, which would send a recorded decision twice. With
+              // `manual` the answer comes back as the redirect itself on Node
+              // and as an opaque redirect in a browser, and `_attempt` turns
+              // both into one error.
+              (url, init) =>
+                  globalThis.fetch(url, { ...init, redirect: 'manual' });
         this._cache = options?.disableCache ? null : new RequestCache();
         this._versionPinned = isVersionPinned(options);
         this.scheme = new SchemeOps(this);
@@ -1940,6 +1955,23 @@ export class EzClassifyClient implements RemoteContextAdapter {
             response.headers?.get(RESOLVED_COMPOSITION_HEADER),
             reporter,
         );
+
+        if (
+            (response.status >= 300 && response.status < 400) ||
+            response.type === 'opaqueredirect'
+        ) {
+            throw new EzClassifyError(
+                `API error ${response.status || 'redirect'} from ${method} ${path}: the runtime answered with a redirect. ` +
+                    `The client does not follow redirects, so a request is never sent twice. ` +
+                    `Set the client's base URL to the runtime's final address.`,
+                ErrorCodes.HTTP,
+                undefined,
+                {
+                    ...(response.status > 0 ? { status: response.status } : {}),
+                    requestPath: path,
+                },
+            );
+        }
 
         if (!response.ok) {
             let errorBody: string;
