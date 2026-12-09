@@ -37,7 +37,13 @@ registry configured for the current environment. Third-party packages resolve
 only from versions published at least seven days ago: the script removes the
 `@ezclassify` ranges, resolves everything else with `--before`, puts the ranges
 back and resolves those without the bound, so a contracts build published
-minutes ago still installs. It then drops the registry URL from each
+minutes ago still installs. Right after the bounded resolve,
+`scripts/select-security-fixes.mjs` asks OSV which resolved versions have
+advisories and moves each one to the lowest newer version the age gate admits
+as a fix for it, with `npm update <name> --before=<its publish time>`, keeping
+the result only when the gate passes. The bounded lockfile is kept as
+`node_modules/.cutoff-package-lock.json`, the base the gate judges a fix
+against. When OSV cannot be read, the bounded resolve stands. It then drops the registry URL from each
 first-party entry and runs `check:lockfile-portable` and
 `check:dependency-age`, which fail on a machine-local registry URL and on any
 third-party package younger than seven days. Never edit a generated lockfile

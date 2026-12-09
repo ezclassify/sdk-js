@@ -64,10 +64,19 @@
  * fetched from origin by SHA when the clone lacks it; if it cannot be read,
  * nothing is admitted early.
  *
+ * `--base-lockfile` names a lockfile on disk as the base instead, and replaces
+ * any ref. `deps:relock` passes the lockfile its cutoff resolve wrote (see
+ * `select-security-fixes.mjs`), so a repository without a committed lockfile
+ * still has a replaced version to judge a fix against. A base from a file was
+ * never judged by this gate, so it supplies replaced versions only: holding the
+ * same artifact admits nothing. A file that cannot be read admits nothing
+ * early.
+ *
  * Usage:
  *
  *     node scripts/check-dependency-age.mjs [--days=N] [--lockfile=PATH] [--registry=URL]
- *     [--first-party-registry=URL,URL,...] [--base-ref=REF] [--advisory-api=URL]
+ *     [--first-party-registry=URL,URL,...] [--base-ref=REF] [--base-lockfile=PATH]
+ *     [--advisory-api=URL]
  *
  * Each flag also has an environment form, which is what the tests use:
  * `EZCLASSIFY_DEPENDENCY_AGE_DAYS`, `EZCLASSIFY_DEPENDENCY_AGE_LOCKFILE`,
@@ -75,13 +84,14 @@
  * lockfile record carries no `resolved` URL), and
  * `EZCLASSIFY_DEPENDENCY_AGE_FIRST_PARTY_REGISTRIES` (comma-separated origins
  * trusted to serve `@ezclassify/*`; see `resolveFirstPartyRegistries`),
- * `EZCLASSIFY_DEPENDENCY_AGE_BASE_REF` (the pull request's base commit), and
+ * `EZCLASSIFY_DEPENDENCY_AGE_BASE_REF` (the pull request's base commit),
+ * `EZCLASSIFY_DEPENDENCY_AGE_BASE_LOCKFILE` (a base lockfile on disk), and
  * `EZCLASSIFY_DEPENDENCY_AGE_ADVISORY_API` (the OSV endpoint).
  *
  * @module
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compareSemver, parseSemver } from './semver.mjs';
@@ -133,7 +143,7 @@ const REQUEST_TIMEOUT_MS = 20_000;
  * as unconfirmed and fails the gate.
  * `EZCLASSIFY_DEPENDENCY_AGE_OVERALL_TIMEOUT_MS` shortens it for tests.
  */
-const OVERALL_TIMEOUT_MS = resolveOverallTimeout();
+export const OVERALL_TIMEOUT_MS = resolveOverallTimeout();
 
 function resolveOverallTimeout() {
     const raw = process.env.EZCLASSIFY_DEPENDENCY_AGE_OVERALL_TIMEOUT_MS;
@@ -188,12 +198,12 @@ function parseArguments(argv) {
     const options = {};
     for (const argument of argv) {
         const match =
-            /^--(days|lockfile|registry|first-party-registry|base-ref|advisory-api)=(.+)$/.exec(
+            /^--(days|lockfile|registry|first-party-registry|base-ref|base-lockfile|advisory-api)=(.+)$/.exec(
                 argument,
             );
         if (!match) {
             throw new Error(
-                `Unrecognized argument "${argument}". Usage: check-dependency-age.mjs [--days=N] [--lockfile=PATH] [--registry=URL] [--first-party-registry=URL,URL,...] [--base-ref=REF] [--advisory-api=URL]`,
+                `Unrecognized argument "${argument}". Usage: check-dependency-age.mjs [--days=N] [--lockfile=PATH] [--registry=URL] [--first-party-registry=URL,URL,...] [--base-ref=REF] [--base-lockfile=PATH] [--advisory-api=URL]`,
             );
         }
         options[match[1]] = match[2];
@@ -201,7 +211,7 @@ function parseArguments(argv) {
     return options;
 }
 
-function resolveQuarantineDays(options) {
+export function resolveQuarantineDays(options) {
     const raw =
         options.days ??
         process.env['EZCLASSIFY_DEPENDENCY_AGE_DAYS'] ??
@@ -215,7 +225,7 @@ function resolveQuarantineDays(options) {
     return days;
 }
 
-function resolveLockfilePath(options) {
+export function resolveLockfilePath(options) {
     const raw =
         options.lockfile ??
         process.env['EZCLASSIFY_DEPENDENCY_AGE_LOCKFILE'] ??
@@ -223,7 +233,7 @@ function resolveLockfilePath(options) {
     return resolve(raw);
 }
 
-function resolveDefaultRegistry(options) {
+export function resolveDefaultRegistry(options) {
     const raw =
         options.registry ??
         process.env['EZCLASSIFY_DEPENDENCY_AGE_REGISTRY'] ??
@@ -231,7 +241,7 @@ function resolveDefaultRegistry(options) {
     return raw.replace(/\/+$/, '');
 }
 
-function resolveAdvisoryApi(options) {
+export function resolveAdvisoryApi(options) {
     const raw =
         options['advisory-api'] ??
         process.env['EZCLASSIFY_DEPENDENCY_AGE_ADVISORY_API'] ??
@@ -252,7 +262,7 @@ function resolveAdvisoryApi(options) {
  * An explicit allowlist still replaces npm configuration, and matching the
  * package name alone never exempts a different resolved origin.
  */
-function resolveFirstPartyRegistries(options) {
+export function resolveFirstPartyRegistries(options) {
     const raw =
         options['first-party-registry'] ??
         process.env[FIRST_PARTY_REGISTRIES_ENV_VAR];
@@ -314,7 +324,7 @@ function readConfiguredFirstPartyRegistry() {
  * known, the fallback is the third-party registry, which must still match a
  * trusted first-party origin for the entry to be exempted.
  */
-function collectThirdPartyPackages(
+export function collectThirdPartyPackages(
     lockfile,
     defaultRegistry,
     firstPartyRegistries,
@@ -423,7 +433,7 @@ async function fetchPublishTimes(registry, name, deadline) {
  * the run's overall bound. Any failure is thrown with a message that names what
  * was being asked.
  */
-async function fetchJson(url, what, deadline, body) {
+export async function fetchJson(url, what, deadline, body) {
     let response;
     try {
         response = await fetch(url, {
@@ -791,6 +801,21 @@ function resolveBase(options) {
 }
 
 /**
+ * A base lockfile named on disk, or null with the reason reported when it
+ * cannot be read.
+ */
+function readBaseLockfileFile(path) {
+    try {
+        return readFileSync(resolve(path), 'utf8');
+    } catch {
+        console.error(
+            `Dependency quarantine: the base lockfile ${path} could not be read, so nothing is admitted early.`,
+        );
+        return null;
+    }
+}
+
+/**
  * The lockfile as it was on the base, or null. An exact commit that is not in
  * the clone is fetched from origin by its SHA; if it still cannot be read, the
  * run has no base and admits nothing.
@@ -834,7 +859,7 @@ function readBaseLockfile(lockfilePath, base) {
  * `registry` the origin it comes from, and one version can hold several.
  * Returns null when the text cannot be read as a lockfile.
  */
-function lockVersions(text, defaultRegistry, firstPartyRegistries) {
+export function lockVersions(text, defaultRegistry, firstPartyRegistries) {
     try {
         const versions = new Map();
         for (const entry of collectThirdPartyPackages(
@@ -866,11 +891,13 @@ function holdsArtifact(records, artifact) {
 /**
  * Decide whether a package inside the window is a security fix, judged inside
  * this lockfile and its own base, on the artifact's full identity (name,
- * version, registry origin and integrity). Returns `{ unchanged: true }` when
- * the base holds that same artifact, `{ replaced, fixes }` (advisory id to the
- * fixed version that closes the replaced version's interval and covers the
- * candidate) when it is a security fix, `null` when it is neither, and `{
- * reason }` when the advisory source could not say.
+ * version, registry origin and integrity). `view` is `{ current, base,
+ * baseJudged }`, the lockfiles as `lockVersions` reads them, `baseJudged` being
+ * true only for a base this gate judged when it was committed. Returns `{
+ * unchanged: true }` when such a base holds that same artifact, `{ replaced,
+ * fixes }` (advisory id to the fixed version that closes the replaced version's
+ * interval and covers the candidate) when it is a security fix, `null` when it
+ * is neither, and `{ reason }` when the advisory source could not say.
  *
  * It is a security fix when, with the replaced versions being the base's
  * artifacts of this package from the candidate's registry that this lockfile no
@@ -879,7 +906,7 @@ function holdsArtifact(records, artifact) {
  * version; every such advisory settles as fixed (see `judgeAdvisory`); and OSV
  * has no active advisory for the candidate.
  */
-async function judgeYoungEntry(
+export async function judgeYoungEntry(
     entry,
     view,
     advisoryApi,
@@ -889,6 +916,7 @@ async function judgeYoungEntry(
     const artifact = { id: entry.integrity, registry: entry.registry };
     if (!artifact.id) return null;
     if (
+        view.baseJudged &&
         holdsArtifact(view.base?.get(entry.name)?.get(entry.version), artifact)
     ) {
         return { unchanged: true };
@@ -1075,7 +1103,13 @@ async function main() {
                 firstPartyRegistries,
             ),
         };
-        const baseText = readBaseLockfile(lockfilePath, baseSource);
+        const baseLockfile =
+            options['base-lockfile'] ||
+            process.env['EZCLASSIFY_DEPENDENCY_AGE_BASE_LOCKFILE'];
+        const baseText = baseLockfile
+            ? readBaseLockfileFile(baseLockfile)
+            : readBaseLockfile(lockfilePath, baseSource);
+        view.baseJudged = !baseLockfile;
         view.base =
             baseText === null
                 ? null
@@ -1147,7 +1181,13 @@ async function main() {
     );
 }
 
-main().catch((error) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-});
+// Run only as a script; `select-security-fixes.mjs` imports the judgment.
+if (
+    process.argv[1] &&
+    realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+    main().catch((error) => {
+        console.error(error instanceof Error ? error.message : String(error));
+        process.exitCode = 1;
+    });
+}

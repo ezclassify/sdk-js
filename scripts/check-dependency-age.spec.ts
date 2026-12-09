@@ -1058,6 +1058,37 @@ describe('dependency quarantine, security fixes and unchanged entries inside the
         expect(result.output).not.toContain('security fix:');
     });
 
+    it('judges a fix against a base lockfile on disk, which admits nothing by holding it', async () => {
+        advise('file-pkg', '1.0.0', fixedAt('file-pkg', 'GHSA-file-fix'));
+        publish('file-pkg');
+        publish('file-held-pkg');
+        const base = lockfileAt({});
+        writeFileSync(base, lockText('file-pkg', '1.0.0'));
+        const head = lockfileAt({});
+        writeFileSync(head, lockText('file-pkg', '1.0.3'));
+        const fixed = await run(head, {
+            EZCLASSIFY_DEPENDENCY_AGE_BASE_LOCKFILE: base,
+        });
+        expect(fixed.status).toBe(0);
+        expect(fixed.output).toContain(
+            'security fix: file-pkg@1.0.3 replaces 1.0.0; GHSA-file-fix fixed in 1.0.1.',
+        );
+
+        const held = lockfileAt({});
+        writeFileSync(held, lockText('file-held-pkg', '1.0.1'));
+        const unchanged = await run(held, {
+            EZCLASSIFY_DEPENDENCY_AGE_BASE_LOCKFILE: held,
+        });
+        expect(unchanged.status).toBe(1);
+        refused(unchanged.output, 'file-held-pkg@1.0.1');
+
+        const missing = await run(held, {
+            EZCLASSIFY_DEPENDENCY_AGE_BASE_LOCKFILE: `${held}.absent`,
+        });
+        expect(missing.status).toBe(1);
+        expect(missing.output).toContain('could not be read');
+    });
+
     it('keeps integrity and registry origin as part of an artifact', async () => {
         const swapped = await runFix(
             'swapped-pkg',
