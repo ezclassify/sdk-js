@@ -37,6 +37,8 @@ let packages: Record<string, Record<string, Published>> = {};
 /** OSV stand-in: `name@version` to the advisory records that affect it. */
 let advisories: Record<string, Array<Record<string, unknown>>> = {};
 let advisoryDown = false;
+/** When set, the OSV stand-in accepts requests and never answers. */
+let advisoryStalled = false;
 let advisoryRequests: string[] = [];
 /** The moment publication ages count back from, fixed per test. */
 let now = Date.now();
@@ -81,6 +83,7 @@ beforeAll(async () => {
         if (url.startsWith('/v1/')) {
             advisoryRequests.push(url);
             if (advisoryDown) return json(500, {});
+            if (advisoryStalled) return;
             const body =
                 request.method === 'POST' ? await readBody(request) : '';
             const lookup = (query: {
@@ -121,6 +124,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+    server.closeAllConnections();
     await new Promise<void>((done, fail) =>
         server.close((error) => (error ? fail(error) : done())),
     );
@@ -130,6 +134,7 @@ beforeEach(() => {
     packages = {};
     advisories = {};
     advisoryDown = false;
+    advisoryStalled = false;
     advisoryRequests = [];
     now = Date.now();
 });
@@ -191,7 +196,10 @@ function project(dependencies: Record<string, string>): string {
 }
 
 /** Run the real `npm run deps:relock` in `dir` against the stand-in. */
-function relock(dir: string): Promise<{ status: number; output: string }> {
+function relock(
+    dir: string,
+    overrides: Record<string, string> = {},
+): Promise<{ status: number; output: string }> {
     const env: Record<string, string> = {};
     for (const [key, value] of Object.entries(process.env)) {
         if (value === undefined || /^npm_/i.test(key)) continue;
@@ -214,6 +222,7 @@ function relock(dir: string): Promise<{ status: number; output: string }> {
         EZCLASSIFY_DEPENDENCY_AGE_OVERALL_TIMEOUT_MS: '60000',
         BASE_SHA: '',
         GITHUB_EVENT_PATH: '',
+        ...overrides,
     });
     return new Promise((settle) => {
         execFile(
@@ -327,6 +336,24 @@ describe('deps:relock security fix selection', () => {
         expect(locked(dir)).toEqual({ leaf: ['1.0.0'] });
     }, 120_000);
 
+    it('keeps the cutoff version and says so when a dependent range does not select the fix', async () => {
+        packages = {
+            mid: { '1.0.0': { age: OLD, dependencies: { leaf: '1.0.0' } } },
+            leaf: { '1.0.0': { age: OLD }, '1.0.1': { age: YOUNG } },
+        };
+        advisories['leaf@1.0.0'] = [fixedIn('leaf', 'GHSA-test-leaf', '1.0.1')];
+        const dir = project({ mid: '^1.0.0' });
+
+        const result = await relock(dir);
+
+        expect(result.status).toBe(0);
+        expect(result.output).toContain(
+            "Security fix selection: leaf@1.0.1 not taken: the dependents' ranges do not select it",
+        );
+        expect(result.output).not.toContain('replaces');
+        expect(locked(dir)).toEqual({ mid: ['1.0.0'], leaf: ['1.0.0'] });
+    }, 120_000);
+
     it('puts the cutoff lockfile back when the fix brings in an ordinary young release', async () => {
         packages = {
             leaf: {
@@ -361,6 +388,25 @@ describe('deps:relock security fix selection', () => {
         expect(result.status).toBe(0);
         expect(result.output).toMatch(
             /Security fix selection: the advisory source could not be read \(.*500.*\); the cutoff resolve stands\./,
+        );
+        expect(locked(dir)).toEqual({ leaf: ['1.0.0'] });
+    }, 120_000);
+
+    it('lets the cutoff resolve stand when the advisory source passes the time bound', async () => {
+        packages = {
+            leaf: { '1.0.0': { age: OLD }, '1.0.1': { age: YOUNG } },
+        };
+        advisories['leaf@1.0.0'] = [fixedIn('leaf', 'GHSA-test-leaf', '1.0.1')];
+        advisoryStalled = true;
+        const dir = project({ leaf: '^1.0.0' });
+
+        const result = await relock(dir, {
+            EZCLASSIFY_DEPENDENCY_AGE_OVERALL_TIMEOUT_MS: '1000',
+        });
+
+        expect(result.status).toBe(0);
+        expect(result.output).toContain(
+            'Security fix selection: the advisory source could not be read (the run passed its 1000 ms time bound); the cutoff resolve stands.',
         );
         expect(locked(dir)).toEqual({ leaf: ['1.0.0'] });
     }, 120_000);

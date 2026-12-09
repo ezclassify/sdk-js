@@ -243,7 +243,15 @@ async function main() {
     }
     if (unique.size === 0) return;
 
+    // One bound over every advisory and registry request of the run, so a slow
+    // source cannot stall the resolve. The cutoff resolve stands when it passes.
     const deadline = AbortSignal.timeout(OVERALL_TIMEOUT_MS);
+    const why = (cause) =>
+        deadline.aborted
+            ? `the run passed its ${OVERALL_TIMEOUT_MS} ms time bound`
+            : cause instanceof Error
+              ? cause.message
+              : String(cause);
     let advised;
     try {
         advised = await findAdvised(
@@ -253,7 +261,7 @@ async function main() {
         );
     } catch (cause) {
         log(
-            `the advisory source could not be read (${cause instanceof Error ? cause.message : String(cause)}); the cutoff resolve stands.`,
+            `the advisory source could not be read (${why(cause)}); the cutoff resolve stands.`,
         );
         return;
     }
@@ -284,7 +292,7 @@ async function main() {
             );
         } catch (cause) {
             log(
-                `${label} has an advisory and the registry could not list newer versions (${cause instanceof Error ? cause.message : String(cause)}); it stays.`,
+                `${label} has an advisory and the registry could not list newer versions (${why(cause)}); it stays.`,
             );
             continue;
         }
