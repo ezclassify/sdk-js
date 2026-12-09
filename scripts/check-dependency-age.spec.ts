@@ -24,6 +24,11 @@ const publishTimes: Record<string, Record<string, string>> = {};
  * starting `down-` answers 500; one starting `garbled-` answers a wrong shape.
  */
 const advisories: Record<string, Array<Record<string, unknown>>> = {};
+/**
+ * Every package name the OSV stand-in was queried about, to prove what was not
+ * asked.
+ */
+const osvQueried: string[] = [];
 /** OSV record stand-in for `GET /v1/vulns/{id}`. */
 const advisoryDetails: Record<string, unknown> = {};
 
@@ -55,6 +60,7 @@ beforeAll(async () => {
                     version: string;
                     package: { name: string; ecosystem: string };
                 };
+                osvQueried.push(pkg.name);
                 if (pkg.name.startsWith('down-')) {
                     res.writeHead(500).end('{}');
                     return;
@@ -890,6 +896,157 @@ describe('dependency quarantine, security fixes and unchanged entries inside the
             );
         }
     }, 60_000);
+
+    const gitRange = { type: 'GIT', events: [{ introduced: '0' }] };
+
+    it('keeps the window for a GIT-only entry, even beside another advisory that proves a fix', async () => {
+        advise(
+            'gitonly-pkg',
+            '1.0.0',
+            fixedAt('gitonly-pkg', 'GHSA-4040-4040-4040'),
+            {
+                id: 'GHSA-4141-4141-4141',
+                affected: [
+                    {
+                        package: { name: 'gitonly-pkg', ecosystem: 'npm' },
+                        ranges: [gitRange],
+                    },
+                ],
+            },
+        );
+        const result = await runFix(
+            'gitonly-pkg',
+            lockText('gitonly-pkg', '1.0.0'),
+            lockText('gitonly-pkg', '1.0.1'),
+        );
+        expect(result.status).toBe(1);
+        refused(result.output, 'gitonly-pkg@1.0.1');
+    });
+
+    it('settles a GIT-only entry by its versions list', async () => {
+        const gitOnly = (name: string, id: string, versions: string[]) => ({
+            id,
+            affected: [
+                {
+                    package: { name, ecosystem: 'npm' },
+                    ranges: [gitRange],
+                    versions,
+                },
+            ],
+        });
+        advise(
+            'listed-pkg',
+            '1.0.0',
+            fixedAt('listed-pkg', 'GHSA-4242-4242-4242'),
+            gitOnly('listed-pkg', 'GHSA-4343-4343-4343', ['0.9.0']),
+        );
+        const unlisted = await runFix(
+            'listed-pkg',
+            lockText('listed-pkg', '1.0.0'),
+            lockText('listed-pkg', '1.0.1'),
+        );
+        expect(unlisted.status).toBe(0);
+        expect(unlisted.output).toContain('GHSA-4242-4242-4242 fixed in 1.0.1');
+
+        advise(
+            'named-pkg',
+            '1.0.0',
+            fixedAt('named-pkg', 'GHSA-4444-0000-0000'),
+            gitOnly('named-pkg', 'GHSA-4545-4545-4545', ['1.0.0']),
+        );
+        const named = await runFix(
+            'named-pkg',
+            lockText('named-pkg', '1.0.0'),
+            lockText('named-pkg', '1.0.1'),
+        );
+        expect(named.status).toBe(1);
+        refused(named.output, 'named-pkg@1.0.1');
+    });
+
+    it('ignores package-less and other-package entries and a GIT range beside a supported one', async () => {
+        const proven = fixedAt('supp-pkg', 'GHSA-4646-4646-4646');
+        proven.affected.push(
+            { ranges: [gitRange] } as never,
+            {
+                package: { name: 'other-pkg', ecosystem: 'npm' },
+                ranges: [gitRange],
+            } as never,
+            {
+                package: { name: 'supp-pkg', ecosystem: 'PyPI' },
+                ranges: [gitRange],
+            } as never,
+        );
+        (proven.affected[0] as { ranges: unknown[] }).ranges.push(gitRange);
+        advise('supp-pkg', '1.0.0', proven);
+        const result = await runFix(
+            'supp-pkg',
+            lockText('supp-pkg', '1.0.0'),
+            lockText('supp-pkg', '1.0.1'),
+        );
+        expect(result.status).toBe(0);
+        expect(result.output).toContain('GHSA-4646-4646-4646 fixed in 1.0.1');
+    });
+
+    it('compares versions lists as semantic versions and refuses a value that is not semver', async () => {
+        const withList = (name: string, id: string, versions: string[]) => {
+            const base = fixedAt(name, id);
+            (base.affected[0] as Record<string, unknown>)['versions'] =
+                versions;
+            return base;
+        };
+        // Build metadata does not distinguish 1.0.3+build from the candidate 1.0.3.
+        advise(
+            'build-pkg',
+            '1.0.0',
+            withList('build-pkg', 'GHSA-4747-4747-4747', ['1.0.3+build']),
+        );
+        const build = await runFix(
+            'build-pkg',
+            lockText('build-pkg', '1.0.0'),
+            lockText('build-pkg', '1.0.3'),
+        );
+        expect(build.status).toBe(1);
+        refused(build.output, 'build-pkg@1.0.3');
+
+        advise(
+            'junk-pkg',
+            '1.0.0',
+            withList('junk-pkg', 'GHSA-4848-4848-4848', ['latest']),
+        );
+        const junk = await runFix(
+            'junk-pkg',
+            lockText('junk-pkg', '1.0.0'),
+            lockText('junk-pkg', '1.0.1'),
+        );
+        expect(junk.status).toBe(1);
+        refused(junk.output, 'junk-pkg@1.0.1');
+    });
+
+    it('credits an advisory only for the public npm origin and asks OSV nothing for another origin', async () => {
+        advise(
+            'origin-pkg',
+            '1.0.0',
+            fixedAt('origin-pkg', 'GHSA-4949-4949-4949'),
+        );
+        const base = lockText('origin-pkg', '1.0.0');
+        const head = lockText('origin-pkg', '1.0.1');
+
+        const publicOrigin = await runFix('origin-pkg', base, head);
+        expect(publicOrigin.status).toBe(0);
+        expect(osvQueried).toContain('origin-pkg');
+
+        osvQueried.length = 0;
+        publish('origin-pkg');
+        // The gate's third-party registry setting names a different origin than
+        // the one these artifacts resolve from, so they are not public npm.
+        const other = await run(repositoryWith(base, head), {
+            EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: 'HEAD~1',
+            EZCLASSIFY_DEPENDENCY_AGE_REGISTRY: 'https://registry.example',
+        });
+        expect(other.status).toBe(1);
+        refused(other.output, 'origin-pkg@1.0.1');
+        expect(osvQueried).not.toContain('origin-pkg');
+    });
 
     it('admits a young artifact the base lockfile already holds unchanged, asking no advisory source', async () => {
         const held = lockText('held-pkg', '1.0.1');

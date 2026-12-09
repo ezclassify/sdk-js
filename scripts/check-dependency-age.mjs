@@ -27,22 +27,35 @@
  * Without a readable base this admits nothing.
  *
  * A package inside the window is otherwise admitted as a security fix, and only
- * on affirmative evidence. The replaced versions are those the same lockfile
- * held on the base from the same registry and no longer holds. OSV is asked
- * about each replaced version; a record without `affected` is completed from
- * its detail record. Withdrawn records are dropped. Every advisory that names
- * this package and contains a replaced version must be closed by the `fixed`
- * event of the interval containing that version, with the candidate at or above
- * it and outside every range and version list of every entry for this package.
- * A SEMVER or ECOSYSTEM range the gate cannot evaluate (`last_affected`,
- * `limit`, an unparseable event, no `introduced`), an open interval, a missing
- * candidate integrity or a version that is not semver leaves the package under
- * the ordinary window. Ranges of other types, such as GIT, are skipped as no
- * evidence. The candidate itself must have no advisory. A malformed or
- * unreachable advisory source refuses with "could not confirm a security fix".
- * Each admission line names the advisory ids with the fixed version that covers
- * the candidate. OSV is asked only about packages that are inside the window.
- * Versions are ordered by Semantic Versioning (`semver.mjs`).
+ * on affirmative evidence. Only packages from the public npm origin (the origin
+ * of `--registry`, default https://registry.npmjs.org) qualify; a package from
+ * another origin keeps the ordinary window and OSV is not asked about it. The
+ * `@ezclassify` first-party allowlist does not declare a mirror. The replaced
+ * versions are those the same lockfile held on the base from the candidate's
+ * registry and no longer holds. OSV is asked about each replaced version; a
+ * record without `affected` is completed from its detail record. Withdrawn
+ * records are dropped.
+ *
+ * Every advisory with an `affected` entry that names exactly this package and
+ * ecosystem and contains a replaced version must be closed by the `fixed` event
+ * of the interval containing that version, with the candidate (semver
+ * precedence) at or above it and outside every range and `versions` list of
+ * every entry for this package. `versions` values are compared as semantic
+ * versions, so build metadata does not distinguish them. Entries with no
+ * `package`, or for another package or ecosystem, are ignored, and a range of a
+ * type other than SEMVER or ECOSYSTEM, such as GIT, is skipped as no evidence.
+ * The advisory is otherwise unresolved and the package keeps the ordinary
+ * window when an entry for this package has an open interval, `last_affected`,
+ * `limit`, an event or `versions` value that is not semver, or no range of a
+ * supported type and no `versions` list (GIT only); or when a `versions` list
+ * is the only evidence that the replaced version is affected. A GIT-only entry
+ * whose `versions` list omits the replaced version does not apply. A missing
+ * candidate integrity or a candidate that is not semver also keeps the window.
+ * The candidate's own OSV query must return no active advisory. A malformed or
+ * unreachable advisory source (wrong envelope, bad continuation token, too many
+ * pages) refuses with "could not confirm a security fix". Each admission line
+ * names the advisory ids with the fixed version that covers the candidate. OSV
+ * is asked only about packages that are inside the window.
  *
  * The base is `--base-ref` (read through its merge base with HEAD), the env
  * `EZCLASSIFY_DEPENDENCY_AGE_BASE_REF` or `BASE_SHA`. Without one, the CI event
@@ -581,7 +594,9 @@ async function fetchAdvisories(advisoryApi, name, version, deadline, complete) {
  *
  * A fix closing a different interval proves a different transition and is not
  * credited. A `versions` list can show the replaced version affected but gives
- * no fix. GIT ranges carry commit hashes and play no part.
+ * no fix; a list that does not name the replaced version means a GIT-only entry
+ * does not apply. A GIT range beside a SEMVER or ECOSYSTEM range in one entry
+ * is skipped.
  */
 function judgeAdvisory(record, name, replacedText, candidateText) {
     const replaced = parseSemver(replacedText);
@@ -606,14 +621,26 @@ function judgeAdvisory(record, name, replacedText, candidateText) {
         if (affected.ranges !== undefined && !Array.isArray(affected.ranges)) {
             return { kind: 'unproven' };
         }
-        const listed = affected.versions ?? [];
-        if (listed.includes(candidateText)) return { kind: 'unproven' };
-        let contains = listed.includes(replacedText);
+        // `versions` values are compared as semantic versions, so build
+        // metadata does not distinguish them; a value that is not semver cannot
+        // be compared and leaves the advisory unresolved.
+        const listed = [];
+        for (const text of affected.versions ?? []) {
+            const version = parseSemver(text);
+            if (version === null) return { kind: 'unproven' };
+            listed.push(version);
+        }
+        const isListed = (version) =>
+            listed.some((item) => compareSemver(item, version) === 0);
+        if (isListed(candidate)) return { kind: 'unproven' };
+        let contains = isListed(replaced);
         let fixedFromRange = true;
         let intervals = false;
+        let evaluated = false;
         for (const range of affected.ranges ?? []) {
             if (!isPlainObject(range)) return { kind: 'unproven' };
             if (range.type !== 'SEMVER' && range.type !== 'ECOSYSTEM') continue;
+            evaluated = true;
             const events = parseRangeEvents(range.events);
             if (events === null) return { kind: 'unproven' };
             if (affectedByEvents(events, candidate)) {
@@ -635,6 +662,11 @@ function judgeAdvisory(record, name, replacedText, candidateText) {
             ) {
                 closing = end;
             }
+        }
+        // An entry for this package with no range this gate can evaluate (GIT
+        // only) is settled by its `versions` list, or is unresolved without one.
+        if (!evaluated && affected.versions === undefined) {
+            return { kind: 'unproven' };
         }
         if (!contains) continue;
         related = true;
@@ -847,7 +879,13 @@ function holdsArtifact(records, artifact) {
  * version; every such advisory settles as fixed (see `judgeAdvisory`); and OSV
  * has no active advisory for the candidate.
  */
-async function judgeYoungEntry(entry, view, advisoryApi, deadline) {
+async function judgeYoungEntry(
+    entry,
+    view,
+    advisoryApi,
+    deadline,
+    publicOrigin,
+) {
     const artifact = { id: entry.integrity, registry: entry.registry };
     if (!artifact.id) return null;
     if (
@@ -855,6 +893,10 @@ async function judgeYoungEntry(entry, view, advisoryApi, deadline) {
     ) {
         return { unchanged: true };
     }
+    // Advisories are credited only for the registry they describe: the public
+    // npm registry. Any other origin keeps the ordinary window, decided before
+    // OSV is asked.
+    if (artifact.registry !== publicOrigin) return null;
     if (parseSemver(entry.version) === null || !view.base) return null;
     const replaced = [];
     for (const [version, records] of view.base.get(entry.name) ?? []) {
@@ -1044,6 +1086,7 @@ async function main() {
                 view,
                 advisoryApi,
                 overall.signal,
+                new URL(defaultRegistry).origin,
             );
             if (verdict === null) {
                 violations.push(entry);
