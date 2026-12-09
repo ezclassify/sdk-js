@@ -120,6 +120,12 @@
             "treatment": "never"
         },
         {
+            "name": "context.decide",
+            "method": "POST",
+            "route": "document/decision",
+            "treatment": "never"
+        },
+        {
             "name": "context.accessRequirements",
             "method": "POST",
             "route": "access/describe-requirements",
@@ -2172,6 +2178,31 @@
                 {
                     "step": "expectWireCount",
                     "case": "ctx-access-describe-requirements.ok",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "never-cached.decision",
+            "title": "A decision on a guide finding reaches the wire on every call.",
+            "covers": [
+                "C11"
+            ],
+            "capabilities": [],
+            "client": {
+                "binding": "pinned",
+                "context": "ez-record"
+            },
+            "steps": [
+                {
+                    "step": "call",
+                    "operation": "context.decide",
+                    "case": "ctx-document-decision.accepted",
+                    "times": 2
+                },
+                {
+                    "step": "expectWireCount",
+                    "case": "ctx-document-decision.accepted",
                     "count": 2
                 }
             ]

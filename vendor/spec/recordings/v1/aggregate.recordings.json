@@ -2,6 +2,148 @@
   "engineVersion": "1.0.0-dev.30",
   "openapiVersion": "1.0.0-dev.30",
   "responses": {
+    "170ad1137731cea5a5d1c8a51d2de2070ad2c6153bb00f0086f96518ee2691db": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "until",
+            "conceptId": "NO_END",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C1",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C2",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "errors": [
+          {
+            "affectedConcepts": [
+              "C1",
+              "C2"
+            ],
+            "categoryId": "code",
+            "constraintId": "_single-category:code",
+            "message": "Code allows one value; C1 and C2 were given."
+          },
+          {
+            "constraintId": "_invalid_render",
+            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
+          }
+        ],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "[unrepresentable:unframable]",
+        "valid": false,
+        "warnings": []
+      }
+    },
+    "289f78f62bc0d1e6eb9de994858555358e9f4542cb024b6b0879a55e1ede1e69": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "ON",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2051-12-05"
+          },
+          {
+            "categoryId": "kind",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "until",
+            "conceptId": "UNTIL",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2050-12-31"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C1",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "errors": [
+          {
+            "affectedConcepts": [
+              "ON",
+              "HOLD"
+            ],
+            "categoryId": "kind",
+            "constraintId": "_single-category:kind",
+            "message": "Kind allows one value; ON \"2051-12-05\" and HOLD were given."
+          },
+          {
+            "constraintId": "_invalid_render",
+            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
+          }
+        ],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "[unrepresentable:unframable]",
+        "valid": false,
+        "warnings": []
+      }
+    },
+    "48076e76aafac56f776009ed00d222b8868a3d3b0db1b9e35450736ed5bd9058": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "until",
+            "conceptId": "UNTIL",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2050-12-31"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C1",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "errors": [],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "HOLD/UNTIL 2050-12-31/C1",
+        "valid": true,
+        "warnings": []
+      }
+    },
     "49cf3a31257d1e0416a0c96f52fe6658b94567ff0fe06ac87659a42c83316303": {
       "argsSummary": "[[]]",
       "method": "aggregate",
@@ -12,6 +154,108 @@
         "notices": [],
         "proposedFixes": [],
         "rendered": "",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "569eb266fbcce9f0c356c4b1e00cc02655f99f45e8bf1bf8e0fdc422a754a6ee": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "until",
+            "conceptId": "UNTIL",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2050-12-31"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C1",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "errors": [],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "HOLD/UNTIL 2050-12-31/C1",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "69312d0fe0bfa902dde4799c98c034d5bf10604430293a2d8735154678a4b7f1": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "until",
+            "conceptId": "UNTIL",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2050-12-31"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C1",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "tag",
+            "conceptId": "T1",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "tag",
+            "conceptId": "T2",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "errors": [],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "HOLD/UNTIL 2050-12-31/C1/T1,T2",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "73888a5914c1b79039a2bdd9bd177a0e035848f48880c1c185ac80e6a64a4042": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"ON\",\"confidence\":\"certain\",\"source\":\"use...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "ON",
+            "confidence": "certain",
+            "source": "user",
+            "value": "20511205"
+          }
+        ],
+        "errors": [],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "ON 2051-12-05",
         "valid": true,
         "warnings": []
       }
@@ -37,6 +281,180 @@
         "warnings": []
       }
     },
+    "974583741d2eb1e4f53c026ffbd633eb57816dbb10321b0ef45c9fed256a19b8": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"ON\",\"confidence\":\"certain\",\"source\":\"use...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "ON",
+            "confidence": "certain",
+            "source": "user",
+            "value": "20511205"
+          }
+        ],
+        "errors": [],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "ON 2051-12-05",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "beb9f0eda110fbd7c274e6e10eebb1d25198775115e46488bce6fff1aa3f6f1e": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "until",
+            "conceptId": "UNTIL",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2050-12-31"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C1",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C2",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "errors": [
+          {
+            "affectedConcepts": [
+              "C1",
+              "C2"
+            ],
+            "categoryId": "code",
+            "constraintId": "_single-category:code",
+            "message": "Code allows one value; C1 and C2 were given."
+          },
+          {
+            "constraintId": "_invalid_render",
+            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
+          }
+        ],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "[unrepresentable:unframable]",
+        "valid": false,
+        "warnings": []
+      }
+    },
+    "bf9cd16e8a9c165399913a559c164b38eaf953f176924b928b4dcac9594ec003": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"ON\",\"confidence\":\"certain\",\"source\":\"use...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "ON",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2036-12-05"
+          },
+          {
+            "categoryId": "kind",
+            "conceptId": "ON",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2051-12-05"
+          },
+          {
+            "categoryId": "until",
+            "conceptId": "UNTIL",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2060-01-01"
+          }
+        ],
+        "errors": [
+          {
+            "affectedConcepts": [
+              "ON"
+            ],
+            "categoryId": "kind",
+            "constraintId": "_single-category:kind",
+            "message": "Kind allows one value; ON \"2036-12-05\" and ON \"2051-12-05\" were given."
+          },
+          {
+            "constraintId": "_invalid_render",
+            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `ON`) and declares no separator, so nothing says where one ends and the next begins."
+          }
+        ],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "[unrepresentable:unframable]",
+        "valid": false,
+        "warnings": []
+      }
+    },
+    "c3087c62fa8e41c22ae6fdf7d3da0492766fc7936c1ebc6a1e9618c73213d5bc": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"ON\",\"confidence\":\"certain\",\"source\":\"use...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C2",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "errors": [],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "HOLD/C2",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "d06ae365b4776e2d36b4d17b6bfacfef5febfc20c67c2640696dcd0ffbdcffa5": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"ON\",\"confidence\":\"certain\",\"source\":\"use...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "ON",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2051-12-05"
+          }
+        ],
+        "errors": [],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "ON 2051-12-05",
+        "valid": true,
+        "warnings": []
+      }
+    },
     "d717b51b4afb87cc796bf9880339a9c3cb3a825713712a39b08f156ac7fc7a97": {
       "argsSummary": "[[\"HIGH\",\"LOW\",\"MED\"]]",
       "method": "aggregate",
@@ -58,6 +476,95 @@
         "warnings": []
       }
     },
+    "da8086b7b60e212a698a168af1d4e139b9ded20de5fa9a412de01a676c1394b9": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"ON\",\"confidence\":\"certain\",\"source\":\"use...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "until",
+            "conceptId": "UNTIL",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2050-12-31"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C1",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "errors": [],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "HOLD/UNTIL 2050-12-31/C1",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "da8505de8873670081abfe4821df894aed04025a77e759b082e332ad540b70a7": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "ON",
+            "confidence": "certain",
+            "source": "user",
+            "value": "20511205"
+          },
+          {
+            "categoryId": "kind",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "until",
+            "conceptId": "UNTIL",
+            "confidence": "certain",
+            "source": "user",
+            "value": "20501231"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C1",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "errors": [
+          {
+            "affectedConcepts": [
+              "ON",
+              "HOLD"
+            ],
+            "categoryId": "kind",
+            "constraintId": "_single-category:kind",
+            "message": "Kind allows one value; ON \"20511205\" and HOLD were given."
+          },
+          {
+            "constraintId": "_invalid_render",
+            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
+          }
+        ],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "[unrepresentable:unframable]",
+        "valid": false,
+        "warnings": []
+      }
+    },
     "dfdd4f4a274b3c0ad9b83c52d2229169200e4750e7a6737b8bbfbd546f455078": {
       "argsSummary": "[[\"HIGH\",\"HIGH\"]]",
       "method": "aggregate",
@@ -75,6 +582,28 @@
         "notices": [],
         "proposedFixes": [],
         "rendered": "HIGH",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "e4e6f03721a3f7829beb9670c306a80914a1ce1150f933dc7b2278276c5a9dff": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"ON\",\"confidence\":\"certain\",\"source\":\"use...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "ON",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2051-12-05"
+          }
+        ],
+        "errors": [],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "ON 2051-12-05",
         "valid": true,
         "warnings": []
       }
@@ -103,6 +632,114 @@
         "proposedFixes": [],
         "rendered": "HIGH/CTRL-A",
         "valid": true,
+        "warnings": []
+      }
+    },
+    "e75ba33a704f41bce97ed45be805a47039910dd74d2762e015693f01a4365ade": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "until",
+            "conceptId": "UNTIL",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2050-12-31"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C1",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C2",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "errors": [
+          {
+            "affectedConcepts": [
+              "C1",
+              "C2"
+            ],
+            "categoryId": "code",
+            "constraintId": "_single-category:code",
+            "message": "Code allows one value; C1 and C2 were given."
+          },
+          {
+            "constraintId": "_invalid_render",
+            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
+          }
+        ],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "[unrepresentable:unframable]",
+        "valid": false,
+        "warnings": []
+      }
+    },
+    "e9112e2a389b3eb7b5be1ac97eadc7aab920c36b40479063edbf5ed25d2e5446": {
+      "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
+      "method": "aggregateAssertions",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "kind",
+            "conceptId": "OPEN",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "kind",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "user"
+          },
+          {
+            "categoryId": "until",
+            "conceptId": "UNTIL",
+            "confidence": "certain",
+            "source": "user",
+            "value": "2050-12-31"
+          },
+          {
+            "categoryId": "code",
+            "conceptId": "C1",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "errors": [
+          {
+            "affectedConcepts": [
+              "OPEN",
+              "HOLD"
+            ],
+            "categoryId": "kind",
+            "constraintId": "_single-category:kind",
+            "message": "Kind allows one value; OPEN and HOLD were given."
+          },
+          {
+            "constraintId": "_invalid_render",
+            "message": "`default` could not write `OPEN` (unframable): `kind`: this field was given 2 values (`OPEN`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
+          }
+        ],
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "[unrepresentable:unframable]",
+        "valid": false,
         "warnings": []
       }
     },

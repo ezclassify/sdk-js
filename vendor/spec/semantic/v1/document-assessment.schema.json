@@ -46,10 +46,10 @@
                         "type": "array"
                     },
                     "implementation": {
-                        "enum": ["pending-engine-replay", "recorded"]
+                        "const": "recorded"
                     },
                     "number": {
-                        "maximum": 34,
+                        "maximum": 55,
                         "minimum": 1,
                         "type": "integer"
                     },
@@ -57,6 +57,7 @@
                         "enum": [
                             "auditDocument",
                             "documentAccessRequirements",
+                            "documentDecision",
                             "cliDocument"
                         ]
                     },
@@ -81,8 +82,8 @@
                 ],
                 "type": "object"
             },
-            "maxItems": 22,
-            "minItems": 22,
+            "maxItems": 46,
+            "minItems": 46,
             "type": "array"
         },
         "fixtureSet": { "minLength": 1, "type": "string" },

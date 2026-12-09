@@ -49,6 +49,7 @@ everything else to the server on every call. No wider and no narrower.
 | `access.check`                  | `POST access/check`                  | `never`      |
 | `context.checkAccess`           | `POST access/check`                  | `never`      |
 | `context.audit`                 | `POST document/audit`                | `never`      |
+| `context.decide`                | `POST document/decision`             | `never`      |
 | `context.accessRequirements`    | `POST access/describe-requirements`  | `never`      |
 | `context.translate`             | `POST crosswalk/translate`           | `never`      |
 | `scheme.checkCoverage`          | `POST scheme/check-coverage`         | `uncached`   |

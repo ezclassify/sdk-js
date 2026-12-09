@@ -1,0 +1,185 @@
+{
+    "guide": {
+        "cited_as": "Reference Records Guide, Reference Records Office, dated 20260602",
+        "contact": "Reference Records Office help desk",
+        "description": "Conformance test guide with identity, references and durations. Rules: rule-term (keyword: retention, outcome HIGH, lasts ten years), rule-until (keyword: archive, outcome MED, lasts until a fixed date), rule-event (keyword: relocation, outcome MED, lasts until an event), rule-open (keyword: bulletin, outcome LOW, no duration), rule-pair (keyword: harbor, and the harbor near a warehouse, outcome LOW), rule-both, a computed rule that applies when rule-event and rule-open both do and lasts twenty-five years, rule-custodian (keyword: custodian, outcome MED and the person applying it on the authority scope, lasts until a fixed date), and rule-ledger (keyword: ledger, outcome MED and its own end on the authority scope, no duration). Tests: a duration in years needs the document's date, the latest of several ends is the one recorded, an end a rule states is compared with one worked out from another rule's duration, a rule that states no end is reported, findings of one rule in overlapping passages are one finding, and a fact a rule states on another scope is written on that scope's surface and not in the marking's own text.",
+        "id": "ref-guide-2",
+        "issued": "2026-06-02",
+        "issuer": "Reference Records Office",
+        "name": "Reference Guide 2",
+        "rules": [
+            {
+                "description": "Applies when a document discusses retention. Contributes HIGH and lasts ten years.",
+                "duration": {
+                    "years": 10
+                },
+                "id": "rule-term",
+                "keywords": [
+                    "retention"
+                ],
+                "name": "Retention",
+                "outcome": {
+                    "rendered": "HIGH"
+                },
+                "reference": "3.1"
+            },
+            {
+                "description": "Applies when a document discusses the archive. Contributes MED and lasts until a fixed date.",
+                "duration": {
+                    "until": "2040-06-30"
+                },
+                "id": "rule-until",
+                "keywords": [
+                    "archive"
+                ],
+                "name": "Archive",
+                "outcome": {
+                    "rendered": "MED"
+                },
+                "reference": "3.2"
+            },
+            {
+                "description": "Applies when a document discusses the relocation. Contributes MED and lasts until the relocation is complete.",
+                "duration": {
+                    "event": "completion of the relocation"
+                },
+                "id": "rule-event",
+                "keywords": [
+                    "relocation"
+                ],
+                "name": "Relocation",
+                "outcome": {
+                    "rendered": "MED"
+                },
+                "reference": "3.3"
+            },
+            {
+                "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
+                "id": "rule-open",
+                "keywords": [
+                    "bulletin"
+                ],
+                "name": "Bulletin",
+                "outcome": {
+                    "rendered": "LOW"
+                },
+                "reference": "3.4"
+            },
+            {
+                "description": "Applies when a document mentions the harbor, and when it places the harbor near a warehouse, even across a paragraph break. Contributes LOW.",
+                "id": "rule-pair",
+                "keywords": [
+                    "harbor"
+                ],
+                "match": [
+                    {
+                        "near": {
+                            "a": {
+                                "pattern": "harbor",
+                                "type": "regex"
+                            },
+                            "b": {
+                                "pattern": "warehouse",
+                                "type": "regex"
+                            },
+                            "emit": "envelope",
+                            "within": {
+                                "chars": 40
+                            }
+                        }
+                    }
+                ],
+                "name": "Harbor and warehouse",
+                "outcome": {
+                    "rendered": "LOW"
+                },
+                "reference": "3.5"
+            },
+            {
+                "description": "Applies when a document carries both the relocation and the bulletin. Contributes HIGH and lasts twenty-five years.",
+                "duration": {
+                    "years": 25
+                },
+                "id": "rule-both",
+                "name": "Relocation and bulletin together",
+                "outcome": {
+                    "rendered": "HIGH"
+                },
+                "overrides": [
+                    "rule-event",
+                    "rule-open"
+                ],
+                "reference": "3.6",
+                "when": {
+                    "all": [
+                        {
+                            "has": "rule-event"
+                        },
+                        {
+                            "has": "rule-open"
+                        }
+                    ]
+                }
+            },
+            {
+                "description": "Applies when a document names the custodian. Contributes MED, names the custodian as the person applying it, and lasts until a fixed date.",
+                "duration": {
+                    "until": "2040-06-30"
+                },
+                "id": "rule-custodian",
+                "keywords": [
+                    "custodian"
+                ],
+                "name": "Custodian",
+                "outcome": {
+                    "concepts": [
+                        {
+                            "category": "level",
+                            "id": "MED"
+                        },
+                        {
+                            "category": "by",
+                            "id": "BY",
+                            "value": "Records Custodian"
+                        }
+                    ]
+                },
+                "reference": "3.7"
+            },
+            {
+                "description": "Applies when a document cites the ledger. Contributes MED and states its own end.",
+                "id": "rule-ledger",
+                "keywords": [
+                    "ledger"
+                ],
+                "name": "Ledger",
+                "outcome": {
+                    "concepts": [
+                        {
+                            "category": "level",
+                            "id": "MED"
+                        },
+                        {
+                            "category": "lasts",
+                            "id": "ENDS_ON",
+                            "value": "2045-01-01"
+                        }
+                    ]
+                },
+                "reference": "3.8"
+            }
+        ],
+        "target_schemes": [
+            {
+                "id": "ref-scheme-3"
+            }
+        ],
+        "version": "1.0.0",
+        "vocabulary": {
+            "rule": {
+                "plural": "items",
+                "singular": "item"
+            }
+        }
+    }
+}

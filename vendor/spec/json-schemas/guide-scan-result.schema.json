@@ -32,6 +32,29 @@
             "required": ["id"],
             "type": "object"
         },
+        "GuideDuration": {
+            "description": "How long a rule's outcome lasts, as the guide states it. Exactly one member is present.",
+            "maxProperties": 1,
+            "minProperties": 1,
+            "properties": {
+                "event": {
+                    "description": "An event, in the guide's words.",
+                    "minLength": 1,
+                    "type": "string"
+                },
+                "until": {
+                    "description": "A fixed date, a real calendar date as YYYY-MM-DD.",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "type": "string"
+                },
+                "years": {
+                    "description": "Whole years, counted from the date of the document the rule is applied to, never from the guide's date.",
+                    "minimum": 1,
+                    "type": "integer"
+                }
+            },
+            "type": "object"
+        },
         "GuideMatchSpec": {
             "description": "A named pattern matcher specification. Use built-in types like 'ipv4', 'email', 'coordinates', or 'regex' with a custom pattern.",
             "properties": {
@@ -71,6 +94,10 @@
                     "description": "Description of the data element this rule covers.",
                     "type": "string"
                 },
+                "duration": {
+                    "$ref": "#/definitions/GuideDuration",
+                    "description": "How long the rule's outcome lasts, as the guide states it."
+                },
                 "id": {
                     "description": "Unique identifier within the guide.",
                     "type": "string"
@@ -106,6 +133,10 @@
                 },
                 "rationale": {
                     "description": "Explanation of why this outcome applies.",
+                    "type": "string"
+                },
+                "reference": {
+                    "description": "The rule's own reference in its guide, such as an item number. Shown with the guide's name when the rule may apply.",
                     "type": "string"
                 },
                 "when": {

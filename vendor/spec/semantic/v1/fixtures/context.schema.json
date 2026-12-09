@@ -19,7 +19,7 @@
   "$defs": {
     "variant": {
       "type": "object", "additionalProperties": false, "minProperties": 1,
-      "properties": { "schemeFixture": { "type": "string" }, "guideFixture": { "type": ["string", "null"] }, "accessFixture": { "type": ["string", "null"] }, "schemePart": { "description": "A part block in place of the base context's; null reads the variant's scheme fixture with the part block it declares.", "type": ["object", "null"] } }
+      "properties": { "schemeFixture": { "type": "string" }, "guideFixture": { "description": "The guide the Context binds, or a list of two or more guides it binds together, in order; null for none.", "type": ["string", "array", "null"], "items": { "type": "string" }, "minItems": 2 }, "accessFixture": { "type": ["string", "null"] }, "schemePart": { "description": "A part block in place of the base context's; null reads the variant's scheme fixture with the part block it declares.", "type": ["object", "null"] } }
     },
     "base": { "type": "object", "additionalProperties": false, "required": ["kind", "id", "version"], "properties": { "kind": { "type": "string" }, "id": { "type": "string" }, "version": { "type": "string" } } },
     "scheme": { "allOf": [{ "$ref": "#/$defs/base" }, { "properties": { "kind": { "const": "scheme" } } }] },
