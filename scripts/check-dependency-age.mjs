@@ -33,15 +33,16 @@
  * its detail record. Withdrawn records are dropped. Every advisory that names
  * this package and contains a replaced version must be closed by the `fixed`
  * event of the interval containing that version, with the candidate at or above
- * it and outside every other range and version list of the advisory. A range
- * the gate cannot evaluate (`last_affected`, `limit`, GIT, an unparseable
- * event, no `introduced`), an open interval, a missing candidate integrity or a
- * version that is not semver leaves the package under the ordinary window. The
- * candidate itself must have no advisory. A malformed or unreachable advisory
- * source refuses with "could not confirm a security fix". Each admission line
- * names the advisory ids with the fixed version that covers the candidate. OSV
- * is asked only about packages that are inside the window. Versions are ordered
- * by Semantic Versioning (`semver.mjs`).
+ * it and outside every range and version list of every entry for this package.
+ * A SEMVER or ECOSYSTEM range the gate cannot evaluate (`last_affected`,
+ * `limit`, an unparseable event, no `introduced`), an open interval, a missing
+ * candidate integrity or a version that is not semver leaves the package under
+ * the ordinary window. Ranges of other types, such as GIT, are skipped as no
+ * evidence. The candidate itself must have no advisory. A malformed or
+ * unreachable advisory source refuses with "could not confirm a security fix".
+ * Each admission line names the advisory ids with the fixed version that covers
+ * the candidate. OSV is asked only about packages that are inside the window.
+ * Versions are ordered by Semantic Versioning (`semver.mjs`).
  *
  * The base is `--base-ref` (read through its merge base with HEAD), the env
  * `EZCLASSIFY_DEPENDENCY_AGE_BASE_REF` or `BASE_SHA`. Without one, the CI event
