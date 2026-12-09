@@ -6,7 +6,7 @@
  * name a local http server standing in for a registry, so no test reaches the
  * network.
  */
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { createServer, type Server } from 'node:http';
 import { chmodSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -19,6 +19,11 @@ const guard = resolve(repositoryRoot, 'scripts/check-dependency-age.mjs');
 
 const DAY_MS = 86_400_000;
 const publishTimes: Record<string, Record<string, string>> = {};
+/**
+ * OSV stand-in: `name@version` to the advisory records it answers with. A name
+ * starting `down-` answers 500; one starting `garbled-` answers a wrong shape.
+ */
+const advisories: Record<string, Array<Record<string, unknown>>> = {};
 
 let server: Server;
 let registry: string;
@@ -29,6 +34,34 @@ function isoDaysAgo(days: number): string {
 
 beforeAll(async () => {
     server = createServer((req, res) => {
+        if (req.method === 'POST' && req.url === '/v1/query') {
+            let text = '';
+            req.on('data', (chunk) => (text += chunk));
+            req.on('end', () => {
+                const { version, package: pkg } = JSON.parse(text) as {
+                    version: string;
+                    package: { name: string; ecosystem: string };
+                };
+                if (pkg.name.startsWith('down-')) {
+                    res.writeHead(500).end('{}');
+                    return;
+                }
+                res.writeHead(200, { 'content-type': 'application/json' });
+                if (pkg.name.startsWith('garbled-')) {
+                    res.end('{"vulns":"none"}');
+                    return;
+                }
+                res.end(
+                    JSON.stringify({
+                        vulns:
+                            advisories[
+                                `${pkg.ecosystem}:${pkg.name}@${version}`
+                            ] ?? [],
+                    }),
+                );
+            });
+            return;
+        }
         const name = decodeURIComponent((req.url ?? '/').slice(1));
         if (name.startsWith('stalled-')) {
             // Accepts the request and never answers, until the test ends.
@@ -125,6 +158,8 @@ function run(
                     // resolve from, which is the case the exemption must
                     // reject.
                     EZCLASSIFY_DEPENDENCY_AGE_FIRST_PARTY_REGISTRIES: registry,
+                    EZCLASSIFY_DEPENDENCY_AGE_ADVISORY_API: registry,
+                    EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: '',
                     ...envOverrides,
                 },
                 encoding: 'utf8',
@@ -380,5 +415,181 @@ describe('third-party dependency quarantine guard', () => {
         expect(result.status).toBe(1);
         expect(result.output).toContain('stalled-lib@1.0.0');
         expect(Date.now() - started).toBeLessThan(10_000);
+    });
+});
+
+describe('dependency quarantine, security fixes and unchanged entries inside the window', () => {
+    const advisory = (id: string, extra: Record<string, unknown> = {}) => ({
+        id,
+        ...extra,
+    });
+
+    function lockText(
+        name: string,
+        version: string,
+        integrity = 'sha512-aaaa',
+    ): string {
+        return JSON.stringify({
+            name: 'fixture',
+            lockfileVersion: 3,
+            packages: {
+                '': { name: 'fixture', version: '1.0.0' },
+                [`node_modules/${name}`]: {
+                    version,
+                    resolved: `${registry}/${name}/-/${name}-${version}.tgz`,
+                    integrity,
+                },
+            },
+        });
+    }
+
+    /**
+     * A throwaway git repository whose first commit holds `base` and whose
+     * second holds `head`.
+     */
+    function repositoryWith(base: string, head: string): string {
+        const dir = mkdtempSync(
+            resolve(tmpdir(), 'ezclassify-dependency-age-git-'),
+        );
+        const git = (...args: string[]) =>
+            execFileSync(
+                'git',
+                [
+                    '-c',
+                    'user.name=t',
+                    '-c',
+                    'user.email=t@example.test',
+                    '-C',
+                    dir,
+                    ...args,
+                ],
+                { stdio: 'ignore' },
+            );
+        git('init', '-q');
+        for (const contents of [base, head]) {
+            writeFileSync(resolve(dir, 'package-lock.json'), contents);
+            git('add', '-A');
+            git('commit', '-q', '--allow-empty', '-m', 'lock');
+        }
+        return resolve(dir, 'package-lock.json');
+    }
+
+    /** Run the gate over a head that locks `name@1.0.1`, young, against a base. */
+    function runFix(
+        name: string,
+        base: string,
+        head = lockText(name, '1.0.1'),
+    ) {
+        publishTimes[name] = {
+            '1.0.0': isoDaysAgo(90),
+            '1.0.1': isoDaysAgo(1),
+        };
+        return run(repositoryWith(base, head), {
+            EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: 'HEAD~1',
+        });
+    }
+
+    it('admits a young version that clears an advisory on the version it replaces', async () => {
+        advisories['npm:fix-pkg@1.0.0'] = [
+            advisory('RUSTSEC-2026-0001'),
+            advisory('GHSA-aaaa-bbbb-cccc'),
+        ];
+        const result = await runFix('fix-pkg', lockText('fix-pkg', '1.0.0'));
+        expect(result.status).toBe(0);
+        expect(result.output).toContain(
+            'security fix: fix-pkg@1.0.1 replaces 1.0.0 and clears GHSA-aaaa-bbbb-cccc, RUSTSEC-2026-0001.',
+        );
+        expect(result.output).toContain('Admitted 1 security fix(es)');
+    });
+
+    it('refuses a young version when the version it replaces has no advisory', async () => {
+        const result = await runFix(
+            'clean-pkg',
+            lockText('clean-pkg', '1.0.0'),
+        );
+        expect(result.status).toBe(1);
+        expect(result.output).toContain('clean-pkg@1.0.1 published');
+    });
+
+    it('refuses a young version that still has an advisory of its own', async () => {
+        advisories['npm:still-pkg@1.0.0'] = [advisory('GHSA-1111-2222-3333')];
+        advisories['npm:still-pkg@1.0.1'] = [advisory('GHSA-1111-2222-3333')];
+        const result = await runFix(
+            'still-pkg',
+            lockText('still-pkg', '1.0.0'),
+        );
+        expect(result.status).toBe(1);
+        expect(result.output).not.toContain('security fix');
+    });
+
+    it('refuses a young package that is new on the head', async () => {
+        advisories['npm:new-pkg@1.0.0'] = [advisory('GHSA-4444-5555-6666')];
+        const result = await runFix('new-pkg', lockText('other-pkg', '1.0.0'));
+        expect(result.status).toBe(1);
+        expect(result.output).not.toContain('security fix');
+    });
+
+    it('refuses without a readable base lockfile or base ref', async () => {
+        advisories['npm:unbased-pkg@1.0.0'] = [advisory('GHSA-7777-8888-9999')];
+        publishTimes['unbased-pkg'] = { '1.0.1': isoDaysAgo(1) };
+        const noRef = await run(
+            repositoryWith(
+                lockText('unbased-pkg', '1.0.0'),
+                lockText('unbased-pkg', '1.0.1'),
+            ),
+        );
+        expect(noRef.status).toBe(1);
+        expect(noRef.output).toContain('unbased-pkg@1.0.1 published');
+
+        const unreadable = await run(
+            repositoryWith('not json', lockText('unbased-pkg', '1.0.1')),
+            { EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: 'HEAD~1' },
+        );
+        expect(unreadable.status).toBe(1);
+        expect(unreadable.output).toContain('unbased-pkg@1.0.1 published');
+    });
+
+    it('ignores a withdrawn advisory on the version it replaces', async () => {
+        advisories['npm:withdrawn-pkg@1.0.0'] = [
+            advisory('GHSA-aaaa-0000-1111', {
+                withdrawn: '2026-11-01T00:00:00Z',
+            }),
+        ];
+        const result = await runFix(
+            'withdrawn-pkg',
+            lockText('withdrawn-pkg', '1.0.0'),
+        );
+        expect(result.status).toBe(1);
+        expect(result.output).not.toContain('security fix');
+    });
+
+    it('fails and names the package when the advisory source is down or malformed', async () => {
+        for (const name of ['down-pkg', 'garbled-pkg']) {
+            const result = await runFix(name, lockText(name, '1.0.0'));
+            expect(result.status).toBe(1);
+            expect(result.output).toContain(
+                `${name}@1.0.1: the advisory source could not confirm a security fix`,
+            );
+        }
+    });
+
+    it('admits a young version the base lockfile already holds unchanged, asking no advisory source', async () => {
+        const held = lockText('held-pkg', '1.0.1');
+        const result = await runFix('held-pkg', held, held);
+        expect(result.status).toBe(0);
+        expect(result.output).toContain(
+            '1 package(s) already locked unchanged on the base',
+        );
+        expect(result.output).not.toContain('security fix:');
+    });
+
+    it('refuses a young version whose integrity differs from the one the base holds', async () => {
+        const result = await runFix(
+            'swapped-pkg',
+            lockText('swapped-pkg', '1.0.1', 'sha512-aaaa'),
+            lockText('swapped-pkg', '1.0.1', 'sha512-bbbb'),
+        );
+        expect(result.status).toBe(1);
+        expect(result.output).toContain('swapped-pkg@1.0.1 published');
     });
 });
