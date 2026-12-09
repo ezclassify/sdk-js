@@ -48,13 +48,13 @@ cancellation.
 
 ## Operation surfaces
 
-| Surface          | Responsibility                                                                                                   |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `client.scheme`  | Marking processing, validation, aggregation, rendering, scanning, suggestions, and scheme descriptions           |
-| `client.schemes` | The other schemes the Context holds: `get(key)` returns a view with the same operations as `client.scheme`       |
-| `client.guide`   | Guide scanning, evaluation, and guide views                                                                      |
-| `client.access`  | Access checks and access-policy rule lists                                                                       |
-| `client.context` | Operations on the resolved composition, including document audits, access assessments, and crosswalk translation |
+| Surface          | Responsibility                                                                                                                             |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `client.scheme`  | Marking processing, validation, aggregation, rendering, scanning, suggestions, and scheme descriptions                                     |
+| `client.schemes` | The other schemes the Context holds: `get(key)` returns a view with the same operations as `client.scheme`                                 |
+| `client.guide`   | Guide scanning, evaluation, and guide views                                                                                                |
+| `client.access`  | Access checks and access-policy rule lists                                                                                                 |
+| `client.context` | Operations on the resolved composition, including document audits, recorded guide decisions, access assessments, and crosswalk translation |
 
 `EzClassifyClient` also satisfies `RemoteContextAdapter`, so consumers can use
 its adapter methods directly. Public operations can reject with

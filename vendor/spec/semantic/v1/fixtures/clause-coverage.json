@@ -49,7 +49,7 @@
       "expectedAssertionId": "case-02-expected-01",
       "operation": "auditDocument",
       "fixtureScope": "case-02",
-      "expectedOutcome": "specific findings are accepted for the same digest"
+      "expectedOutcome": "specific findings are accepted for the same passage"
     },
     {
       "clauseId": "case-02-clause-02",
@@ -220,49 +220,14 @@
       "expectedAssertionId": "case-07-expected-01",
       "operation": "auditDocument",
       "fixtureScope": "case-07",
-      "expectedOutcome": "text revision is stale"
+      "expectedOutcome": "a determination naming a finding the document does not hold is ignored"
     },
     {
       "clauseId": "case-07-clause-02",
       "expectedAssertionId": "case-07-expected-02",
       "operation": "auditDocument",
       "fixtureScope": "case-07",
-      "expectedOutcome": "guide revision is stale"
-    },
-    {
-      "clauseId": "case-07-clause-03",
-      "expectedAssertionId": "case-07-expected-03",
-      "operation": "auditDocument",
-      "fixtureScope": "case-07",
-      "expectedOutcome": "evidence revision is stale"
-    },
-    {
-      "clauseId": "case-07-clause-04",
-      "expectedAssertionId": "case-07-expected-04",
-      "operation": "auditDocument",
-      "fixtureScope": "case-07",
-      "expectedOutcome": "composition revision is stale"
-    },
-    {
-      "clauseId": "case-07-clause-05",
-      "expectedAssertionId": "case-07-expected-05",
-      "operation": "auditDocument",
-      "fixtureScope": "case-07",
-      "expectedOutcome": "remote status is 409"
-    },
-    {
-      "clauseId": "case-07-clause-06",
-      "expectedAssertionId": "case-07-expected-06",
-      "operation": "auditDocument",
-      "fixtureScope": "case-07",
-      "expectedOutcome": "local error is typed"
-    },
-    {
-      "clauseId": "case-07-clause-07",
-      "expectedAssertionId": "case-07-expected-07",
-      "operation": "auditDocument",
-      "fixtureScope": "case-07",
-      "expectedOutcome": "both document routes have stale-error parity"
+      "expectedOutcome": "no finding is accepted by the ignored determination"
     }
   ],
   "case-08": [
@@ -301,21 +266,21 @@
       "expectedAssertionId": "case-15-expected-01",
       "operation": "auditDocument",
       "fixtureScope": "case-15",
-      "expectedOutcome": "content revision changes digest"
+      "expectedOutcome": "prior determinations on the revised passage are ignored"
     },
     {
       "clauseId": "case-15-clause-02",
       "expectedAssertionId": "case-15-expected-02",
       "operation": "auditDocument",
       "fixtureScope": "case-15",
-      "expectedOutcome": "prior determinations become stale"
+      "expectedOutcome": "the revised passage still matches the rule and is asked about again"
     },
     {
       "clauseId": "case-15-clause-03",
       "expectedAssertionId": "case-15-expected-03",
       "operation": "auditDocument",
       "fixtureScope": "case-15",
-      "expectedOutcome": "re-evaluation is required before grant"
+      "expectedOutcome": "the rule's finding on the revised passage has a new id"
     }
   ],
   "case-16": [
@@ -420,6 +385,13 @@
       "operation": "auditDocument",
       "fixtureScope": "case-22",
       "expectedOutcome": "omitted arrays are absent"
+    },
+    {
+      "clauseId": "case-22-clause-09",
+      "expectedAssertionId": "case-22-expected-09",
+      "operation": "auditDocument",
+      "fixtureScope": "case-22",
+      "expectedOutcome": "the standard profile carries each nomination's passage text"
     }
   ],
   "case-23": [
@@ -769,6 +741,446 @@
       "operation": "auditDocument",
       "fixtureScope": "case-34",
       "expectedOutcome": "audit verdict is inadequate coverage"
+    }
+  ],
+  "case-35": [
+    {
+      "clauseId": "case-35-clause-01",
+      "expectedAssertionId": "case-35-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-35",
+      "expectedOutcome": "a decision is kept when the document is edited elsewhere"
+    },
+    {
+      "clauseId": "case-35-clause-02",
+      "expectedAssertionId": "case-35-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-35",
+      "expectedOutcome": "the kept decision still determines the result"
+    }
+  ],
+  "case-36": [
+    {
+      "clauseId": "case-36-clause-01",
+      "expectedAssertionId": "case-36-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-36",
+      "expectedOutcome": "a marking written into the passage is read as a marking"
+    },
+    {
+      "clauseId": "case-36-clause-02",
+      "expectedAssertionId": "case-36-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-36",
+      "expectedOutcome": "the decision on the passage is kept"
+    }
+  ],
+  "case-37": [
+    {
+      "clauseId": "case-37-clause-01",
+      "expectedAssertionId": "case-37-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-37",
+      "expectedOutcome": "a determination without a reason is accepted"
+    },
+    {
+      "clauseId": "case-37-clause-02",
+      "expectedAssertionId": "case-37-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-37",
+      "expectedOutcome": "the determination counts as accepted"
+    }
+  ],
+  "case-38": [
+    {
+      "clauseId": "case-38-clause-01",
+      "expectedAssertionId": "case-38-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-38",
+      "expectedOutcome": "a duration in years without a document date is not resolved"
+    },
+    {
+      "clauseId": "case-38-clause-02",
+      "expectedAssertionId": "case-38-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-38",
+      "expectedOutcome": "the limitation names the guide scope"
+    },
+    {
+      "clauseId": "case-38-clause-03",
+      "expectedAssertionId": "case-38-expected-03",
+      "operation": "auditDocument",
+      "fixtureScope": "case-38",
+      "expectedOutcome": "the surface that writes how long the marking lasts is not valid"
+    }
+  ],
+  "case-39": [
+    {
+      "clauseId": "case-39-clause-01",
+      "expectedAssertionId": "case-39-expected-01",
+      "operation": "documentDecision",
+      "fixtureScope": "case-39",
+      "expectedOutcome": "the decision route refuses a finding the document does not hold"
+    },
+    {
+      "clauseId": "case-39-clause-02",
+      "expectedAssertionId": "case-39-expected-02",
+      "operation": "documentDecision",
+      "fixtureScope": "case-39",
+      "expectedOutcome": "the refusal is an invalid-input error with the detail unknown-finding"
+    }
+  ],
+  "case-40": [
+    {
+      "clauseId": "case-40-clause-01",
+      "expectedAssertionId": "case-40-expected-01",
+      "operation": "documentDecision",
+      "fixtureScope": "case-40",
+      "expectedOutcome": "a decision with a document date records the end date counted from it"
+    },
+    {
+      "clauseId": "case-40-clause-02",
+      "expectedAssertionId": "case-40-expected-02",
+      "operation": "documentDecision",
+      "fixtureScope": "case-40",
+      "expectedOutcome": "the basis is cited from the guide's cited-as text, the rule's term and its reference"
+    },
+    {
+      "clauseId": "case-40-clause-03",
+      "expectedAssertionId": "case-40-expected-03",
+      "operation": "documentDecision",
+      "fixtureScope": "case-40",
+      "expectedOutcome": "the applied-by name is written on the authority surface"
+    },
+    {
+      "clauseId": "case-40-clause-04",
+      "expectedAssertionId": "case-40-expected-04",
+      "operation": "documentDecision",
+      "fixtureScope": "case-40",
+      "expectedOutcome": "the answering in-process engine reports the decision as not recorded"
+    }
+  ],
+  "case-41": [
+    {
+      "clauseId": "case-41-clause-01",
+      "expectedAssertionId": "case-41-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-41",
+      "expectedOutcome": "a rule with a fixed date records that date without a document date"
+    },
+    {
+      "clauseId": "case-41-clause-02",
+      "expectedAssertionId": "case-41-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-41",
+      "expectedOutcome": "the basis names the rule"
+    }
+  ],
+  "case-42": [
+    {
+      "clauseId": "case-42-clause-01",
+      "expectedAssertionId": "case-42-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-42",
+      "expectedOutcome": "a rule with an event records the event as the guide words it"
+    },
+    {
+      "clauseId": "case-42-clause-02",
+      "expectedAssertionId": "case-42-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-42",
+      "expectedOutcome": "the audit reports no limitation"
+    }
+  ],
+  "case-43": [
+    {
+      "clauseId": "case-43-clause-01",
+      "expectedAssertionId": "case-43-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-43",
+      "expectedOutcome": "two accepted rules of one guide cite the guide once, with both references in its order"
+    },
+    {
+      "clauseId": "case-43-clause-02",
+      "expectedAssertionId": "case-43-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-43",
+      "expectedOutcome": "each accepted rule is listed in the basis"
+    },
+    {
+      "clauseId": "case-43-clause-03",
+      "expectedAssertionId": "case-43-expected-03",
+      "operation": "auditDocument",
+      "fixtureScope": "case-43",
+      "expectedOutcome": "the later of the two dates is recorded"
+    }
+  ],
+  "case-44": [
+    {
+      "clauseId": "case-44-clause-01",
+      "expectedAssertionId": "case-44-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-44",
+      "expectedOutcome": "a rule that states no end is reported"
+    },
+    {
+      "clauseId": "case-44-clause-02",
+      "expectedAssertionId": "case-44-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-44",
+      "expectedOutcome": "the limitation names the guide scope"
+    },
+    {
+      "clauseId": "case-44-clause-03",
+      "expectedAssertionId": "case-44-expected-03",
+      "operation": "auditDocument",
+      "fixtureScope": "case-44",
+      "expectedOutcome": "the surface that writes how long the marking lasts is not valid"
+    }
+  ],
+  "case-45": [
+    {
+      "clauseId": "case-45-clause-01",
+      "expectedAssertionId": "case-45-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-45",
+      "expectedOutcome": "a computed rule reports the decided rules that activated it"
+    },
+    {
+      "clauseId": "case-45-clause-02",
+      "expectedAssertionId": "case-45-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-45",
+      "expectedOutcome": "the computed rule alone is cited as the basis"
+    },
+    {
+      "clauseId": "case-45-clause-03",
+      "expectedAssertionId": "case-45-expected-03",
+      "operation": "auditDocument",
+      "fixtureScope": "case-45",
+      "expectedOutcome": "the computed rule's own duration is the one recorded"
+    }
+  ],
+  "case-46": [
+    {
+      "clauseId": "case-46-clause-01",
+      "expectedAssertionId": "case-46-expected-01",
+      "operation": "documentDecision",
+      "fixtureScope": "case-46",
+      "expectedOutcome": "the record holds the guide, the rule, the passage and the decision"
+    },
+    {
+      "clauseId": "case-46-clause-02",
+      "expectedAssertionId": "case-46-expected-02",
+      "operation": "documentDecision",
+      "fixtureScope": "case-46",
+      "expectedOutcome": "a scheme that records no provenance yields no surface and no basis"
+    },
+    {
+      "clauseId": "case-46-clause-03",
+      "expectedAssertionId": "case-46-expected-03",
+      "operation": "documentDecision",
+      "fixtureScope": "case-46",
+      "expectedOutcome": "a record the engine does not keep is answered as not recorded"
+    }
+  ],
+  "case-47": [
+    {
+      "clauseId": "case-47-clause-01",
+      "expectedAssertionId": "case-47-expected-01",
+      "operation": "documentDecision",
+      "fixtureScope": "case-47",
+      "expectedOutcome": "a rejected decision is recorded as rejected"
+    },
+    {
+      "clauseId": "case-47-clause-02",
+      "expectedAssertionId": "case-47-expected-02",
+      "operation": "documentDecision",
+      "fixtureScope": "case-47",
+      "expectedOutcome": "a rejected decision leads to no marking"
+    }
+  ],
+  "case-48": [
+    {
+      "clauseId": "case-48-clause-01",
+      "expectedAssertionId": "case-48-expected-01",
+      "operation": "documentDecision",
+      "fixtureScope": "case-48",
+      "expectedOutcome": "an actor name holding a line break is refused"
+    },
+    {
+      "clauseId": "case-48-clause-02",
+      "expectedAssertionId": "case-48-expected-02",
+      "operation": "documentDecision",
+      "fixtureScope": "case-48",
+      "expectedOutcome": "the refusal is an invalid-input error with the detail invalid-actor"
+    }
+  ],
+  "case-49": [
+    {
+      "clauseId": "case-49-clause-01",
+      "expectedAssertionId": "case-49-expected-01",
+      "operation": "documentDecision",
+      "fixtureScope": "case-49",
+      "expectedOutcome": "a document date that is not a real calendar date is refused"
+    },
+    {
+      "clauseId": "case-49-clause-02",
+      "expectedAssertionId": "case-49-expected-02",
+      "operation": "documentDecision",
+      "fixtureScope": "case-49",
+      "expectedOutcome": "the refusal is an invalid-input error with the detail invalid-document-date"
+    }
+  ],
+  "case-50": [
+    {
+      "clauseId": "case-50-clause-01",
+      "expectedAssertionId": "case-50-expected-01",
+      "operation": "documentDecision",
+      "fixtureScope": "case-50",
+      "expectedOutcome": "a reason holding a control character other than a line break or tab is refused"
+    },
+    {
+      "clauseId": "case-50-clause-02",
+      "expectedAssertionId": "case-50-expected-02",
+      "operation": "documentDecision",
+      "fixtureScope": "case-50",
+      "expectedOutcome": "the refusal is an invalid-input error with the detail invalid-reason"
+    }
+  ],
+  "case-51": [
+    {
+      "clauseId": "case-51-clause-01",
+      "expectedAssertionId": "case-51-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-51",
+      "expectedOutcome": "a match across a paragraph break and a match inside one paragraph of one rule are one finding"
+    },
+    {
+      "clauseId": "case-51-clause-02",
+      "expectedAssertionId": "case-51-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-51",
+      "expectedOutcome": "the passage is the whole paragraphs that hold the evidence"
+    }
+  ],
+  "case-52": [
+    {
+      "clauseId": "case-52-clause-01",
+      "expectedAssertionId": "case-52-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-52",
+      "expectedOutcome": "a fact a rule states on another scope is written on that scope's surface, not in the marking's own text"
+    },
+    {
+      "clauseId": "case-52-clause-02",
+      "expectedAssertionId": "case-52-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-52",
+      "expectedOutcome": "an authored marking that carries the marking's own facts covers the rule"
+    },
+    {
+      "clauseId": "case-52-clause-03",
+      "expectedAssertionId": "case-52-expected-03",
+      "operation": "auditDocument",
+      "fixtureScope": "case-52",
+      "expectedOutcome": "the rules' effective marking is the marking's own text alone"
+    }
+  ],
+  "case-53": [
+    {
+      "clauseId": "case-53-clause-01",
+      "expectedAssertionId": "case-53-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-53",
+      "expectedOutcome": "an authored marking below the level the rule states does not cover it"
+    },
+    {
+      "clauseId": "case-53-clause-02",
+      "expectedAssertionId": "case-53-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-53",
+      "expectedOutcome": "the missing label is spelled as the marking's own output writes it"
+    }
+  ],
+  "case-54": [
+    {
+      "clauseId": "case-54-clause-01",
+      "expectedAssertionId": "case-54-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-54",
+      "expectedOutcome": "where one format writes every marking, a fact a rule states on a scope another declared format writes is written through that format beside the marking's own text"
+    },
+    {
+      "clauseId": "case-54-clause-02",
+      "expectedAssertionId": "case-54-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-54",
+      "expectedOutcome": "a fact a declared format writes is not reported as a limitation"
+    }
+  ],
+  "case-55": [
+    {
+      "clauseId": "case-55-clause-01",
+      "expectedAssertionId": "case-55-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-55",
+      "expectedOutcome": "a part whose marking lacks a fact a rule states in it is not covered, whatever the whole states"
+    },
+    {
+      "clauseId": "case-55-clause-02",
+      "expectedAssertionId": "case-55-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-55",
+      "expectedOutcome": "a part that is not covered leaves the guidance short though the whole covers its own requirement"
+    }
+  ],
+  "case-56": [
+    {
+      "clauseId": "case-56-clause-01",
+      "expectedAssertionId": "case-56-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-56",
+      "expectedOutcome": "an end a rule states and an end worked out from another rule's duration are compared"
+    },
+    {
+      "clauseId": "case-56-clause-02",
+      "expectedAssertionId": "case-56-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-56",
+      "expectedOutcome": "the later end is recorded and the surface is valid"
+    }
+  ],
+  "case-57": [
+    {
+      "clauseId": "case-57-clause-01",
+      "expectedAssertionId": "case-57-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-57",
+      "expectedOutcome": "rules of two guides are recorded as several bases"
+    },
+    {
+      "clauseId": "case-57-clause-02",
+      "expectedAssertionId": "case-57-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-57",
+      "expectedOutcome": "each citation is listed in the order of the basis"
+    }
+  ],
+  "case-58": [
+    {
+      "clauseId": "case-58-clause-01",
+      "expectedAssertionId": "case-58-expected-01",
+      "operation": "auditDocument",
+      "fixtureScope": "case-58",
+      "expectedOutcome": "a conflict in a category only another surface writes leaves the marking's own text valid"
+    },
+    {
+      "clauseId": "case-58-clause-02",
+      "expectedAssertionId": "case-58-expected-02",
+      "operation": "auditDocument",
+      "fixtureScope": "case-58",
+      "expectedOutcome": "the surface that writes the category is not valid and names the conflict"
     }
   ]
 }

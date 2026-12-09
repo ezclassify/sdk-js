@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EzClassifyClient } from '../src/ezclassify-client';
 import { EzClassifyError } from '../src/errors';
 import { mockResponse, stubFetch } from './fetch-mock';
-import { corpusResult } from './contract-fixtures';
+import { corpusBody, corpusResult } from './contract-fixtures';
 
 function envelope(result: unknown, responseProjection?: unknown) {
     return {
@@ -233,23 +233,19 @@ describe('EzClassifyClient Context operations', () => {
     });
 
     it('preserves stable server code, detail, status, and body', async () => {
-        const body = {
-            error: 'Guide determination is stale.',
-            code: 'INVALID_INPUT',
-            detail: 'stale-guide-determination',
-        };
-        fetchMock.mockResolvedValue(mockResponse(409, JSON.stringify(body)));
+        const body = corpusBody('ctx-document-audit.empty-text');
+        fetchMock.mockResolvedValue(mockResponse(400, JSON.stringify(body)));
         let error: EzClassifyError | undefined;
         try {
-            await client().audit({ text: 'record' });
+            await client().audit({ text: '' });
         } catch (caught) {
             error = caught as EzClassifyError;
         }
         expect(error).toBeInstanceOf(EzClassifyError);
         expect(error).toMatchObject({
-            status: 409,
+            status: 400,
             code: 'INVALID_INPUT',
-            detail: 'stale-guide-determination',
+            detail: 'empty-document',
             body,
         });
     });

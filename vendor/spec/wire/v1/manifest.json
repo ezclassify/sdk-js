@@ -2,10 +2,11 @@
     "contractDivergences": [],
     "corpusVersion": "v1",
     "coverage": {
-        "cases": 116,
-        "operationsCovered": 34
+        "cases": 121,
+        "operationsCovered": 35
     },
     "determinism": {
+        "assignedPerCall": "A case may list, as JSON pointers into its response body, members the runtime assigns on each call. The recording holds the sample instant 2026-01-01T00:00:00.000Z at each, so the rest of the body compares exactly.",
         "objectKeyOrder": "Object keys are ordered on serialization, recursively, including inside recorded response bodies. Array order is the server's own and is preserved.",
         "omittedResponseHeaders": {
             "access-control-*": "CORS is deployment configuration (EZCLASSIFY_ALLOWED_ORIGINS), not operation semantics. The recording would pin one deployment.",
@@ -40,13 +41,13 @@
     "generation": {
         "contractVersion": "1.0.0-dev.30",
         "generator": "ezclassify-wire-corpus-recorder",
-        "generatorDigest": "sha256:59f52a89d91df3d720d20463eb082bcdceaea462a7bc2ff4bae745e8146e89ec"
+        "generatorDigest": "sha256:f798ee7e19a467fa60a43a7348bfa6e4b89ce8c0d6f966a432ebf7d7873066a3"
     },
     "runtime": {
         "engineVersion": "1.0.0-dev.30"
     },
     "spec": {
-        "digest": "sha256:85ffd6feb6e21f33bd9c6f0e9a220a2790469d63ccf9afca523a8dec00b1f3ff",
+        "digest": "sha256:9b56dc09a7c97ed7a67d45f96c779d0f54a2b5540d065aad6c3395c98889e96e",
         "infoVersion": "1.0.0-dev.30",
         "package": "@ezclassify/openapi",
         "packageVersion": "1.0.0-dev.30"

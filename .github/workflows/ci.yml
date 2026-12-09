@@ -64,8 +64,19 @@ jobs:
         with:
           producer: ezclassify/contracts
           packages: '@ezclassify/types @ezclassify/tsconfig @ezclassify/openapi @ezclassify/conformance @ezclassify/conformance-server'
+          require-pins: 'false'
           publication-app-id: '5819382'
           token: ${{ github.token }}
+
+      # The committed manifests keep their `^1.0.0-0` ranges. This install pins
+      # the five contracts packages to the exact snapshot resolved above, in the
+      # disposable checkout only, and the step after Install puts the manifests
+      # back. An exact version outranks the `--tag=dev` choice in deps:relock.
+      - name: Pin the contracts packages for this CI install
+        if: steps.upstream.outputs.version != ''
+        env:
+          CONTRACTS_SNAPSHOT: ${{ steps.upstream.outputs.version }}
+        run: node scripts/ci-contracts-snapshot.mjs pin
 
       # The lockfile is not committed (.gitignore), so the install resolves one
       # from an empty tree and proves those exact bytes with npm ci.
@@ -85,6 +96,10 @@ jobs:
         with:
           mode: generated
           relock-installs: 'false'
+
+      - name: Restore the committed manifests
+        if: steps.upstream.outputs.version != ''
+        run: node scripts/ci-contracts-snapshot.mjs restore
 
       - name: No proprietary dependency crept in
         # The one invariant this repository cannot afford to lose. Public code

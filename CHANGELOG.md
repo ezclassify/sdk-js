@@ -14,5 +14,6 @@ on an EzClassify REST deployment.
 ## [1.0.0]
 
 The first public release. A typed HTTP client for a running EzClassify REST
-deployment, covering the scheme, guide, access, and composed-context operations.
-It ships no engine: every classification answer comes from the server.
+deployment, covering the scheme, guide, access, and composed-context operations,
+including recording a person's decision on a guide finding. It ships no
+engine: every classification answer comes from the server.

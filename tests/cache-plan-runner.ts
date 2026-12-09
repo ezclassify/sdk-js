@@ -318,6 +318,19 @@ const DRIVERS: Readonly<Record<string, CaseDriver>> = {
             text: 'OPEN\nThis document is releasable.',
         }),
     ),
+    'context.decide|ctx-document-decision.accepted': noSignal((client) =>
+        client.context.decide({
+            documentDate: '2026-12-05',
+            text: 'LOW\nThe launch date is in the handbook.',
+            actor: { id: 'reviewer-1', name: 'A. Reviewer' },
+            determination: {
+                findingId:
+                    'sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7',
+                decision: 'accepted',
+                reason: 'The handbook item covers this passage.',
+            },
+        }),
+    ),
     'context.accessRequirements|ctx-access-describe-requirements.ok': noSignal(
         (client) => client.context.accessRequirements({ marking: 'OPEN' }),
     ),

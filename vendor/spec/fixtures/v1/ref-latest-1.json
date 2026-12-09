@@ -1,0 +1,245 @@
+{
+  "scheme": {
+    "data": {
+      "categories": [
+        {
+          "id": "kind",
+          "label": "Kind",
+          "position": 0,
+          "required": false,
+          "rollup": "pipeline",
+          "single": true
+        },
+        {
+          "id": "until",
+          "label": "Until",
+          "position": 1,
+          "required": false,
+          "rollup": "pipeline",
+          "single": true
+        },
+        {
+          "id": "code",
+          "label": "Code",
+          "position": 2,
+          "required": false,
+          "rollup": "pipeline",
+          "single": true
+        },
+        {
+          "id": "tag",
+          "label": "Tag",
+          "position": 3,
+          "required": false,
+          "rollup": "pipeline",
+          "single": false
+        }
+      ],
+      "concepts": [
+        {
+          "categories": [
+            "kind"
+          ],
+          "id": "ON",
+          "name": "Ends on",
+          "parents": [],
+          "position": 0,
+          "rank": 0,
+          "text_input": {
+            "encoding": {
+              "accepts": [
+                "YYYY-MM-DD",
+                "YYYYMMDD"
+              ],
+              "canonical": "YYYY-MM-DD",
+              "type": "calendar-date"
+            },
+            "label": "Date"
+          },
+          "views": {
+            "default": "ON {value}"
+          }
+        },
+        {
+          "categories": [
+            "kind"
+          ],
+          "id": "OPEN",
+          "name": "Open",
+          "parents": [],
+          "position": 1,
+          "rank": 0,
+          "views": {
+            "default": "OPEN"
+          }
+        },
+        {
+          "categories": [
+            "kind"
+          ],
+          "id": "HOLD",
+          "name": "Hold",
+          "parents": [],
+          "position": 2,
+          "rank": 1,
+          "views": {
+            "default": "HOLD"
+          }
+        },
+        {
+          "categories": [
+            "until"
+          ],
+          "id": "UNTIL",
+          "name": "Held until",
+          "parents": [],
+          "position": 0,
+          "rank": 0,
+          "text_input": {
+            "encoding": {
+              "accepts": [
+                "YYYY-MM-DD",
+                "YYYYMMDD"
+              ],
+              "canonical": "YYYY-MM-DD",
+              "type": "calendar-date"
+            },
+            "label": "Date"
+          },
+          "views": {
+            "default": "UNTIL {value}"
+          }
+        },
+        {
+          "categories": [
+            "until"
+          ],
+          "id": "NO_END",
+          "name": "Held with no end",
+          "parents": [],
+          "position": 1,
+          "rank": 0,
+          "views": {
+            "default": "NO END"
+          }
+        },
+        {
+          "categories": [
+            "code"
+          ],
+          "id": "C1",
+          "name": "Code 1",
+          "parents": [],
+          "position": 0,
+          "views": {
+            "default": "C1"
+          }
+        },
+        {
+          "categories": [
+            "code"
+          ],
+          "id": "C2",
+          "name": "Code 2",
+          "parents": [],
+          "position": 1,
+          "views": {
+            "default": "C2"
+          }
+        },
+        {
+          "categories": [
+            "tag"
+          ],
+          "id": "T1",
+          "name": "Tag 1",
+          "parents": [],
+          "position": 0,
+          "views": {
+            "default": "T1"
+          }
+        },
+        {
+          "categories": [
+            "tag"
+          ],
+          "id": "T2",
+          "name": "Tag 2",
+          "parents": [],
+          "position": 1,
+          "views": {
+            "default": "T2"
+          }
+        }
+      ]
+    },
+    "default_scope": "line",
+    "description": "Conformance test scheme for the latest rollup step. A kind (a plain end on a date, an open kind with no end, or a hold ranked above both), the hold's own limit (an end on a date, or a limit of the same rank with no end), the hold's code and its tags are decided together by one pipeline. Ends are read in either date form the concepts accept. Tests: the later of two plain ends wins, in either form and in either order, and one day in two forms is one end; a higher rank wins over a lower one that ends no later, and wins with no end of its own; of equal ranks the later end wins with its own code; holding nothing in a category ranks as its lowest concept; and every contributor's facts are kept, for the scheme's own checks to judge, when a lower rank ends later than the winner, when a lower rank has no end to compare, when a contributor's ends name different days, or when equal ranks share an end or one has none. Kept facts in the tags, which hold several values, still make a valid marking.",
+    "id": "ref-latest-1",
+    "name": "Reference Latest 1",
+    "parse": {
+      "normalize": []
+    },
+    "part": {
+      "required": false
+    },
+    "render": {
+      "default": "default",
+      "formats": [
+        {
+          "fields": [
+            {
+              "category": "kind"
+            },
+            {
+              "category": "until"
+            },
+            {
+              "category": "code"
+            },
+            {
+              "category": "tag",
+              "separator": ","
+            }
+          ],
+          "id": "default",
+          "mode": "inline",
+          "separator": "/",
+          "surface": "line"
+        }
+      ]
+    },
+    "rollup_pipelines": [
+      {
+        "categories": [
+          "kind",
+          "until",
+          "code",
+          "tag"
+        ],
+        "explanation": "The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
+        "id": "ends",
+        "steps": [
+          {
+            "then": {
+              "latest": {
+                "ends": [
+                  "ON",
+                  "UNTIL"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "scopes": [
+      {
+        "id": "line",
+        "label": "Line"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

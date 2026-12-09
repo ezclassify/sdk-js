@@ -22,6 +22,8 @@ import type {
     CrosswalkTranslationResult,
     DocumentAssessmentInput,
     DocumentAuditReport,
+    DocumentDecisionInput,
+    DocumentDecisionResult,
     AccessRequirementsInput,
     AccessRequirementsDescription,
     SchemePublicView,
@@ -464,7 +466,16 @@ export interface EzClassifyClientOptions {
     disableCache?: boolean;
     /**
      * Override the fetch implementation, for tests or for a host that needs its
-     * own transport. Defaults to `globalThis.fetch`.
+     * own transport. Defaults to `globalThis.fetch`, which the client calls
+     * with redirects set to manual so a redirect is reported as an error rather
+     * than followed.
+     *
+     * A supplied implementation is used as given. The client reports a redirect
+     * answer as an error and never follows it, but it cannot stop a transport
+     * that follows redirects itself. A redirect with status 307 or 308 repeats
+     * the request and its body, so a supplied implementation that follows one
+     * can send a recorded guide decision twice. Configure it to refuse
+     * redirects.
      */
     fetchImpl?: typeof fetch;
 }
@@ -907,7 +918,13 @@ export class EzClassifyClient implements RemoteContextAdapter {
         const fetchImpl = options?.fetchImpl;
         this._fetch = fetchImpl
             ? (url, init) => fetchImpl(url, init)
-            : (url, init) => globalThis.fetch(url, init);
+            : // A redirect is never followed: 307 and 308 repeat the request
+              // and its body, which would send a recorded decision twice. With
+              // `manual` the answer comes back as the redirect itself on Node
+              // and as an opaque redirect in a browser, and `_attempt` turns
+              // both into one error.
+              (url, init) =>
+                  globalThis.fetch(url, { ...init, redirect: 'manual' });
         this._cache = options?.disableCache ? null : new RequestCache();
         this._versionPinned = isVersionPinned(options);
         this.scheme = new SchemeOps(this);
@@ -1157,7 +1174,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
 
     /**
      * Open the Context binding: read the Context description, and nothing else.
-     * Called by {@link connectContext}.
+     * Called by `connectContext()`.
      *
      * @throws {EzClassifyError} If the description cannot be read.
      * @internal
@@ -1196,7 +1213,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
 
     /**
      * One load, started over when the composition moves while it reads, up to
-     * {@link LOAD_ATTEMPTS} times so a binding that never settles still ends.
+     * `LOAD_ATTEMPTS` times so a binding that never settles still ends.
      */
     private async _runLoad(): Promise<void> {
         for (let attempt = 0; attempt < LOAD_ATTEMPTS; attempt += 1) {
@@ -1276,6 +1293,17 @@ export class EzClassifyClient implements RemoteContextAdapter {
         input: DocumentAssessmentInput,
     ): Promise<ContextOperationResult<DocumentAuditReport>> {
         return this.context.audit(input);
+    }
+
+    /**
+     * Record one decision on a guide finding through the bound remote Context
+     * and answer with the audit it leads to. Never cached, and never sent twice
+     * for one call.
+     */
+    async decide(
+        input: DocumentDecisionInput,
+    ): Promise<ContextOperationResult<DocumentDecisionResult>> {
+        return this.context.decide(input);
     }
 
     /** Evaluate a trusted target and retain the resolved Context envelope. */
@@ -1671,6 +1699,26 @@ export class EzClassifyClient implements RemoteContextAdapter {
     }
 
     /**
+     * {@link _request} for an operation whose effect the server keeps, such as a
+     * recorded decision.
+     *
+     * A transport failure leaves it unknown whether the server acted, so this
+     * request is not replayed after one. It is still replayed once with a fresh
+     * credential when the server answered with the constant denial, because
+     * that answer is sent before the operation runs.
+     *
+     * @internal
+     */
+    async _requestRecording<T>(
+        path: string,
+        body: unknown,
+        signal?: AbortSignal,
+    ): Promise<T> {
+        return (await this._requestOnce<T>('POST', path, body, signal, false))
+            .body;
+    }
+
+    /**
      * {@link _request}, also reporting the composition generation the answer
      * belongs to, for a caller that holds it as connection state: the
      * generation the request was sent in, or the new one when this answer
@@ -1691,12 +1739,18 @@ export class EzClassifyClient implements RemoteContextAdapter {
         return { body: answer.body, generation: answer.movedTo ?? sentIn };
     }
 
-    /** One request with its single replay; see {@link _request}. */
+    /**
+     * One request with its single replay; see {@link _request}.
+     *
+     * `replayAfterTransportFailure` is false for a request that must not reach
+     * the server twice.
+     */
     private async _requestOnce<T>(
         method: 'GET' | 'POST',
         path: string,
         body?: unknown,
         signal?: AbortSignal,
+        replayAfterTransportFailure = true,
     ): Promise<Attempted<T>> {
         // Read before the attempt: the replay decision is about the state the
         // request started from.
@@ -1715,7 +1769,15 @@ export class EzClassifyClient implements RemoteContextAdapter {
                     signal,
                 );
             } catch (err: unknown) {
-                if (!this._isSuspectedAuthFailure(err, wasWorking)) throw err;
+                if (
+                    !this._isSuspectedAuthFailure(
+                        err,
+                        wasWorking,
+                        replayAfterTransportFailure,
+                    )
+                ) {
+                    throw err;
+                }
                 if (!this._canReplayWithFreshToken()) throw err;
                 // The credential the host is about to hand back may belong to
                 // a different caller than the one the held entries were
@@ -1753,13 +1815,14 @@ export class EzClassifyClient implements RemoteContextAdapter {
     private _isSuspectedAuthFailure(
         err: unknown,
         wasWorking: boolean,
+        countTransportFailure: boolean,
     ): boolean {
         if (!wasWorking) return false;
         if (!this._authConfigured) return false;
         if (!(err instanceof EzClassifyError)) return false;
         return (
             err.possiblyUnauthenticated === true ||
-            err.code === ErrorCodes.NETWORK
+            (countTransportFailure && err.code === ErrorCodes.NETWORK)
         );
     }
 
@@ -1892,6 +1955,23 @@ export class EzClassifyClient implements RemoteContextAdapter {
             response.headers?.get(RESOLVED_COMPOSITION_HEADER),
             reporter,
         );
+
+        if (
+            (response.status >= 300 && response.status < 400) ||
+            response.type === 'opaqueredirect'
+        ) {
+            throw new EzClassifyError(
+                `API error ${response.status || 'redirect'} from ${method} ${path}: the runtime answered with a redirect. ` +
+                    `The client does not follow redirects, so a request is never sent twice. ` +
+                    `Set the client's base URL to the runtime's final address.`,
+                ErrorCodes.HTTP,
+                undefined,
+                {
+                    ...(response.status > 0 ? { status: response.status } : {}),
+                    requestPath: path,
+                },
+            );
+        }
 
         if (!response.ok) {
             let errorBody: string;

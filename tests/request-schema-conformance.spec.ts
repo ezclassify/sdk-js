@@ -32,6 +32,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type {
     Assertion,
+    GuideActor,
     GuideDeterminationInput,
     ProcessingContext,
 } from '@ezclassify/types';
@@ -326,13 +327,17 @@ const determinations: GuideDeterminationInput = {
     findings: [
         {
             findingId: 'finding-1',
-            documentDigest: 'sha256:abc',
             decision: 'accepted',
             reason: 'Confirmed by analyst',
             proposalOrigin: 'analyst-authored',
         },
     ],
     manualSelections: [],
+};
+
+const actor: GuideActor = {
+    id: 'reviewer-1',
+    name: 'A. Reviewer, Program Analyst',
 };
 
 const signal = new AbortController().signal;
@@ -560,6 +565,20 @@ const CASES: Record<
                 text: 'document text',
                 guideDeterminations: determinations,
                 responseProfile: 'full',
+                documentDate: '2026-12-05',
+                actor,
+            }),
+    ],
+    'context.decide': [
+        'document/decision',
+        (c) =>
+            c.context.decide({
+                text: 'document text',
+                guideDeterminations: determinations,
+                responseProfile: 'full',
+                documentDate: '2026-12-05',
+                actor,
+                determination: determinations.findings[0]!,
             }),
     ],
 
@@ -716,6 +735,20 @@ const CASES: Record<
                 text: 'document text',
                 guideDeterminations: determinations,
                 responseProfile: 'full',
+                documentDate: '2026-12-05',
+                actor,
+            }),
+    ],
+    'client.decide': [
+        'document/decision',
+        (c) =>
+            c.decide({
+                text: 'document text',
+                guideDeterminations: determinations,
+                responseProfile: 'full',
+                documentDate: '2026-12-05',
+                actor,
+                determination: determinations.findings[0]!,
             }),
     ],
 };

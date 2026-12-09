@@ -34,6 +34,8 @@ import type {
     CrosswalkTranslationResult,
     DocumentAssessmentInput,
     DocumentAuditReport,
+    DocumentDecisionInput,
+    DocumentDecisionResult,
     AccessRequirementsInput,
     AccessRequirementsDescription,
     RemoteAccessEngineAdapter,
@@ -1507,6 +1509,30 @@ export class ContextOps {
         return this._request<DocumentAuditReport>(
             'document/audit',
             input,
+            'required',
+        );
+    }
+
+    /**
+     * Record one decision on a guide finding and answer with the audit that
+     * decision leads to.
+     *
+     * Every call goes to the wire and is never cached: the request is what puts
+     * the decision in the runtime's audit log, and the result's `recorded` says
+     * whether it got there. A decision is sent once. After a transport failure
+     * the call rejects rather than send it again, since the server may already
+     * have written the record; the caller decides whether to ask again.
+     *
+     * @param input - The document, the person deciding, and the decision
+     */
+    async decide(
+        input: DocumentDecisionInput,
+    ): Promise<ContextOperationResult<DocumentDecisionResult>> {
+        return parseContextOperationResult<DocumentDecisionResult>(
+            await this._c._requestRecording<unknown>(
+                this._c._ctxScopedPath('document/decision'),
+                input,
+            ),
             'required',
         );
     }

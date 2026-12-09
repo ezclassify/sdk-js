@@ -1,0 +1,40 @@
+{
+    "guide": {
+        "cited_as": "Reference Annex, Reference Records Office, dated 20260901",
+        "contact": "Reference Records Office help desk",
+        "description": "Conformance test guide bound to the same scheme as ref-guide-2, so a marking can rest on two guides. Rules: rule-annex (keyword: annex, outcome MED, lasts until a fixed date). Tests: rules of two guides are the basis for the scheme's wording for several, and each citation is listed.",
+        "id": "ref-guide-4",
+        "issued": "2026-09-01",
+        "issuer": "Reference Records Office",
+        "name": "Reference Guide 4",
+        "rules": [
+            {
+                "description": "Applies when a document attaches the annex. Contributes MED and lasts until a fixed date.",
+                "duration": {
+                    "until": "2045-01-01"
+                },
+                "id": "rule-annex",
+                "keywords": [
+                    "annex"
+                ],
+                "name": "Annex",
+                "outcome": {
+                    "rendered": "MED"
+                },
+                "reference": "A.1"
+            }
+        ],
+        "target_schemes": [
+            {
+                "id": "ref-scheme-3"
+            }
+        ],
+        "version": "1.0.0",
+        "vocabulary": {
+            "rule": {
+                "plural": "items",
+                "singular": "item"
+            }
+        }
+    }
+}

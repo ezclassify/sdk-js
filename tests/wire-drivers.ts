@@ -67,6 +67,7 @@ export type BindingName =
     | 'ctx:ez-marked'
     | 'ctx:ez-minimal'
     | 'ctx:ez-presets'
+    | 'ctx:ez-record'
     | 'ctx:ez-release'
     | 'ctx:ez-share';
 
@@ -158,6 +159,13 @@ export function buildClient(
             return new EzClassifyClient(baseUrl, {
                 ...shared,
                 contextId: 'ez-presets',
+                contextToken: CONTEXT_CARRIER,
+                contextVersion: '1.0.0',
+            });
+        case 'ctx:ez-record':
+            return new EzClassifyClient(baseUrl, {
+                ...shared,
+                contextId: 'ez-record',
                 contextToken: CONTEXT_CARRIER,
                 contextVersion: '1.0.0',
             });
@@ -597,6 +605,20 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         },
     },
 
+    // The describe exchange the guide record cases connect through.
+    'ctx-describe.record': {
+        binding: 'ctx:ez-record',
+        cases: ['ctx-describe.record'],
+        run: (client) => client.describeContext(),
+        verify: (outcome, recorded) => {
+            const description = resolved(outcome) as Record<string, unknown>;
+            const wire = body(recorded, 'ctx-describe.record');
+            for (const member of ['id', 'version', 'guides'] as const) {
+                equals(description[member], wire[member], `the ${member}`);
+            }
+        },
+    },
+
     // A Context whose every component is pinned: its description is the read
     // a transport cache may reuse, and the client reads it like any other.
     'ctx-describe.pinned': {
@@ -637,6 +659,22 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
             ),
     },
 
+    'ctx-document-audit.guide-finding': {
+        binding: 'ctx:ez-full',
+        cases: ['ctx-document-audit.guide-finding'],
+        run: (client) =>
+            client.context.audit({
+                documentDate: '2026-12-05',
+                text: 'OPEN\nThis paragraph is sensitive.',
+            }),
+        verify: (outcome, recorded) =>
+            equals(
+                resolved(outcome),
+                body(recorded, 'ctx-document-audit.guide-finding'),
+                'audit keeps the nomination a decision names, whole',
+            ),
+    },
+
     'ctx-document-audit.empty-text': failure(
         'ctx:ez-full',
         'ctx-document-audit.empty-text',
@@ -653,6 +691,59 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
                 'the refusal keeps the wire detail',
             );
         },
+    ),
+
+    'ctx-document-audit.guide-finding-provenance': {
+        binding: 'ctx:ez-record',
+        cases: ['ctx-document-audit.guide-finding-provenance'],
+        run: (client) =>
+            client.context.audit({
+                documentDate: '2026-12-05',
+                text: 'LOW\nThe launch date is in the handbook.',
+            }),
+        verify: (outcome, recorded) =>
+            equals(
+                resolved(outcome),
+                body(recorded, 'ctx-document-audit.guide-finding-provenance'),
+                'audit keeps the guide, the rule and the passage a finding rests on, whole',
+            ),
+    },
+
+    'ctx-document-decision.accepted': {
+        binding: 'ctx:ez-record',
+        cases: ['ctx-document-decision.accepted'],
+        run: (client) =>
+            client.context.decide({
+                documentDate: '2026-12-05',
+                text: 'LOW\nThe launch date is in the handbook.',
+                actor: { id: 'reviewer-1', name: 'A. Reviewer' },
+                determination: {
+                    findingId:
+                        'sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7',
+                    decision: 'accepted',
+                    reason: 'The handbook item covers this passage.',
+                },
+            }),
+        verify: (outcome, recorded) =>
+            equals(
+                resolved(outcome),
+                body(recorded, 'ctx-document-decision.accepted'),
+                'a decision keeps the recorded decision and the resulting report whole',
+            ),
+    },
+
+    'ctx-document-decision.unknown-finding': recordedRefusal(
+        'ctx-document-decision.unknown-finding',
+        (client) =>
+            client.context.decide({
+                text: 'OPEN\nThis paragraph is sensitive.',
+                actor: { id: 'reviewer-1', name: 'A. Reviewer' },
+                determination: {
+                    findingId:
+                        'sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+                    decision: 'accepted',
+                },
+            }),
     ),
 
     // -- scheme resources under a Context ----------------------------------
