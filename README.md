@@ -8,7 +8,7 @@
 TypeScript client library for the EzClassify REST API, installed as an npm
 package. It is a classification marking parser, validator and rollup with
 need-to-know access checks: it validates security markings and sensitivity
-labels, combines portion marks into an overall marking, and checks who may
+labels, rolls up input markings, and checks who may
 access a marked document. It works with IC Classification and Control
 Markings (CAPCO), Controlled Unclassified Information (CUI), Traffic Light
 Protocol (TLP) 2.0, Common Vulnerability Scoring System (CVSS), or marking
