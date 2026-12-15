@@ -1564,13 +1564,15 @@ paths:
       summary: Aggregate marking strings in a context
       description: >-
         Rolls markings up into the one whole marking that covers them, using the context's composed scheme rollup rules.
-        With no `context` the inputs are read as wholes, as in an aggregate such as the documents in a folder; `context`
-        names the role the inputs are read in, and `{ role: 'part', partOf }` reads each as a part of that whole, as in
-        a whole's parts rollup. Supply either `inputs` (marking strings) or `assertionSets` (already-parsed assertion
-        arrays for lossless transport of scope-only assertions and capture values): exactly one, not both. The :version
-        segment may be omitted to default to "latest". A deployment bounds the request body and the work one call may
-        spend: a body over its size limit is refused with 413 and code `BODY_LIMIT`, and a call that reaches its work
-        ceiling is refused with 413 and code `WORK_LIMIT`, never answered with a partial or invalid result.
+        Read `explanations` for the decisions behind the combined marking, including which concepts survived an
+        intersection and why a fallback applied. With no `context` the inputs are read as wholes, as in an aggregate
+        such as the documents in a folder; `context` names the role the inputs are read in, and `{ role: 'part', partOf
+        }` reads each as a part of that whole, as in a whole's parts rollup. Supply either `inputs` (marking strings) or
+        `assertionSets` (already-parsed assertion arrays for lossless transport of scope-only assertions and capture
+        values): exactly one, not both. The :version segment may be omitted to default to "latest". A deployment bounds
+        the request body and the work one call may spend: a body over its size limit is refused with 413 and code
+        `BODY_LIMIT`, and a call that reaches its work ceiling is refused with 413 and code `WORK_LIMIT`, never answered
+        with a partial or invalid result.
       tags:
         - context
         - scheme
@@ -2804,9 +2806,63 @@ components:
         - comparisons
         - rule
       description: Result of evaluating a single qualified access rule entry.
+    AggregateExplanation:
+      type: object
+      properties:
+        operation:
+          type: string
+          description: The rollup operator or pipeline action that made the decision.
+        category:
+          type: string
+          description: Id of the category the decision concerns.
+        reason:
+          type: string
+          description: Why the operation produced this outcome for the contributing markings.
+        concepts:
+          type: array
+          items:
+            type: string
+          description: Concept ids selected or affected by the operation.
+        intersection:
+          type: array
+          items:
+            type: string
+          description: >-
+            Concept ids common to the contributors before any fallback. An empty array means they shared no concept in
+            the intersection.
+        categories:
+          type: array
+          items:
+            type: string
+          description: Category ids considered together by a cross-category operation.
+        fallbackApplied:
+          type: string
+          description: Id of the concept the scheme substituted for the intersection.
+        schemeId:
+          type: string
+          description: Target scheme id when the evaluation combines results from several schemes.
+        pipelineId:
+          type: string
+          description: Id of the rollup pipeline that made this decision.
+        step:
+          type: integer
+          description: One-based position of the step within its pipeline.
+          minimum: 1
+      required:
+        - operation
+        - category
+        - reason
+      description: >-
+        One decision in a rollup. Later steps can replace an intermediate result. Read the final marking from the result
+        that carries these decisions.
     AggregateResult:
       type: object
       properties:
+        explanations:
+          type: array
+          items:
+            $ref: "#/components/schemas/AggregateExplanation"
+          description: Decisions that produced the combined marking, in execution order.
         assertions:
           type: array
           items:
@@ -3157,7 +3213,7 @@ components:
           description: Resolved human-readable label (always a plain string).
         required:
           type: boolean
-          description: Whether at least one concept is required for a valid marking.
+          description: Whether this category requires a concept on its own validation surface.
         single:
           type: boolean
           description: Whether only one concept can be selected in this category.
@@ -3266,6 +3322,11 @@ components:
     CheckCoverageResult:
       type: object
       properties:
+        explanations:
+          type: array
+          items:
+            $ref: "#/components/schemas/AggregateExplanation"
+          description: Decisions that produced the children's rollup in `rendered`, in execution order.
         covered:
           type: boolean
           description: >-
@@ -5008,8 +5069,8 @@ components:
             Validation surface of the rollup, using the scheme's scope ids. Names what the combined marking is, not what
             any one contributor was. Omitted, the rollup is a whole marking and every required category belonging to the
             marking as a whole must be covered by the combined result: a contributor that omits one is not faulted for
-            it. Given a scope id, the inputs are fragments of that one surface and only the required categories that
-            surface owns are demanded of the rollup.
+            it. A scope id selects which categories marked `required: true` must be covered. Matching
+            `whole.required_categories` conditions apply to the rollup regardless of surface.
       additionalProperties: false
       description: POST /v1/ctx/{ctxId}/{version?}/scheme/aggregate
     CtxSchemeCheckCoverageRequestBody:
@@ -5154,9 +5215,9 @@ components:
           type: string
           description: >-
             Validation surface: names which surface of a marking `input` is, using the scheme's scope ids. Omitted, the
-            input is a whole marking and every required category belonging to the marking as a whole must be covered.
-            Given a scope id, the input is that surface's fragment and only the required categories that surface owns
-            are demanded.
+            input is a whole marking and every required category belonging to the marking as a whole must be covered. A
+            scope id selects which categories marked `required: true` must be covered. A whole also needs every category
+            required by a matching `whole.required_categories` condition, regardless of surface.
         parts:
           type: array
           items:
@@ -5354,8 +5415,8 @@ components:
           description: >-
             Validation surface: names which surface of a marking the input is, using the scheme's scope ids. Omitted,
             the input is a whole marking and every required category belonging to the marking as a whole must be
-            covered. Given a scope id, the input is that surface's fragment and only the required categories that
-            surface owns are demanded.
+            covered. A scope id selects which categories marked `required: true` must be covered. A whole also needs
+            every category required by a matching `whole.required_categories` condition, regardless of surface.
         parts:
           type: array
           items:
@@ -5434,7 +5495,7 @@ components:
           type:
             - string
             - "null"
-          description: First authored document-wide marking, or null when absent.
+          description: First authored whole with its associated surfaces combined, or null when absent.
         wholes:
           type: array
           items:
@@ -5654,6 +5715,13 @@ components:
     DocumentMarkingRequirements:
       type: object
       properties:
+        wholeCategories:
+          type: array
+          items:
+            type: string
+          description: >-
+            Category ids required by the whole conditions that hold for this document. Omitted when no condition
+            requires a category.
         whole:
           type: boolean
           description: Whether an authored document-wide marking is required.
@@ -5836,6 +5904,13 @@ components:
     DocumentWholeOccurrence:
       type: object
       properties:
+        surfaces:
+          type: array
+          items:
+            $ref: "#/components/schemas/DocumentWholeSurface"
+          description: >-
+            Separately located surfaces associated with this occurrence. Each has its own byte range in the original
+            document. Omitted when empty.
         marking:
           type: string
           description: The whole marking as the document writes it.
@@ -5855,6 +5930,32 @@ components:
         - end
         - offsetEncoding
       description: One authored document-wide marking occurrence.
+    DocumentWholeSurface:
+      type: object
+      properties:
+        surface:
+          type: string
+          description: Scheme surface id.
+        marking:
+          type: string
+          description: Text of this surface as written.
+        start:
+          type: integer
+          description: Zero-based inclusive UTF-8 byte offset.
+        end:
+          type: integer
+          description: Zero-based exclusive UTF-8 byte offset.
+        offsetEncoding:
+          type: string
+          const: utf-8-bytes
+          description: Offset encoding of the accepted document.
+      required:
+        - surface
+        - marking
+        - start
+        - end
+        - offsetEncoding
+      description: One surface of a whole marking at its original position in the document.
     EachAffix:
       type: object
       properties:
@@ -5935,6 +6036,13 @@ components:
     EvaluationResult:
       type: object
       properties:
+        explanations:
+          type: array
+          items:
+            $ref: "#/components/schemas/AggregateExplanation"
+          description: >-
+            Decisions that combined the contributing rules' markings, in execution order within each target scheme. In a
+            compiled result, the decisions appear on the compiled result itself.
         guideId:
           type: string
           description: The id of the guide evaluated. Absent when the result combines several guides.
@@ -5992,6 +6100,13 @@ components:
     ExplanationTrace:
       type: object
       properties:
+        explanations:
+          type: array
+          items:
+            $ref: "#/components/schemas/AggregateExplanation"
+          description: >-
+            How the supplied `parts` combined for comparison with the whole. Omitted when the engine made no rollup
+            decisions for those parts.
         input:
           type: string
           description: The marking text the explanation was asked for, as given.
@@ -6398,6 +6513,11 @@ components:
     GuideCompiledResult:
       type: object
       properties:
+        explanations:
+          type: array
+          items:
+            $ref: "#/components/schemas/AggregateExplanation"
+          description: Decisions that combined the contributing rules' markings, in execution order.
         assertions:
           type: array
           items:
@@ -7798,6 +7918,13 @@ components:
     ProcessResult:
       type: object
       properties:
+        explanations:
+          type: array
+          items:
+            $ref: "#/components/schemas/AggregateExplanation"
+          description: >-
+            How the supplied `parts` combined for comparison with the whole. Omitted when the engine made no rollup
+            decisions for those parts.
         assertions:
           type: array
           items:
@@ -9493,6 +9620,13 @@ components:
     ValidateResult:
       type: object
       properties:
+        explanations:
+          type: array
+          items:
+            $ref: "#/components/schemas/AggregateExplanation"
+          description: >-
+            How the supplied `parts` combined for comparison with the whole. Omitted when the engine made no rollup
+            decisions for those parts.
         assertions:
           type: array
           items:
