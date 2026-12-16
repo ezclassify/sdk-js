@@ -757,6 +757,13 @@
             "$ref": "#/definitions/RenderAssessment",
             "description": "The assessment of `rendered`: what it wrote of these facts, what it left out, what collapsed into an equivalent, and what it could not write at all. When `rendered` carries more than one surface, this is the combined assessment `RenderResult` describes. Read it before treating `rendered` as a transport."
         },
+        "conditionResults": {
+            "description": "Results in evaluateConditions order. Null means the available evidence cannot settle the condition.",
+            "items": {
+                "type": ["boolean", "null"]
+            },
+            "type": "array"
+        },
         "displayColor": {
             "$ref": "#/definitions/ConceptColor",
             "description": "Portable scheme-derived display color for the settled marking. Embedding hosts may override this presentation default."
