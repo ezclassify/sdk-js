@@ -5243,6 +5243,11 @@ components:
           description: >-
             Category ids to answer picker options for, against the settled facts, in `suggestionsFor`. Omitted, nothing
             is suggested and the field is absent from the result. An id the scheme does not declare is refused.
+        evaluateConditions:
+          type: array
+          items:
+            type: string
+          description: Named conditions to evaluate on the settled marking, in order. Unknown names are refused.
       required:
         - input
       additionalProperties: false
@@ -8046,6 +8051,13 @@ components:
           description: >-
             Portable scheme-derived display color for the settled marking. Embedding hosts may override this
             presentation default.
+        conditionResults:
+          type: array
+          items:
+            type:
+              - boolean
+              - "null"
+          description: Results in evaluateConditions order. Null means the available evidence cannot settle the condition.
         proposedFixes:
           type: array
           items:
