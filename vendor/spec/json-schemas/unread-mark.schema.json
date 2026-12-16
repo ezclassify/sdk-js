@@ -1,7 +1,59 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "definitions": {},
-    "description": "A wrapped mark a scan found but could not read.\n\nThe text matched the scheme's `embeddedMarking` pattern, which is how a part marking is written, but recognition read no marking in it, and it has no entry in `ScanOutcome.results`. Text that looks like a marking and carries none is reported rather than dropped, so a reader can see it and correct it. `start`/`end` are offsets in UTF-16 code units in the input text, as on `ScanResult`.",
+    "definitions": {
+        "Fix": {
+            "description": "One way to make the marking valid. Every change in it answers an error.\n\nA fix is a whole marking, not a patch: `rendered` is the complete marking the author would end up with. The engine proves each one before offering it: it reads the marking back, judges it the way it judges any input, and offers only those that read back valid.",
+            "properties": {
+                "adds": {
+                    "description": "Concepts introduced by the correction.",
+                    "items": {
+                        "$ref": "#/definitions/FixConceptReference"
+                    },
+                    "type": "array"
+                },
+                "keeps": {
+                    "description": "Concepts of the author's marking this fix keeps.",
+                    "items": {
+                        "$ref": "#/definitions/FixConceptReference"
+                    },
+                    "type": "array"
+                },
+                "message": {
+                    "description": "What this fix does, in words.",
+                    "type": "string"
+                },
+                "removes": {
+                    "description": "Concepts of the author's marking this fix removes because an error names them.",
+                    "items": {
+                        "$ref": "#/definitions/FixConceptReference"
+                    },
+                    "type": "array"
+                },
+                "rendered": {
+                    "description": "The complete corrected marking, verified by reading it back. For a wrapped scan occurrence this replaces the inner text only.",
+                    "type": "string"
+                }
+            },
+            "required": ["message", "rendered", "keeps", "adds", "removes"],
+            "type": "object"
+        },
+        "FixConceptReference": {
+            "description": "Stable reference to a concept a fix or change touches.",
+            "properties": {
+                "categoryId": {
+                    "description": "Owning category identifier.",
+                    "type": "string"
+                },
+                "conceptId": {
+                    "description": "Concept identifier.",
+                    "type": "string"
+                }
+            },
+            "required": ["conceptId", "categoryId"],
+            "type": "object"
+        }
+    },
+    "description": "A wrapped mark a scan found but could not read.\n\nThe scheme's embedded pattern located this text. The part reader found evidence of an attempted marking, such as a partial read or a suggested correction, but the scan could not return a marking in `ScanOutcome.results`. A wrapper or its position alone supplies no such evidence. `start`/`end` are offsets in UTF-16 code units in the input text, as on `ScanResult`.",
     "properties": {
         "end": {
             "description": "End position in the input text",
@@ -14,6 +66,13 @@
         "leading": {
             "description": "Whether the mark stands where a part mark goes: at the start of its paragraph. Both of these hold for a leading mark.\n\nIts line starts a paragraph. The line starts at the beginning of the text or just after the last line feed before `start`. It starts a paragraph when it is the first line, when the line before it is blank or ends in `.`, `!`, `?`, `:` or `;`, or when the line before it holds nothing but a marking read in the whole role, such as a banner.\n\nOnly whitespace and outline labels come before it on its line: at most three labels, each followed by whitespace, in no more than 64 UTF-16 code units after the line's leading whitespace. A line feed is not whitespace here. An outline label is one or more groups of one to four letters or digits, each closed by `.` or `)` and optionally opened by `(` (`1.`, `a)`, `(1)`, `iv.`, `1.a.`, `(a)(1)`); a dotted numeral (`1.2`, `1.2.3.`); one bullet (`-`, `*`, `•`, `‣`, `⁃`, `◦`, `▪` or `–`); or one to six `#`. So the mark in `(QQ) text`, `1. (QQ) text` and `a) 2. (QQ) text` leads, and the one in `See (QQ) text` does not.\n\nA mark that follows another mark on its line does not lead, whether the earlier mark was read or not: in `(S)(QQ)` and in `(S) (QQ)` only `(S)` leads. Wrapped text before a mark is a label rather than a mark when its text is one lowercase letter, that letter two or three times, one to three digits, or a lowercase roman numeral, so the mark in `(a) (QQ) text` leads.",
             "type": "boolean"
+        },
+        "proposedFixes": {
+            "description": "A verified correction to a spelling or a missing separator in the inner marking, when available. Preserve the scheme's wrapper. The attempted marking remains unread.",
+            "items": {
+                "$ref": "#/definitions/Fix"
+            },
+            "type": "array"
         },
         "start": {
             "description": "Start position in the input text",
