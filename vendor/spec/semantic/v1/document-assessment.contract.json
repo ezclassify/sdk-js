@@ -65,7 +65,12 @@
                 {
                     "operator": "equals",
                     "path": "result.guideAssessment.status",
-                    "value": "pending-determination"
+                    "value": "determined-insufficient"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.unresolvedCount",
+                    "value": 1
                 },
                 {
                     "operator": "equals",

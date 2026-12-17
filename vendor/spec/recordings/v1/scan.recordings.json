@@ -56,22 +56,7 @@
             "wrapped": true
           }
         ],
-        "unread": [
-          {
-            "end": 30,
-            "inner": "QZXJV",
-            "leading": true,
-            "start": 23,
-            "text": "(QZXJV)"
-          },
-          {
-            "end": 77,
-            "inner": "NOPE",
-            "leading": false,
-            "start": 71,
-            "text": "(NOPE)"
-          }
-        ]
+        "unread": []
       }
     },
     "4707351859d89c985d03ecfbac2916bd6704d9d4cf99ba66f6f816cb31a1a06a": {
