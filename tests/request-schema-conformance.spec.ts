@@ -363,6 +363,7 @@ const CASES: Record<
                 surface: 'portion',
                 parts: ['H//A', 'L'],
                 outputs: ['classification/portion', 'classification/banner'],
+                evaluateConditions: ['when-restricted'],
                 suggestFor: ['level', 'audience'],
                 signal,
             }),

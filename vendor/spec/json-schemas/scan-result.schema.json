@@ -216,6 +216,42 @@
             "enum": ["warning", "admonition"],
             "type": "string"
         },
+        "Fix": {
+            "description": "One way to make the marking valid. Every change in it answers an error.\n\nA fix is a whole marking, not a patch: `rendered` is the complete marking the author would end up with. The engine proves each one before offering it: it reads the marking back, judges it the way it judges any input, and offers only those that read back valid.",
+            "properties": {
+                "adds": {
+                    "description": "Concepts introduced by the correction.",
+                    "items": {
+                        "$ref": "#/definitions/FixConceptReference"
+                    },
+                    "type": "array"
+                },
+                "keeps": {
+                    "description": "Concepts of the author's marking this fix keeps.",
+                    "items": {
+                        "$ref": "#/definitions/FixConceptReference"
+                    },
+                    "type": "array"
+                },
+                "message": {
+                    "description": "What this fix does, in words.",
+                    "type": "string"
+                },
+                "removes": {
+                    "description": "Concepts of the author's marking this fix removes because an error names them.",
+                    "items": {
+                        "$ref": "#/definitions/FixConceptReference"
+                    },
+                    "type": "array"
+                },
+                "rendered": {
+                    "description": "The complete corrected marking, verified by reading it back. For a wrapped scan occurrence this replaces the inner text only.",
+                    "type": "string"
+                }
+            },
+            "required": ["message", "rendered", "keeps", "adds", "removes"],
+            "type": "object"
+        },
         "FixAction": {
             "description": "Discrete mutation represented by an engine `Change`.",
             "enum": ["add", "remove", "replace", "reorder"],
@@ -548,7 +584,7 @@
                     "type": "string"
                 },
                 "didYouMean": {
-                    "description": "The ids of the concepts the unread token was likely meant as. Never empty. They are ids for a program to act on, not spellings to show an author: `message` gives the same hint in words, naming the spellings.\n\nSet only on an `_unmatched_token` error, which is about one token the engine could not read, and only when that token reads as a misspelling of some concept's spelling. The concepts named are tied for nearest, so their order ranks none above another.\n\nIts absence is no evidence that the token is stray text. A token too short to judge carries none, and so does one equally near to too many concepts. A token that already spells a concept, apart from case, carries none even when it is also near another concept: it was left unread for another reason, such as where it stands, and naming a different concept would point the author away from a word they spelled right.\n\nIt is not a fix: nothing here has been proven to make the marking valid, and the result's fix paths do not depend on it.",
+                    "description": "The ids of the concepts the unread token was likely meant as. Never empty. They are ids for a program to act on, not spellings to show an author: `message` gives the same hint in words, naming the spellings.\n\nSet only on an `_unmatched_token` error, which is about one token the engine could not read, and only when that token reads as a misspelling of some concept's spelling. The concepts named are tied for nearest, so their order ranks none above another.\n\nIts absence is no evidence that the token is stray text. A token too short to judge carries none, and so does one equally near to too many concepts. A token that already spells a concept, apart from case, carries none even when it is also near another concept: it was left unread for another reason, such as where it stands, and naming a different concept would point the author away from a word they spelled right.\n\nA hint alone cannot authorize an edit. Only proposedFixes supplies verified replacements. A missing separator can produce a verified correction without a single-concept spelling hint.",
                     "items": {
                         "type": "string"
                     },
@@ -622,9 +658,16 @@
             "description": "The matched marking string (as found in the document)",
             "type": "string"
         },
+        "proposedFixes": {
+            "description": "A verified correction to a spelling or a missing separator for this occurrence, when available. The original text, validation and offsets still describe the input. For a wrapped mark, the replacement applies to its inner text.",
+            "items": {
+                "$ref": "#/definitions/Fix"
+            },
+            "type": "array"
+        },
         "result": {
             "$ref": "#/definitions/ValidateResult",
-            "description": "What validate answers for this marking, read where it was found and in the role `role` names. A scan reads documents; it does not author them, so it carries no fix paths. A caller that wants to correct one region processes that region."
+            "description": "What validate answers for this marking, read where it was found and in the role `role` names. A single value occupying the entire input can be reported as an invalid whole when it has a verified correction. A line within a longer document needs independent evidence of a marking. Automatic discovery distinguishes a part from an ordered list label, a match confined to an unrelated surface, or an optional word with no evidence of the required opening field."
         },
         "role": {
             "$ref": "#/definitions/ProcessingRole",

@@ -596,6 +596,7 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
              * the scheme does not declare is refused.
              */
             suggestFor?: string[];
+            evaluateConditions?: string[];
             signal?: AbortSignal;
         },
     ): Promise<ProcessResult> {
