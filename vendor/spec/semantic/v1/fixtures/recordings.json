@@ -3418,7 +3418,7 @@
               "rendered": "LOW"
             },
             "rejectedCount": 0,
-            "status": "pending-determination",
+            "status": "determined-insufficient",
             "unitCoverage": [
               {
                 "determinedCoverage": {

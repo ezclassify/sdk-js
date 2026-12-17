@@ -5243,6 +5243,11 @@ components:
           description: >-
             Category ids to answer picker options for, against the settled facts, in `suggestionsFor`. Omitted, nothing
             is suggested and the field is absent from the result. An id the scheme does not declare is refused.
+        evaluateConditions:
+          type: array
+          items:
+            type: string
+          description: Named conditions to evaluate on the settled marking, in order. Unknown names are refused.
       required:
         - input
       additionalProperties: false
@@ -5982,9 +5987,9 @@ components:
         autoInsert:
           $ref: "#/components/schemas/EmbeddedMarkingStyleAutoInsert"
           description: >-
-            "every-paragraph" when the scheme's parts lead every paragraph (`part.leads`): a host prompts for a part on
-            each new paragraph, and a document audit reads a wrapper at a paragraph's start as a part mark even when its
-            marking does not read. Absent, a host never prompts on its own.
+            "every-paragraph" when the scheme's parts lead every paragraph (`part.leads`). A host prompts on each new
+            paragraph only when set. Document audit needs reader evidence before treating an unread wrapper as an
+            attempted part marking.
       required:
         - pattern
         - template
@@ -6169,12 +6174,8 @@ components:
         rendered:
           type: string
           description: >-
-            The valid marking this fix produces, in the result's output format.
-
-
-            It is written exactly as the result's own `rendered` is, so the two can be shown side by side. On an
-            in-process engine with an `afterRender` plugin, that includes the plugin; the proof reads back the engine's
-            own writing from before the plugin ran, so the plugin never decides which fixes are offered.
+            The complete corrected marking, verified by reading it back. For a wrapped scan occurrence this replaces the
+            inner text only.
         keeps:
           type: array
           items:
@@ -6184,7 +6185,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/FixConceptReference"
-          description: Concepts this fix adds because an error requires them.
+          description: Concepts introduced by the correction.
         removes:
           type: array
           items:
@@ -8046,6 +8047,13 @@ components:
           description: >-
             Portable scheme-derived display color for the settled marking. Embedding hosts may override this
             presentation default.
+        conditionResults:
+          type: array
+          items:
+            type:
+              - boolean
+              - "null"
+          description: Results in evaluateConditions order. Null means the available evidence cannot settle the condition.
         proposedFixes:
           type: array
           items:
@@ -8875,9 +8883,8 @@ components:
           items:
             $ref: "#/components/schemas/UnreadMark"
           description: >-
-            The wrapped marks the scan found but could not read, in document order. Empty when every wrapped mark it
-            reached was read. Text past where the scan stopped was never offered to recognition, so none of it is
-            listed.
+            Failed part marking reads with recognition evidence, in document order. Delimiters alone do not qualify.
+            Text beyond a stopped scan is absent.
         limits:
           $ref: "#/components/schemas/ScanLimits"
           description: How far the scan got, and what stopped it.
@@ -8907,9 +8914,19 @@ components:
         result:
           $ref: "#/components/schemas/ValidateResult"
           description: >-
-            What validate answers for this marking, read where it was found and in the role `role` names. A scan reads
-            documents; it does not author them, so it carries no fix paths. A caller that wants to correct one region
-            processes that region.
+            What validate answers for this marking, read where it was found and in the role `role` names. A single value
+            occupying the entire input can be reported as an invalid whole when it has a verified correction. A line
+            within a longer document needs independent evidence of a marking. Automatic discovery distinguishes a part
+            from an ordered list label, a match confined to an unrelated surface, or an optional word with no evidence
+            of the required opening field.
+        proposedFixes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Fix"
+          description: >-
+            A verified correction to a spelling or a missing separator for this occurrence, when available. The original
+            text, validation and offsets still describe the input. For a wrapped mark, the replacement applies to its
+            inner text.
         type:
           type: string
           description: >-
@@ -9506,6 +9523,13 @@ components:
         inner:
           type: string
           description: "The text inside the wrapper: the capture group of the scheme's `embeddedMarking` pattern."
+        proposedFixes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Fix"
+          description: >-
+            A verified correction to a spelling or a missing separator in the inner marking, when available. Preserve
+            the scheme's wrapper. The attempted marking remains unread.
         leading:
           type: boolean
           description: >-
@@ -9516,7 +9540,8 @@ components:
             Its line starts a paragraph. The line starts at the beginning of the text or just after the last line feed
             before `start`. It starts a paragraph when it is the first line, when the line before it is blank or ends in
             `.`, `!`, `?`, `:` or `;`, or when the line before it holds nothing but a marking read in the whole role,
-            such as a banner.
+            such as a banner. A line following one that opens with a recognized part (optionally after outline labels)
+            also starts a paragraph.
 
 
             Only whitespace and outline labels come before it on its line: at most three labels, each followed by
@@ -9541,10 +9566,10 @@ components:
         A wrapped mark a scan found but could not read.
 
 
-        The text matched the scheme's `embeddedMarking` pattern, which is how a part marking is written, but recognition
-        read no marking in it, and it has no entry in `ScanOutcome.results`. Text that looks like a marking and carries
-        none is reported rather than dropped, so a reader can see it and correct it. `start`/`end` are offsets in UTF-16
-        code units in the input text, as on `ScanResult`.
+        The scheme's embedded pattern located this text. The part reader found evidence of an attempted marking, such as
+        a partial read or a suggested correction, but the scan could not return a marking in `ScanOutcome.results`. A
+        wrapper or its position alone supplies no such evidence. `start`/`end` are offsets in UTF-16 code units in the
+        input text, as on `ScanResult`.
     UnrepresentableFact:
       type: object
       properties:
@@ -9817,8 +9842,8 @@ components:
             stands, and naming a different concept would point the author away from a word they spelled right.
 
 
-            It is not a fix: nothing here has been proven to make the marking valid, and the result's fix paths do not
-            depend on it.
+            A hint alone cannot authorize an edit. Only proposedFixes supplies verified replacements. A missing
+            separator can produce a verified correction without a single-concept spelling hint.
           minItems: 1
       required:
         - constraintId
