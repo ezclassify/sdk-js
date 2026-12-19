@@ -310,7 +310,10 @@ const { result, resolution } = await client.translate({
 
 `describeCrosswalks()` lists the crosswalks the Context holds, each with its
 source and target as the scheme selectors `describeSchemes()` reports and the
-mappings and selections a translation applies. A translation view bound to one
+mappings and selections a translation applies, written as the crosswalk's
+handbook prints them: each fact reads `Category: Concept` in the scheme's own
+names, and each selection candidate carries one sentence saying when it is
+chosen. A translation view bound to one
 scheme picks the crosswalk that reads from it:
 
 ```ts

@@ -2,7 +2,8 @@
  * The crosswalk inventory a context-bound client reads from `GET
  * crosswalk/describe`: every crosswalk the Context holds, named by the scheme
  * selectors `describeSchemes()` reports, with the mappings and selections a
- * translation applies. The read is in the cached set.
+ * translation applies as the crosswalk's handbook prints them. The read is in
+ * the cached set.
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -21,16 +22,16 @@ const LEVELS_TO_HANDLING: ContextCrosswalkDescriptor = {
     mappings: [
         {
             id: 'open-carries',
-            source: { categoryId: 'level', conceptId: 'OPEN' },
-            targets: [{ categoryId: 'handling', conceptId: 'PUBLIC' }],
+            source: 'Level: Open',
+            targets: ['Handling: Public'],
             disposition: 'carry',
-            reason: 'OPEN material is public in the handling scheme.',
+            reason: 'Open material is public in the handling scheme.',
         },
         {
             id: 'restricted-forbids',
-            source: { categoryId: 'level', conceptId: 'RESTRICTED' },
+            source: 'Level: Restricted',
             disposition: 'forbid',
-            reason: 'RESTRICTED material has no handling equivalent.',
+            reason: 'Restricted material has no handling equivalent.',
         },
     ],
     selections: [
@@ -40,17 +41,14 @@ const LEVELS_TO_HANDLING: ContextCrosswalkDescriptor = {
             candidates: [
                 {
                     id: 'internal',
-                    when: {
-                        any: [{ categoryId: 'audience', conceptId: 'STAFF' }],
-                    },
-                    targets: [
-                        { categoryId: 'handling', conceptId: 'INTERNAL' },
-                    ],
+                    trigger: 'When Audience: Staff is present',
+                    targets: ['Handling: Internal'],
                     disposition: 'carry',
                     reason: 'Staff-only audiences map to internal handling.',
                 },
                 {
                     id: 'fallback',
+                    trigger: 'Otherwise',
                     disposition: 'review',
                     reason: 'Anything else needs a reviewer.',
                 },
@@ -144,6 +142,29 @@ describe('describeCrosswalks', () => {
                                 candidates: [
                                     {
                                         id: 'fallback',
+                                        trigger: 'Otherwise',
+                                        reason: 'Anything else needs a reviewer.',
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                ],
+            },
+        ],
+        [
+            'the sentence that says when a selection candidate is chosen',
+            {
+                crosswalks: [
+                    {
+                        ...LEVELS_TO_HANDLING,
+                        selections: [
+                            {
+                                ...LEVELS_TO_HANDLING.selections[0],
+                                candidates: [
+                                    {
+                                        id: 'fallback',
+                                        disposition: 'review',
                                         reason: 'Anything else needs a reviewer.',
                                     },
                                 ],
