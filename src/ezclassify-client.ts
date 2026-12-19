@@ -27,7 +27,6 @@ import type {
     AccessRequirementsInput,
     AccessRequirementsDescription,
     SchemePublicView,
-    MarkingColorRule,
     Vocabulary,
 } from '@ezclassify/types';
 import { deepFreeze } from './scheme-state';
@@ -217,9 +216,9 @@ interface SchemeSummaryWire {
     guidance?: string;
     marking?: string;
     colorFrom?: string;
-    colorRules?: MarkingColorRule[];
     roleAware?: boolean;
     hasParts: boolean;
+    hasWholeCategoryRequirements: boolean;
     vocabulary?: Vocabulary;
     referenceSurfaceLabel: { singular: string; plural: string };
     contextFormats?: { whole: string[]; part: string[] };
@@ -253,7 +252,6 @@ function assembleSchemeView(
         guidance: summary.guidance,
         marking: summary.marking,
         colorFrom: summary.colorFrom,
-        colorRules: summary.colorRules,
         concepts: answers.concepts as SchemePublicView['concepts'],
         categories: answers.categories as SchemePublicView['categories'],
         formats,
@@ -269,6 +267,9 @@ function assembleSchemeView(
         // host over REST can tell a scheme with no parts from one whose part
         // markings it has not found yet.
         hasParts: summary.hasParts,
+        // Whether the whole has category requirements, without the rules that
+        // say which categories or when: those stay on the server.
+        hasWholeCategoryRequirements: summary.hasWholeCategoryRequirements,
         vocabulary: summary.vocabulary,
         referenceSurfaceLabel: summary.referenceSurfaceLabel,
         contextFormats: summary.contextFormats,

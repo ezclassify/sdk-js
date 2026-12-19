@@ -348,24 +348,15 @@ describe('SchemeState.getSchemeMeta()', () => {
 // listCategories
 // -----------------------------------------------------------------------
 describe('SchemeState.listCategories()', () => {
-    it.each([
-        'ORIGIN',
-        {
-            concept: 'ORIGIN',
-            when: { all: [{ category: 'level', is: 'has_content' }] },
-        },
-    ])(
-        'retains the declared default concept expression %j',
-        (defaultConcept) => {
-            const c = clientWithProfile({
-                categories: [{ ...PROFILE.categories[0], defaultConcept }],
-            });
+    it("retains the category's default concept", () => {
+        const c = clientWithProfile({
+            categories: [
+                { ...PROFILE.categories[0], defaultConcept: 'ORIGIN' },
+            ],
+        });
 
-            expect(c.listCategories()[0].defaultConcept).toEqual(
-                defaultConcept,
-            );
-        },
-    );
+        expect(c.listCategories()[0].defaultConcept).toBe('ORIGIN');
+    });
 
     it('retains category-specific positions in category views', () => {
         const c = clientWithProfile({

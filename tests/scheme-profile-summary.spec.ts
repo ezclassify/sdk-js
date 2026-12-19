@@ -3,11 +3,11 @@
  * holds, and so to the metadata view read off it.
  *
  * The wire summary carries the scheme's own definition and guidance, states
- * whether the scheme declares parts, and omits `roleAware` for a scheme that
- * never set it. The engine's view of the same scheme reports both text members
- * and an explicit boolean, so a client that dropped the text or passed the
- * omission through would answer differently from the engine on identical
- * input.
+ * whether the scheme declares parts and whether its whole has category
+ * requirements, and omits `roleAware` for a scheme that never set it. The
+ * engine's view of the same scheme reports both text members and an explicit
+ * boolean, so a client that dropped the text or passed the omission through
+ * would answer differently from the engine on identical input.
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -137,6 +137,30 @@ describe('scheme summary in the profile', () => {
             expect(aware.scheme.getSchemeMeta().roleAware).toBe(true);
         } finally {
             aware.destroy();
+        }
+    });
+
+    it('carries whether the whole has category requirements, true and false', async () => {
+        const required = await connectWith({
+            hasWholeCategoryRequirements: true,
+        });
+        try {
+            expect(
+                required.scheme.getScheme().hasWholeCategoryRequirements,
+            ).toBe(true);
+        } finally {
+            required.destroy();
+        }
+
+        const none = await connectWith({
+            hasWholeCategoryRequirements: false,
+        });
+        try {
+            expect(none.scheme.getScheme().hasWholeCategoryRequirements).toBe(
+                false,
+            );
+        } finally {
+            none.destroy();
         }
     });
 
