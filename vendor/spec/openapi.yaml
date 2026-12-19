@@ -3838,32 +3838,24 @@ components:
         disposition:
           $ref: "#/components/schemas/CrosswalkDisposition"
           description: Treatment applied when this candidate is selected.
-        when:
-          $ref: "#/components/schemas/CrosswalkSelectionCondition"
-          description: Predicate used by a `first-match` selection; omission makes this the fallback.
-        score:
-          type: array
-          items:
-            $ref: "#/components/schemas/AssertionReference"
-          description: Assertions counted by a `most-matches` selection.
-        sources:
-          type: array
-          items:
-            $ref: "#/components/schemas/AssertionReference"
-          description: Source assertions covered when this candidate is selected.
+        trigger:
+          type: string
+          description: >-
+            When this candidate is chosen, in one sentence: for `first-match`, the facts that pick it; for
+            `most-matches`, the facts it counts; for the fallback, that it applies when no other candidate does.
         mappings:
           type: array
           items:
             $ref: "#/components/schemas/CrosswalkMapping"
-          description: Per-assertion mappings activated when this candidate is selected.
+          description: Per-fact mappings that apply when this candidate is selected.
         targets:
           type: array
           items:
-            $ref: "#/components/schemas/CrosswalkTarget"
-          description: Targets emitted once when this candidate is selected.
+            type: string
+          description: Facts emitted once when this candidate is selected, written as `CrosswalkMapping.targets` are.
         reason:
           type: string
-          description: Human-readable basis for selecting and applying this candidate.
+          description: Why this candidate is chosen and applied as it is.
         authority:
           type: string
           description: Authority behind the candidate decision, when one exists.
@@ -3874,11 +3866,20 @@ components:
           type: string
           description: Citation supporting the candidate decision.
       required:
-        - disposition
         - id
+        - disposition
+        - trigger
         - reason
       description: >-
-        One candidate of a cross-field decision a Context's crosswalk applies.
+        One candidate of a cross-field decision a Context's crosswalk applies, as its handbook prints it. What picks the
+        candidate is one sentence the engine writes, and every fact is written as `CrosswalkMapping` writes it. A
+        selection reads:
+
+
+        ```yaml id: shared-audience strategy: first-match candidates:   - id: staff-and-partners     disposition:
+        carry     trigger: "When Audience: Staff and Audience: Partners are both present"     targets: ["Audience:
+        Joint"]     reason: Staff and partners together are the joint audience.   - id: otherwise     disposition:
+        review     trigger: "Otherwise"     reason: Any other mix of audiences needs a reviewer. ```
 
 
         A candidate document may leave its disposition out to mean `carry`. The description always states it, so a
@@ -3960,10 +3961,9 @@ components:
         - id
         - strategy
         - candidates
-      description: |-
-        One cross-field decision a Context's crosswalk applies.
-
-        The document form of a selection, with every candidate's treatment written out.
+      description: >-
+        One cross-field decision a Context's crosswalk applies, as its handbook prints it, with every candidate's
+        treatment written out.
     ContextCrosswalkTranslationResult:
       type: object
       properties:
@@ -4468,23 +4468,26 @@ components:
       properties:
         id:
           type: string
-          description: Stable identifier for audit and review.
+          description: Stable identifier the mapping was reviewed under.
         source:
-          $ref: "#/components/schemas/AssertionReference"
-          description: Source assertion matched by this mapping.
+          type: string
+          description: >-
+            The source fact this mapping decides, written `Category: Concept` in the source scheme's names. A
+            value-bearing concept shows its value in parentheses, such as `Review date: Date (2030-01-01)`.
         targets:
           type: array
           items:
-            $ref: "#/components/schemas/CrosswalkTarget"
+            type: string
           description: >-
-            Target assertions. `carry` mappings emit these automatically; `review` mappings expose them only as
-            proposals. `omit` and `forbid` mappings have no targets.
+            The target facts, one per entry, written as `source` is in the target scheme's names. A target that copies
+            the source's value says so, such as `Review date: Date (value copied)`. `carry` emits every entry; `review`
+            proposes them. Absent for `omit` and `forbid`, which have none.
         disposition:
           $ref: "#/components/schemas/CrosswalkDisposition"
-          description: Whether the value is carried, reviewed, omitted, or forbids translation.
+          description: Whether the fact is carried, reviewed, omitted, or forbids translation.
         reason:
           type: string
-          description: Human-readable basis for the decision.
+          description: Why the mapping decides as it does.
         authority:
           type: string
           description: Authority or reviewed source behind the mapping, when one exists.
@@ -4499,7 +4502,18 @@ components:
         - source
         - disposition
         - reason
-      description: Reviewed treatment of one source assertion in a directional crosswalk.
+      description: >-
+        One mapping of a Context's crosswalk, as its handbook prints it. The engine writes each side from the schemes'
+        own category and concept names, so the row reads without the crosswalk document and carries no ids a program
+        could load back in as a crosswalk. A row reads:
+
+
+        ```yaml id: handling-open source: "Handling: Open" targets: ["Audience: Everyone"] disposition: carry reason:
+        Open handling means anyone may read it in the partner scheme. ```
+
+
+        That is: "Handling: Open carries to Audience: Everyone, because open handling means anyone may read it in the
+        partner scheme."
     CrosswalkMappingForbidMatch:
       type: object
       properties:
@@ -4580,25 +4594,6 @@ components:
         - targets
         - reason
       description: Per-assertion decision produced by a crosswalk translation.
-    CrosswalkSelectionCondition:
-      type: object
-      properties:
-        any:
-          type: array
-          items:
-            $ref: "#/components/schemas/AssertionReference"
-          description: At least one referenced assertion must be present.
-        all:
-          type: array
-          items:
-            $ref: "#/components/schemas/AssertionReference"
-          description: Every referenced assertion must be present.
-        none:
-          type: array
-          items:
-            $ref: "#/components/schemas/AssertionReference"
-          description: None of the referenced assertions may be present.
-      description: Boolean test over source assertions used to choose a crosswalk candidate.
     CrosswalkSelectionForbidMatch:
       type: object
       properties:

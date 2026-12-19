@@ -8369,25 +8369,16 @@
                                     "disposition": "carry",
                                     "id": "open",
                                     "reason": "Open material is open in both schemes.",
-                                    "source": {
-                                        "categoryId": "level",
-                                        "conceptId": "OPEN"
-                                    },
+                                    "source": "Level: Open",
                                     "targets": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "OPEN"
-                                        }
+                                        "Level: Open"
                                     ]
                                 },
                                 {
                                     "disposition": "forbid",
                                     "id": "sensitive",
                                     "reason": "Sensitive material is not translated into the gated scheme.",
-                                    "source": {
-                                        "categoryId": "level",
-                                        "conceptId": "SENSITIVE"
-                                    }
+                                    "source": "Level: Sensitive"
                                 }
                             ],
                             "name": "EzTest to EzGated",
@@ -8401,7 +8392,7 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"fc1f4afd7fb2261ffc2f659c3baefc59dc7659093433fc3b0976d12b6199f416\"",
+                    "etag": "\"3ccf7a710669cd3caac6b6abda725404317e10cc519281abffa63f99da6f9013\"",
                     "vary": "x-ezclassify-context-token",
                     "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
                     "x-ezclassify-resolved-version": "1.0.0"
@@ -8434,15 +8425,9 @@
                                     "disposition": "carry",
                                     "id": "open",
                                     "reason": "Open material is open in both schemes.",
-                                    "source": {
-                                        "categoryId": "level",
-                                        "conceptId": "OPEN"
-                                    },
+                                    "source": "Level: Open",
                                     "targets": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "OPEN"
-                                        }
+                                        "Level: Open"
                                     ]
                                 }
                             ],
@@ -8455,26 +8440,10 @@
                                             "disposition": "carry",
                                             "id": "open-export",
                                             "reason": "Export handling on open material stays open.",
-                                            "sources": [
-                                                {
-                                                    "categoryId": "handling",
-                                                    "conceptId": "EXPORT"
-                                                }
-                                            ],
                                             "targets": [
-                                                {
-                                                    "categoryId": "level",
-                                                    "conceptId": "OPEN"
-                                                }
+                                                "Level: Open"
                                             ],
-                                            "when": {
-                                                "all": [
-                                                    {
-                                                        "categoryId": "level",
-                                                        "conceptId": "OPEN"
-                                                    }
-                                                ]
-                                            }
+                                            "trigger": "When Level: Open is present"
                                         },
                                         {
                                             "disposition": "carry",
@@ -8484,19 +8453,14 @@
                                                     "disposition": "carry",
                                                     "id": "sensitive",
                                                     "reason": "Sensitive is sensitive in both schemes.",
-                                                    "source": {
-                                                        "categoryId": "level",
-                                                        "conceptId": "SENSITIVE"
-                                                    },
+                                                    "source": "Level: Sensitive",
                                                     "targets": [
-                                                        {
-                                                            "categoryId": "level",
-                                                            "conceptId": "SENSITIVE"
-                                                        }
+                                                        "Level: Sensitive"
                                                     ]
                                                 }
                                             ],
-                                            "reason": "Anything else carries its level alone."
+                                            "reason": "Anything else carries its level alone.",
+                                            "trigger": "Otherwise"
                                         }
                                     ],
                                     "id": "handling",
@@ -8512,7 +8476,7 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"612cd16a491b0a9d7b0b2941bb3002652567e8af92e7911afab455072760f506\"",
+                    "etag": "\"617b6e8fd181065652e217e279b8bedf0203eb0594a1dc78548e4f5f60e3e9a0\"",
                     "vary": "x-ezclassify-context-token",
                     "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
                     "x-ezclassify-resolved-version": "1.0.0"
