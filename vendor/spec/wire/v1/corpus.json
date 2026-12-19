@@ -224,7 +224,7 @@
                     "content-type": "application/json",
                     "etag": "\"cb7852d210ea0ced6880519e63d62f6b18069ae33f7309182d731bae27ae875b\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "1b75746e6b2bc451a17cacbb997513a089860a2abf387b71953a2e7bab625dff",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -299,7 +299,7 @@
                     "content-type": "application/json",
                     "etag": "\"25108e7a3871b928d1f0bdc2edc22c2c3280f422472d46287dd1ee236cd4b143\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "065c46bf6310e0c3ac54fca359d8df6e7ae3750106238967e98303440e2a4df0",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4996,6 +4996,9 @@
                                         "parents": [],
                                         "position": 0,
                                         "rank": -100,
+                                        "rulesReferencing": [
+                                            "export-conflicts-with-open: Forbids Export Controlled"
+                                        ],
                                         "views": {
                                             "default": "OPEN"
                                         }
@@ -5033,7 +5036,8 @@
                                         "parents": [],
                                         "position": 0,
                                         "rulesReferencing": [
-                                            "export-requires-sensitive: Requires Sensitive"
+                                            "export-requires-sensitive: Requires Sensitive",
+                                            "export-conflicts-with-open: Forbids Export Controlled"
                                         ],
                                         "views": {
                                             "default": "EXPORT"
@@ -5043,7 +5047,7 @@
                                 "label": "Handling"
                             }
                         ],
-                        "description": "Taxonomy with a suggest-scoped prerequisite, so one concept is only offered once its unlock is present. Exists for the includeGated option. It marks itself, so the corpus records a scheme view that carries the document's whole marking.",
+                        "description": "Taxonomy with a suggest-scoped prerequisite and a suggest-scoped conflict, so one concept is offered with what it would also require and is withheld beside the level it conflicts with. Exists for requirement hints and the includeGated option. It marks itself, so the corpus records a scheme view that carries the document's whole marking.",
                         "id": "ez-gated",
                         "marking": "OPEN",
                         "name": "EzGated",
@@ -5053,9 +5057,9 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"dd3669ab659314645a331fe3515bcadaa44616f6b16c94b7f586577538ea4e93\"",
+                    "etag": "\"00d7d26a5e7745d55283b1b1c6a6a22671fd8bb6bab39e5d0721ab37e5c9bd45\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "065c46bf6310e0c3ac54fca359d8df6e7ae3750106238967e98303440e2a4df0",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6361,12 +6365,85 @@
                 "credential": "context-token",
                 "deployment": "open"
             },
-            "id": "ctx-scheme-suggest.gated-hidden",
+            "id": "ctx-scheme-suggest.requirement-hint",
             "operationId": "ctxSchemeSuggest",
             "request": {
                 "body": {
                     "filter": "export",
                     "input": ""
+                },
+                "headers": {
+                    "content-type": "application/json"
+                },
+                "method": "POST",
+                "path": "/v1/ctx/ez-gated/1.0.0/scheme/suggest",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/suggest"
+            },
+            "response": {
+                "body": {
+                    "resolution": {
+                        "artifacts": [
+                            {
+                                "id": "ez-gated",
+                                "kind": "scheme",
+                                "version": "1.0.0"
+                            },
+                            {
+                                "id": "ez-gated",
+                                "kind": "context",
+                                "version": "1.0.0"
+                            }
+                        ],
+                        "contextId": "ez-gated",
+                        "requestedVersion": "1.0.0",
+                        "resolvedVersion": "1.0.0"
+                    },
+                    "result": {
+                        "suggestions": [
+                            {
+                                "categoryId": "handling",
+                                "conceptId": "EXPORT",
+                                "description": "Export Controlled",
+                                "group": "Handling",
+                                "label": "EXPORT",
+                                "name": "Export Controlled",
+                                "order": 0,
+                                "requires": [
+                                    "SENSITIVE"
+                                ],
+                                "requiresDisplay": [
+                                    "SENSITIVE"
+                                ],
+                                "selected": false,
+                                "views": {
+                                    "default": "EXPORT"
+                                }
+                            }
+                        ],
+                        "warnings": []
+                    }
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "280bc3bc0d2f5c94c45b0b4e3dca02eb32e232abf18bae77ffd52a642db8dd21",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 200,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A concept whose choice brings a requirement is offered, with what it would also require, context surface."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-scheme-suggest.gated-hidden",
+            "operationId": "ctxSchemeSuggest",
+            "request": {
+                "body": {
+                    "filter": "export",
+                    "input": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -6401,13 +6478,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "ec3d38b9271bb42d9552e9780d6836a17caab813bd5f4360b8920ece3a5ad3b7",
+                    "x-ezclassify-resolved-composition": "280bc3bc0d2f5c94c45b0b4e3dca02eb32e232abf18bae77ffd52a642db8dd21",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Gated concept withheld under an active filter, context surface."
+            "summary": "A concept a conflict forbids is withheld under an active filter, context surface."
         },
         {
             "auth": {
@@ -6420,7 +6497,7 @@
                 "body": {
                     "filter": "export",
                     "includeGated": true,
-                    "input": ""
+                    "input": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -6476,13 +6553,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "ec3d38b9271bb42d9552e9780d6836a17caab813bd5f4360b8920ece3a5ad3b7",
+                    "x-ezclassify-resolved-composition": "280bc3bc0d2f5c94c45b0b4e3dca02eb32e232abf18bae77ffd52a642db8dd21",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "includeGated passes through the envelope and surfaces the unlock ids."
+            "summary": "includeGated passes through the envelope and surfaces the concept a conflict forbids."
         },
         {
             "auth": {
@@ -8038,7 +8115,7 @@
                     "content-type": "application/json",
                     "etag": "\"d96d34b821772f8dd786dc801cc35e373e5325740f7615686736812789e653ac\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "065c46bf6310e0c3ac54fca359d8df6e7ae3750106238967e98303440e2a4df0",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -8666,7 +8743,7 @@
                     "content-type": "application/json",
                     "etag": "\"03917e3874d7be94e7c2deed6726683ea0bdd4b8b27de8ed8318f65c2622dd47\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "065c46bf6310e0c3ac54fca359d8df6e7ae3750106238967e98303440e2a4df0",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -8722,7 +8799,7 @@
                     "content-type": "application/json",
                     "etag": "\"3ccf7a710669cd3caac6b6abda725404317e10cc519281abffa63f99da6f9013\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "1b75746e6b2bc451a17cacbb997513a089860a2abf387b71953a2e7bab625dff",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -8806,7 +8883,7 @@
                     "content-type": "application/json",
                     "etag": "\"617b6e8fd181065652e217e279b8bedf0203eb0594a1dc78548e4f5f60e3e9a0\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "065c46bf6310e0c3ac54fca359d8df6e7ae3750106238967e98303440e2a4df0",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9004,7 +9081,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "065c46bf6310e0c3ac54fca359d8df6e7ae3750106238967e98303440e2a4df0",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9164,7 +9241,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "1b75746e6b2bc451a17cacbb997513a089860a2abf387b71953a2e7bab625dff",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9301,7 +9378,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "1b75746e6b2bc451a17cacbb997513a089860a2abf387b71953a2e7bab625dff",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9553,7 +9630,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "1b75746e6b2bc451a17cacbb997513a089860a2abf387b71953a2e7bab625dff",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9656,7 +9733,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "1b75746e6b2bc451a17cacbb997513a089860a2abf387b71953a2e7bab625dff",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9758,7 +9835,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "1b75746e6b2bc451a17cacbb997513a089860a2abf387b71953a2e7bab625dff",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9791,7 +9868,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "1b75746e6b2bc451a17cacbb997513a089860a2abf387b71953a2e7bab625dff",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 404,
