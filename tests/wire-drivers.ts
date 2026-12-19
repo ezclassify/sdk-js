@@ -77,6 +77,7 @@ export type BindingName =
     | 'ctx:ez-parts-never'
     | 'ctx:ez-parts-part'
     | 'ctx:ez-parts-ranked'
+    | 'ctx:ez-parts-scoped'
     | 'ctx:ez-parts-whole'
     | 'ctx:ez-presets'
     | 'ctx:ez-record'
@@ -173,6 +174,7 @@ export function buildClient(
         case 'ctx:ez-parts-never':
         case 'ctx:ez-parts-part':
         case 'ctx:ez-parts-ranked':
+        case 'ctx:ez-parts-scoped':
         case 'ctx:ez-parts-whole':
             return new EzClassifyClient(baseUrl, {
                 ...shared,
@@ -899,6 +901,43 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
             client.scheme.process('OPEN', {
                 outputs: ['default'],
                 suggestFor: ['level'],
+            }),
+    ),
+
+    // A whole handed with its parts is judged as the document they form, so
+    // the document's own whole requirements apply on top of the parts'. With
+    // `surface`, they apply only to the categories the call states: that
+    // surface's, and those on the scopes of any facts sent with it.
+    'ctx-scheme-process.whole-with-parts-judges-the-document': passthrough(
+        'ctx:ez-parts-scoped',
+        'ctx-scheme-process.whole-with-parts-judges-the-document',
+        (client) =>
+            client.scheme.process('SENSITIVE', { parts: ['SENSITIVE'] }),
+    ),
+    'ctx-scheme-process.surface-states-its-own-scope': passthrough(
+        'ctx:ez-parts-scoped',
+        'ctx-scheme-process.surface-states-its-own-scope',
+        (client) =>
+            client.scheme.process('OPEN', {
+                parts: ['SENSITIVE'],
+                surface: 'banner',
+            }),
+    ),
+    'ctx-scheme-process.surface-with-facts-of-another-scope': passthrough(
+        'ctx:ez-parts-scoped',
+        'ctx-scheme-process.surface-with-facts-of-another-scope',
+        (client) =>
+            client.scheme.process('SENSITIVE', {
+                assertions: [
+                    {
+                        categoryId: 'source',
+                        conceptId: 'SOURCE_A',
+                        confidence: 'certain',
+                        source: 'user',
+                    },
+                ],
+                parts: ['SENSITIVE'],
+                surface: 'banner',
             }),
     ),
 
