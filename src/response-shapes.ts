@@ -93,7 +93,7 @@ export const RESPONSE_SHAPES: Readonly<Record<string, ResponseShape>> = {
     "GuideNomination": {kind:"object",required:["covered","evidence","findingId","origin","passage","proposedAssertions","proposedRendered","rule","ruleName","scopeId"],properties:{evidence:{kind:"array",items:"ContentEvidenceSpan"},passage:"DocumentPassage",proposedAssertions:{kind:"array",items:"AssertionReference"},rule:"RuleReference"}},
     "GuideRule": {kind:"object",required:["id","name","outcome"],properties:{outcome:"GuideRuleOutcome"}},
     "GuideRuleOutcome": {kind:"object",properties:{concepts:{kind:"array",items:"ConceptRef"}}},
-    "GuideRuleView": {kind:"object",required:["dependsOn","dependsOnNames","id","isComputed","keywords","matcherLabels","name","outcomeText","overrideNames","overrides"]},
+    "GuideRuleView": {kind:"object",required:["dependsOn","dependsOnNames","id","isComputed","matcherLabels","name","outcomeText","overrideNames","overrides"]},
     "GuideScanResult": {kind:"object",required:["guideId","matchedKeywords","rule","spans"],properties:{rule:"GuideRule",spans:{kind:"array",items:"GuideScanSpan"}}},
     "GuideScanSpan": {kind:"object",required:["end","keyword","start"]},
     "GuideScopeCoverage": {kind:"object",required:["determinedCoverage","projectedCoverage","scopeId"],properties:{determinedCoverage:{ref:"CheckCoverageResult",nullable:true},projectedCoverage:{ref:"CheckCoverageResult",nullable:true}}},

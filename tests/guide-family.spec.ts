@@ -28,7 +28,6 @@ function rule(id: string) {
         dependsOnNames: [],
         id,
         isComputed: false,
-        keywords: [],
         matcherLabels: [],
         name: id,
         outcomeText: '',
