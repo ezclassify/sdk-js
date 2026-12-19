@@ -170,7 +170,7 @@
             "type": "object"
         },
         "GuideRule": {
-            "description": "A rule in a marking guide as a client sees it: what the rule covers, how a reader finds it, and what it contributes to the marking when active.\n\n`keywords` enables keyword-search filtering. `outcome.rendered` or `outcome.concepts` provides the marking contribution. How the engine finds the rule in text and when a computed rule activates stay with the engine.\n\nA guide document authors its rules as `GuideRuleDoc` entries in `guide.rules`.",
+            "description": "A rule in a marking guide as a client sees it: what the rule covers and what it contributes to the marking when active.\n\n`outcome.rendered` or `outcome.concepts` provides the marking contribution. How the engine finds the rule in text and when a computed rule activates stay with the engine. A scan of supplied text reports which rules it found and the text they matched.\n\nA guide document authors its rules as `GuideRuleDoc` entries in `guide.rules`.",
             "properties": {
                 "category": {
                     "description": "Guide category ID for grouping in the UI.",
@@ -187,13 +187,6 @@
                 "id": {
                     "description": "Unique identifier within the guide.",
                     "type": "string"
-                },
-                "keywords": {
-                    "description": "Searchable terms for literal keyword filtering (absent on computed rules).",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
                 },
                 "name": {
                     "description": "Human-readable display name.",

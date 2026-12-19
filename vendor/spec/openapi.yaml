@@ -3604,9 +3604,6 @@ components:
         text:
           type: string
           description: The notice text the marking requires.
-        condition:
-          type: string
-          description: Only show when this concept is also present
         views:
           $ref: "#/components/schemas/NoticeViewValues"
           description: >-
@@ -3623,7 +3620,8 @@ components:
         - text
       description: >-
         Regulatory or handling notice attached to a concept: the text the marking requires, what kind of notice it is,
-        whether showing it is mandatory, and an optional condition that gates it.
+        and whether showing it is mandatory. Whether a notice applies to a marking is the engine's to decide; a result
+        carries the notices that apply as `CollectedNotice` entries.
 
 
         Where the text appears and how it is styled are the host's to decide. A scheme states what has to be said, not
@@ -5198,7 +5196,8 @@ components:
             with them, as `ProcessResult.proposedFixes` states. Each entry is a marking in one of the scheme's part
             formats, or any format the scheme reads. Absent, the marking is judged on its own. A list, even an empty
             one, makes it the whole of the document those parts belong to, so the document's own whole requirements
-            apply too.
+            apply too. With `surface`, they apply only to the categories the call states: those on that surface, and
+            those on the scopes of any facts handed in with it.
         outputs:
           type: array
           items:
@@ -6970,11 +6969,6 @@ components:
         description:
           type: string
           description: Description of the data element this rule covers.
-        keywords:
-          type: array
-          items:
-            type: string
-          description: Searchable terms for literal keyword filtering (absent on computed rules).
         category:
           type: string
           description: Guide category ID for grouping in the UI.
@@ -6999,12 +6993,13 @@ components:
         - name
         - outcome
       description: >-
-        A rule in a marking guide as a client sees it: what the rule covers, how a reader finds it, and what it
-        contributes to the marking when active.
+        A rule in a marking guide as a client sees it: what the rule covers and what it contributes to the marking when
+        active.
 
 
-        `keywords` enables keyword-search filtering. `outcome.rendered` or `outcome.concepts` provides the marking
-        contribution. How the engine finds the rule in text and when a computed rule activates stay with the engine.
+        `outcome.rendered` or `outcome.concepts` provides the marking contribution. How the engine finds the rule in
+        text and when a computed rule activates stay with the engine. A scan of supplied text reports which rules it
+        found and the text they matched.
 
 
         A guide document authors its rules as `GuideRuleDoc` entries in `guide.rules`.
@@ -7065,11 +7060,6 @@ components:
         isComputed:
           type: boolean
           description: True when the rule has a `when` condition and is activated by it.
-        keywords:
-          type: array
-          items:
-            type: string
-          description: The keywords a text scan matches for this rule.
         matcherLabels:
           type: array
           items:
@@ -7111,7 +7101,6 @@ components:
         - name
         - outcomeText
         - isComputed
-        - keywords
         - matcherLabels
         - dependsOn
         - dependsOnNames
