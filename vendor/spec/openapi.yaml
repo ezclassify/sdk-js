@@ -3245,12 +3245,11 @@ components:
             whole-marking concept here as covering a part's concept of equal or lower rank. It does not change
             rendering.
         defaultConcept:
-          anyOf:
-            - type: string
-            - $ref: "#/components/schemas/ConditionalDefaultConcept"
+          type: string
           description: >-
             Concept ID to assert automatically when no selection exists in this category. With `single: true`, this
-            provides a default level. Mirrors the scheme's `default_concept` for the category.
+            provides a default level. Present only when the scheme's `default_concept` for the category always applies.
+            A default that depends on a condition is applied by the engine and not described here.
       required:
         - id
         - label
@@ -3307,18 +3306,6 @@ components:
       description: >-
         A change the engine actually made while processing. Lives in `appliedFixes`; a declined addition is not a
         change.
-    CharacterWindow:
-      type: object
-      properties:
-        chars:
-          type: integer
-          description: >-
-            The largest distance allowed between two spans, counted in characters (UTF-16 code units) between their
-            nearest edges. Spans that touch or overlap are 0 apart.
-          minimum: 0
-      required:
-        - chars
-      description: Proximity measured in raw characters.
     CheckCoverageResult:
       type: object
       properties:
@@ -3617,9 +3604,6 @@ components:
         text:
           type: string
           description: The notice text the marking requires.
-        condition:
-          type: string
-          description: Only show when this concept is also present
         views:
           $ref: "#/components/schemas/NoticeViewValues"
           description: >-
@@ -3636,7 +3620,8 @@ components:
         - text
       description: >-
         Regulatory or handling notice attached to a concept: the text the marking requires, what kind of notice it is,
-        whether showing it is mandatory, and an optional condition that gates it.
+        and whether showing it is mandatory. Whether a notice applies to a marking is the engine's to decide; a result
+        carries the notices that apply as `CollectedNotice` entries.
 
 
         Where the text appears and how it is styled are the host's to decide. A scheme states what has to be said, not
@@ -3785,19 +3770,6 @@ components:
 
         `rulesReferencing` is populated by `buildSchemeView` (Handbook) and omitted by `getConceptsInCategory`; treat it
         as absent unless explicitly set.
-    ConditionalDefaultConcept:
-      type: object
-      properties:
-        concept:
-          type: string
-          description: Concept ID to fill when the category is empty.
-        when:
-          $ref: "#/components/schemas/RuleWhen"
-          description: Existing rule condition; an unresolved condition supplies no default.
-      required:
-        - concept
-        - when
-      description: A category default evaluated before any category defaults are added.
     ContentEvidenceSpan:
       type: object
       properties:
@@ -3864,32 +3836,24 @@ components:
         disposition:
           $ref: "#/components/schemas/CrosswalkDisposition"
           description: Treatment applied when this candidate is selected.
-        when:
-          $ref: "#/components/schemas/CrosswalkSelectionCondition"
-          description: Predicate used by a `first-match` selection; omission makes this the fallback.
-        score:
-          type: array
-          items:
-            $ref: "#/components/schemas/AssertionReference"
-          description: Assertions counted by a `most-matches` selection.
-        sources:
-          type: array
-          items:
-            $ref: "#/components/schemas/AssertionReference"
-          description: Source assertions covered when this candidate is selected.
+        trigger:
+          type: string
+          description: >-
+            When this candidate is chosen, in one sentence: for `first-match`, the facts that pick it; for
+            `most-matches`, the facts it counts; for the fallback, that it applies when no other candidate does.
         mappings:
           type: array
           items:
             $ref: "#/components/schemas/CrosswalkMapping"
-          description: Per-assertion mappings activated when this candidate is selected.
+          description: Per-fact mappings that apply when this candidate is selected.
         targets:
           type: array
           items:
-            $ref: "#/components/schemas/CrosswalkTarget"
-          description: Targets emitted once when this candidate is selected.
+            type: string
+          description: Facts emitted once when this candidate is selected, written as `CrosswalkMapping.targets` are.
         reason:
           type: string
-          description: Human-readable basis for selecting and applying this candidate.
+          description: Why this candidate is chosen and applied as it is.
         authority:
           type: string
           description: Authority behind the candidate decision, when one exists.
@@ -3900,11 +3864,20 @@ components:
           type: string
           description: Citation supporting the candidate decision.
       required:
-        - disposition
         - id
+        - disposition
+        - trigger
         - reason
       description: >-
-        One candidate of a cross-field decision a Context's crosswalk applies.
+        One candidate of a cross-field decision a Context's crosswalk applies, as its handbook prints it. What picks the
+        candidate is one sentence the engine writes, and every fact is written as `CrosswalkMapping` writes it. A
+        selection reads:
+
+
+        ```yaml id: shared-audience strategy: first-match candidates:   - id: staff-and-partners     disposition:
+        carry     trigger: "When Audience: Staff and Audience: Partners are both present"     targets: ["Audience:
+        Joint"]     reason: Staff and partners together are the joint audience.   - id: otherwise     disposition:
+        review     trigger: "Otherwise"     reason: Any other mix of audiences needs a reviewer. ```
 
 
         A candidate document may leave its disposition out to mean `carry`. The description always states it, so a
@@ -3986,10 +3959,9 @@ components:
         - id
         - strategy
         - candidates
-      description: |-
-        One cross-field decision a Context's crosswalk applies.
-
-        The document form of a selection, with every candidate's treatment written out.
+      description: >-
+        One cross-field decision a Context's crosswalk applies, as its handbook prints it, with every candidate's
+        treatment written out.
     ContextCrosswalkTranslationResult:
       type: object
       properties:
@@ -4494,23 +4466,26 @@ components:
       properties:
         id:
           type: string
-          description: Stable identifier for audit and review.
+          description: Stable identifier the mapping was reviewed under.
         source:
-          $ref: "#/components/schemas/AssertionReference"
-          description: Source assertion matched by this mapping.
+          type: string
+          description: >-
+            The source fact this mapping decides, written `Category: Concept` in the source scheme's names. A
+            value-bearing concept shows its value in parentheses, such as `Review date: Date (2030-01-01)`.
         targets:
           type: array
           items:
-            $ref: "#/components/schemas/CrosswalkTarget"
+            type: string
           description: >-
-            Target assertions. `carry` mappings emit these automatically; `review` mappings expose them only as
-            proposals. `omit` and `forbid` mappings have no targets.
+            The target facts, one per entry, written as `source` is in the target scheme's names. A target that copies
+            the source's value says so, such as `Review date: Date (value copied)`. `carry` emits every entry; `review`
+            proposes them. Absent for `omit` and `forbid`, which have none.
         disposition:
           $ref: "#/components/schemas/CrosswalkDisposition"
-          description: Whether the value is carried, reviewed, omitted, or forbids translation.
+          description: Whether the fact is carried, reviewed, omitted, or forbids translation.
         reason:
           type: string
-          description: Human-readable basis for the decision.
+          description: Why the mapping decides as it does.
         authority:
           type: string
           description: Authority or reviewed source behind the mapping, when one exists.
@@ -4525,7 +4500,18 @@ components:
         - source
         - disposition
         - reason
-      description: Reviewed treatment of one source assertion in a directional crosswalk.
+      description: >-
+        One mapping of a Context's crosswalk, as its handbook prints it. The engine writes each side from the schemes'
+        own category and concept names, so the row reads without the crosswalk document and carries no ids a program
+        could load back in as a crosswalk. A row reads:
+
+
+        ```yaml id: handling-open source: "Handling: Open" targets: ["Audience: Everyone"] disposition: carry reason:
+        Open handling means anyone may read it in the partner scheme. ```
+
+
+        That is: "Handling: Open carries to Audience: Everyone, because open handling means anyone may read it in the
+        partner scheme."
     CrosswalkMappingForbidMatch:
       type: object
       properties:
@@ -4606,25 +4592,6 @@ components:
         - targets
         - reason
       description: Per-assertion decision produced by a crosswalk translation.
-    CrosswalkSelectionCondition:
-      type: object
-      properties:
-        any:
-          type: array
-          items:
-            $ref: "#/components/schemas/AssertionReference"
-          description: At least one referenced assertion must be present.
-        all:
-          type: array
-          items:
-            $ref: "#/components/schemas/AssertionReference"
-          description: Every referenced assertion must be present.
-        none:
-          type: array
-          items:
-            $ref: "#/components/schemas/AssertionReference"
-          description: None of the referenced assertions may be present.
-      description: Boolean test over source assertions used to choose a crosswalk candidate.
     CrosswalkSelectionForbidMatch:
       type: object
       properties:
@@ -5227,7 +5194,10 @@ components:
             error, and so is a part that does not read as a marking. Every rank floor is worked out against the whole
             and these parts together, so a raise never lands below what a part needs, and every proposed fix is proven
             with them, as `ProcessResult.proposedFixes` states. Each entry is a marking in one of the scheme's part
-            formats, or any format the scheme reads. Empty or absent, the whole stands alone.
+            formats, or any format the scheme reads. Absent, the marking is judged on its own. A list, even an empty
+            one, makes it the whole of the document those parts belong to, so the document's own whole requirements
+            apply too. With `surface`, they apply only to the categories the call states: those on that surface, and
+            those on the scopes of any facts handed in with it.
         outputs:
           type: array
           items:
@@ -5300,6 +5270,12 @@ components:
             The output each found marking is rendered back in. For a scheme that declares `render.surfaces`, an output
             as the scheme document's `render.surfaces` defines it. Omitted or empty, each marking is written as
             `ScanResult.type` describes.
+        document:
+          $ref: "#/components/schemas/ScanDocumentMarkings"
+          description: >-
+            The markings the document carries outside `text`, for text that is one piece of a larger document, such as
+            one field of a form. Whether the scheme requires a part marking, and so what `unmarked` reports, is judged
+            for the document `text` and these markings form together. Absent, `text` is the whole document.
       required:
         - text
       additionalProperties: false
@@ -5429,7 +5405,9 @@ components:
           description: >-
             Part markings the whole must cover. The whole is judged as covering them: a part it does not cover is an
             error, and so is a part that does not read as a marking. Each entry is a marking in one of the scheme's part
-            formats, or any format the scheme reads. Empty or absent, the whole stands alone.
+            formats, or any format the scheme reads. Absent, the marking is judged on its own. A list, even an empty
+            one, makes it the whole of the document those parts belong to, so the document's own whole requirements
+            apply too.
       additionalProperties: false
       description: >-
         POST /v1/ctx/{ctxId}/{version?}/scheme/validate: the reader's call.
@@ -6892,38 +6870,6 @@ components:
         - findingId
         - decision
       description: Records an explicit analyst decision about one lexical nomination.
-    GuideMatchSpec:
-      type: object
-      properties:
-        type:
-          type: string
-          description: >-
-            Matcher type: a built-in name (ipv4, cidr, ipv6, mac_address, email, hostname, url, coordinates, mgrs,
-            phone, ssn, credit_card, date, uuid) or 'regex' for custom. Domain-specific packs (usgov, healthcare,
-            financial, ...) add further names when registered.
-          minLength: 1
-        pattern:
-          type: string
-          description: "Custom regex pattern: only used when type is 'regex'."
-        label:
-          type: string
-          description: "Display label: overrides the matcher's built-in label."
-        caseSensitive:
-          type: boolean
-          description: >-
-            Case-sensitivity for a `type: 'regex'` leaf. When true the pattern compiles without the `i` flag, so an
-            `[A-Z]` class means uppercase only. Absent or false, the pattern matches case-insensitively. Ignored on
-            non-`regex` leaves.
-        runtime:
-          type: boolean
-          description: >-
-            `runtime: true` marks a matcher provided by the host at runtime. Such a leaf is always valid at load; if the
-            named matcher is not registered it matches nothing here, and resolves normally where it is registered.
-      required:
-        - type
-      description: >-
-        A named pattern matcher specification. Use built-in types like 'ipv4', 'email', 'coordinates', or 'regex' with a
-        custom pattern.
     GuideNomination:
       type: object
       properties:
@@ -7023,20 +6969,6 @@ components:
         description:
           type: string
           description: Description of the data element this rule covers.
-        keywords:
-          type: array
-          items:
-            type: string
-          description: Searchable terms for literal keyword filtering (absent on computed rules).
-        match:
-          type: array
-          items:
-            $ref: "#/components/schemas/MatchNode"
-          description: >-
-            Named pattern matchers for content evaluation. Each entry is a `MatchNode`: a leaf spec referencing a
-            built-in matcher (e.g. `{ type: 'ipv4' }`) or a custom regex (`{ type: 'regex', pattern: '...' }`), or a
-            combinator node (`any` / `all` / `not` / `near` / `context` / `validate`) composed over child nodes. When
-            content is evaluated, both `keywords` and `match` are checked.
         category:
           type: string
           description: Guide category ID for grouping in the UI.
@@ -7049,11 +6981,6 @@ components:
         duration:
           $ref: "#/components/schemas/GuideDuration"
           description: How long the rule's outcome lasts, as the guide states it.
-        when:
-          $ref: "#/components/schemas/GuideWhen"
-          description: >-
-            When present, the rule is computed: it activates when this block holds over the rules the user selected, and
-            it is not offered as a checkbox.
         overrides:
           type: array
           items:
@@ -7066,18 +6993,16 @@ components:
         - name
         - outcome
       description: >-
-        A rule in a marking guide: a data-element description with an outcome that contributes to the aggregate marking
-        when activated.
+        A rule in a marking guide as a client sees it: what the rule covers and what it contributes to the marking when
+        active.
 
 
-        Rules are presented as checkboxes in the UI. `keywords` enables keyword-search filtering; `match` enables
-        text-scan detection (e.g., finding IPv4 addresses in a document body). `outcome.rendered` or `outcome.concepts`
-        provides the marking contribution. Rules with `when` are computed; they auto-activate based on sibling rule
-        selection state and do not appear as user-visible checkboxes.
+        `outcome.rendered` or `outcome.concepts` provides the marking contribution. How the engine finds the rule in
+        text and when a computed rule activates stay with the engine. A scan of supplied text reports which rules it
+        found and the text they matched.
 
 
-        This is the named runtime/read-result shape. A guide document authors its rules as `GuideRuleDoc` entries in
-        `guide.rules`.
+        A guide document authors its rules as `GuideRuleDoc` entries in `guide.rules`.
     GuideRuleOutcome:
       type: object
       properties:
@@ -7135,11 +7060,6 @@ components:
         isComputed:
           type: boolean
           description: True when the rule has a `when` condition and is activated by it.
-        keywords:
-          type: array
-          items:
-            type: string
-          description: The keywords a text scan matches for this rule.
         matcherLabels:
           type: array
           items:
@@ -7181,7 +7101,6 @@ components:
         - name
         - outcomeText
         - isComputed
-        - keywords
         - matcherLabels
         - dependsOn
         - dependsOnNames
@@ -7393,74 +7312,6 @@ components:
       description: >-
         Render-ready Guidebook tree for a guide: its rules grouped under the guide's categories, with every compound
         rule in one `_compound` category at the end.
-    GuideWhen:
-      type: object
-      properties:
-        any:
-          type: array
-          items:
-            $ref: "#/components/schemas/GuideWhenNode"
-          description: At least one of these holds.
-        all:
-          type: array
-          items:
-            $ref: "#/components/schemas/GuideWhenNode"
-          description: Every one of these holds.
-        none:
-          type: array
-          items:
-            $ref: "#/components/schemas/GuideWhenNode"
-          description: None of these holds.
-      description: >-
-        A block of conditions over the rules the user selected. Every list present must hold: `any` when one of its
-        nodes holds, `all` when each does, `none` when none does.
-    GuideWhenHas:
-      type: object
-      properties:
-        has:
-          type: string
-          description: The id of a selectable rule of this guide.
-      required:
-        - has
-      description: A guide condition that holds when the user selected one rule.
-    GuideWhenNode:
-      anyOf:
-        - $ref: "#/components/schemas/GuideWhenHas"
-        - $ref: "#/components/schemas/GuideWhenTest"
-        - $ref: "#/components/schemas/GuideWhen"
-      description: "One node of a guide `when` block: a condition, or a nested block."
-    GuideWhenOperator:
-      type: string
-      enum:
-        - has_concept
-        - not_has_concept
-        - has_content
-        - count_gt
-        - count_gte
-        - count_eq
-        - count_lt
-        - count_lte
-      description: >-
-        The tests a guide `when` condition can apply to the rules the user selected. `has_concept` and `not_has_concept`
-        name a rule by id in `value`; the `count_*` tests (greater than, greater than or equal, equal, less than, less
-        than or equal) compare the number of selected rules with the number in `value`; `has_content` holds when any
-        rule is selected.
-    GuideWhenTest:
-      type: object
-      properties:
-        operator:
-          $ref: "#/components/schemas/GuideWhenOperator"
-          description: The test to apply.
-        value:
-          type:
-            - string
-            - number
-          description: >-
-            A rule id for `has_concept` and `not_has_concept`, a count for the `count_*` tests, absent for
-            `has_content`.
-      required:
-        - operator
-      description: A guide condition that tests the user's selection with an operator.
     HealthResponse:
       type: object
       properties:
@@ -7589,20 +7440,6 @@ components:
         - reason
       additionalProperties: false
       description: Input for an analyst-selected rule that lexical scanning missed.
-    MarkingColorRule:
-      type: object
-      properties:
-        when:
-          $ref: "#/components/schemas/RuleWhen"
-          description: >-
-            Assertion-set condition. Omit only on the final rule to create the standard unconditional/anything-else
-            fallback.
-        color:
-          $ref: "#/components/schemas/ConceptColor"
-          description: Complete background/text pair to use when the condition matches.
-      required:
-        - color
-      description: Ordered scheme-default or host display-color override.
     MarkingValidation:
       type: object
       properties:
@@ -7648,6 +7485,11 @@ components:
             The settled marking, written as validate writes it when the request names no output: in the scheme's default
             format, or for a scheme that declares `render.surfaces`, in the defaults for the role the marking has in
             this document that the rule `RenderConfigDoc.surfaces` states for an unnamed output selects.
+        displayColor:
+          $ref: "#/components/schemas/ConceptColor"
+          description: >-
+            Portable scheme-derived display color for the settled marking. Embedding hosts may override this
+            presentation default.
       required:
         - assertions
         - recognition
@@ -7668,201 +7510,6 @@ components:
 
         It carries the marking's facts and how far recognition got with it, so a caller that rolls markings up, checks
         access or offers a correction works from the audit instead of reading each marking a second time.
-    MatchAllNode:
-      type: object
-      properties:
-        all:
-          type: array
-          items:
-            $ref: "#/components/schemas/MatchNode"
-          description: The signals that must all match. The first is the anchor whose span is kept.
-          minItems: 1
-        within:
-          $ref: "#/components/schemas/Win"
-          description: How close every other child's match must lie to the anchor's.
-        label:
-          type: string
-          description: Display label for this node's matches. Defaults to `all`.
-      required:
-        - all
-        - within
-      description: >-
-        The `all` combinator: every child must match, and all children must overlap within `within` of the first child's
-        span. The emitted span is the first child's (the anchor). Used to require several signals co-occur.
-    MatchAnyNode:
-      type: object
-      properties:
-        any:
-          type: array
-          items:
-            $ref: "#/components/schemas/MatchNode"
-          description: The alternatives. A span any of them matches is a match.
-          minItems: 1
-        label:
-          type: string
-          description: Display label for this node's matches. Defaults to `any`.
-      required:
-        - any
-      description: >-
-        The `any` combinator: a union of child spans under one label. Used to express a multi-format value as several
-        small, individually screened leaves instead of one giant alternation.
-    MatchContextExpression:
-      type: object
-      properties:
-        candidate:
-          $ref: "#/components/schemas/MatchNode"
-          description: The spans to keep when the cue is present.
-        cue:
-          $ref: "#/components/schemas/MatchNode"
-          description: The span that must lie near a candidate for it to count.
-        within:
-          $ref: "#/components/schemas/Win"
-          description: How close the cue must lie to the candidate.
-        side:
-          $ref: "#/components/schemas/MatchContextSide"
-          description: "Where the cue may lie relative to the candidate: `before`, `after`, or `both` (the default)."
-      required:
-        - candidate
-        - cue
-        - within
-      description: Cue relationship used by the context combinator.
-    MatchContextNode:
-      type: object
-      properties:
-        context:
-          $ref: "#/components/schemas/MatchContextExpression"
-          description: The candidate and the cue it needs.
-        label:
-          type: string
-          description: Display label for this node's matches. Defaults to `context`.
-      required:
-        - context
-      description: >-
-        The `context` combinator: keep each `candidate` span only when a `cue` span lies within `within` on the given
-        `side` (default `both`). Used to require a positive cue (e.g. a ZIP only counts with a postal/state cue nearby).
-    MatchContextSide:
-      type: string
-      enum:
-        - before
-        - after
-        - both
-      description: Relative position accepted by a context-expression cue.
-    MatchNearEmit:
-      type: string
-      enum:
-        - a
-        - b
-        - envelope
-      description: Span emitted by a near-expression match.
-    MatchNearExpression:
-      type: object
-      properties:
-        a:
-          $ref: "#/components/schemas/MatchNode"
-          description: The first span of the pair. Kept by default.
-        b:
-          $ref: "#/components/schemas/MatchNode"
-          description: The second span of the pair.
-        within:
-          $ref: "#/components/schemas/Win"
-          description: How close the `b` span must lie to the `a` span.
-        emit:
-          $ref: "#/components/schemas/MatchNearEmit"
-          description: "Which span survives a match: `a` (the default), `b`, or `envelope`, the span covering both."
-      required:
-        - a
-        - b
-        - within
-      description: Pairing expression used by the near combinator.
-    MatchNearNode:
-      type: object
-      properties:
-        near:
-          $ref: "#/components/schemas/MatchNearExpression"
-          description: The pairing to match.
-        label:
-          type: string
-          description: Display label for this node's matches. Defaults to `near`.
-      required:
-        - near
-      description: >-
-        The `near` combinator: pair an `a` span with a `b` span that lies within `within`. `emit` selects which span
-        survives: the `a` span (default), the `b` span, or the envelope spanning both.
-    MatchNode:
-      anyOf:
-        - $ref: "#/components/schemas/GuideMatchSpec"
-        - $ref: "#/components/schemas/MatchAnyNode"
-        - $ref: "#/components/schemas/MatchAllNode"
-        - $ref: "#/components/schemas/MatchNotNode"
-        - $ref: "#/components/schemas/MatchNearNode"
-        - $ref: "#/components/schemas/MatchContextNode"
-        - $ref: "#/components/schemas/MatchValidateNode"
-      description: >-
-        A declarative match expression: a `GuideMatchSpec` leaf, or one of the combinator nodes composed over child
-        nodes. A guide rule's `match` array is a list of these.
-    MatchNotNode:
-      type: object
-      properties:
-        not:
-          $ref: "#/components/schemas/MatchNode"
-          description: The competing cue. A candidate with one of its spans nearby is dropped.
-        of:
-          $ref: "#/components/schemas/MatchNode"
-          description: The candidate spans to keep or drop.
-        within:
-          $ref: "#/components/schemas/Win"
-          description: How close a `not` span must lie to a candidate to drop it.
-        label:
-          type: string
-          description: Display label for this node's matches. Defaults to `not`.
-      required:
-        - not
-        - of
-        - within
-      description: >-
-        The `not` combinator: keep each `of` candidate span only when NO `not` span lies within `within` of it. Drops a
-        candidate that has a competing cue nearby.
-    MatchValidateNode:
-      type: object
-      properties:
-        validate:
-          $ref: "#/components/schemas/MatchValidationExpression"
-          description: The validator to run and which outcome to keep.
-        label:
-          type: string
-          description: Display label for this node's matches. Defaults to `validate`.
-      required:
-        - validate
-      description: >-
-        The `validate` combinator: run the named validator over each `candidate` span's matched text and keep the
-        candidate when the validator passes (`keep: 'pass'`, the default) or when it fails (`keep: 'fail'`). The
-        validator is content-free arithmetic or structure registered in the validator registry; an unknown name is a
-        load-time error.
-    MatchValidationExpression:
-      type: object
-      properties:
-        candidate:
-          $ref: "#/components/schemas/MatchNode"
-          description: The spans whose matched text the validator checks.
-        with:
-          type: string
-          description: Registered validator name.
-          minLength: 1
-        keep:
-          $ref: "#/components/schemas/MatchValidationKeep"
-          description: "Which outcome keeps a candidate: `pass` (the default) or `fail`."
-        args:
-          description: Optional opaque arguments passed through to the validator.
-      required:
-        - candidate
-        - with
-      description: Validator invocation used by the validate combinator.
-    MatchValidationKeep:
-      type: string
-      enum:
-        - pass
-        - fail
-      description: Validator outcome retained by a validation expression.
     Notice:
       type: object
       properties:
@@ -8593,6 +8240,11 @@ components:
           description: >-
             What this render did to the state it was given: what was written, what was left out, what collapsed, what
             this format cannot write. Bound to this render, not to the format in the abstract.
+        displayColor:
+          $ref: "#/components/schemas/ConceptColor"
+          description: >-
+            Portable scheme-derived display color for the settled marking. Embedding hosts may override this
+            presentation default.
       required:
         - result
         - assessment
@@ -8606,6 +8258,11 @@ components:
         assessment:
           $ref: "#/components/schemas/RenderAssessment"
           description: What this render did to the state it was given.
+        displayColor:
+          $ref: "#/components/schemas/ConceptColor"
+          description: >-
+            Portable scheme-derived display color for the settled marking. Embedding hosts may override this
+            presentation default.
       required:
         - rendered
         - assessment
@@ -8685,92 +8342,6 @@ components:
         Canonical rollup operator. `pipeline` requires a matching entry in the scheme's `rollup_pipelines`. Most merge
         operators are set-algebraic over each input's assertions; rank-based operators (max/min) require categories
         whose concepts declare `rank`.
-    RuleCondition:
-      type: object
-      properties:
-        category:
-          type: string
-          description: >-
-            Category to evaluate against. Also serves as a shorthand matching any concept in this category within when
-            blocks.
-        has:
-          type: string
-          description: "Shorthand for has_concept: check if this concept is present"
-        operator:
-          $ref: "#/components/schemas/RuleConditionOperator"
-          description: The test to apply to the category's assertions.
-        value:
-          type:
-            - string
-            - number
-          description: Explicit value for the operator
-        role:
-          $ref: "#/components/schemas/ProcessingRole"
-          description: Processing context role filter
-        target:
-          $ref: "#/components/schemas/RuleConditionTarget"
-          description: >-
-            Which assertion set to evaluate: 'self' (default), 'context' (the whole marking), or 'contributors' (every
-            set that fed an aggregate).
-      description: >-
-        A single condition in a rule's `when` block. Can test category contents, processing context role, or concept
-        presence.
-    RuleConditionOperator:
-      type: string
-      enum:
-        - has_content
-        - has_concept
-        - not_has_concept
-        - count_gt
-        - count_gte
-        - count_eq
-        - count_lt
-        - count_lte
-        - min_rank
-        - subset_of
-        - shares_concept_with
-        - every_has_concept
-        - any_lacks_concept
-      description: >-
-        The test a scheme condition applies to one category's assertions. `has_concept` and `not_has_concept` name a
-        concept in `value`; `has_content` holds when the category holds anything; the `count_*` tests (greater than,
-        greater than or equal, equal, less than, less than or equal) compare the number of concepts in the category with
-        the number in `value`; `min_rank` holds when the category holds a concept ranked at or above the rank in
-        `value`; `subset_of` holds when this category's concepts are a subset of the category named in `value`, and
-        `shares_concept_with` when the two share a concept; `every_has_concept` and `any_lacks_concept` ask whether
-        every assertion set, or at least one, holds the concept named in `value`.
-    RuleConditionTarget:
-      type: string
-      enum:
-        - self
-        - context
-        - contributors
-      description: >-
-        Assertion set a rule condition is evaluated against.
-
-
-        - `'self'` (default): the assertions currently under evaluation.
-
-        - `'context'`: the assertions of the whole marking this one is part of. Such a condition has an answer only when
-        the part has a verified whole, one that reads and is valid. Without one (no whole given, a whole that does not
-        read, or a whole that reads but is invalid) the condition is unresolved, and so is any `all`, `any` or `none`
-        around it whose answer depends on it. A rule whose `when` is unresolved never fires, changes no value, reports
-        no error and offers no fix; a check rule (`require`, `require_any`, `restrict`, `forbid`, `exclusive`,
-        `cardinality`) that the marking already meets still passes, and any other unresolved rule gives the part the
-        `_whole_unverified` notice. A part's stand-in for its whole's values is not left open this way: without a
-        verified whole it is a `_stand_in_requires_whole` error. See `ProcessingContext.partOf`.
-
-        - `'contributors'`: each contributing assertion set that went into an aggregate, evaluated separately. The
-        condition holds only when EVERY contributor satisfies it, and it is never satisfied outside aggregation, where
-        there are no contributors to inspect. Use it to describe what must be true of every part of a document, which
-        the merged set can no longer answer once the parts have been collapsed into one.
-    RuleContributorQuantifier:
-      type: string
-      enum:
-        - any
-        - all
-        - none
-      description: Quantifies a condition block over contributing assertion sets.
     RuleReference:
       type: object
       properties:
@@ -8788,58 +8359,31 @@ components:
         - ruleId
         - ruleDigest
       description: Identifies the exact resolved semantics of one policy rule.
-    RuleWhen:
-      anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
-        - $ref: "#/components/schemas/RuleWhenQuantifier"
-      description: |-
-        Conditions that trigger a rule. Supports shorthand forms:
-
-        - `string`: concept ID must be present (any category)
-        - `string[]`: any of these concept IDs must be present
-        - `object`: structured `{ any | all | none }` block, possibly nested
-    RuleWhenNode:
-      anyOf:
-        - $ref: "#/components/schemas/RuleCondition"
-        - $ref: "#/components/schemas/RuleWhenQuantifier"
-      description: A leaf condition or recursively nested boolean quantifier in a rule tree.
-    RuleWhenQuantifier:
+    ScanDocumentMarkings:
       type: object
       properties:
-        target:
+        whole:
           type: string
-          const: contributors
-          description: Evaluate this entire boolean block within each contributor.
-        quantifier:
-          $ref: "#/components/schemas/RuleContributorQuantifier"
           description: >-
-            Combine contributor results; defaults to all. Requires target: contributors. Missing or empty contributors
-            never satisfy the block.
-        any:
+            The document's whole marking, as text, in any format the scheme reads a whole in. Absent, the document has
+            no whole outside the scanned text.
+        parts:
           type: array
           items:
-            $ref: "#/components/schemas/RuleWhenNode"
-          description: Satisfied when at least one of these nodes is.
-        all:
-          type: array
-          items:
-            $ref: "#/components/schemas/RuleWhenNode"
-          description: Satisfied when every one of these nodes is.
-        none:
-          type: array
-          items:
-            $ref: "#/components/schemas/RuleWhenNode"
-          description: Satisfied when none of these nodes is.
+            type: string
+          description: >-
+            Part markings the document holds outside the scanned text, such as those in other fields. Each entry is a
+            marking in one of the scheme's part formats, or any format the scheme reads. Empty or absent, the document
+            holds no part outside the scanned text.
+      additionalProperties: false
       description: >-
-        A node in a rule `when`-tree: either a leaf `RuleCondition` or a nested quantifier (`any` / `all` / `none`) over
-        further nodes.
+        The markings a document carries outside the text a scan reads.
 
 
-        The tree structure allows arbitrarily deep boolean logic within a rule's trigger condition. Leaf nodes test
-        assertion or context state; inner nodes combine them with OR (`any`), AND (`all`), or NOT-OR (`none`).
+        A host that scans one field of a form holds the rest of the document elsewhere: the whole in a header field,
+        parts in sibling fields. A scheme's part requirement can depend on them, so the scan is told about them. They
+        decide only whether a part marking is required. They are not scanned, and no entry of `results` or `unread`
+        comes from them.
     ScanLimits:
       type: object
       properties:
@@ -8885,12 +8429,22 @@ components:
           description: >-
             Failed part marking reads with recognition evidence, in document order. Delimiters alone do not qualify.
             Text beyond a stopped scan is absent.
+        unmarked:
+          type: array
+          items:
+            $ref: "#/components/schemas/ScanUnmarkedSpan"
+          description: >-
+            The spans of `text` that no part marking governs, in document order, listed only where the scheme requires a
+            part marking for the document `text` and the request's `document` form together. Empty when the scheme has
+            no parts, requires none, or its requirement does not hold for that document. Text beyond a stopped scan is
+            absent: when `limits.status` is `resource-limit`, the spans cover only the text the scan read.
         limits:
           $ref: "#/components/schemas/ScanLimits"
           description: How far the scan got, and what stopped it.
       required:
         - results
         - unread
+        - unmarked
         - limits
       description: >-
         What a scan answers on the wire.
@@ -8993,6 +8547,24 @@ components:
 
         `complete` means the whole document was offered to recognition. `resource-limit` means the budget was spent or
         the caller aborted.
+    ScanUnmarkedSpan:
+      type: object
+      properties:
+        start:
+          type: integer
+          description: Start position in the input text
+        end:
+          type: integer
+          description: End position in the input text
+      required:
+        - start
+        - end
+      description: >-
+        A span of scanned text that no part marking governs, where the scheme requires one.
+
+
+        How much text a part marking governs is the scheme's to say. `start`/`end` are offsets in UTF-16 code units in
+        the input text, as on `ScanResult`.
     SchemeScope:
       type: object
       properties:
@@ -9045,11 +8617,6 @@ components:
         colorFrom:
           type: string
           description: Single-category scheme-default color source, when category mode is used.
-        colorRules:
-          type: array
-          items:
-            $ref: "#/components/schemas/MarkingColorRule"
-          description: Ordered rule-driven color outcomes, when rule mode is used.
         roleAware:
           type: boolean
           description: Whether a part is read with its whole (`part.read_with_whole`). Omitted or false for a scheme without parts.
@@ -9058,6 +8625,11 @@ components:
           description: >-
             Whether the scheme declares parts. False: nothing is read as a part, no part is required, and a request that
             names the part role is refused.
+        hasWholeCategoryRequirements:
+          type: boolean
+          description: >-
+            Whether the scheme names categories a whole marking must carry, under any condition. Which categories, and
+            when, stay with the runtime.
         vocabulary:
           $ref: "#/components/schemas/Vocabulary"
           description: >-
@@ -9144,6 +8716,7 @@ components:
         - version
         - name
         - hasParts
+        - hasWholeCategoryRequirements
         - referenceSurfaceLabel
       description: Context scheme summary response.
     SchemeViewResponse:
@@ -9384,18 +8957,6 @@ components:
         format that spells its concepts out can still want the head short inside a composed token, where the composed
         form is a name in its own right. Either falls back to the field's view, and neither reaches a head written on
         its own.
-    TokenWindow:
-      type: object
-      properties:
-        tokens:
-          type: integer
-          description: >-
-            The largest distance allowed between two spans, counted in whitespace-delimited tokens between their nearest
-            edges.
-          minimum: 0
-      required:
-        - tokens
-      description: Proximity measured in whitespace-delimited tokens.
     TraceEntry:
       type: object
       properties:
@@ -9959,13 +9520,6 @@ components:
       description: >-
         Non-blocking warning category: a deprecated concept, a scheme's authored `warn` rule, or a notice the engine
         gives about the operation itself.
-    Win:
-      anyOf:
-        - $ref: "#/components/schemas/TokenWindow"
-        - $ref: "#/components/schemas/CharacterWindow"
-      description: >-
-        A bounded proximity window. Exactly one token or character bound is present, so a windowed operation can never
-        widen to the whole line accidentally.
   securitySchemes:
     bearerAuth:
       type: http

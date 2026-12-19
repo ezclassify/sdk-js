@@ -90,6 +90,7 @@ export function ctxSchemeResourceBody(
             name: schemeId,
             referenceSurfaceLabel: { singular: 'Guide', plural: 'Guides' },
             hasParts: true,
+            hasWholeCategoryRequirements: false,
             defaultRenderFormat: 'default',
         };
     }

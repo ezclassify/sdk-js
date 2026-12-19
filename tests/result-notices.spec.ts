@@ -123,6 +123,7 @@ describe('notices on a marking result', () => {
                             },
                         ],
                         unread: [],
+                        unmarked: [],
                         limits: { status: 'complete', regionsFound: 1 },
                     }),
                 ),

@@ -492,6 +492,27 @@ describe('openapi-contract: request body shape', () => {
         expect(calls[0].path).toBe('/v1/ctx/test-context/1.0.0/scheme/scan');
     });
 
+    it('POST Context scheme/scan: the markings outside the text go out as document, and only when given', async () => {
+        const calls = captureFetch(corpusResult('ctx-scheme-scan.ok'));
+        const client = new EzClassifyClient(BASE_URL, {
+            contextId: 'test-context',
+            contextVersion: '1.0.0',
+            disableCache: true,
+        });
+
+        await client.scheme.scan('A field of a form.');
+        await client.scheme.scan('A field of a form.', {
+            document: { whole: 'HIGH', parts: ['(HIGH)'] },
+        });
+
+        expect(calls[0].body).toEqual({ text: 'A field of a form.' });
+        assertValidBody('CtxSchemeScanRequestBody', calls[1].body);
+        expect(calls[1].body).toEqual({
+            text: 'A field of a form.',
+            document: { whole: 'HIGH', parts: ['(HIGH)'] },
+        });
+    });
+
     it('POST /v1/ctx/test-context/1.0.0/scheme/validate: body matches ValidateRequest', async () => {
         const calls = captureFetch(VALIDATE_RESULT);
         const client = makeClient();
@@ -684,6 +705,7 @@ describe('openapi-contract: response deserialization', () => {
         captureFetch({
             results: [],
             unread: [],
+            unmarked: [],
             limits: { status: 'complete', regionsFound: 0 },
         });
         const client = makeClient();
@@ -698,6 +720,7 @@ describe('openapi-contract: response deserialization', () => {
         captureFetch({
             results: [],
             unread: [],
+            unmarked: [],
             limits: { status: 'complete', regionsFound: 3 },
         });
         const client = makeClient();

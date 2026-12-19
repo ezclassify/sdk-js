@@ -310,7 +310,10 @@ const { result, resolution } = await client.translate({
 
 `describeCrosswalks()` lists the crosswalks the Context holds, each with its
 source and target as the scheme selectors `describeSchemes()` reports and the
-mappings and selections a translation applies. A translation view bound to one
+mappings and selections a translation applies, written as the crosswalk's
+handbook prints them: each fact reads `Category: Concept` in the scheme's own
+names, and each selection candidate carries one sentence saying when it is
+chosen. A translation view bound to one
 scheme picks the crosswalk that reads from it:
 
 ```ts
@@ -547,13 +550,43 @@ for (const notice of result.notices) {
 The list is always present, empty when the marking has none, so there is
 nothing to check for before reading it. `process`, `validate`, `applyPreset`,
 `aggregate` and every span in the `results` of a `scan` carry the same list. A
-`scan` answers `{ results, limits }`: `limits.status` tells a clean document
-from one the scan stopped reading, which an empty list alone cannot.
+`scan` answers `{ results, unread, unmarked, limits }`: `limits.status` tells a
+clean document from one the scan stopped reading, which an empty list alone
+cannot.
 
 `client.scheme.collectNotices(assertions)` answers the same question from a set
 of assertions on their own. Reach for it when assertions are all you have. If
 you just processed a marking, the notices are already in the result and a
 second call buys you nothing.
+
+## Text that needs a part marking
+
+When a scheme requires part markings, `scan` lists the text no part marking
+governs in `unmarked`, as `{ start, end }` offsets in UTF-16 code units, the
+same offsets JavaScript string indexes use. The list is empty when the scheme
+has no parts or does not require one for this document.
+
+A text field is often one piece of a larger document: the whole marking sits in
+a header field and other paragraphs carry their own part markings. Whether a
+part marking is required can depend on those, so pass them as `document`:
+
+```ts
+const outcome = await client.scheme.scan(field.value, {
+    document: {
+        whole: headerField.value,
+        parts: siblingFields.map((sibling) => sibling.partMarking),
+    },
+});
+
+for (const span of outcome.unmarked) {
+    highlight(field, span.start, span.end);
+}
+```
+
+The markings in `document` are not scanned, so nothing in `results` or `unread`
+comes from them. Leave `document` out and the text is the whole document. The
+same text with the same `document` is answered from the cache, so scanning on
+every edit does not repeat a request the client already made.
 
 ## Errors
 

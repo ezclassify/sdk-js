@@ -660,10 +660,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -964,10 +960,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -1120,10 +1112,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -1132,10 +1120,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -1276,10 +1260,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -1432,10 +1412,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -1444,10 +1420,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -1633,10 +1605,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -1645,10 +1613,6 @@
                     {
                       "description": "Applies when document is public or open. Contributes LOW level marking.",
                       "id": "rule-low",
-                      "keywords": [
-                        "public",
-                        "open"
-                      ],
                       "name": "Low Sensitivity",
                       "outcome": {
                         "rendered": "LOW"
@@ -2063,10 +2027,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -2449,10 +2409,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -2569,17 +2525,7 @@
                             "overrides": [
                               "rule-high",
                               "rule-ctrl-a"
-                            ],
-                            "when": {
-                              "all": [
-                                {
-                                  "has": "rule-high"
-                                },
-                                {
-                                  "has": "rule-ctrl-a"
-                                }
-                              ]
-                            }
+                            ]
                           }
                         ],
                         "aggregatedMarking": "LOW",
@@ -2677,10 +2623,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -2689,10 +2631,6 @@
                           {
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
-                            "keywords": [
-                              "controlled",
-                              "restricted"
-                            ],
                             "name": "Control A",
                             "outcome": {
                               "rendered": "HIGH/CTRL-A"
@@ -2823,10 +2761,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -2943,17 +2877,7 @@
                             "overrides": [
                               "rule-high",
                               "rule-ctrl-a"
-                            ],
-                            "when": {
-                              "all": [
-                                {
-                                  "has": "rule-high"
-                                },
-                                {
-                                  "has": "rule-ctrl-a"
-                                }
-                              ]
-                            }
+                            ]
                           }
                         ],
                         "aggregatedMarking": "LOW",
@@ -3051,10 +2975,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -3063,10 +2983,6 @@
                           {
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
-                            "keywords": [
-                              "controlled",
-                              "restricted"
-                            ],
                             "name": "Control A",
                             "outcome": {
                               "rendered": "HIGH/CTRL-A"
@@ -3208,17 +3124,7 @@
                       "overrides": [
                         "rule-high",
                         "rule-ctrl-a"
-                      ],
-                      "when": {
-                        "all": [
-                          {
-                            "has": "rule-high"
-                          },
-                          {
-                            "has": "rule-ctrl-a"
-                          }
-                        ]
-                      }
+                      ]
                     }
                   ],
                   "aggregatedMarking": "LOW",
@@ -3316,10 +3222,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -3328,10 +3230,6 @@
                     {
                       "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                       "id": "rule-ctrl-a",
-                      "keywords": [
-                        "controlled",
-                        "restricted"
-                      ],
                       "name": "Control A",
                       "outcome": {
                         "rendered": "HIGH/CTRL-A"
@@ -4169,10 +4067,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -4400,10 +4294,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -4523,10 +4413,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -4648,10 +4534,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -4771,10 +4653,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -4908,10 +4786,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -5241,10 +5115,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -5552,10 +5422,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -5675,10 +5541,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -5800,10 +5662,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -5923,10 +5781,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -6068,10 +5922,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -6668,10 +6518,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -6680,10 +6526,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -6860,10 +6702,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -6872,10 +6710,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -7064,10 +6898,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -7076,10 +6906,6 @@
                     {
                       "description": "Applies when document is public or open. Contributes LOW level marking.",
                       "id": "rule-low",
-                      "keywords": [
-                        "public",
-                        "open"
-                      ],
                       "name": "Low Sensitivity",
                       "outcome": {
                         "rendered": "LOW"
@@ -8133,10 +7959,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -8145,10 +7967,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -8325,10 +8143,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -8337,10 +8151,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -8529,10 +8339,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -8541,10 +8347,6 @@
                     {
                       "description": "Applies when document is public or open. Contributes LOW level marking.",
                       "id": "rule-low",
-                      "keywords": [
-                        "public",
-                        "open"
-                      ],
                       "name": "Low Sensitivity",
                       "outcome": {
                         "rendered": "LOW"
@@ -9910,10 +9712,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -10038,10 +9836,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -10177,10 +9971,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -10591,10 +10381,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -10895,10 +10681,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -11051,10 +10833,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -11063,10 +10841,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -11207,10 +10981,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -11363,10 +11133,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -11375,10 +11141,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -11566,10 +11328,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -11578,10 +11336,6 @@
                     {
                       "description": "Applies when document is public or open. Contributes LOW level marking.",
                       "id": "rule-low",
-                      "keywords": [
-                        "public",
-                        "open"
-                      ],
                       "name": "Low Sensitivity",
                       "outcome": {
                         "rendered": "LOW"
@@ -13117,10 +12871,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -13421,10 +13171,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -13577,10 +13323,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -13589,10 +13331,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -13741,10 +13479,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -13897,10 +13631,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -13909,10 +13639,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -14100,10 +13826,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -14112,10 +13834,6 @@
                     {
                       "description": "Applies when document is public or open. Contributes LOW level marking.",
                       "id": "rule-low",
-                      "keywords": [
-                        "public",
-                        "open"
-                      ],
                       "name": "Low Sensitivity",
                       "outcome": {
                         "rendered": "LOW"
@@ -14476,10 +14194,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -14780,10 +14494,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -14936,10 +14646,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -14948,10 +14654,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -15092,10 +14794,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -15248,10 +14946,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -15260,10 +14954,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -15449,10 +15139,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -15461,10 +15147,6 @@
                     {
                       "description": "Applies when document is public or open. Contributes LOW level marking.",
                       "id": "rule-low",
-                      "keywords": [
-                        "public",
-                        "open"
-                      ],
                       "name": "Low Sensitivity",
                       "outcome": {
                         "rendered": "LOW"
@@ -15816,10 +15498,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -16119,10 +15797,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -16275,10 +15949,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -16287,10 +15957,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -16431,10 +16097,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -16587,10 +16249,6 @@
                           {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": [
-                              "critical",
-                              "sensitive"
-                            ],
                             "name": "High Sensitivity",
                             "outcome": {
                               "rendered": "HIGH"
@@ -16599,10 +16257,6 @@
                           {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": [
-                              "public",
-                              "open"
-                            ],
                             "name": "Low Sensitivity",
                             "outcome": {
                               "rendered": "LOW"
@@ -16790,10 +16444,6 @@
                     {
                       "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                       "id": "rule-high",
-                      "keywords": [
-                        "critical",
-                        "sensitive"
-                      ],
                       "name": "High Sensitivity",
                       "outcome": {
                         "rendered": "HIGH"
@@ -16802,10 +16452,6 @@
                     {
                       "description": "Applies when document is public or open. Contributes LOW level marking.",
                       "id": "rule-low",
-                      "keywords": [
-                        "public",
-                        "open"
-                      ],
                       "name": "Low Sensitivity",
                       "outcome": {
                         "rendered": "LOW"
@@ -17172,9 +16818,6 @@
                         "years": 10
                       },
                       "id": "rule-term",
-                      "keywords": [
-                        "retention"
-                      ],
                       "name": "Retention",
                       "outcome": {
                         "rendered": "HIGH"
@@ -17519,9 +17162,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -17687,9 +17327,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -17837,9 +17474,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -17963,9 +17597,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -18132,9 +17763,6 @@
                         "years": 10
                       },
                       "id": "rule-term",
-                      "keywords": [
-                        "retention"
-                      ],
                       "name": "Retention",
                       "outcome": {
                         "rendered": "HIGH"
@@ -18641,9 +18269,6 @@
                           "years": 10
                         },
                         "id": "rule-term",
-                        "keywords": [
-                          "retention"
-                        ],
                         "name": "Retention",
                         "outcome": {
                           "rendered": "HIGH"
@@ -19102,9 +18727,6 @@
                                 "years": 10
                               },
                               "id": "rule-term",
-                              "keywords": [
-                                "retention"
-                              ],
                               "name": "Retention",
                               "outcome": {
                                 "rendered": "HIGH"
@@ -19300,9 +18922,6 @@
                                 "years": 10
                               },
                               "id": "rule-term",
-                              "keywords": [
-                                "retention"
-                              ],
                               "name": "Retention",
                               "outcome": {
                                 "rendered": "HIGH"
@@ -19466,9 +19085,6 @@
                                 "years": 10
                               },
                               "id": "rule-term",
-                              "keywords": [
-                                "retention"
-                              ],
                               "name": "Retention",
                               "outcome": {
                                 "rendered": "HIGH"
@@ -19592,9 +19208,6 @@
                                 "years": 10
                               },
                               "id": "rule-term",
-                              "keywords": [
-                                "retention"
-                              ],
                               "name": "Retention",
                               "outcome": {
                                 "rendered": "HIGH"
@@ -19775,9 +19388,6 @@
                           "years": 10
                         },
                         "id": "rule-term",
-                        "keywords": [
-                          "retention"
-                        ],
                         "name": "Retention",
                         "outcome": {
                           "rendered": "HIGH"
@@ -20172,9 +19782,6 @@
                         "until": "2040-06-30"
                       },
                       "id": "rule-until",
-                      "keywords": [
-                        "archive"
-                      ],
                       "name": "Archive",
                       "outcome": {
                         "rendered": "MED"
@@ -20576,9 +20183,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-until",
-                            "keywords": [
-                              "archive"
-                            ],
                             "name": "Archive",
                             "outcome": {
                               "rendered": "MED"
@@ -20759,9 +20363,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-until",
-                            "keywords": [
-                              "archive"
-                            ],
                             "name": "Archive",
                             "outcome": {
                               "rendered": "MED"
@@ -20917,9 +20518,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-until",
-                            "keywords": [
-                              "archive"
-                            ],
                             "name": "Archive",
                             "outcome": {
                               "rendered": "MED"
@@ -21043,9 +20641,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-until",
-                            "keywords": [
-                              "archive"
-                            ],
                             "name": "Archive",
                             "outcome": {
                               "rendered": "MED"
@@ -21219,9 +20814,6 @@
                         "until": "2040-06-30"
                       },
                       "id": "rule-until",
-                      "keywords": [
-                        "archive"
-                      ],
                       "name": "Archive",
                       "outcome": {
                         "rendered": "MED"
@@ -21607,9 +21199,6 @@
                         "event": "completion of the relocation"
                       },
                       "id": "rule-event",
-                      "keywords": [
-                        "relocation"
-                      ],
                       "name": "Relocation",
                       "outcome": {
                         "rendered": "MED"
@@ -22011,9 +21600,6 @@
                               "event": "completion of the relocation"
                             },
                             "id": "rule-event",
-                            "keywords": [
-                              "relocation"
-                            ],
                             "name": "Relocation",
                             "outcome": {
                               "rendered": "MED"
@@ -22194,9 +21780,6 @@
                               "event": "completion of the relocation"
                             },
                             "id": "rule-event",
-                            "keywords": [
-                              "relocation"
-                            ],
                             "name": "Relocation",
                             "outcome": {
                               "rendered": "MED"
@@ -22352,9 +21935,6 @@
                               "event": "completion of the relocation"
                             },
                             "id": "rule-event",
-                            "keywords": [
-                              "relocation"
-                            ],
                             "name": "Relocation",
                             "outcome": {
                               "rendered": "MED"
@@ -22478,9 +22058,6 @@
                               "event": "completion of the relocation"
                             },
                             "id": "rule-event",
-                            "keywords": [
-                              "relocation"
-                            ],
                             "name": "Relocation",
                             "outcome": {
                               "rendered": "MED"
@@ -22654,9 +22231,6 @@
                         "event": "completion of the relocation"
                       },
                       "id": "rule-event",
-                      "keywords": [
-                        "relocation"
-                      ],
                       "name": "Relocation",
                       "outcome": {
                         "rendered": "MED"
@@ -23087,9 +22661,6 @@
                         "years": 10
                       },
                       "id": "rule-term",
-                      "keywords": [
-                        "retention"
-                      ],
                       "name": "Retention",
                       "outcome": {
                         "rendered": "HIGH"
@@ -23102,9 +22673,6 @@
                         "until": "2040-06-30"
                       },
                       "id": "rule-until",
-                      "keywords": [
-                        "archive"
-                      ],
                       "name": "Archive",
                       "outcome": {
                         "rendered": "MED"
@@ -23715,9 +23283,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -23730,9 +23295,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-until",
-                            "keywords": [
-                              "archive"
-                            ],
                             "name": "Archive",
                             "outcome": {
                               "rendered": "MED"
@@ -23997,9 +23559,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -24012,9 +23571,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-until",
-                            "keywords": [
-                              "archive"
-                            ],
                             "name": "Archive",
                             "outcome": {
                               "rendered": "MED"
@@ -24209,9 +23765,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -24335,9 +23888,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -24463,9 +24013,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-until",
-                            "keywords": [
-                              "archive"
-                            ],
                             "name": "Archive",
                             "outcome": {
                               "rendered": "MED"
@@ -24589,9 +24136,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-until",
-                            "keywords": [
-                              "archive"
-                            ],
                             "name": "Archive",
                             "outcome": {
                               "rendered": "MED"
@@ -24810,9 +24354,6 @@
                         "years": 10
                       },
                       "id": "rule-term",
-                      "keywords": [
-                        "retention"
-                      ],
                       "name": "Retention",
                       "outcome": {
                         "rendered": "HIGH"
@@ -24825,9 +24366,6 @@
                         "until": "2040-06-30"
                       },
                       "id": "rule-until",
-                      "keywords": [
-                        "archive"
-                      ],
                       "name": "Archive",
                       "outcome": {
                         "rendered": "MED"
@@ -25361,9 +24899,6 @@
                         "years": 10
                       },
                       "id": "rule-term",
-                      "keywords": [
-                        "retention"
-                      ],
                       "name": "Retention",
                       "outcome": {
                         "rendered": "HIGH"
@@ -25373,9 +24908,6 @@
                     {
                       "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                       "id": "rule-open",
-                      "keywords": [
-                        "bulletin"
-                      ],
                       "name": "Bulletin",
                       "outcome": {
                         "rendered": "LOW"
@@ -25989,9 +25521,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -26001,9 +25530,6 @@
                           {
                             "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                             "id": "rule-open",
-                            "keywords": [
-                              "bulletin"
-                            ],
                             "name": "Bulletin",
                             "outcome": {
                               "rendered": "LOW"
@@ -26274,9 +25800,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -26286,9 +25809,6 @@
                           {
                             "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                             "id": "rule-open",
-                            "keywords": [
-                              "bulletin"
-                            ],
                             "name": "Bulletin",
                             "outcome": {
                               "rendered": "LOW"
@@ -26489,9 +26009,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -26615,9 +26132,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -26740,9 +26254,6 @@
                           {
                             "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                             "id": "rule-open",
-                            "keywords": [
-                              "bulletin"
-                            ],
                             "name": "Bulletin",
                             "outcome": {
                               "rendered": "LOW"
@@ -26863,9 +26374,6 @@
                           {
                             "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                             "id": "rule-open",
-                            "keywords": [
-                              "bulletin"
-                            ],
                             "name": "Bulletin",
                             "outcome": {
                               "rendered": "LOW"
@@ -27084,9 +26592,6 @@
                         "years": 10
                       },
                       "id": "rule-term",
-                      "keywords": [
-                        "retention"
-                      ],
                       "name": "Retention",
                       "outcome": {
                         "rendered": "HIGH"
@@ -27096,9 +26601,6 @@
                     {
                       "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                       "id": "rule-open",
-                      "keywords": [
-                        "bulletin"
-                      ],
                       "name": "Bulletin",
                       "outcome": {
                         "rendered": "LOW"
@@ -27597,17 +27099,7 @@
                         "rule-event",
                         "rule-open"
                       ],
-                      "reference": "3.6",
-                      "when": {
-                        "all": [
-                          {
-                            "has": "rule-event"
-                          },
-                          {
-                            "has": "rule-open"
-                          }
-                        ]
-                      }
+                      "reference": "3.6"
                     }
                   ],
                   "aggregatedMarking": "HIGH",
@@ -27708,9 +27200,6 @@
                         "event": "completion of the relocation"
                       },
                       "id": "rule-event",
-                      "keywords": [
-                        "relocation"
-                      ],
                       "name": "Relocation",
                       "outcome": {
                         "rendered": "MED"
@@ -27720,9 +27209,6 @@
                     {
                       "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                       "id": "rule-open",
-                      "keywords": [
-                        "bulletin"
-                      ],
                       "name": "Bulletin",
                       "outcome": {
                         "rendered": "LOW"
@@ -28377,17 +27863,7 @@
                               "rule-event",
                               "rule-open"
                             ],
-                            "reference": "3.6",
-                            "when": {
-                              "all": [
-                                {
-                                  "has": "rule-event"
-                                },
-                                {
-                                  "has": "rule-open"
-                                }
-                              ]
-                            }
+                            "reference": "3.6"
                           }
                         ],
                         "aggregatedMarking": "HIGH",
@@ -28488,9 +27964,6 @@
                               "event": "completion of the relocation"
                             },
                             "id": "rule-event",
-                            "keywords": [
-                              "relocation"
-                            ],
                             "name": "Relocation",
                             "outcome": {
                               "rendered": "MED"
@@ -28500,9 +27973,6 @@
                           {
                             "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                             "id": "rule-open",
-                            "keywords": [
-                              "bulletin"
-                            ],
                             "name": "Bulletin",
                             "outcome": {
                               "rendered": "LOW"
@@ -28690,17 +28160,7 @@
                               "rule-event",
                               "rule-open"
                             ],
-                            "reference": "3.6",
-                            "when": {
-                              "all": [
-                                {
-                                  "has": "rule-event"
-                                },
-                                {
-                                  "has": "rule-open"
-                                }
-                              ]
-                            }
+                            "reference": "3.6"
                           }
                         ],
                         "aggregatedMarking": "HIGH",
@@ -28801,9 +28261,6 @@
                               "event": "completion of the relocation"
                             },
                             "id": "rule-event",
-                            "keywords": [
-                              "relocation"
-                            ],
                             "name": "Relocation",
                             "outcome": {
                               "rendered": "MED"
@@ -28813,9 +28270,6 @@
                           {
                             "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                             "id": "rule-open",
-                            "keywords": [
-                              "bulletin"
-                            ],
                             "name": "Bulletin",
                             "outcome": {
                               "rendered": "LOW"
@@ -28980,9 +28434,6 @@
                               "event": "completion of the relocation"
                             },
                             "id": "rule-event",
-                            "keywords": [
-                              "relocation"
-                            ],
                             "name": "Relocation",
                             "outcome": {
                               "rendered": "MED"
@@ -29106,9 +28557,6 @@
                               "event": "completion of the relocation"
                             },
                             "id": "rule-event",
-                            "keywords": [
-                              "relocation"
-                            ],
                             "name": "Relocation",
                             "outcome": {
                               "rendered": "MED"
@@ -29231,9 +28679,6 @@
                           {
                             "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                             "id": "rule-open",
-                            "keywords": [
-                              "bulletin"
-                            ],
                             "name": "Bulletin",
                             "outcome": {
                               "rendered": "LOW"
@@ -29354,9 +28799,6 @@
                           {
                             "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                             "id": "rule-open",
-                            "keywords": [
-                              "bulletin"
-                            ],
                             "name": "Bulletin",
                             "outcome": {
                               "rendered": "LOW"
@@ -29528,17 +28970,7 @@
                         "rule-event",
                         "rule-open"
                       ],
-                      "reference": "3.6",
-                      "when": {
-                        "all": [
-                          {
-                            "has": "rule-event"
-                          },
-                          {
-                            "has": "rule-open"
-                          }
-                        ]
-                      }
+                      "reference": "3.6"
                     }
                   ],
                   "aggregatedMarking": "HIGH",
@@ -29639,9 +29071,6 @@
                         "event": "completion of the relocation"
                       },
                       "id": "rule-event",
-                      "keywords": [
-                        "relocation"
-                      ],
                       "name": "Relocation",
                       "outcome": {
                         "rendered": "MED"
@@ -29651,9 +29080,6 @@
                     {
                       "description": "Applies when a document carries a bulletin. Contributes LOW and states no duration.",
                       "id": "rule-open",
-                      "keywords": [
-                        "bulletin"
-                      ],
                       "name": "Bulletin",
                       "outcome": {
                         "rendered": "LOW"
@@ -31921,9 +31347,6 @@
                         "until": "2040-06-30"
                       },
                       "id": "rule-custodian",
-                      "keywords": [
-                        "custodian"
-                      ],
                       "name": "Custodian",
                       "outcome": {
                         "concepts": [
@@ -32413,9 +31836,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-custodian",
-                            "keywords": [
-                              "custodian"
-                            ],
                             "name": "Custodian",
                             "outcome": {
                               "concepts": [
@@ -32646,9 +32066,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-custodian",
-                            "keywords": [
-                              "custodian"
-                            ],
                             "name": "Custodian",
                             "outcome": {
                               "concepts": [
@@ -32854,9 +32271,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-custodian",
-                            "keywords": [
-                              "custodian"
-                            ],
                             "name": "Custodian",
                             "outcome": {
                               "concepts": [
@@ -33039,9 +32453,6 @@
                               "until": "2040-06-30"
                             },
                             "id": "rule-custodian",
-                            "keywords": [
-                              "custodian"
-                            ],
                             "name": "Custodian",
                             "outcome": {
                               "concepts": [
@@ -33274,9 +32685,6 @@
                         "until": "2040-06-30"
                       },
                       "id": "rule-custodian",
-                      "keywords": [
-                        "custodian"
-                      ],
                       "name": "Custodian",
                       "outcome": {
                         "concepts": [
@@ -36349,9 +35757,6 @@
                         "years": 10
                       },
                       "id": "rule-term",
-                      "keywords": [
-                        "retention"
-                      ],
                       "name": "Retention",
                       "outcome": {
                         "rendered": "HIGH"
@@ -36361,9 +35766,6 @@
                     {
                       "description": "Applies when a document cites the ledger. Contributes MED and states its own end.",
                       "id": "rule-ledger",
-                      "keywords": [
-                        "ledger"
-                      ],
                       "name": "Ledger",
                       "outcome": {
                         "concepts": [
@@ -37048,9 +36450,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -37060,9 +36459,6 @@
                           {
                             "description": "Applies when a document cites the ledger. Contributes MED and states its own end.",
                             "id": "rule-ledger",
-                            "keywords": [
-                              "ledger"
-                            ],
                             "name": "Ledger",
                             "outcome": {
                               "concepts": [
@@ -37357,9 +36753,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -37369,9 +36762,6 @@
                           {
                             "description": "Applies when a document cites the ledger. Contributes MED and states its own end.",
                             "id": "rule-ledger",
-                            "keywords": [
-                              "ledger"
-                            ],
                             "name": "Ledger",
                             "outcome": {
                               "concepts": [
@@ -37576,9 +36966,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -37702,9 +37089,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -37854,9 +37238,6 @@
                           {
                             "description": "Applies when a document cites the ledger. Contributes MED and states its own end.",
                             "id": "rule-ledger",
-                            "keywords": [
-                              "ledger"
-                            ],
                             "name": "Ledger",
                             "outcome": {
                               "concepts": [
@@ -38036,9 +37417,6 @@
                           {
                             "description": "Applies when a document cites the ledger. Contributes MED and states its own end.",
                             "id": "rule-ledger",
-                            "keywords": [
-                              "ledger"
-                            ],
                             "name": "Ledger",
                             "outcome": {
                               "concepts": [
@@ -38309,9 +37687,6 @@
                         "years": 10
                       },
                       "id": "rule-term",
-                      "keywords": [
-                        "retention"
-                      ],
                       "name": "Retention",
                       "outcome": {
                         "rendered": "HIGH"
@@ -38321,9 +37696,6 @@
                     {
                       "description": "Applies when a document cites the ledger. Contributes MED and states its own end.",
                       "id": "rule-ledger",
-                      "keywords": [
-                        "ledger"
-                      ],
                       "name": "Ledger",
                       "outcome": {
                         "concepts": [
@@ -38884,9 +38256,6 @@
                         "years": 10
                       },
                       "id": "rule-term",
-                      "keywords": [
-                        "retention"
-                      ],
                       "name": "Retention",
                       "outcome": {
                         "rendered": "HIGH"
@@ -38899,9 +38268,6 @@
                         "until": "2045-01-01"
                       },
                       "id": "rule-annex",
-                      "keywords": [
-                        "annex"
-                      ],
                       "name": "Annex",
                       "outcome": {
                         "rendered": "MED"
@@ -39622,9 +38988,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -39637,9 +39000,6 @@
                               "until": "2045-01-01"
                             },
                             "id": "rule-annex",
-                            "keywords": [
-                              "annex"
-                            ],
                             "name": "Annex",
                             "outcome": {
                               "rendered": "MED"
@@ -39931,9 +39291,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -39946,9 +39303,6 @@
                               "until": "2045-01-01"
                             },
                             "id": "rule-annex",
-                            "keywords": [
-                              "annex"
-                            ],
                             "name": "Annex",
                             "outcome": {
                               "rendered": "MED"
@@ -40158,9 +39512,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -40284,9 +39635,6 @@
                               "years": 10
                             },
                             "id": "rule-term",
-                            "keywords": [
-                              "retention"
-                            ],
                             "name": "Retention",
                             "outcome": {
                               "rendered": "HIGH"
@@ -40412,9 +39760,6 @@
                               "until": "2045-01-01"
                             },
                             "id": "rule-annex",
-                            "keywords": [
-                              "annex"
-                            ],
                             "name": "Annex",
                             "outcome": {
                               "rendered": "MED"
@@ -40538,9 +39883,6 @@
                               "until": "2045-01-01"
                             },
                             "id": "rule-annex",
-                            "keywords": [
-                              "annex"
-                            ],
                             "name": "Annex",
                             "outcome": {
                               "rendered": "MED"
@@ -40786,9 +40128,6 @@
                         "years": 10
                       },
                       "id": "rule-term",
-                      "keywords": [
-                        "retention"
-                      ],
                       "name": "Retention",
                       "outcome": {
                         "rendered": "HIGH"
@@ -40801,9 +40140,6 @@
                         "until": "2045-01-01"
                       },
                       "id": "rule-annex",
-                      "keywords": [
-                        "annex"
-                      ],
                       "name": "Annex",
                       "outcome": {
                         "rendered": "MED"

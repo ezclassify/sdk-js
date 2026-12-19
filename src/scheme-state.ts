@@ -341,7 +341,6 @@ export abstract class SchemeState {
             guidance: p.guidance,
             marking: p.marking,
             colorFrom: p.colorFrom,
-            colorRules: p.colorRules,
             defaultScope: p.defaultScope,
             scopeLabel: p.scopeLabel,
             roleAware: p.roleAware,

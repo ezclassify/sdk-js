@@ -131,12 +131,9 @@
           }
         ],
         "hasParts": true,
+        "hasWholeCategoryRequirements": false,
         "id": "ref-scheme-1",
         "labelPresets": [],
-        "markingRequirements": {
-          "part": false,
-          "whole": false
-        },
         "name": "Reference Scheme 1",
         "partScope": "paragraph",
         "referenceSurfaceLabel": {
@@ -455,12 +452,9 @@
           }
         ],
         "hasParts": true,
+        "hasWholeCategoryRequirements": false,
         "id": "ref-surfaces-1",
         "labelPresets": [],
-        "markingRequirements": {
-          "part": true,
-          "whole": false
-        },
         "name": "Reference Surfaces Scheme 1",
         "partScope": "paragraph",
         "referenceSurfaceLabel": {

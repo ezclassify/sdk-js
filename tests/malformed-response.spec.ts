@@ -54,6 +54,12 @@ const CASES: Case[] = [
         call: (client) => client.scheme.scan('OPEN document for review'),
     },
     {
+        name: 'the unmarked spans of a scan outcome',
+        caseId: 'ctx-scheme-scan.ok',
+        remove: '/result/unmarked',
+        call: (client) => client.scheme.scan('OPEN document for review'),
+    },
+    {
         name: 'a member of a concept description',
         caseId: 'ctx-scheme-describe-concept.ok',
         remove: '/result/lines',
