@@ -1,0 +1,17 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "definitions": {},
+    "description": "A span of scanned text that no part marking governs, where the scheme requires one.\n\nHow much text a part marking governs is the scheme's to say. `start`/`end` are offsets in UTF-16 code units in the input text, as on `ScanResult`.",
+    "properties": {
+        "end": {
+            "description": "End position in the input text",
+            "type": "integer"
+        },
+        "start": {
+            "description": "Start position in the input text",
+            "type": "integer"
+        }
+    },
+    "required": ["start", "end"],
+    "type": "object"
+}

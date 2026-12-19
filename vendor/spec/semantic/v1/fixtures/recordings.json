@@ -2569,17 +2569,7 @@
                             "overrides": [
                               "rule-high",
                               "rule-ctrl-a"
-                            ],
-                            "when": {
-                              "all": [
-                                {
-                                  "has": "rule-high"
-                                },
-                                {
-                                  "has": "rule-ctrl-a"
-                                }
-                              ]
-                            }
+                            ]
                           }
                         ],
                         "aggregatedMarking": "LOW",
@@ -2943,17 +2933,7 @@
                             "overrides": [
                               "rule-high",
                               "rule-ctrl-a"
-                            ],
-                            "when": {
-                              "all": [
-                                {
-                                  "has": "rule-high"
-                                },
-                                {
-                                  "has": "rule-ctrl-a"
-                                }
-                              ]
-                            }
+                            ]
                           }
                         ],
                         "aggregatedMarking": "LOW",
@@ -3208,17 +3188,7 @@
                       "overrides": [
                         "rule-high",
                         "rule-ctrl-a"
-                      ],
-                      "when": {
-                        "all": [
-                          {
-                            "has": "rule-high"
-                          },
-                          {
-                            "has": "rule-ctrl-a"
-                          }
-                        ]
-                      }
+                      ]
                     }
                   ],
                   "aggregatedMarking": "LOW",
@@ -27597,17 +27567,7 @@
                         "rule-event",
                         "rule-open"
                       ],
-                      "reference": "3.6",
-                      "when": {
-                        "all": [
-                          {
-                            "has": "rule-event"
-                          },
-                          {
-                            "has": "rule-open"
-                          }
-                        ]
-                      }
+                      "reference": "3.6"
                     }
                   ],
                   "aggregatedMarking": "HIGH",
@@ -28377,17 +28337,7 @@
                               "rule-event",
                               "rule-open"
                             ],
-                            "reference": "3.6",
-                            "when": {
-                              "all": [
-                                {
-                                  "has": "rule-event"
-                                },
-                                {
-                                  "has": "rule-open"
-                                }
-                              ]
-                            }
+                            "reference": "3.6"
                           }
                         ],
                         "aggregatedMarking": "HIGH",
@@ -28690,17 +28640,7 @@
                               "rule-event",
                               "rule-open"
                             ],
-                            "reference": "3.6",
-                            "when": {
-                              "all": [
-                                {
-                                  "has": "rule-event"
-                                },
-                                {
-                                  "has": "rule-open"
-                                }
-                              ]
-                            }
+                            "reference": "3.6"
                           }
                         ],
                         "aggregatedMarking": "HIGH",
@@ -29528,17 +29468,7 @@
                         "rule-event",
                         "rule-open"
                       ],
-                      "reference": "3.6",
-                      "when": {
-                        "all": [
-                          {
-                            "has": "rule-event"
-                          },
-                          {
-                            "has": "rule-open"
-                          }
-                        ]
-                      }
+                      "reference": "3.6"
                     }
                   ],
                   "aggregatedMarking": "HIGH",
