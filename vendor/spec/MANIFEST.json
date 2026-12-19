@@ -3,13 +3,13 @@
   "openapiSha256": "caecf35efdebf631c8487566663e02a9c7dc4c2d5fb41e2ba09161d6d07abd20",
   "specBundleSha256": "f2fbb18bd12661b480ca463663b3fecc82a75c813db758c47af7cd7a4162a4e1",
   "specDigest": "191b58e1c46586b17220c0ec88f36057c47d6a9c82d616723ce3ddb224e33bb6",
-  "contractsSha": "263f72836c2c2d9ec3a1caa45106de26e423fd1b",
+  "contractsSha": "6d01fa00399c8bd62d3293cbfe5d1e32a3f231d7",
   "sourcePackages": {
     "@ezclassify/openapi": "1.0.0-dev.30",
     "@ezclassify/schemas": "1.0.0-dev.30",
     "@ezclassify/conformance": "1.0.0-dev.30"
   },
-  "generatedAt": "2026-12-19T07:09:43.000Z",
+  "generatedAt": "2026-12-19T08:31:29.000Z",
   "generators": {},
   "generatedPaths": []
 }
