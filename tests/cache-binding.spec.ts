@@ -263,6 +263,44 @@ describe('render and normalize cache the coerced string, not the raw body', () =
         expect(second).toEqual(first);
     });
 
+    it("carries the scheme's display color for the rendered marking, and leaves it out when the scheme gives none", async () => {
+        const assessment = {
+            emitted: [],
+            omitted: [],
+            collapsed: [],
+            conflicts: [],
+            unrepresentable: [],
+        };
+        const displayColor = { background: '#ffffff', text: '#000000' };
+        fetchMock.mockImplementation((_url: string, init: RequestInit) => {
+            const body = JSON.parse(String(init.body)) as {
+                outputFormat?: string;
+            };
+            return Promise.resolve(
+                mockResponse(
+                    200,
+                    JSON.stringify(
+                        envelope({
+                            result: 'TS',
+                            assessment,
+                            ...(body.outputFormat === 'colored' && {
+                                displayColor,
+                            }),
+                        }),
+                    ),
+                ),
+            );
+        });
+        const c = pinnedClient();
+
+        const colored = await c.scheme.render([{ conceptId: 'TS' }], 'colored');
+        const plain = await c.scheme.render([{ conceptId: 'TS' }], 'plain');
+
+        expect(colored).toEqual({ rendered: 'TS', assessment, displayColor });
+        expect(plain).toEqual({ rendered: 'TS', assessment });
+        expect(plain).not.toHaveProperty('displayColor');
+    });
+
     it('keeps projection and full-preservation renders in separate cache entries', async () => {
         fetchMock.mockImplementation((_url: string, init: RequestInit) => {
             const body = JSON.parse(String(init.body)) as {
@@ -580,7 +618,9 @@ describe('every request field that changes the answer is part of the key', () =>
                                 ? EXPLANATION
                                 : url.endsWith('/scheme/validate')
                                   ? VALIDATE_RESULT
-                                  : PROCESS_RESULT,
+                                  : url.endsWith('/scheme/scan')
+                                    ? corpusResult('ctx-scheme-scan.ok')
+                                    : PROCESS_RESULT,
                         ),
                     ),
                 ),
@@ -692,6 +732,32 @@ describe('every request field that changes the answer is part of the key', () =>
         await c.scheme.explain('principal only', first);
         await c.scheme.explain('principal only', second);
         await c.scheme.explain('principal only', first);
+
+        expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+
+    it.each([
+        ['document', {}, { document: { whole: 'PRINCIPAL' } }],
+        [
+            'document whole',
+            { document: { whole: 'PRINCIPAL' } },
+            { document: { whole: 'RESTRICTED' } },
+        ],
+        [
+            'document parts',
+            { document: { parts: ['(P)'] } },
+            { document: { parts: ['(P)', '(Q)'] } },
+        ],
+    ])('scan keeps %s apart', async (_field, first, second) => {
+        // The markings outside the text decide what `unmarked` lists, so a
+        // field of a form scanned beside different siblings is another
+        // question. The same text beside the same markings is not.
+        const c = pinnedClient();
+
+        await c.scheme.scan('a field', first);
+        await c.scheme.scan('a field', second);
+        await c.scheme.scan('a field', first);
+        await c.scheme.scan('a field', second);
 
         expect(fetchMock).toHaveBeenCalledTimes(2);
     });

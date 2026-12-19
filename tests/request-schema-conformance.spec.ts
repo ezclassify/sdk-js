@@ -484,6 +484,7 @@ const CASES: Record<
             c.scheme.scan('text H text', {
                 inputFormat: 'portion',
                 outputFormat: 'banner',
+                document: { whole: 'H', parts: ['(H)'] },
                 signal,
             }),
     ],
@@ -683,6 +684,7 @@ const CASES: Record<
             c.scheme.scan('text H text', {
                 inputFormat: 'portion',
                 outputFormat: 'banner',
+                document: { whole: 'H', parts: ['(H)'] },
                 signal,
             }),
     ],

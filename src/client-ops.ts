@@ -833,6 +833,14 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
      * The outcome carries the limit report beside the markings: an empty list
      * is what a clean document and a scan that stopped before the end of one
      * both look like, and `limits` says which it was.
+     *
+     * `unmarked` lists the spans of `text` that no part marking governs where
+     * the scheme requires one. When `text` is one piece of a larger document,
+     * such as one field of a form, pass the markings the rest of the document
+     * carries as `options.document`: the whole and any sibling part markings.
+     * They decide whether a part marking is required and are not scanned
+     * themselves. Without `document`, `text` is treated as the whole document.
+     * The same text with the same `document` is answered from the cache.
      */
     async scan(
         text: string,
@@ -879,6 +887,7 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
                 const wire = await this._c._requestEngine<{
                     result: string;
                     assessment: RenderResult['assessment'];
+                    displayColor?: RenderResult['displayColor'];
                 }>('POST', this._path('render'), wireBody, wireSignal);
                 if (typeof wire.result !== 'string' || !wire.assessment) {
                     throw new EzClassifyError(
@@ -886,7 +895,15 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
                         ErrorCodes.MALFORMED_RESPONSE,
                     );
                 }
-                return { rendered: wire.result, assessment: wire.assessment };
+                // The scheme's display color for the settled marking travels
+                // with it when the scheme gives one, as it does in process.
+                return {
+                    rendered: wire.result,
+                    assessment: wire.assessment,
+                    ...(wire.displayColor !== undefined && {
+                        displayColor: wire.displayColor,
+                    }),
+                };
             },
             { signal },
         );

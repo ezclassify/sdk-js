@@ -51,6 +51,13 @@ const OPEN_ASSERTION: Assertion = {
     source: 'explicit',
 };
 
+/** Two paragraphs with no marking in them. */
+const LOOSE_PARAGRAPHS = 'Loose paragraph.\n\nAnother loose paragraph.';
+
+/** A whole, a marked paragraph, then a paragraph no part marking governs. */
+const MARKED_THEN_LOOSE =
+    'OPEN\n\n(OPEN) Marked paragraph.\n\nLoose paragraph.';
+
 /** How a replay client is bound for the cases a driver covers. */
 export type BindingName =
     | 'open'
@@ -66,6 +73,11 @@ export type BindingName =
     | 'ctx:ez-gated'
     | 'ctx:ez-marked'
     | 'ctx:ez-minimal'
+    | 'ctx:ez-parts-always'
+    | 'ctx:ez-parts-never'
+    | 'ctx:ez-parts-part'
+    | 'ctx:ez-parts-ranked'
+    | 'ctx:ez-parts-whole'
     | 'ctx:ez-presets'
     | 'ctx:ez-record'
     | 'ctx:ez-release'
@@ -152,6 +164,19 @@ export function buildClient(
             return new EzClassifyClient(baseUrl, {
                 ...shared,
                 contextId: 'ez-minimal',
+                contextToken: CONTEXT_CARRIER,
+                contextVersion: '1.0.0',
+            });
+        // One Context per part requirement the scheme can state. The
+        // unmarked-text cases are recorded against each of them.
+        case 'ctx:ez-parts-always':
+        case 'ctx:ez-parts-never':
+        case 'ctx:ez-parts-part':
+        case 'ctx:ez-parts-ranked':
+        case 'ctx:ez-parts-whole':
+            return new EzClassifyClient(baseUrl, {
+                ...shared,
+                contextId: binding.slice('ctx:'.length),
                 contextToken: CONTEXT_CARRIER,
                 contextVersion: '1.0.0',
             });
@@ -964,6 +989,91 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx:ez-full',
         'ctx-scheme-scan.ok',
         (client) => client.scheme.scan('OPEN document for review'),
+    ),
+
+    // Unmarked text: whether a part marking is required is judged for the
+    // document the scanned text and `document` form together, so each case
+    // sends the markings the rest of the document carries, or none.
+    'ctx-scheme-scan.unmarked-no-parts': passthrough(
+        'ctx:ez-full',
+        'ctx-scheme-scan.unmarked-no-parts',
+        (client) =>
+            client.scheme.scan(LOOSE_PARAGRAPHS, {
+                document: { whole: 'OPEN', parts: ['(OPEN)'] },
+            }),
+    ),
+    'ctx-scheme-scan.unmarked-always': passthrough(
+        'ctx:ez-parts-always',
+        'ctx-scheme-scan.unmarked-always',
+        (client) => client.scheme.scan(MARKED_THEN_LOOSE),
+    ),
+    'ctx-scheme-scan.unmarked-never': passthrough(
+        'ctx:ez-parts-never',
+        'ctx-scheme-scan.unmarked-never',
+        (client) =>
+            client.scheme.scan(MARKED_THEN_LOOSE, {
+                document: { whole: 'OPEN' },
+            }),
+    ),
+    'ctx-scheme-scan.unmarked-whole-absent': passthrough(
+        'ctx:ez-parts-whole',
+        'ctx-scheme-scan.unmarked-whole-absent',
+        (client) => client.scheme.scan(LOOSE_PARAGRAPHS),
+    ),
+    'ctx-scheme-scan.unmarked-whole-outside': passthrough(
+        'ctx:ez-parts-whole',
+        'ctx-scheme-scan.unmarked-whole-outside',
+        (client) =>
+            client.scheme.scan(LOOSE_PARAGRAPHS, {
+                document: { whole: 'OPEN' },
+            }),
+    ),
+    'ctx-scheme-scan.unmarked-whole-unreadable': passthrough(
+        'ctx:ez-parts-whole',
+        'ctx-scheme-scan.unmarked-whole-unreadable',
+        (client) =>
+            client.scheme.scan(LOOSE_PARAGRAPHS, {
+                document: { whole: 'NOT A MARKING' },
+            }),
+    ),
+    'ctx-scheme-scan.unmarked-part-absent': passthrough(
+        'ctx:ez-parts-part',
+        'ctx-scheme-scan.unmarked-part-absent',
+        (client) => client.scheme.scan(LOOSE_PARAGRAPHS),
+    ),
+    'ctx-scheme-scan.unmarked-part-outside': passthrough(
+        'ctx:ez-parts-part',
+        'ctx-scheme-scan.unmarked-part-outside',
+        (client) =>
+            client.scheme.scan(LOOSE_PARAGRAPHS, {
+                document: { parts: ['(OPEN)'] },
+            }),
+    ),
+    'ctx-scheme-scan.unmarked-condition-holds': passthrough(
+        'ctx:ez-parts-ranked',
+        'ctx-scheme-scan.unmarked-condition-holds',
+        (client) =>
+            client.scheme.scan(LOOSE_PARAGRAPHS, {
+                document: { whole: 'SENSITIVE' },
+            }),
+    ),
+    'ctx-scheme-scan.unmarked-condition-fails': passthrough(
+        'ctx:ez-parts-ranked',
+        'ctx-scheme-scan.unmarked-condition-fails',
+        (client) =>
+            client.scheme.scan(LOOSE_PARAGRAPHS, {
+                document: { whole: 'OPEN' },
+            }),
+    ),
+    'ctx-scheme-scan.unmarked-limit': passthrough(
+        'ctx:ez-parts-always',
+        'ctx-scheme-scan.unmarked-limit',
+        // One line longer than the scan reads stops it before any span is
+        // judged.
+        (client) =>
+            client.scheme.scan(
+                `OPEN\n\nLoose paragraph.\n\n${'x'.repeat(16385)}\n\nAfter the long line.`,
+            ),
     ),
 
     'ctx-scheme-aggregate.ok': passthrough(
