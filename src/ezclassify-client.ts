@@ -2045,7 +2045,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
                     ? readWorkLimit(responseDetail)
                     : undefined;
             const message = possiblyUnauthenticated
-                ? `API error 404 from ${method} ${path}: ${errorField}. This deployment answers ` +
+                ? `API error 404 from ${method} ${path}: ${errorField} This deployment answers ` +
                   `unauthenticated requests with a constant not-found response, so check the ` +
                   `caller credentials before assuming the route or resource is missing.`
                 : `API error ${response.status} from ${method} ${path}${errorField ? `: ${errorField}` : summarizeErrorBody(errorBody)}`;
