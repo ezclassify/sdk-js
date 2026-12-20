@@ -12,10 +12,16 @@
         "firstStart": 0,
         "results": [
           {
-            "end": 5,
+            "defaultOutputFormat": "default",
             "inner": "LOW",
             "marking": "(LOW)",
-            "result": {
+            "proposedFixes": [],
+            "role": "part",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "validation": {
               "appliedFixes": [],
               "assertions": [
                 {
@@ -42,17 +48,14 @@
               "notices": [],
               "recognition": {
                 "inputFormat": "default",
+                "scope": "banner",
                 "status": "complete",
-                "surface": "banner",
                 "unmatched": []
               },
               "rendered": "LOW",
               "valid": true,
               "warnings": []
             },
-            "role": "part",
-            "start": 0,
-            "type": "default",
             "wrapped": true
           }
         ],
@@ -69,9 +72,15 @@
         "firstStart": 0,
         "results": [
           {
-            "end": 11,
+            "defaultOutputFormat": "default",
             "marking": "HIGH/CTRL-A",
-            "result": {
+            "proposedFixes": [],
+            "role": "whole",
+            "span": {
+              "end": 11,
+              "start": 0
+            },
+            "validation": {
               "appliedFixes": [],
               "assertions": [
                 {
@@ -108,17 +117,14 @@
               "notices": [],
               "recognition": {
                 "inputFormat": "default",
+                "scope": "banner",
                 "status": "complete",
-                "surface": "banner",
                 "unmatched": []
               },
               "rendered": "HIGH/CTRL-A",
               "valid": true,
               "warnings": []
             },
-            "role": "whole",
-            "start": 0,
-            "type": "default",
             "wrapped": false
           }
         ],
@@ -159,9 +165,15 @@
         "firstStart": 0,
         "results": [
           {
-            "end": 4,
+            "defaultOutputFormat": "default",
             "marking": "HIGH",
-            "result": {
+            "proposedFixes": [],
+            "role": "whole",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "validation": {
               "appliedFixes": [],
               "assertions": [
                 {
@@ -188,17 +200,14 @@
               "notices": [],
               "recognition": {
                 "inputFormat": "default",
+                "scope": "banner",
                 "status": "complete",
-                "surface": "banner",
                 "unmatched": []
               },
               "rendered": "HIGH",
               "valid": true,
               "warnings": []
             },
-            "role": "whole",
-            "start": 0,
-            "type": "default",
             "wrapped": false
           }
         ],
@@ -215,10 +224,16 @@
         "firstStart": 0,
         "results": [
           {
-            "end": 5,
+            "defaultOutputFormat": "default",
             "inner": "LOW",
             "marking": "(LOW)",
-            "result": {
+            "proposedFixes": [],
+            "role": "part",
+            "span": {
+              "end": 5,
+              "start": 0
+            },
+            "validation": {
               "appliedFixes": [],
               "assertions": [
                 {
@@ -245,24 +260,27 @@
               "notices": [],
               "recognition": {
                 "inputFormat": "default",
+                "scope": "banner",
                 "status": "complete",
-                "surface": "banner",
                 "unmatched": []
               },
               "rendered": "LOW",
               "valid": true,
               "warnings": []
             },
-            "role": "part",
-            "start": 0,
-            "type": "default",
             "wrapped": true
           },
           {
-            "end": 29,
+            "defaultOutputFormat": "default",
             "inner": "HIGH",
             "marking": "(HIGH)",
-            "result": {
+            "proposedFixes": [],
+            "role": "part",
+            "span": {
+              "end": 29,
+              "start": 23
+            },
+            "validation": {
               "appliedFixes": [],
               "assertions": [
                 {
@@ -289,17 +307,14 @@
               "notices": [],
               "recognition": {
                 "inputFormat": "default",
+                "scope": "banner",
                 "status": "complete",
-                "surface": "banner",
                 "unmatched": []
               },
               "rendered": "HIGH",
               "valid": true,
               "warnings": []
             },
-            "role": "part",
-            "start": 23,
-            "type": "default",
             "wrapped": true
           }
         ],
@@ -316,9 +331,15 @@
         "firstStart": 7,
         "results": [
           {
-            "end": 11,
+            "defaultOutputFormat": "default",
             "marking": "HIGH",
-            "result": {
+            "proposedFixes": [],
+            "role": "whole",
+            "span": {
+              "end": 11,
+              "start": 7
+            },
+            "validation": {
               "appliedFixes": [],
               "assertions": [
                 {
@@ -345,23 +366,26 @@
               "notices": [],
               "recognition": {
                 "inputFormat": "default",
+                "scope": "banner",
                 "status": "complete",
-                "surface": "banner",
                 "unmatched": []
               },
               "rendered": "HIGH",
               "valid": true,
               "warnings": []
             },
-            "role": "whole",
-            "start": 7,
-            "type": "default",
             "wrapped": false
           },
           {
-            "end": 25,
+            "defaultOutputFormat": "default",
             "marking": "LOW",
-            "result": {
+            "proposedFixes": [],
+            "role": "whole",
+            "span": {
+              "end": 25,
+              "start": 22
+            },
+            "validation": {
               "appliedFixes": [],
               "assertions": [
                 {
@@ -388,17 +412,14 @@
               "notices": [],
               "recognition": {
                 "inputFormat": "default",
+                "scope": "banner",
                 "status": "complete",
-                "surface": "banner",
                 "unmatched": []
               },
               "rendered": "LOW",
               "valid": true,
               "warnings": []
             },
-            "role": "whole",
-            "start": 22,
-            "type": "default",
             "wrapped": false
           }
         ],
@@ -415,9 +436,15 @@
         "firstStart": 0,
         "results": [
           {
-            "end": 3,
+            "defaultOutputFormat": "default",
             "marking": "LOW",
-            "result": {
+            "proposedFixes": [],
+            "role": "whole",
+            "span": {
+              "end": 3,
+              "start": 0
+            },
+            "validation": {
               "appliedFixes": [],
               "assertions": [
                 {
@@ -444,23 +471,26 @@
               "notices": [],
               "recognition": {
                 "inputFormat": "default",
+                "scope": "banner",
                 "status": "complete",
-                "surface": "banner",
                 "unmatched": []
               },
               "rendered": "LOW",
               "valid": true,
               "warnings": []
             },
-            "role": "whole",
-            "start": 0,
-            "type": "default",
             "wrapped": false
           },
           {
-            "end": 8,
+            "defaultOutputFormat": "default",
             "marking": "HIGH",
-            "result": {
+            "proposedFixes": [],
+            "role": "whole",
+            "span": {
+              "end": 8,
+              "start": 4
+            },
+            "validation": {
               "appliedFixes": [],
               "assertions": [
                 {
@@ -487,17 +517,14 @@
               "notices": [],
               "recognition": {
                 "inputFormat": "default",
+                "scope": "banner",
                 "status": "complete",
-                "surface": "banner",
                 "unmatched": []
               },
               "rendered": "HIGH",
               "valid": true,
               "warnings": []
             },
-            "role": "whole",
-            "start": 4,
-            "type": "default",
             "wrapped": false
           }
         ],

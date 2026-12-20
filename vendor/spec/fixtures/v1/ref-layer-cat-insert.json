@@ -6,7 +6,6 @@
           "id": "tags",
           "label": "Tags",
           "position": 1,
-          "required": false,
           "rollup": "union",
           "single": false
         }

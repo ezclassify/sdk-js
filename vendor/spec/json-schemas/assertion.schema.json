@@ -8,6 +8,7 @@
         }
     },
     "description": "A concept asserted in a category during processing, with how it was produced and where it came from.\n\nAssertions are the core data unit flowing through the engine pipeline. `confidence` records how the assertion was produced: `'certain'` when read or handed in as stated, `'inferred'` when an inference rule added it, and `'repaired'` when the engine added or rewrote it while repairing the marking. `source` says where the assertion came from.",
+    "not": { "required": ["sourceRule", "sourceCode"] },
     "properties": {
         "categoryId": {
             "description": "The id of the category the concept is asserted in.",
@@ -26,15 +27,19 @@
             "type": "string"
         },
         "source": {
-            "description": "Where this assertion came from. An open string: the engine labels the facts it adds, and a caller or a host may label the facts it hands in however it likes.\n\nFour labels mean the engine derived the fact, so it derives the fact again each time it settles a marking: `infer`, and `repair` with a `sourceRule`, a fact a scheme rule adds; `default`, a category's default concept; and `context`, a value a part took from its whole. When validate, process or explain settles a marking, a fact handed in under one of them is set aside and comes back only if the engine derives it again, so no label can make a removal silent.\n\nEvery other label is the author's statement and is kept as given: `parse` (read from text), `user` (handed in by a caller), `aggregate` (a value a rollup states as its own, even one a contributor derived or took from its whole), every other label the engine writes on a result, and any label a caller or host chooses, such as `stated`.",
+            "description": "Where this assertion came from. An open string: the engine labels the facts it adds, and a caller or a host may label the facts it hands in however it likes.\n\nFour labels mean the engine derived the fact, so it derives the fact again each time it settles a marking. These are `infer`, `repair` with either `sourceRule` or `sourceCode`, `default` for a category default, and `whole` for a value a part took from its whole. When validate, process or explain settles a marking, a fact handed in under one of them is set aside and comes back only if the engine derives it again, so no label can make a removal silent.\n\nEvery other label is the author's statement and is kept as given: `parse` (read from text), `user` (handed in by a caller), `aggregate` (a value a rollup states as its own, even one a contributor derived or took from its whole), every other label the engine writes on a result, and any label a caller or host chooses, such as `stated`.",
+            "type": "string"
+        },
+        "sourceCode": {
+            "description": "Engine cause of a derived fact when no authored rule produced it. Examples include `tier-child-requires-parent` and `header-of-stated-member`. The set is open. An assertion cannot have both `sourceCode` and `sourceRule`.",
             "type": "string"
         },
         "sourceRule": {
-            "description": "The id of the scheme rule that produced this assertion, when one did. Otherwise an engine-owned id beginning with `_`, set when the scheme's structure, not a rule, added the assertion. The engine writes two: `_tier_child_requires_parent` (a tier parent required by a stated child) and `_header_of_stated_member` (a header filled in for a stated member). A scheme rule id never begins with `_`.",
+            "description": "The authored rule that produced this assertion, when one did.",
             "type": "string"
         },
         "value": {
-            "description": "The value of a concept that takes one (`text_input`).\n\nA value handed in is read the way a value in text is: it settles in the spelling the concept's encoding stores. One the encoding cannot read is reported as the error `_invalid_assertion_value`, and a concept that takes a value, handed in with none, as `_missing_assertion_value`. See `ValidationError`.",
+            "description": "The value of a concept that takes one (`text_input`).\n\nA value handed in is read the way a value in text is: it settles in the spelling the concept's encoding stores. One the encoding cannot read is reported as the error `invalid-assertion-value`, and a concept that takes a value, handed in with none, as `missing-assertion-value`. See `ValidationError`.",
             "type": "string"
         }
     },

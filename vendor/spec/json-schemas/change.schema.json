@@ -1,63 +1,74 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "definitions": {
-        "FixAction": {
-            "description": "Discrete mutation represented by an engine `Change`.",
-            "enum": ["add", "remove", "replace", "reorder"],
-            "type": "string"
-        },
-        "FixConceptReference": {
-            "description": "Stable reference to a concept a fix or change touches.",
+        "AssertionReference": {
+            "description": "Compact reference to an assertion without engine-production metadata.",
             "properties": {
                 "categoryId": {
-                    "description": "Owning category identifier.",
+                    "description": "Category containing the asserted concept.",
                     "type": "string"
                 },
                 "conceptId": {
-                    "description": "Concept identifier.",
+                    "description": "Asserted concept identifier.",
+                    "type": "string"
+                },
+                "value": {
+                    "description": "Captured value for value-bearing concepts.",
                     "type": "string"
                 }
             },
-            "required": ["conceptId", "categoryId"],
+            "required": ["categoryId", "conceptId"],
             "type": "object"
+        },
+        "ChangeAction": {
+            "description": "Discrete mutation represented by an engine `Change`.",
+            "enum": ["add", "remove", "replace", "reorder"],
+            "type": "string"
         }
     },
     "description": "A change the engine actually made while processing. Lives in `appliedFixes`; a declined addition is not a change.",
+    "else": { "not": { "required": ["ruleId"] } },
+    "if": {
+        "properties": {
+            "kind": { "const": "rule", "description": "An authored rule." }
+        },
+        "required": ["kind"]
+    },
     "properties": {
         "action": {
-            "$ref": "#/definitions/FixAction",
-            "description": "'add' (only `add` set), 'remove' (only `remove` set), 'replace' (both), 'reorder' (neither: the input parsed via a tolerant rule; the canonical form is in the result's `rendered`)."
+            "$ref": "#/definitions/ChangeAction",
+            "description": "'add' (only `adds` set), 'remove' (only `removes` set), 'replace' (both), 'reorder' (neither: the input parsed via a tolerant rule; the canonical form is in the result's `rendered`)."
         },
-        "add": {
+        "adds": {
             "description": "Concepts the change added. Set for `add` and `replace`.",
-            "items": {
-                "$ref": "#/definitions/FixConceptReference"
-            },
+            "items": { "$ref": "#/definitions/AssertionReference" },
             "type": "array"
+        },
+        "kind": {
+            "description": "Cause of the change. `rule` identifies an authored rule. Other causes include `deprecation`, `recognition-role`, `recognition-case`, `recognition-alias`, `recognition-order` and `recognition-separator`. Display `message` for an unfamiliar kind.",
+            "minLength": 1,
+            "type": "string"
         },
         "message": {
             "description": "What the change did, in words.",
             "type": "string"
         },
-        "remove": {
+        "removes": {
             "description": "Concepts the change removed. Set for `remove` and `replace`.",
-            "items": {
-                "$ref": "#/definitions/FixConceptReference"
-            },
+            "items": { "$ref": "#/definitions/AssertionReference" },
             "type": "array"
         },
         "ruleId": {
-            "description": "Rule that made this change: a scheme rule's id, or an id the engine keeps for a change no scheme rule names.\n\n`_recognition_role` is one of them: the text was read as a view of one role, for a request whose context names the other. See `ValidateResult.inputWasValid`, and `ValidateResult.appliedFixes` for how it is shown.",
+            "description": "The authored rule id. Present exactly when `kind` is `rule`.",
             "type": "string"
         },
         "triggerConceptIds": {
-            "description": "Concept IDs whose presence triggered the rule that made this change.",
-            "items": {
-                "type": "string"
-            },
+            "description": "Concepts that prompted this change, independent of category and value.",
+            "items": { "type": "string" },
             "type": "array"
         }
     },
-    "required": ["ruleId", "action", "message"],
+    "required": ["kind", "action", "message"],
+    "then": { "required": ["ruleId"] },
     "type": "object"
 }

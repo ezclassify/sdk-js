@@ -85,10 +85,10 @@
                 "granted": true,
                 "rules": [
                     {
-                        "granted": true,
                         "rule": {
                             "ruleId": "level-rule"
-                        }
+                        },
+                        "outcome": "granted"
                     }
                 ]
             },
@@ -113,11 +113,10 @@
                 "granted": true,
                 "rules": [
                     {
-                        "granted": true,
                         "rule": {
                             "ruleId": "controls-rule"
                         },
-                        "skipped": true
+                        "outcome": "not-applicable"
                     }
                 ]
             },
@@ -144,10 +143,10 @@
                 "granted": false,
                 "rules": [
                     {
-                        "granted": false,
                         "rule": {
                             "ruleId": "level-rule"
-                        }
+                        },
+                        "outcome": "denied"
                     }
                 ]
             },
@@ -174,10 +173,10 @@
                 "granted": true,
                 "rules": [
                     {
-                        "granted": true,
                         "rule": {
                             "ruleId": "level-rule"
-                        }
+                        },
+                        "outcome": "granted"
                     }
                 ]
             },

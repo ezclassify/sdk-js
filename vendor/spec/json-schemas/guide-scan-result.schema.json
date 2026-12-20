@@ -1,23 +1,75 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "definitions": {
-        "ConceptRef": {
-            "description": "A reference to a concept in a dependent scheme. Resolved to a full Assertion during guide evaluation.",
+        "ArtifactKind": {
+            "description": "Closed artifact families participating in a composed operation.",
+            "enum": [
+                "scheme",
+                "layer",
+                "guide",
+                "access",
+                "crosswalk",
+                "context"
+            ],
+            "type": "string"
+        },
+        "ArtifactReference": {
+            "description": "Identifies an immutable artifact participating in a composed operation.",
             "properties": {
-                "category": {
-                    "description": "Category ID: required when the concept belongs to multiple categories.",
+                "digest": {
+                    "description": "Content digest when the resolver can supply one.",
                     "type": "string"
                 },
                 "id": {
-                    "description": "Concept ID: must exist in one of the guide's target schemes.",
+                    "description": "Artifact identifier.",
                     "type": "string"
                 },
-                "value": {
-                    "description": "Value for text-input concepts (e.g., country codes, project names).",
+                "kind": {
+                    "$ref": "#/definitions/ArtifactKind",
+                    "description": "Artifact family."
+                },
+                "version": {
+                    "description": "Resolved immutable artifact version.",
                     "type": "string"
                 }
             },
-            "required": ["id"],
+            "required": ["kind", "id", "version"],
+            "type": "object"
+        },
+        "AssertionReference": {
+            "description": "Compact reference to an assertion without engine-production metadata.",
+            "properties": {
+                "categoryId": {
+                    "description": "Category containing the asserted concept.",
+                    "type": "string"
+                },
+                "conceptId": {
+                    "description": "Asserted concept identifier.",
+                    "type": "string"
+                },
+                "value": {
+                    "description": "Captured value for value-bearing concepts.",
+                    "type": "string"
+                }
+            },
+            "required": ["categoryId", "conceptId"],
+            "type": "object"
+        },
+        "ConceptColor": {
+            "description": "Portable scheme-default display colors, carried as a text/background pair so contrast is authored together. In category mode they are declared only on concepts in the category named by `render.color_from`; consuming hosts may override them.\n\nBoth values are CSS hex (`#rgb` or `#rrggbb`). The pair travels together so a host never composes one authored color against an unknown surface (the white-on-white failure mode).",
+            "properties": {
+                "background": {
+                    "description": "Background color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                },
+                "text": {
+                    "description": "Text/foreground color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                }
+            },
+            "required": ["background", "text"],
             "type": "object"
         },
         "GuideDuration": {
@@ -43,114 +95,138 @@
             },
             "type": "object"
         },
-        "GuideRule": {
-            "description": "A rule in a marking guide as a client sees it: what the rule covers and what it contributes to the marking when active.\n\n`outcome.rendered` or `outcome.concepts` provides the marking contribution. How the engine finds the rule in text and when a computed rule activates stay with the engine. A scan of supplied text reports which rules it found and the text they matched.\n\nA guide document authors its rules as `GuideRuleDoc` entries in `guide.rules`.",
-            "properties": {
-                "category": {
-                    "description": "Guide category ID for grouping in the UI.",
-                    "type": "string"
-                },
-                "description": {
-                    "description": "Description of the data element this rule covers.",
-                    "type": "string"
-                },
-                "duration": {
-                    "$ref": "#/definitions/GuideDuration",
-                    "description": "How long the rule's outcome lasts, as the guide states it."
-                },
-                "id": {
-                    "description": "Unique identifier within the guide.",
-                    "type": "string"
-                },
-                "name": {
-                    "description": "Human-readable display name.",
-                    "type": "string"
-                },
-                "outcome": {
-                    "$ref": "#/definitions/GuideRuleOutcome",
-                    "description": "What this rule contributes when active. At least one of rendered or concepts must be set."
-                },
-                "overrides": {
-                    "description": "Rule IDs whose outcomes this rule replaces when active. When omitted (default), this rule's outcome is additive: it contributes alongside the rules it depends on.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "rationale": {
-                    "description": "Explanation of why this outcome applies.",
-                    "type": "string"
-                },
-                "reference": {
-                    "description": "The rule's own reference in its guide, such as an item number. Shown with the guide's name when the rule may apply.",
-                    "type": "string"
-                }
-            },
-            "required": ["id", "name", "outcome"],
-            "type": "object"
-        },
         "GuideRuleOutcome": {
-            "description": "The effect of a guide rule: what it contributes to the marking.",
+            "description": "The marking or resolved facts a guide rule contributes when active.",
             "properties": {
                 "concepts": {
-                    "description": "Direct concept references: converted to assertions, then engine.process()'d.",
-                    "items": {
-                        "$ref": "#/definitions/ConceptRef"
-                    },
+                    "description": "Direct facts with their categories resolved in the target scheme.",
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
                 },
+                "displayColor": {
+                    "$ref": "#/definitions/ConceptColor",
+                    "description": "Display color of the marking when the target scheme supplies one."
+                },
                 "rendered": {
-                    "description": "Pre-rendered marking string: parsed by engine.process() during evaluation.",
+                    "description": "Marking text supplied by the rule, when the rule states text.",
                     "type": "string"
                 }
             },
             "type": "object"
         },
         "GuideScanSpan": {
-            "description": "A span, by offsets into the scanned text, where a guide rule keyword or pattern matched.",
+            "description": "One match in the exact document text supplied to a guide scan.",
             "properties": {
-                "end": {
-                    "description": "Offset in the scanned text just past the end of the match, in UTF-16 code units.",
-                    "type": "integer"
-                },
-                "keyword": {
-                    "description": "The keyword that matched, or the label of the matcher that did.",
+                "label": {
+                    "description": "Matched keyword or author-supplied label. Omitted for a match with no display label. The span itself identifies the matching source text.",
                     "type": "string"
                 },
+                "span": {
+                    "$ref": "#/definitions/TextSpan",
+                    "description": "Half-open range in UTF-8 bytes of the scanned text."
+                }
+            },
+            "required": ["span"],
+            "type": "object"
+        },
+        "RuleReference": {
+            "description": "Identifies the exact resolved semantics of one policy rule.",
+            "properties": {
+                "artifact": {
+                    "$ref": "#/definitions/ArtifactReference",
+                    "description": "Artifact that owns the rule."
+                },
+                "ruleDigest": {
+                    "description": "RFC 8785/SHA-256 digest of the canonical resolved rule content.",
+                    "type": "string"
+                },
+                "ruleId": {
+                    "description": "Rule identifier within the owning artifact.",
+                    "type": "string"
+                }
+            },
+            "required": ["artifact", "ruleId", "ruleDigest"],
+            "type": "object"
+        },
+        "TextSpan": {
+            "description": "Half-open byte range in the UTF-8 string named by the enclosing field, counted as sent without normalization. Offsets must be Unicode scalar boundaries in ascending order within the source. Equal offsets denote an empty range.",
+            "properties": {
+                "end": {
+                    "description": "Zero-based exclusive byte offset.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
                 "start": {
-                    "description": "Offset in the scanned text where the match starts, in UTF-16 code units.",
+                    "description": "Zero-based inclusive byte offset.",
+                    "minimum": 0,
                     "type": "integer"
                 }
             },
-            "required": ["keyword", "start", "end"],
+            "required": ["start", "end"],
             "type": "object"
         }
     },
     "description": "A guide rule matched by text scanning, with every span where the rule's keywords or matchers fired. Returned by the engine's `scanGuides` and the standalone `scanTextForRules` / `scanMultipleGuides` helpers.\n\nParallels the scheme-side scan result: one entry per rule hit, with offsets into the scanned text.",
     "properties": {
+        "category": {
+            "description": "Guide category ID for grouping in the UI.",
+            "type": "string"
+        },
+        "description": {
+            "description": "Description of the data element this rule covers.",
+            "type": "string"
+        },
+        "duration": {
+            "$ref": "#/definitions/GuideDuration",
+            "description": "How long the rule's outcome lasts, as the guide states it."
+        },
         "guideId": {
-            "description": "The id of the guide the rule belongs to. Rule ids are unique only within a guide, so a selection built from this hit names this guide.",
+            "description": "The guide to name in a selection built from this hit. A rule may originate in a layer, so the guide id can differ from `rule.artifact.id`.",
             "type": "string"
         },
         "matchedKeywords": {
-            "description": "Each keyword or matcher label that fired, once each.",
-            "items": {
-                "type": "string"
-            },
+            "description": "Matched keywords and author-supplied labels, once each, in first-match order.",
+            "items": { "type": "string" },
             "type": "array"
         },
+        "name": {
+            "description": "Human-readable display name.",
+            "type": "string"
+        },
+        "outcome": {
+            "$ref": "#/definitions/GuideRuleOutcome",
+            "description": "What this rule contributes when active. At least one of rendered or concepts must be set."
+        },
+        "overrides": {
+            "description": "Qualified rules whose outcomes this rule replaces when active.",
+            "items": { "$ref": "#/definitions/RuleReference" },
+            "type": "array"
+        },
+        "rationale": {
+            "description": "Explanation of why this outcome applies.",
+            "type": "string"
+        },
+        "reference": {
+            "description": "The rule's own reference in its guide, such as an item number. Shown with the guide's name when the rule may apply.",
+            "type": "string"
+        },
         "rule": {
-            "$ref": "#/definitions/GuideRule",
-            "description": "The guide rule that matched."
+            "$ref": "#/definitions/RuleReference",
+            "description": "Identity of the rule in the guide or layer that supplied it."
         },
         "spans": {
             "description": "Every place in the text where the rule fired, in the order found.",
-            "items": {
-                "$ref": "#/definitions/GuideScanSpan"
-            },
+            "items": { "$ref": "#/definitions/GuideScanSpan" },
             "type": "array"
         }
     },
-    "required": ["rule", "guideId", "matchedKeywords", "spans"],
+    "required": [
+        "guideId",
+        "matchedKeywords",
+        "name",
+        "outcome",
+        "rule",
+        "spans"
+    ],
     "type": "object"
 }

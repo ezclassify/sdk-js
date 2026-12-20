@@ -34,8 +34,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "LOW",
@@ -59,11 +59,13 @@
         },
         "errors": [
           {
-            "constraintId": "_recognition_incomplete",
+            "id": "e1",
+            "kind": "recognition-incomplete",
             "message": "The input does not read as a marking."
           },
           {
-            "constraintId": "_unmatched_token",
+            "id": "e2",
+            "kind": "unmatched-token",
             "message": "\"ZZZMISS\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
           }
         ],
@@ -75,8 +77,10 @@
           "status": "unrecognized",
           "unmatched": [
             {
-              "end": 7,
-              "start": 0,
+              "span": {
+                "end": 7,
+                "start": 0
+              },
               "text": "ZZZMISS"
             }
           ]
@@ -87,7 +91,7 @@
         "warnings": []
       }
     },
-    "3607a773a9bbeec73319a7e341602e5c544ebbd4fb29748269f3bc278a03fffb": {
+    "5b7ba15a0365a3ed5079e20e0bafb92c392381b8596c92ee86d89b28275b25bb": {
       "argsSummary": "[\"\",{\"assertions\":[{\"categoryId\":\"level\",\"conceptId\":\"LOW\",\"confidence\":\"cert...",
       "method": "process",
       "response": {
@@ -114,8 +118,10 @@
         },
         "errors": [
           {
-            "constraintId": "_invalid_part",
-            "message": "Part 1 does not read as a valid part marking."
+            "id": "e1",
+            "kind": "invalid-part",
+            "message": "Part 1 does not read as a valid part marking.",
+            "partIndex": 0
           }
         ],
         "inputWasValid": false,
@@ -187,14 +193,94 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "MED",
         "renders": {},
         "valid": true,
         "warnings": []
+      }
+    },
+    "7ef80fbf8549a92ad6d1de80d64e12bdba9eeb78bab9a98ca14ecac4829b9d88": {
+      "argsSummary": "[\"OLD-LOW\",{\"document\":{\"parts\":[\"H\"]}}]",
+      "method": "process",
+      "response": {
+        "appliedFixes": [
+          {
+            "action": "replace",
+            "adds": [
+              {
+                "categoryId": "level",
+                "conceptId": "LOW"
+              }
+            ],
+            "kind": "deprecation",
+            "message": "OLD-LOW is deprecated and was replaced by LOW.",
+            "removes": [
+              {
+                "categoryId": "level",
+                "conceptId": "OLD_LOW"
+              }
+            ],
+            "triggerConceptIds": [
+              "OLD_LOW"
+            ]
+          }
+        ],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "replacedConceptId": "OLD_LOW",
+            "source": "parse"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "LOW"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [
+          {
+            "id": "e1",
+            "kind": "invalid-part",
+            "message": "Part 1 does not read as a valid part marking.",
+            "partIndex": 0
+          }
+        ],
+        "inputWasValid": false,
+        "notices": [],
+        "proposedFixes": [],
+        "recognition": {
+          "corrections": [],
+          "inputFormat": "line",
+          "scope": "marking",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "LOW",
+        "renders": {},
+        "valid": false,
+        "warnings": [
+          {
+            "conceptId": "OLD_LOW",
+            "conceptName": "OLD-LOW",
+            "kind": "deprecation",
+            "message": "OLD-LOW is deprecated: Use LOW. Use LOW instead.",
+            "replacement": "LOW",
+            "replacementName": "LOW"
+          }
+        ]
       }
     },
     "9213214924451fd3665382a7cd2cba0eb119e5926164004b7450a4f2c4d6e0fa": {
@@ -229,8 +315,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "HIGH",
@@ -281,8 +367,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "HIGH/CTRL-A",
@@ -306,11 +392,13 @@
         },
         "errors": [
           {
-            "constraintId": "_recognition_incomplete",
+            "id": "e1",
+            "kind": "recognition-incomplete",
             "message": "The input does not read as a marking."
           },
           {
-            "constraintId": "_unmatched_token",
+            "id": "e2",
+            "kind": "unmatched-token",
             "message": "\"UNKNOWN\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
           }
         ],
@@ -322,8 +410,10 @@
           "status": "unrecognized",
           "unmatched": [
             {
-              "end": 7,
-              "start": 0,
+              "span": {
+                "end": 7,
+                "start": 0
+              },
               "text": "UNKNOWN"
             }
           ]
@@ -386,11 +476,18 @@
         "errors": [
           {
             "affectedConcepts": [
-              "LOW",
-              "HIGH"
+              {
+                "categoryId": "level",
+                "conceptId": "LOW"
+              },
+              {
+                "categoryId": "level",
+                "conceptId": "HIGH"
+              }
             ],
             "categoryId": "level",
-            "constraintId": "_single-category:level",
+            "id": "e1",
+            "kind": "single-category",
             "message": "Level allows one value; LOW and HIGH were given."
           }
         ],
@@ -400,8 +497,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "partial",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "LOW/HIGH",
@@ -417,8 +514,8 @@
         "appliedFixes": [
           {
             "action": "reorder",
-            "message": "Read `high` as `HIGH` (case).",
-            "ruleId": "_recognition_case"
+            "kind": "recognition-case",
+            "message": "Read `high` as `HIGH` (case)."
           }
         ],
         "assertions": [
@@ -448,100 +545,24 @@
         "recognition": {
           "corrections": [
             {
-              "end": 4,
               "original": "high",
               "reason": "case",
               "replacement": "HIGH",
-              "start": 0
+              "span": {
+                "end": 4,
+                "start": 0
+              }
             }
           ],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "HIGH",
         "renders": {},
         "valid": true,
         "warnings": []
-      }
-    },
-    "e9c004b37bff097beb1c4fcc94e936974f9ddcda72ea006a6424e96336c70437": {
-      "argsSummary": "[\"OLD-LOW\",{\"parts\":[\"H\"]}]",
-      "method": "process",
-      "response": {
-        "appliedFixes": [
-          {
-            "action": "replace",
-            "add": [
-              {
-                "categoryId": "level",
-                "conceptId": "LOW"
-              }
-            ],
-            "message": "OLD-LOW is deprecated and was replaced by LOW.",
-            "remove": [
-              {
-                "categoryId": "level",
-                "conceptId": "OLD_LOW"
-              }
-            ],
-            "ruleId": "deprecation",
-            "triggerConceptIds": [
-              "OLD_LOW"
-            ]
-          }
-        ],
-        "assertions": [
-          {
-            "categoryId": "level",
-            "conceptId": "LOW",
-            "confidence": "certain",
-            "replacedConceptId": "OLD_LOW",
-            "source": "parse"
-          }
-        ],
-        "assessment": {
-          "collapsed": [],
-          "conflicts": [],
-          "emitted": [
-            {
-              "categoryId": "level",
-              "conceptId": "LOW"
-            }
-          ],
-          "omitted": [],
-          "unrepresentable": []
-        },
-        "errors": [
-          {
-            "constraintId": "_invalid_part",
-            "message": "Part 1 does not read as a valid part marking."
-          }
-        ],
-        "inputWasValid": false,
-        "notices": [],
-        "proposedFixes": [],
-        "recognition": {
-          "corrections": [],
-          "inputFormat": "line",
-          "status": "complete",
-          "surface": "marking",
-          "unmatched": []
-        },
-        "rendered": "LOW",
-        "renders": {},
-        "valid": false,
-        "warnings": [
-          {
-            "conceptId": "OLD_LOW",
-            "conceptName": "OLD-LOW",
-            "kind": "deprecation",
-            "message": "OLD-LOW is deprecated: Use LOW. Use LOW instead.",
-            "replacement": "LOW",
-            "replacementName": "LOW"
-          }
-        ]
       }
     }
   },

@@ -12,7 +12,7 @@
                 ]
             ],
             "expect": {
-                "result": "HIGH"
+                "rendered": "HIGH"
             },
             "fixture": "ref-scheme-1",
             "method": "render",
@@ -30,7 +30,7 @@
                 ]
             ],
             "expect": {
-                "result": "LOW"
+                "rendered": "LOW"
             },
             "fixture": "ref-scheme-1",
             "method": "render",
@@ -54,7 +54,7 @@
                 ]
             ],
             "expect": {
-                "result": "HIGH/CTRL-A"
+                "rendered": "HIGH/CTRL-A"
             },
             "fixture": "ref-scheme-1",
             "method": "render",
@@ -72,7 +72,7 @@
                 ]
             ],
             "expect": {
-                "result": "MED"
+                "rendered": "MED"
             },
             "fixture": "ref-scheme-1",
             "method": "render",
@@ -81,7 +81,7 @@
         {
             "args": [[]],
             "expect": {
-                "result": ""
+                "rendered": ""
             },
             "fixture": "ref-scheme-1",
             "method": "render",

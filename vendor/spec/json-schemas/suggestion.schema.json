@@ -1,14 +1,178 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "definitions": {
-        "Record<string,string>": {
-            "additionalProperties": {
-                "type": "string"
+        "ConceptColor": {
+            "description": "Portable scheme-default display colors, carried as a text/background pair so contrast is authored together. In category mode they are declared only on concepts in the category named by `render.color_from`; consuming hosts may override them.\n\nBoth values are CSS hex (`#rgb` or `#rrggbb`). The pair travels together so a host never composes one authored color against an unknown surface (the white-on-white failure mode).",
+            "properties": {
+                "background": {
+                    "description": "Background color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                },
+                "text": {
+                    "description": "Text/foreground color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                }
             },
+            "required": ["background", "text"],
+            "type": "object"
+        },
+        "ConceptSuggestion": {
+            "description": "A concept a picker may offer, with its selection state and display views.",
+            "not": { "required": ["presetId"] },
+            "properties": {
+                "categoryId": {
+                    "description": "The category the concept belongs to.",
+                    "type": "string"
+                },
+                "conceptId": {
+                    "description": "The id of the suggested concept.",
+                    "type": "string"
+                },
+                "depth": {
+                    "description": "Zero-based indentation level in the returned browse order. Omitted when the result supplies no hierarchy for the suggestion.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "description": {
+                    "description": "Secondary label (longer name or alternate view).",
+                    "type": "string"
+                },
+                "gated": {
+                    "description": "True when this concept matches the active filter but cannot sit with what the marking holds: a forbidden combination or an exclusive choice. Gated suggestions are surfaced as non-selectable, explanatory rows so the user can see why the concept is unavailable. Only populated when the caller passes `includeGated: true` and a filter is active. An ordinary requirement gives a hint in `requires`. Choices withheld until the marking is established are absent.",
+                    "type": "boolean"
+                },
+                "group": {
+                    "description": "Category label for UI grouping.",
+                    "type": "string"
+                },
+                "kind": {
+                    "const": "concept",
+                    "description": "A concept in one category.",
+                    "type": "string"
+                },
+                "label": {
+                    "description": "Primary display label in the current render format.",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Human-readable concept name.",
+                    "type": "string"
+                },
+                "order": {
+                    "description": "Zero-based dense ordinal of the concept's resolved position. Concepts at the same authored position share an ordinal. Authored positions may be fractional. This value is always a whole number.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "requires": {
+                    "description": "Concepts this choice would newly require. The option stays selectable. Once chosen, each unmet requirement is an ordinary validation error. Omitted when the choice creates no new requirements.",
+                    "items": { "$ref": "#/definitions/SuggestionRequirement" },
+                    "type": "array"
+                },
+                "selected": {
+                    "description": "True if this concept is already in the current marking.",
+                    "type": "boolean"
+                },
+                "source": {
+                    "description": "How the concept matched the input, when reported.",
+                    "enum": ["parse", "alias"],
+                    "type": "string"
+                },
+                "views": {
+                    "$ref": "#/definitions/Record%3Cstring%2Cstring%3E",
+                    "description": "All views for this concept."
+                }
+            },
+            "required": [
+                "kind",
+                "conceptId",
+                "categoryId",
+                "label",
+                "description",
+                "name",
+                "views",
+                "group",
+                "selected",
+                "order"
+            ],
+            "type": "object"
+        },
+        "PresetSuggestion": {
+            "description": "A shortcut the caller applies by passing `presetId` to `applyPreset`.",
+            "not": { "required": ["conceptId"] },
+            "properties": {
+                "description": {
+                    "description": "Supplementary text for the picker.",
+                    "type": "string"
+                },
+                "displayColor": {
+                    "$ref": "#/definitions/ConceptColor",
+                    "description": "Resolved color of the preset marking, when available."
+                },
+                "group": {
+                    "description": "Display label of the group in which the shortcut appears.",
+                    "type": "string"
+                },
+                "kind": {
+                    "const": "preset",
+                    "description": "A named label preset.",
+                    "type": "string"
+                },
+                "label": {
+                    "description": "The preset marking as displayed in the picker.",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Human-readable preset name.",
+                    "type": "string"
+                },
+                "presetId": {
+                    "description": "The id assigned by the scheme.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "kind",
+                "presetId",
+                "label",
+                "name",
+                "description",
+                "group"
+            ],
+            "type": "object"
+        },
+        "Record<string,string>": {
+            "additionalProperties": { "type": "string" },
+            "type": "object"
+        },
+        "SuggestionRequirement": {
+            "description": "A concept the choice would require and the spelling to show for it.",
+            "properties": {
+                "conceptId": {
+                    "description": "Required concept, before the author chooses where to state it.",
+                    "type": "string"
+                },
+                "display": {
+                    "description": "Operational display in the requested marking view.",
+                    "type": "string"
+                }
+            },
+            "required": ["conceptId", "display"],
             "type": "object"
         }
     },
-    "description": "A concept offered to the user in the suggest UI, with label, description, group, and current selection state.\n\nReturned in `SuggestResult.suggestions`. `selected: true` means the concept is already in the current marking; clicking it again removes it. `order` controls display position within the group. `views` carries all render-format representations so the UI can switch formats without a second query. `source` distinguishes concepts from parsing the input (`'parse'`), preset shortcuts (`'preset'`), or alias matches (`'alias'`).",
+    "description": "A picker row. Its kind identifies the operation that applies the choice.",
+    "else": { "$ref": "#/definitions/PresetSuggestion" },
+    "if": {
+        "properties": {
+            "kind": {
+                "const": "concept",
+                "description": "A concept in one category.",
+                "type": "string"
+            }
+        }
+    },
     "properties": {
         "categoryId": {
             "description": "The category the concept belongs to.",
@@ -24,41 +188,46 @@
             "type": "integer"
         },
         "description": {
-            "description": "Secondary label (longer name or alternate view).",
+            "description": "Supplementary text for the picker.",
             "type": "string"
         },
+        "displayColor": {
+            "$ref": "#/definitions/ConceptColor",
+            "description": "Resolved color of the preset marking, when available."
+        },
         "gated": {
-            "description": "True when this concept matches the active filter but is currently gated by the scheme's rules (a rule prerequisite is unmet, or a constraint forbids it). Gated suggestions are surfaced as non-selectable, explanatory rows so the user can see why the concept is unavailable. Only populated when the caller passes `includeGated: true` and a filter is active.",
+            "description": "True when this concept matches the active filter but cannot sit with what the marking holds: a forbidden combination or an exclusive choice. Gated suggestions are surfaced as non-selectable, explanatory rows so the user can see why the concept is unavailable. Only populated when the caller passes `includeGated: true` and a filter is active. An ordinary requirement gives a hint in `requires`. Choices withheld until the marking is established are absent.",
             "type": "boolean"
         },
         "group": {
-            "description": "Category label for UI grouping.",
+            "description": "Display label of the group in which the shortcut appears.",
+            "type": "string"
+        },
+        "kind": {
+            "description": "Which kind of choice the picker offers.",
+            "enum": ["concept", "preset"],
             "type": "string"
         },
         "label": {
-            "description": "Primary display label in the current render format.",
+            "description": "The preset marking as displayed in the picker.",
             "type": "string"
         },
         "name": {
-            "description": "Human-readable concept name.",
+            "description": "Human-readable preset name.",
             "type": "string"
         },
         "order": {
-            "description": "The concept's authored position.",
+            "description": "Zero-based dense ordinal of the concept's resolved position. Concepts at the same authored position share an ordinal. Authored positions may be fractional. This value is always a whole number.",
+            "minimum": 0,
             "type": "integer"
         },
-        "requires": {
-            "description": "When `gated` is true, the unmet prerequisite concept ids that would unlock this concept. Empty array when the concept is gated by a constraint with no specific prerequisite (e.g. mutual exclusion).",
-            "items": {
-                "type": "string"
-            },
-            "type": "array"
+        "presetId": {
+            "description": "The id assigned by the scheme.",
+            "type": "string"
         },
-        "requiresDisplay": {
-            "description": "Resolved operational display (rendered marking view) for each id in `requires`, index-aligned, so the unlock row can read \"add X first\" with the marking rather than the raw id. `requires` stays as the machine keys.",
-            "items": {
-                "type": "string"
-            },
+        "requires": {
+            "description": "Concepts this choice would newly require. The option stays selectable. Once chosen, each unmet requirement is an ordinary validation error. Omitted when the choice creates no new requirements.",
+            "items": { "$ref": "#/definitions/SuggestionRequirement" },
             "type": "array"
         },
         "selected": {
@@ -66,8 +235,8 @@
             "type": "boolean"
         },
         "source": {
-            "description": "`preset` on a row that offers a label preset, whose `conceptId` is `preset:` followed by the preset id. A concept row leaves it unset.",
-            "enum": ["parse", "preset", "alias"],
+            "description": "How the concept matched the input, when reported.",
+            "enum": ["parse", "alias"],
             "type": "string"
         },
         "views": {
@@ -75,16 +244,7 @@
             "description": "All views for this concept."
         }
     },
-    "required": [
-        "conceptId",
-        "categoryId",
-        "label",
-        "description",
-        "name",
-        "views",
-        "group",
-        "selected",
-        "order"
-    ],
+    "required": ["kind", "label", "description", "name", "group"],
+    "then": { "$ref": "#/definitions/ConceptSuggestion" },
     "type": "object"
 }

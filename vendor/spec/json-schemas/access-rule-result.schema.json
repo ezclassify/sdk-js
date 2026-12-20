@@ -1,93 +1,6 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "definitions": {
-        "AccessComparisonResult": {
-            "description": "Machine-readable result of one access-rule comparison.",
-            "properties": {
-                "left": {
-                    "$ref": "#/definitions/AccessOperand",
-                    "description": "Left comparison operand."
-                },
-                "matched": {
-                    "description": "Whether the comparison succeeded.",
-                    "type": "boolean"
-                },
-                "missing": {
-                    "description": "Required values missing from the evaluated operand, when applicable.",
-                    "items": {},
-                    "type": "array"
-                },
-                "operator": {
-                    "description": "Policy operator applied to the operands.",
-                    "type": "string"
-                },
-                "right": {
-                    "$ref": "#/definitions/AccessOperand",
-                    "description": "Right comparison operand."
-                }
-            },
-            "required": ["left", "operator", "right", "matched"],
-            "type": "object"
-        },
-        "AccessOperand": {
-            "description": "Typed operand captured while an access rule is evaluated.",
-            "properties": {
-                "assertions": {
-                    "description": "Assertions addressed by an assertion operand.",
-                    "items": {
-                        "$ref": "#/definitions/AssertionReference"
-                    },
-                    "type": "array"
-                },
-                "categoryId": {
-                    "description": "Category addressed by an assertion operand.",
-                    "type": "string"
-                },
-                "path": {
-                    "description": "Dot-path for subject or context operands.",
-                    "type": "string"
-                },
-                "source": {
-                    "$ref": "#/definitions/AccessOperandSource",
-                    "description": "Source domain from which the value was read."
-                },
-                "value": {
-                    "description": "Literal or resolved opaque value."
-                }
-            },
-            "required": ["source"],
-            "type": "object"
-        },
-        "AccessOperandSource": {
-            "description": "Source of one operand in an access-policy comparison.",
-            "enum": ["subject", "context", "assertion", "literal"],
-            "type": "string"
-        },
-        "AccessRuleActivation": {
-            "description": "Machine-readable record of why an access rule activated.",
-            "properties": {
-                "assertions": {
-                    "description": "Assertions that activated the rule.",
-                    "items": {
-                        "$ref": "#/definitions/AssertionReference"
-                    },
-                    "type": "array"
-                },
-                "contextPaths": {
-                    "description": "Context paths consulted by activation.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "matched": {
-                    "description": "Whether the rule's activation predicate matched.",
-                    "type": "boolean"
-                }
-            },
-            "required": ["matched", "assertions", "contextPaths"],
-            "type": "object"
-        },
         "ArtifactKind": {
             "description": "Closed artifact families participating in a composed operation.",
             "enum": [
@@ -123,27 +36,8 @@
             "required": ["kind", "id", "version"],
             "type": "object"
         },
-        "AssertionReference": {
-            "description": "Compact reference to an assertion without engine-production metadata.",
-            "properties": {
-                "categoryId": {
-                    "description": "Category containing the asserted concept.",
-                    "type": "string"
-                },
-                "conceptId": {
-                    "description": "Asserted concept identifier.",
-                    "type": "string"
-                },
-                "value": {
-                    "description": "Captured value for value-bearing concepts.",
-                    "type": "string"
-                }
-            },
-            "required": ["categoryId", "conceptId"],
-            "type": "object"
-        },
         "ConceptModernization": {
-            "description": "One deprecated-to-current concept substitution that processing applied before an access rule was evaluated.\n\nThe id fields are machine keys; the `*Display` companions carry the rendered marking view, following the same split as `missing` / `missingDisplay`.",
+            "description": "One deprecated-to-current concept substitution that processing applied before an access rule was evaluated.\n\nThe two display strings are the forms a reader sees in the marking.",
             "properties": {
                 "conceptDisplay": {
                     "description": "Resolved operational display for `conceptId`.",
@@ -190,59 +84,43 @@
             "type": "object"
         }
     },
-    "description": "Result of evaluating a single qualified access rule entry.",
+    "description": "What a single qualified access rule decided about the marking.",
+    "if": {
+        "properties": {
+            "outcome": {
+                "const": "denied",
+                "description": "The rule applied and denied access.",
+                "type": "string"
+            }
+        },
+        "required": ["outcome"]
+    },
     "properties": {
-        "activation": {
-            "$ref": "#/definitions/AccessRuleActivation",
-            "description": "Machine-readable activation basis."
-        },
-        "comparisons": {
-            "description": "Machine-readable comparisons evaluated by the rule.",
-            "items": {
-                "$ref": "#/definitions/AccessComparisonResult"
-            },
-            "type": "array"
-        },
-        "granted": {
-            "description": "Whether this rule passed.",
-            "type": "boolean"
-        },
         "modernizedFrom": {
-            "description": "Deprecated-to-current concept substitutions that processing applied to the data before this rule was evaluated.\n\nPresent only when the data carried a deprecated concept. It completes the explanation of the decision: the marking the document bears, the current concept it resolved to, and the comparison this rule actually made. A consumer showing why access was granted or denied should surface it, so the verdict is never reported against a concept the reader never saw.",
-            "items": {
-                "$ref": "#/definitions/ConceptModernization"
-            },
+            "description": "Deprecated-to-current concept substitutions that processing applied to the data before this rule was evaluated.\n\nPresent only when the data carried a deprecated concept. It completes the explanation of the decision: the marking the document bears, the current concept it resolved to, and the outcome for that concept. A consumer showing why access was granted or denied should surface it, so the verdict is never reported against a concept the reader never saw.",
+            "items": { "$ref": "#/definitions/ConceptModernization" },
             "type": "array"
         },
         "name": {
-            "description": "Rule name from the access policy (for display).",
+            "description": "Name to show in a decision explanation.",
+            "type": "string"
+        },
+        "outcome": {
+            "description": "Granted or denied when the rule applied, not-applicable when it did not match the marking.",
+            "enum": ["granted", "not-applicable", "denied"],
             "type": "string"
         },
         "reason": {
-            "description": "Denial reason from the rule definition or generated explanation.",
+            "description": "Why the rule reached its decision. Required for a denial.",
+            "minLength": 1,
             "type": "string"
         },
         "rule": {
             "$ref": "#/definitions/RuleReference",
             "description": "Qualified rule identity and semantic digest."
-        },
-        "ruleIndex": {
-            "description": "Zero-based index of the rule in the access policy's evaluated rules.",
-            "type": "integer"
-        },
-        "skipped": {
-            "description": "Whether the rule was skipped because its activation did not match.",
-            "type": "boolean"
         }
     },
-    "required": [
-        "ruleIndex",
-        "name",
-        "granted",
-        "skipped",
-        "activation",
-        "comparisons",
-        "rule"
-    ],
+    "required": ["name", "outcome", "rule"],
+    "then": { "required": ["reason"] },
     "type": "object"
 }

@@ -6,14 +6,85 @@
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"CONFIDENTIAL\",\"confidence\":\"certain\",\"so...",
       "method": "render",
       "response": {
-        "result": "CONFIDENTIAL\nKEEP 7 YEARS"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "CONFIDENTIAL"
+            },
+            {
+              "categoryId": "keep",
+              "conceptId": "KEEP_7Y"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "rendered": "CONFIDENTIAL\nKEEP 7 YEARS"
       }
     },
     "24822fbdc5f83f0963d9bdc1c5697bddfb759aff417602b6e762428489d3b119": {
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"CONFIDENTIAL\",\"confidence\":\"certain\",\"so...",
       "method": "render",
       "response": {
-        "result": "CONFIDENTIAL"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "CONFIDENTIAL"
+            }
+          ],
+          "omitted": [
+            {
+              "categoryId": "keep",
+              "conceptId": "KEEP_7Y"
+            }
+          ],
+          "unrepresentable": []
+        },
+        "rendered": "CONFIDENTIAL"
+      }
+    },
+    "29bfe269faf8a582daf86e33aa60fcf24a695a8024a20e2046bbd962ea94fe9f": {
+      "argsSummary": "[\"CONF\",{\"role\":\"part\"}]",
+      "method": "validate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "CONFIDENTIAL",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "CONFIDENTIAL"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [],
+        "inputWasValid": true,
+        "notices": [],
+        "recognition": {
+          "scope": "sensitivity",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "CONF",
+        "valid": true,
+        "warnings": []
       }
     },
     "2d19c2b984dc1384aa70c87cb68645f6775f16c83e6e3a7f745f506757479189": {
@@ -45,8 +116,8 @@
         "inputWasValid": true,
         "notices": [],
         "recognition": {
+          "scope": "sensitivity",
           "status": "complete",
-          "surface": "sensitivity",
           "unmatched": []
         },
         "rendered": "CONFIDENTIAL",
@@ -61,13 +132,13 @@
         "appliedFixes": [
           {
             "action": "reorder",
-            "message": "Read `CONF` as `CONFIDENTIAL` (alias).",
-            "ruleId": "_recognition_alias"
+            "kind": "recognition-alias",
+            "message": "Read `CONF` as `CONFIDENTIAL` (alias)."
           },
           {
             "action": "reorder",
-            "message": "Read `/` as ` // ` (separator).",
-            "ruleId": "_recognition_separator"
+            "kind": "recognition-separator",
+            "message": "Read `/` as ` // ` (separator)."
           }
         ],
         "assertions": [
@@ -106,8 +177,8 @@
         "recognition": {
           "inputFormat": "sensitivity/full",
           "role": "whole",
+          "scope": "sensitivity",
           "status": "complete",
-          "surface": "sensitivity",
           "unmatched": []
         },
         "rendered": "CONFIDENTIAL // PARTNERS",
@@ -119,7 +190,23 @@
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"CONFIDENTIAL\",\"confidence\":\"certain\",\"so...",
       "method": "render",
       "response": {
-        "result": "CONF // PARTNERS"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "CONFIDENTIAL"
+            },
+            {
+              "categoryId": "sharing",
+              "conceptId": "PARTNERS"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "rendered": "CONF // PARTNERS"
       }
     },
     "4cb7e79a7fbf57a2f0fd7a62b88a6633682c0b81750674d1119b4e6daa1f5a35": {
@@ -165,8 +252,8 @@
           "corrections": [],
           "inputFormat": "sensitivity/full",
           "role": "whole",
+          "scope": "sensitivity",
           "status": "complete",
-          "surface": "sensitivity",
           "unmatched": []
         },
         "rendered": "CONFIDENTIAL // PARTNERS",
@@ -206,8 +293,8 @@
         "recognition": {
           "inputFormat": "sensitivity/short",
           "role": "part",
+          "scope": "sensitivity",
           "status": "complete",
-          "surface": "sensitivity",
           "unmatched": []
         },
         "rendered": "CONF",
@@ -243,16 +330,18 @@
         "errors": [
           {
             "categoryId": "level",
-            "constraintId": "_required-category:level",
-            "message": "Level is required."
+            "id": "e1",
+            "kind": "required-category",
+            "message": "Level is required.",
+            "ruleId": "level-required"
           }
         ],
         "inputWasValid": false,
         "notices": [],
         "recognition": {
           "inputFormat": "retention/block",
+          "scope": "retention",
           "status": "complete",
-          "surface": "retention",
           "unmatched": []
         },
         "rendered": "KEEP 7 YEARS",
@@ -264,7 +353,23 @@
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"CONFIDENTIAL\",\"confidence\":\"certain\",\"so...",
       "method": "render",
       "response": {
-        "result": "CONFIDENTIAL // PARTNERS"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "CONFIDENTIAL"
+            },
+            {
+              "categoryId": "sharing",
+              "conceptId": "PARTNERS"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "rendered": "CONFIDENTIAL // PARTNERS"
       }
     },
     "770aa87e208f1f92af2f4bc387160a765b45ee57598ee8b8a1bcf8a8cffd50e2": {
@@ -308,8 +413,8 @@
         "recognition": {
           "inputFormat": "sensitivity/short",
           "role": "part",
+          "scope": "sensitivity",
           "status": "complete",
-          "surface": "sensitivity",
           "unmatched": []
         },
         "rendered": "CONF // PARTNERS",
@@ -327,10 +432,16 @@
         "firstStart": 0,
         "results": [
           {
-            "end": 18,
+            "defaultOutputFormat": "sensitivity/short",
             "inner": "CONF // PARTNERS",
             "marking": "(CONF // PARTNERS)",
-            "result": {
+            "proposedFixes": [],
+            "role": "part",
+            "span": {
+              "end": 18,
+              "start": 0
+            },
+            "validation": {
               "appliedFixes": [],
               "assertions": [
                 {
@@ -368,17 +479,14 @@
               "recognition": {
                 "inputFormat": "sensitivity/short",
                 "role": "part",
+                "scope": "sensitivity",
                 "status": "complete",
-                "surface": "sensitivity",
                 "unmatched": []
               },
               "rendered": "CONF // PARTNERS",
               "valid": true,
               "warnings": []
             },
-            "role": "part",
-            "start": 0,
-            "type": "sensitivity/short",
             "wrapped": true
           }
         ],
@@ -392,13 +500,13 @@
         "appliedFixes": [
           {
             "action": "reorder",
-            "message": "Read `CONF` as `CONFIDENTIAL` (alias).",
-            "ruleId": "_recognition_alias"
+            "kind": "recognition-alias",
+            "message": "Read `CONF` as `CONFIDENTIAL` (alias)."
           },
           {
             "action": "reorder",
-            "message": "Read `/` as ` // ` (separator).",
-            "ruleId": "_recognition_separator"
+            "kind": "recognition-separator",
+            "message": "Read `/` as ` // ` (separator)."
           }
         ],
         "assertions": [
@@ -438,24 +546,28 @@
         "recognition": {
           "corrections": [
             {
-              "end": 4,
               "original": "CONF",
               "reason": "alias",
               "replacement": "CONFIDENTIAL",
-              "start": 0
+              "span": {
+                "end": 4,
+                "start": 0
+              }
             },
             {
-              "end": 5,
               "original": "/",
               "reason": "separator",
               "replacement": " // ",
-              "start": 4
+              "span": {
+                "end": 5,
+                "start": 4
+              }
             }
           ],
           "inputFormat": "sensitivity/full",
           "role": "whole",
+          "scope": "sensitivity",
           "status": "complete",
-          "surface": "sensitivity",
           "unmatched": []
         },
         "rendered": "CONFIDENTIAL // PARTNERS",
@@ -468,14 +580,37 @@
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"CONFIDENTIAL\",\"confidence\":\"certain\",\"so...",
       "method": "render",
       "response": {
-        "result": "KEEP 7 YEARS"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "keep",
+              "conceptId": "KEEP_7Y"
+            }
+          ],
+          "omitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "CONFIDENTIAL"
+            }
+          ],
+          "unrepresentable": []
+        },
+        "rendered": "KEEP 7 YEARS"
       }
     },
-    "928b1c6f740f5b614ae7f85b2151126edba03f445a005069e46863c38c43e727": {
-      "argsSummary": "[\"CONF // PARTNERS\",{\"context\":{\"role\":\"whole\"},\"inputFormat\":\"short\"}]",
-      "method": "validate",
+    "948e4547ecbfd6fe33a643581b40451a5e0923433ab9119a43dd4e679727542b": {
+      "argsSummary": "[\"CONFIDENTIAL // PARTNERS\",{\"role\":\"part\"}]",
+      "method": "process",
       "response": {
-        "appliedFixes": [],
+        "appliedFixes": [
+          {
+            "action": "reorder",
+            "kind": "recognition-role",
+            "message": "Read as `sensitivity/full`, a view of the whole role, where the request names the part role."
+          }
+        ],
         "assertions": [
           {
             "categoryId": "level",
@@ -507,16 +642,19 @@
           "unrepresentable": []
         },
         "errors": [],
-        "inputWasValid": true,
+        "inputWasValid": false,
         "notices": [],
+        "proposedFixes": [],
         "recognition": {
-          "inputFormat": "sensitivity/short",
-          "role": "part",
+          "corrections": [],
+          "inputFormat": "sensitivity/full",
+          "role": "whole",
+          "scope": "sensitivity",
           "status": "complete",
-          "surface": "sensitivity",
           "unmatched": []
         },
-        "rendered": "CONFIDENTIAL // PARTNERS",
+        "rendered": "CONF // PARTNERS",
+        "renders": {},
         "valid": true,
         "warnings": []
       }
@@ -573,7 +711,19 @@
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"CONFIDENTIAL\",\"confidence\":\"certain\",\"so...",
       "method": "render",
       "response": {
-        "result": "CONF"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "CONFIDENTIAL"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "rendered": "CONF"
       }
     },
     "9e2a549c6f1d35986cf37ffd95aa6f487fe51a384ee10c58f15ed416c4f6dcf5": {
@@ -617,8 +767,8 @@
         "recognition": {
           "inputFormat": "sensitivity/short",
           "role": "part",
+          "scope": "sensitivity",
           "status": "complete",
-          "surface": "sensitivity",
           "unmatched": []
         },
         "rendered": "CONF // PARTNERS",
@@ -676,15 +826,65 @@
         "warnings": []
       }
     },
-    "d0c882be425a709c43b0a05588ab1c16908c3c1f470389ca543b990f6605f4c0": {
-      "argsSummary": "[\"CONFIDENTIAL // PARTNERS\",{\"context\":{\"role\":\"part\"}}]",
-      "method": "process",
+    "d85c380d9baa55ed9f5c7dd20dbc1ad202eef7fd1a3babd94fceccd62f67a0a0": {
+      "argsSummary": "[\"CONF // PARTNERS\",{\"inputFormat\":\"short\",\"role\":\"whole\"}]",
+      "method": "validate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "CONFIDENTIAL",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "sharing",
+            "conceptId": "PARTNERS",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "CONFIDENTIAL"
+            },
+            {
+              "categoryId": "sharing",
+              "conceptId": "PARTNERS"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [],
+        "inputWasValid": true,
+        "notices": [],
+        "recognition": {
+          "inputFormat": "sensitivity/short",
+          "role": "part",
+          "scope": "sensitivity",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "CONFIDENTIAL // PARTNERS",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "dbc2f8f47052c976698ed0c7cb8ded2b53fc92c462b35600afb0a9d934af90e2": {
+      "argsSummary": "[\"CONF // PARTNERS\",{\"role\":\"whole\"}]",
+      "method": "validate",
       "response": {
         "appliedFixes": [
           {
             "action": "reorder",
-            "message": "Read as `sensitivity/full`, a view of the whole role, where the request names the part role.",
-            "ruleId": "_recognition_role"
+            "kind": "recognition-role",
+            "message": "Read as `sensitivity/short`, a view of the part role, where the request names the whole role."
           }
         ],
         "assertions": [
@@ -720,17 +920,14 @@
         "errors": [],
         "inputWasValid": false,
         "notices": [],
-        "proposedFixes": [],
         "recognition": {
-          "corrections": [],
-          "inputFormat": "sensitivity/full",
-          "role": "whole",
+          "inputFormat": "sensitivity/short",
+          "role": "part",
+          "scope": "sensitivity",
           "status": "complete",
-          "surface": "sensitivity",
           "unmatched": []
         },
-        "rendered": "CONF // PARTNERS",
-        "renders": {},
+        "rendered": "CONFIDENTIAL // PARTNERS",
         "valid": true,
         "warnings": []
       }
@@ -776,49 +973,11 @@
         "recognition": {
           "inputFormat": "sensitivity/full",
           "role": "whole",
+          "scope": "sensitivity",
           "status": "complete",
-          "surface": "sensitivity",
           "unmatched": []
         },
         "rendered": "CONFIDENTIAL // PARTNERS",
-        "valid": true,
-        "warnings": []
-      }
-    },
-    "e5c3d9d0bb49a14960a3c1e6be1ff315a31414dbc77719cbb2b6438b2133f011": {
-      "argsSummary": "[\"CONF\",{\"context\":{\"role\":\"part\"}}]",
-      "method": "validate",
-      "response": {
-        "appliedFixes": [],
-        "assertions": [
-          {
-            "categoryId": "level",
-            "conceptId": "CONFIDENTIAL",
-            "confidence": "certain",
-            "source": "parse"
-          }
-        ],
-        "assessment": {
-          "collapsed": [],
-          "conflicts": [],
-          "emitted": [
-            {
-              "categoryId": "level",
-              "conceptId": "CONFIDENTIAL"
-            }
-          ],
-          "omitted": [],
-          "unrepresentable": []
-        },
-        "errors": [],
-        "inputWasValid": true,
-        "notices": [],
-        "recognition": {
-          "status": "complete",
-          "surface": "sensitivity",
-          "unmatched": []
-        },
-        "rendered": "CONF",
         "valid": true,
         "warnings": []
       }
@@ -827,34 +986,6 @@
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"CONFIDENTIAL\",\"confidence\":\"certain\",\"so...",
       "method": "render",
       "response": {
-        "result": "CONFIDENTIAL // KEEP 7 YEARS"
-      }
-    },
-    "f542e92a4f452c24d9fd8feb1b0deee6d3e9f1f5cd0b17cc8f839c1330717e24": {
-      "argsSummary": "[\"CONF // PARTNERS\",{\"context\":{\"role\":\"whole\"}}]",
-      "method": "validate",
-      "response": {
-        "appliedFixes": [
-          {
-            "action": "reorder",
-            "message": "Read as `sensitivity/short`, a view of the part role, where the request names the whole role.",
-            "ruleId": "_recognition_role"
-          }
-        ],
-        "assertions": [
-          {
-            "categoryId": "level",
-            "conceptId": "CONFIDENTIAL",
-            "confidence": "certain",
-            "source": "parse"
-          },
-          {
-            "categoryId": "sharing",
-            "conceptId": "PARTNERS",
-            "confidence": "certain",
-            "source": "parse"
-          }
-        ],
         "assessment": {
           "collapsed": [],
           "conflicts": [],
@@ -864,26 +995,14 @@
               "conceptId": "CONFIDENTIAL"
             },
             {
-              "categoryId": "sharing",
-              "conceptId": "PARTNERS"
+              "categoryId": "keep",
+              "conceptId": "KEEP_7Y"
             }
           ],
           "omitted": [],
           "unrepresentable": []
         },
-        "errors": [],
-        "inputWasValid": false,
-        "notices": [],
-        "recognition": {
-          "inputFormat": "sensitivity/short",
-          "role": "part",
-          "status": "complete",
-          "surface": "sensitivity",
-          "unmatched": []
-        },
-        "rendered": "CONFIDENTIAL // PARTNERS",
-        "valid": true,
-        "warnings": []
+        "rendered": "CONFIDENTIAL // KEEP 7 YEARS"
       }
     }
   },

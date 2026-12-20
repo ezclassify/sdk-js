@@ -6,35 +6,94 @@
       "argsSummary": "[[]]",
       "method": "render",
       "response": {
-        "result": ""
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "rendered": ""
       }
     },
     "60f6460810bb9d8237ab93d7939a5ef2135674dec9592318da3a15d0f0e75b3d": {
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"HIGH\",\"confidence\":\"certain\",\"source\":\"u...",
       "method": "render",
       "response": {
-        "result": "HIGH/CTRL-A"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "HIGH"
+            },
+            {
+              "categoryId": "controls",
+              "conceptId": "CTRL-A"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "rendered": "HIGH/CTRL-A"
       }
     },
     "795e099c1e67effd04fc4c28a9aa8ddf2640a16ba51af4aba5b5a82e7513588f": {
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"HIGH\",\"confidence\":\"certain\",\"source\":\"u...",
       "method": "render",
       "response": {
-        "result": "HIGH"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "HIGH"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "rendered": "HIGH"
       }
     },
     "d58ca3fb91f889a766526d02d8c6824e20cb31b0c1ad0dcb88d67211bbe49ada": {
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"MED\",\"confidence\":\"certain\",\"source\":\"us...",
       "method": "render",
       "response": {
-        "result": "MED"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "MED"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "rendered": "MED"
       }
     },
     "e76e9692c7f5b831c4d821c8d1fe302c2831c7fd168659b604e473964c37cc1c": {
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"LOW\",\"confidence\":\"certain\",\"source\":\"us...",
       "method": "render",
       "response": {
-        "result": "LOW"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "LOW"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "rendered": "LOW"
       }
     }
   },

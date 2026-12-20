@@ -9,39 +9,8 @@
         "granted": true,
         "rules": [
           {
-            "activation": {
-              "assertions": [
-                {
-                  "categoryId": "level",
-                  "conceptId": "MED"
-                }
-              ],
-              "contextPaths": [],
-              "matched": true
-            },
-            "comparisons": [
-              {
-                "left": {
-                  "path": "level",
-                  "source": "subject",
-                  "value": "MED"
-                },
-                "matched": true,
-                "operator": "gte",
-                "right": {
-                  "assertions": [
-                    {
-                      "categoryId": "level",
-                      "conceptId": "MED"
-                    }
-                  ],
-                  "categoryId": "level",
-                  "source": "assertion"
-                }
-              }
-            ],
-            "granted": true,
             "name": "Level",
+            "outcome": "granted",
             "rule": {
               "artifact": {
                 "id": "ref-scheme-1-access-rules",
@@ -50,9 +19,7 @@
               },
               "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
               "ruleId": "level-rule"
-            },
-            "ruleIndex": 0,
-            "skipped": false
+            }
           }
         ],
         "warnings": []
@@ -65,42 +32,8 @@
         "granted": false,
         "rules": [
           {
-            "activation": {
-              "assertions": [
-                {
-                  "categoryId": "level",
-                  "conceptId": "HIGH"
-                }
-              ],
-              "contextPaths": [],
-              "matched": true
-            },
-            "comparisons": [
-              {
-                "left": {
-                  "path": "level",
-                  "source": "subject",
-                  "value": "MED"
-                },
-                "matched": false,
-                "missing": [
-                  "HIGH"
-                ],
-                "operator": "gte",
-                "right": {
-                  "assertions": [
-                    {
-                      "categoryId": "level",
-                      "conceptId": "HIGH"
-                    }
-                  ],
-                  "categoryId": "level",
-                  "source": "assertion"
-                }
-              }
-            ],
-            "granted": false,
             "name": "Level",
+            "outcome": "denied",
             "reason": "User level (MED) is below required level (HIGH)",
             "rule": {
               "artifact": {
@@ -110,9 +43,7 @@
               },
               "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
               "ruleId": "level-rule"
-            },
-            "ruleIndex": 0,
-            "skipped": false
+            }
           }
         ],
         "warnings": []
@@ -125,39 +56,8 @@
         "granted": true,
         "rules": [
           {
-            "activation": {
-              "assertions": [
-                {
-                  "categoryId": "level",
-                  "conceptId": "LOW"
-                }
-              ],
-              "contextPaths": [],
-              "matched": true
-            },
-            "comparisons": [
-              {
-                "left": {
-                  "path": "level",
-                  "source": "subject",
-                  "value": "HIGH"
-                },
-                "matched": true,
-                "operator": "gte",
-                "right": {
-                  "assertions": [
-                    {
-                      "categoryId": "level",
-                      "conceptId": "LOW"
-                    }
-                  ],
-                  "categoryId": "level",
-                  "source": "assertion"
-                }
-              }
-            ],
-            "granted": true,
             "name": "Level",
+            "outcome": "granted",
             "rule": {
               "artifact": {
                 "id": "ref-access-rules-1",
@@ -166,9 +66,7 @@
               },
               "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
               "ruleId": "level-rule"
-            },
-            "ruleIndex": 0,
-            "skipped": false
+            }
           }
         ],
         "warnings": []
@@ -181,39 +79,8 @@
         "granted": true,
         "rules": [
           {
-            "activation": {
-              "assertions": [
-                {
-                  "categoryId": "level",
-                  "conceptId": "HIGH"
-                }
-              ],
-              "contextPaths": [],
-              "matched": true
-            },
-            "comparisons": [
-              {
-                "left": {
-                  "path": "level",
-                  "source": "subject",
-                  "value": "HIGH"
-                },
-                "matched": true,
-                "operator": "gte",
-                "right": {
-                  "assertions": [
-                    {
-                      "categoryId": "level",
-                      "conceptId": "HIGH"
-                    }
-                  ],
-                  "categoryId": "level",
-                  "source": "assertion"
-                }
-              }
-            ],
-            "granted": true,
             "name": "Level",
+            "outcome": "granted",
             "rule": {
               "artifact": {
                 "id": "ref-marked-access-1",
@@ -222,9 +89,7 @@
               },
               "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
               "ruleId": "level-rule"
-            },
-            "ruleIndex": 0,
-            "skipped": false
+            }
           }
         ],
         "warnings": []
@@ -237,42 +102,8 @@
         "granted": false,
         "rules": [
           {
-            "activation": {
-              "assertions": [
-                {
-                  "categoryId": "level",
-                  "conceptId": "HIGH"
-                }
-              ],
-              "contextPaths": [],
-              "matched": true
-            },
-            "comparisons": [
-              {
-                "left": {
-                  "path": "level",
-                  "source": "subject",
-                  "value": "LOW"
-                },
-                "matched": false,
-                "missing": [
-                  "HIGH"
-                ],
-                "operator": "gte",
-                "right": {
-                  "assertions": [
-                    {
-                      "categoryId": "level",
-                      "conceptId": "HIGH"
-                    }
-                  ],
-                  "categoryId": "level",
-                  "source": "assertion"
-                }
-              }
-            ],
-            "granted": false,
             "name": "Level",
+            "outcome": "denied",
             "reason": "User level (LOW) is below required level (HIGH)",
             "rule": {
               "artifact": {
@@ -282,9 +113,7 @@
               },
               "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
               "ruleId": "level-rule"
-            },
-            "ruleIndex": 0,
-            "skipped": false
+            }
           }
         ],
         "warnings": []
@@ -297,14 +126,8 @@
         "granted": true,
         "rules": [
           {
-            "activation": {
-              "assertions": [],
-              "contextPaths": [],
-              "matched": false
-            },
-            "comparisons": [],
-            "granted": true,
             "name": "Controls held",
+            "outcome": "not-applicable",
             "rule": {
               "artifact": {
                 "id": "ref-scheme-1-controls-access",
@@ -313,9 +136,7 @@
               },
               "ruleDigest": "sha256:2690d77563580b9da70c1866de8515545e21c6b88f4b9ba0c8392173912f5eb7",
               "ruleId": "controls-rule"
-            },
-            "ruleIndex": 0,
-            "skipped": true
+            }
           }
         ],
         "warnings": []
@@ -328,39 +149,8 @@
         "granted": true,
         "rules": [
           {
-            "activation": {
-              "assertions": [
-                {
-                  "categoryId": "level",
-                  "conceptId": "HIGH"
-                }
-              ],
-              "contextPaths": [],
-              "matched": true
-            },
-            "comparisons": [
-              {
-                "left": {
-                  "path": "level",
-                  "source": "subject",
-                  "value": "HIGH"
-                },
-                "matched": true,
-                "operator": "gte",
-                "right": {
-                  "assertions": [
-                    {
-                      "categoryId": "level",
-                      "conceptId": "HIGH"
-                    }
-                  ],
-                  "categoryId": "level",
-                  "source": "assertion"
-                }
-              }
-            ],
-            "granted": true,
             "name": "Level",
+            "outcome": "granted",
             "rule": {
               "artifact": {
                 "id": "ref-access-rules-1",
@@ -369,9 +159,7 @@
               },
               "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
               "ruleId": "level-rule"
-            },
-            "ruleIndex": 0,
-            "skipped": false
+            }
           }
         ],
         "warnings": []

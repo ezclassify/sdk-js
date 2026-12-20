@@ -2,81 +2,8 @@
   "engineVersion": "1.0.0-dev.30",
   "openapiVersion": "1.0.0-dev.30",
   "responses": {
-    "157e83b4bfb0232a42e69b045c9f0317cfe219d2bb93085f206f9cb5c454f7e4": {
-      "argsSummary": "[\"H\",{\"context\":{\"partOf\":{\"rendered\":\"OLD-LOW\"},\"role\":\"part\"}}]",
-      "method": "validate",
-      "response": {
-        "appliedFixes": [
-          {
-            "action": "add",
-            "add": [
-              {
-                "categoryId": "handling",
-                "conceptId": "SEALED"
-              }
-            ],
-            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
-            "ruleId": "high-is-sealed",
-            "triggerConceptIds": [
-              "HIGH"
-            ]
-          }
-        ],
-        "assertions": [
-          {
-            "categoryId": "level",
-            "conceptId": "HIGH",
-            "confidence": "certain",
-            "source": "parse"
-          },
-          {
-            "categoryId": "handling",
-            "conceptId": "SEALED",
-            "confidence": "inferred",
-            "source": "infer",
-            "sourceRule": "high-is-sealed"
-          }
-        ],
-        "assessment": {
-          "collapsed": [],
-          "conflicts": [],
-          "emitted": [
-            {
-              "categoryId": "level",
-              "conceptId": "HIGH"
-            },
-            {
-              "categoryId": "handling",
-              "conceptId": "SEALED"
-            }
-          ],
-          "omitted": [],
-          "unrepresentable": []
-        },
-        "errors": [
-          {
-            "affectedConcepts": [
-              "HIGH"
-            ],
-            "constraintId": "part-above-whole",
-            "message": "A part may not be above its whole."
-          }
-        ],
-        "inputWasValid": false,
-        "notices": [],
-        "recognition": {
-          "inputFormat": "short_line",
-          "status": "complete",
-          "surface": "marking",
-          "unmatched": []
-        },
-        "rendered": "HIGH//SEALED",
-        "valid": false,
-        "warnings": []
-      }
-    },
-    "1927c11eb513480b257d3afb525cf77fe9bbfe0b7aaa2212e2955fb728b084d6": {
-      "argsSummary": "[\"HIGH\",{\"context\":{\"partOf\":{\"rendered\":\"CTRL-A\"},\"role\":\"part\"}}]",
+    "11a6814bb77a66da255ff6efa2843f90c2d15838a9f4932445c05f016fab8d74": {
+      "argsSummary": "[\"HIGH\",{\"document\":{\"whole\":{\"marking\":\"LOW/MED\"}},\"role\":\"part\"}]",
       "method": "validate",
       "response": {
         "appliedFixes": [],
@@ -105,17 +32,17 @@
         "notices": [],
         "recognition": {
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "HIGH",
         "valid": true,
         "warnings": [
           {
+            "code": "whole-unverified",
             "kind": "notice",
-            "message": "Unable to compare with invalid whole.",
-            "ruleId": "_whole_unverified"
+            "message": "Unable to compare with invalid whole."
           }
         ]
       }
@@ -148,13 +75,18 @@
         "errors": [
           {
             "affectedConcepts": [
-              "HIGH"
+              {
+                "categoryId": "level",
+                "conceptId": "HIGH"
+              }
             ],
-            "constraintId": "_recognition_incomplete",
+            "id": "e1",
+            "kind": "recognition-incomplete",
             "message": "Only part of the input reads as a marking in the \"default\" format; the rest is not recognized."
           },
           {
-            "constraintId": "_unmatched_token",
+            "id": "e2",
+            "kind": "unmatched-token",
             "message": "\"BOGUS\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
           }
         ],
@@ -162,12 +94,14 @@
         "notices": [],
         "recognition": {
           "inputFormat": "default",
+          "scope": "banner",
           "status": "partial",
-          "surface": "banner",
           "unmatched": [
             {
-              "end": 10,
-              "start": 5,
+              "span": {
+                "end": 10,
+                "start": 5
+              },
               "text": "BOGUS"
             }
           ]
@@ -175,99 +109,6 @@
         "rendered": "HIGH/BOGUS",
         "valid": false,
         "warnings": []
-      }
-    },
-    "27dc99ec78c33af8cd153c3b89da354a184da13f83aa47ae8baef30b7527a8f3": {
-      "argsSummary": "[\"HIGH\",{\"context\":{\"partOf\":{\"rendered\":\"MED\"},\"role\":\"part\"}}]",
-      "method": "validate",
-      "response": {
-        "appliedFixes": [],
-        "assertions": [
-          {
-            "categoryId": "level",
-            "conceptId": "HIGH",
-            "confidence": "certain",
-            "source": "parse"
-          }
-        ],
-        "assessment": {
-          "collapsed": [],
-          "conflicts": [],
-          "emitted": [
-            {
-              "categoryId": "level",
-              "conceptId": "HIGH"
-            }
-          ],
-          "omitted": [],
-          "unrepresentable": []
-        },
-        "errors": [
-          {
-            "affectedConcepts": [
-              "HIGH"
-            ],
-            "categoryId": "level",
-            "constraintId": "_exceeds_whole",
-            "message": "This part exceeds its whole: the whole does not cover HIGH."
-          }
-        ],
-        "inputWasValid": false,
-        "notices": [],
-        "recognition": {
-          "inputFormat": "default",
-          "status": "complete",
-          "surface": "banner",
-          "unmatched": []
-        },
-        "rendered": "HIGH",
-        "valid": false,
-        "warnings": []
-      }
-    },
-    "4f9f62ab7056c49571232d4849365d2af86c1ebe7be1af676ad86eccd35deaf3": {
-      "argsSummary": "[\"HIGH\",{\"context\":{\"partOf\":{\"rendered\":\"LOW/MED\"},\"role\":\"part\"}}]",
-      "method": "validate",
-      "response": {
-        "appliedFixes": [],
-        "assertions": [
-          {
-            "categoryId": "level",
-            "conceptId": "HIGH",
-            "confidence": "certain",
-            "source": "parse"
-          }
-        ],
-        "assessment": {
-          "collapsed": [],
-          "conflicts": [],
-          "emitted": [
-            {
-              "categoryId": "level",
-              "conceptId": "HIGH"
-            }
-          ],
-          "omitted": [],
-          "unrepresentable": []
-        },
-        "errors": [],
-        "inputWasValid": true,
-        "notices": [],
-        "recognition": {
-          "inputFormat": "default",
-          "status": "complete",
-          "surface": "banner",
-          "unmatched": []
-        },
-        "rendered": "HIGH",
-        "valid": true,
-        "warnings": [
-          {
-            "kind": "notice",
-            "message": "Unable to compare with invalid whole.",
-            "ruleId": "_whole_unverified"
-          }
-        ]
       }
     },
     "636e8ac271a4168ba383f76072e6a1b8a8cec270398050ca79d954d7738c7eb5": {
@@ -308,10 +149,15 @@
         "errors": [
           {
             "affectedConcepts": [
-              "REVIEW_ON"
+              {
+                "categoryId": "review",
+                "conceptId": "REVIEW_ON"
+              }
             ],
+            "assertionIndex": 2,
             "categoryId": "review",
-            "constraintId": "_missing_assertion_value",
+            "id": "e1",
+            "kind": "missing-assertion-value",
             "message": "Review on a date takes a value, and it was handed in with none."
           }
         ],
@@ -321,9 +167,9 @@
         "valid": false,
         "warnings": [
           {
+            "code": "whole-unverified",
             "kind": "notice",
-            "message": "Unable to compare with whole: none given.",
-            "ruleId": "_whole_unverified"
+            "message": "Unable to compare with whole: none given."
           }
         ]
       }
@@ -358,13 +204,58 @@
         "notices": [],
         "recognition": {
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "LOW",
         "valid": true,
         "warnings": []
+      }
+    },
+    "6c27f73c2152804c8a34f510db87ae43964b02813bed2d930facb6517e1f40d0": {
+      "argsSummary": "[\"HIGH\",{\"document\":{\"whole\":{\"marking\":\"CTRL-A\"}},\"role\":\"part\"}]",
+      "method": "validate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "HIGH"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [],
+        "inputWasValid": true,
+        "notices": [],
+        "recognition": {
+          "inputFormat": "default",
+          "scope": "banner",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "HIGH",
+        "valid": true,
+        "warnings": [
+          {
+            "code": "whole-unverified",
+            "kind": "notice",
+            "message": "Unable to compare with invalid whole."
+          }
+        ]
       }
     },
     "78e07ba3e46acb1ad2fa39580b68a2cda91e2650b451f6e1936b6eeb9e530f07": {
@@ -374,12 +265,13 @@
         "appliedFixes": [
           {
             "action": "add",
-            "add": [
+            "adds": [
               {
                 "categoryId": "handling",
                 "conceptId": "SEALED"
               }
             ],
+            "kind": "rule",
             "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
             "ruleId": "high-is-sealed",
             "triggerConceptIds": [
@@ -423,92 +315,19 @@
         "notices": [],
         "recognition": {
           "inputFormat": "line",
+          "scope": "marking",
           "status": "complete",
-          "surface": "marking",
           "unmatched": []
         },
         "rendered": "HIGH//SEALED",
         "valid": true,
         "warnings": [
           {
+            "code": "whole-unverified",
             "kind": "notice",
-            "message": "Unable to compare with whole: none given.",
-            "ruleId": "_whole_unverified"
+            "message": "Unable to compare with whole: none given."
           }
         ]
-      }
-    },
-    "7c8e289763b6789c5bef1671d0a4a936241450e8347c11aa399be45cb9fcfea0": {
-      "argsSummary": "[\"H\",{\"context\":{\"partOf\":{\"rendered\":\"LOW\"},\"role\":\"part\"}}]",
-      "method": "validate",
-      "response": {
-        "appliedFixes": [
-          {
-            "action": "add",
-            "add": [
-              {
-                "categoryId": "handling",
-                "conceptId": "SEALED"
-              }
-            ],
-            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
-            "ruleId": "high-is-sealed",
-            "triggerConceptIds": [
-              "HIGH"
-            ]
-          }
-        ],
-        "assertions": [
-          {
-            "categoryId": "level",
-            "conceptId": "HIGH",
-            "confidence": "certain",
-            "source": "parse"
-          },
-          {
-            "categoryId": "handling",
-            "conceptId": "SEALED",
-            "confidence": "inferred",
-            "source": "infer",
-            "sourceRule": "high-is-sealed"
-          }
-        ],
-        "assessment": {
-          "collapsed": [],
-          "conflicts": [],
-          "emitted": [
-            {
-              "categoryId": "level",
-              "conceptId": "HIGH"
-            },
-            {
-              "categoryId": "handling",
-              "conceptId": "SEALED"
-            }
-          ],
-          "omitted": [],
-          "unrepresentable": []
-        },
-        "errors": [
-          {
-            "affectedConcepts": [
-              "HIGH"
-            ],
-            "constraintId": "part-above-whole",
-            "message": "A part may not be above its whole."
-          }
-        ],
-        "inputWasValid": false,
-        "notices": [],
-        "recognition": {
-          "inputFormat": "short_line",
-          "status": "complete",
-          "surface": "marking",
-          "unmatched": []
-        },
-        "rendered": "HIGH//SEALED",
-        "valid": false,
-        "warnings": []
       }
     },
     "819d5dabb52afc87e52ad743564851dc23efe678fa72546894200d9f6380a85a": {
@@ -549,11 +368,17 @@
         "errors": [
           {
             "affectedConcepts": [
-              "REVIEW_ON"
+              {
+                "categoryId": "review",
+                "conceptId": "REVIEW_ON",
+                "value": "20350231"
+              }
             ],
+            "assertionIndex": 2,
             "categoryId": "review",
-            "constraintId": "_invalid_assertion_value",
-            "message": "Review on a date cannot hold the value \"20350231\": 2035-02 has 28 days.."
+            "id": "e1",
+            "kind": "invalid-assertion-value",
+            "message": "Review on a date cannot hold the value \"20350231\": 2035-02 has 28 days."
           }
         ],
         "inputWasValid": false,
@@ -562,11 +387,63 @@
         "valid": false,
         "warnings": [
           {
+            "code": "whole-unverified",
             "kind": "notice",
-            "message": "Unable to compare with whole: none given.",
-            "ruleId": "_whole_unverified"
+            "message": "Unable to compare with whole: none given."
           }
         ]
+      }
+    },
+    "9b405d9f48f025389a65fa6a80d344b50e1885b5d6bf4c225e8ff9f931ab3dba": {
+      "argsSummary": "[\"HIGH\",{\"document\":{\"whole\":{\"marking\":\"MED\"}},\"role\":\"part\"}]",
+      "method": "validate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "HIGH"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [
+          {
+            "affectedConcepts": [
+              {
+                "categoryId": "level",
+                "conceptId": "HIGH"
+              }
+            ],
+            "categoryId": "level",
+            "id": "e1",
+            "kind": "exceeds-whole",
+            "message": "This part exceeds its whole: the whole does not cover HIGH."
+          }
+        ],
+        "inputWasValid": false,
+        "notices": [],
+        "recognition": {
+          "inputFormat": "default",
+          "scope": "banner",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "HIGH",
+        "valid": false,
+        "warnings": []
       }
     },
     "a7ce708c770b8e3f525c52eacea81d5a82a382ca2a23596fdf062ad3e5b43bc9": {
@@ -599,8 +476,8 @@
         "notices": [],
         "recognition": {
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "HIGH",
@@ -648,8 +525,8 @@
         "notices": [],
         "recognition": {
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "HIGH/CTRL-A",
@@ -664,12 +541,13 @@
         "appliedFixes": [
           {
             "action": "add",
-            "add": [
+            "adds": [
               {
                 "categoryId": "handling",
                 "conceptId": "SEALED"
               }
             ],
+            "kind": "rule",
             "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
             "ruleId": "high-is-sealed",
             "triggerConceptIds": [
@@ -713,17 +591,17 @@
         "notices": [],
         "recognition": {
           "inputFormat": "short_line",
+          "scope": "marking",
           "status": "complete",
-          "surface": "marking",
           "unmatched": []
         },
         "rendered": "HIGH//SEALED",
         "valid": true,
         "warnings": [
           {
+            "code": "whole-unverified",
             "kind": "notice",
-            "message": "Unable to compare with whole: none given.",
-            "ruleId": "_whole_unverified"
+            "message": "Unable to compare with whole: none given."
           }
         ]
       }
@@ -782,9 +660,9 @@
         "valid": true,
         "warnings": [
           {
+            "code": "whole-unverified",
             "kind": "notice",
-            "message": "Unable to compare with whole: none given.",
-            "ruleId": "_whole_unverified"
+            "message": "Unable to compare with whole: none given."
           }
         ]
       }
@@ -804,11 +682,13 @@
         },
         "errors": [
           {
-            "constraintId": "_recognition_incomplete",
+            "id": "e1",
+            "kind": "recognition-incomplete",
             "message": "The input does not read as a marking."
           },
           {
-            "constraintId": "_unmatched_token",
+            "id": "e2",
+            "kind": "unmatched-token",
             "message": "\"UNKNOWN\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
           }
         ],
@@ -818,13 +698,173 @@
           "status": "unrecognized",
           "unmatched": [
             {
-              "end": 7,
-              "start": 0,
+              "span": {
+                "end": 7,
+                "start": 0
+              },
               "text": "UNKNOWN"
             }
           ]
         },
         "rendered": "UNKNOWN",
+        "valid": false,
+        "warnings": []
+      }
+    },
+    "edfe60f6add81d3bf2ebfbbefa3c8ba2a8eec80e152e3b4444df55b802ab4852": {
+      "argsSummary": "[\"H\",{\"document\":{\"whole\":{\"marking\":\"OLD-LOW\"}},\"role\":\"part\"}]",
+      "method": "validate",
+      "response": {
+        "appliedFixes": [
+          {
+            "action": "add",
+            "adds": [
+              {
+                "categoryId": "handling",
+                "conceptId": "SEALED"
+              }
+            ],
+            "kind": "rule",
+            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
+            "ruleId": "high-is-sealed",
+            "triggerConceptIds": [
+              "HIGH"
+            ]
+          }
+        ],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "handling",
+            "conceptId": "SEALED",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "high-is-sealed"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "HIGH"
+            },
+            {
+              "categoryId": "handling",
+              "conceptId": "SEALED"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [
+          {
+            "affectedConcepts": [
+              {
+                "categoryId": "level",
+                "conceptId": "HIGH"
+              }
+            ],
+            "id": "e1",
+            "kind": "rule",
+            "message": "A part may not be above its whole.",
+            "ruleId": "part-above-whole"
+          }
+        ],
+        "inputWasValid": false,
+        "notices": [],
+        "recognition": {
+          "inputFormat": "short_line",
+          "scope": "marking",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "HIGH//SEALED",
+        "valid": false,
+        "warnings": []
+      }
+    },
+    "fc513c1a586c69fdb97de76e750e55da2ef616709329cb41408f622dadd7954b": {
+      "argsSummary": "[\"H\",{\"document\":{\"whole\":{\"marking\":\"LOW\"}},\"role\":\"part\"}]",
+      "method": "validate",
+      "response": {
+        "appliedFixes": [
+          {
+            "action": "add",
+            "adds": [
+              {
+                "categoryId": "handling",
+                "conceptId": "SEALED"
+              }
+            ],
+            "kind": "rule",
+            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
+            "ruleId": "high-is-sealed",
+            "triggerConceptIds": [
+              "HIGH"
+            ]
+          }
+        ],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "handling",
+            "conceptId": "SEALED",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "high-is-sealed"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "HIGH"
+            },
+            {
+              "categoryId": "handling",
+              "conceptId": "SEALED"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [
+          {
+            "affectedConcepts": [
+              {
+                "categoryId": "level",
+                "conceptId": "HIGH"
+              }
+            ],
+            "id": "e1",
+            "kind": "rule",
+            "message": "A part may not be above its whole.",
+            "ruleId": "part-above-whole"
+          }
+        ],
+        "inputWasValid": false,
+        "notices": [],
+        "recognition": {
+          "inputFormat": "short_line",
+          "scope": "marking",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "HIGH//SEALED",
         "valid": false,
         "warnings": []
       }

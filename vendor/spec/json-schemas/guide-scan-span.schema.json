@@ -1,21 +1,35 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "definitions": {},
-    "description": "A span, by offsets into the scanned text, where a guide rule keyword or pattern matched.",
-    "properties": {
-        "end": {
-            "description": "Offset in the scanned text just past the end of the match, in UTF-16 code units.",
-            "type": "integer"
-        },
-        "keyword": {
-            "description": "The keyword that matched, or the label of the matcher that did.",
-            "type": "string"
-        },
-        "start": {
-            "description": "Offset in the scanned text where the match starts, in UTF-16 code units.",
-            "type": "integer"
+    "definitions": {
+        "TextSpan": {
+            "description": "Half-open byte range in the UTF-8 string named by the enclosing field, counted as sent without normalization. Offsets must be Unicode scalar boundaries in ascending order within the source. Equal offsets denote an empty range.",
+            "properties": {
+                "end": {
+                    "description": "Zero-based exclusive byte offset.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "start": {
+                    "description": "Zero-based inclusive byte offset.",
+                    "minimum": 0,
+                    "type": "integer"
+                }
+            },
+            "required": ["start", "end"],
+            "type": "object"
         }
     },
-    "required": ["keyword", "start", "end"],
+    "description": "One match in the exact document text supplied to a guide scan.",
+    "properties": {
+        "label": {
+            "description": "Matched keyword or author-supplied label. Omitted for a match with no display label. The span itself identifies the matching source text.",
+            "type": "string"
+        },
+        "span": {
+            "$ref": "#/definitions/TextSpan",
+            "description": "Half-open range in UTF-8 bytes of the scanned text."
+        }
+    },
+    "required": ["span"],
     "type": "object"
 }

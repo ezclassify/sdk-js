@@ -36,37 +36,56 @@
             "required": ["kind", "id", "version"],
             "type": "object"
         },
-        "ConceptRef": {
-            "description": "A reference to a concept in a dependent scheme. Resolved to a full Assertion during guide evaluation.",
+        "AssertionReference": {
+            "description": "Compact reference to an assertion without engine-production metadata.",
             "properties": {
-                "category": {
-                    "description": "Category ID: required when the concept belongs to multiple categories.",
+                "categoryId": {
+                    "description": "Category containing the asserted concept.",
                     "type": "string"
                 },
-                "id": {
-                    "description": "Concept ID: must exist in one of the guide's target schemes.",
+                "conceptId": {
+                    "description": "Asserted concept identifier.",
                     "type": "string"
                 },
                 "value": {
-                    "description": "Value for text-input concepts (e.g., country codes, project names).",
+                    "description": "Captured value for value-bearing concepts.",
                     "type": "string"
                 }
             },
-            "required": ["id"],
+            "required": ["categoryId", "conceptId"],
+            "type": "object"
+        },
+        "ConceptColor": {
+            "description": "Portable scheme-default display colors, carried as a text/background pair so contrast is authored together. In category mode they are declared only on concepts in the category named by `render.color_from`; consuming hosts may override them.\n\nBoth values are CSS hex (`#rgb` or `#rrggbb`). The pair travels together so a host never composes one authored color against an unknown surface (the white-on-white failure mode).",
+            "properties": {
+                "background": {
+                    "description": "Background color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                },
+                "text": {
+                    "description": "Text/foreground color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                }
+            },
+            "required": ["background", "text"],
             "type": "object"
         },
         "GuideRuleOutcome": {
-            "description": "The effect of a guide rule: what it contributes to the marking.",
+            "description": "The marking or resolved facts a guide rule contributes when active.",
             "properties": {
                 "concepts": {
-                    "description": "Direct concept references: converted to assertions, then engine.process()'d.",
-                    "items": {
-                        "$ref": "#/definitions/ConceptRef"
-                    },
+                    "description": "Direct facts with their categories resolved in the target scheme.",
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
                 },
+                "displayColor": {
+                    "$ref": "#/definitions/ConceptColor",
+                    "description": "Display color of the marking when the target scheme supplies one."
+                },
                 "rendered": {
-                    "description": "Pre-rendered marking string: parsed by engine.process() during evaluation.",
+                    "description": "Marking text supplied by the rule, when the rule states text.",
                     "type": "string"
                 }
             },

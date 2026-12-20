@@ -36,48 +36,36 @@
         "errors": [
           {
             "affectedConcepts": [
-              "C1",
-              "C2"
+              {
+                "categoryId": "code",
+                "conceptId": "C1"
+              },
+              {
+                "categoryId": "code",
+                "conceptId": "C2"
+              }
             ],
             "categoryId": "code",
-            "constraintId": "_single-category:code",
+            "id": "e1",
+            "kind": "single-category",
             "message": "Code allows one value; C1 and C2 were given."
           },
           {
-            "constraintId": "_invalid_render",
+            "id": "e2",
+            "kind": "invalid-render",
             "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "HOLD",
-              "NO_END",
-              "C1",
-              "C2"
+              "HOLD"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept all facts because a tied contributor lacked an end date.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept all facts because a tied contributor lacked an end date."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "[unrepresentable:unframable]",
         "valid": false,
         "warnings": []
@@ -119,48 +107,37 @@
         "errors": [
           {
             "affectedConcepts": [
-              "ON",
-              "HOLD"
+              {
+                "categoryId": "kind",
+                "conceptId": "ON"
+              },
+              {
+                "categoryId": "kind",
+                "conceptId": "HOLD"
+              }
             ],
             "categoryId": "kind",
-            "constraintId": "_single-category:kind",
+            "id": "e1",
+            "kind": "single-category",
             "message": "Kind allows one value; ON \"2051-12-05\" and HOLD were given."
           },
           {
-            "constraintId": "_invalid_render",
+            "id": "e2",
+            "kind": "invalid-render",
             "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "HOLD",
-              "UNTIL",
-              "C1",
-              "ON"
+              "ON",
+              "HOLD"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept all facts because a lower-ranked contributor ended later or had no end date.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept all facts because a lower-ranked contributor ended later or had no end date."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "[unrepresentable:unframable]",
         "valid": false,
         "warnings": []
@@ -195,33 +172,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "HOLD",
-              "UNTIL",
-              "C1"
+              "HOLD"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept the highest-ranked distinct set of facts.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept the highest-ranked distinct set of facts."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HOLD/UNTIL 2050-12-31/C1",
         "valid": true,
         "warnings": []
@@ -235,7 +193,6 @@
         "assertions": [],
         "errors": [],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "",
         "valid": true,
         "warnings": []
@@ -270,33 +227,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "HOLD",
-              "UNTIL",
-              "C1"
+              "HOLD"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Among the highest-ranked contributors, kept the facts of the one with the latest end date.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HOLD/UNTIL 2050-12-31/C1",
         "valid": true,
         "warnings": []
@@ -343,35 +281,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "HOLD",
-              "UNTIL",
-              "C1",
-              "T1",
-              "T2"
+              "HOLD"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept all facts because the highest-ranked contributors tied for the latest end date.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept all facts because the highest-ranked contributors tied for the latest end date."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HOLD/UNTIL 2050-12-31/C1/T1,T2",
         "valid": true,
         "warnings": []
@@ -394,31 +311,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
               "ON"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept the highest-ranked distinct set of facts.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept the highest-ranked distinct set of facts."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "ON 2051-12-05",
         "valid": true,
         "warnings": []
@@ -440,16 +340,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "MED"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "MED",
         "valid": true,
         "warnings": []
@@ -472,31 +370,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
               "ON"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Among the highest-ranked contributors, kept the facts of the one with the latest end date.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "ON 2051-12-05",
         "valid": true,
         "warnings": []
@@ -537,48 +418,36 @@
         "errors": [
           {
             "affectedConcepts": [
-              "C1",
-              "C2"
+              {
+                "categoryId": "code",
+                "conceptId": "C1"
+              },
+              {
+                "categoryId": "code",
+                "conceptId": "C2"
+              }
             ],
             "categoryId": "code",
-            "constraintId": "_single-category:code",
+            "id": "e1",
+            "kind": "single-category",
             "message": "Code allows one value; C1 and C2 were given."
           },
           {
-            "constraintId": "_invalid_render",
+            "id": "e2",
+            "kind": "invalid-render",
             "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "HOLD",
-              "UNTIL",
-              "C1",
-              "C2"
+              "HOLD"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept all facts because a tied contributor lacked an end date.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept all facts because a tied contributor lacked an end date."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "[unrepresentable:unframable]",
         "valid": false,
         "warnings": []
@@ -615,45 +484,32 @@
         "errors": [
           {
             "affectedConcepts": [
-              "ON"
+              {
+                "categoryId": "kind",
+                "conceptId": "ON"
+              }
             ],
             "categoryId": "kind",
-            "constraintId": "_single-category:kind",
+            "id": "e1",
+            "kind": "single-category",
             "message": "Kind allows one value; ON \"2036-12-05\" and ON \"2051-12-05\" were given."
           },
           {
-            "constraintId": "_invalid_render",
+            "id": "e2",
+            "kind": "invalid-render",
             "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `ON`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "ON",
-              "UNTIL"
+              "ON"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept all facts because an end date was unclear or conflicting.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept all facts because an end date was unclear or conflicting."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "[unrepresentable:unframable]",
         "valid": false,
         "warnings": []
@@ -681,32 +537,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "HOLD",
-              "C2"
+              "HOLD"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept the highest-ranked distinct set of facts.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept the highest-ranked distinct set of facts."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HOLD/C2",
         "valid": true,
         "warnings": []
@@ -729,31 +567,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
               "ON"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Among the highest-ranked contributors, kept the facts of the one with the latest end date.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "ON 2051-12-05",
         "valid": true,
         "warnings": []
@@ -775,16 +596,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "HIGH"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HIGH",
         "valid": true,
         "warnings": []
@@ -819,33 +638,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "HOLD",
-              "UNTIL",
-              "C1"
+              "HOLD"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept the highest-ranked distinct set of facts.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept the highest-ranked distinct set of facts."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HOLD/UNTIL 2050-12-31/C1",
         "valid": true,
         "warnings": []
@@ -887,48 +687,37 @@
         "errors": [
           {
             "affectedConcepts": [
-              "ON",
-              "HOLD"
+              {
+                "categoryId": "kind",
+                "conceptId": "ON"
+              },
+              {
+                "categoryId": "kind",
+                "conceptId": "HOLD"
+              }
             ],
             "categoryId": "kind",
-            "constraintId": "_single-category:kind",
+            "id": "e1",
+            "kind": "single-category",
             "message": "Kind allows one value; ON \"20511205\" and HOLD were given."
           },
           {
-            "constraintId": "_invalid_render",
+            "id": "e2",
+            "kind": "invalid-render",
             "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "HOLD",
-              "UNTIL",
-              "C1",
-              "ON"
+              "ON",
+              "HOLD"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept all facts because a lower-ranked contributor ended later or had no end date.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept all facts because a lower-ranked contributor ended later or had no end date."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "[unrepresentable:unframable]",
         "valid": false,
         "warnings": []
@@ -950,16 +739,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "HIGH"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HIGH",
         "valid": true,
         "warnings": []
@@ -982,31 +769,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
               "ON"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Among the highest-ranked contributors, kept the facts of the one with the latest end date.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "ON 2051-12-05",
         "valid": true,
         "warnings": []
@@ -1034,24 +804,21 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "HIGH"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           },
           {
-            "category": "controls",
+            "categoryId": "controls",
             "concepts": [
               "CTRL-A"
             ],
-            "operation": "union",
             "reason": "Kept every distinct value from the participating inputs."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HIGH/CTRL-A",
         "valid": true,
         "warnings": []
@@ -1092,48 +859,36 @@
         "errors": [
           {
             "affectedConcepts": [
-              "C1",
-              "C2"
+              {
+                "categoryId": "code",
+                "conceptId": "C1"
+              },
+              {
+                "categoryId": "code",
+                "conceptId": "C2"
+              }
             ],
             "categoryId": "code",
-            "constraintId": "_single-category:code",
+            "id": "e1",
+            "kind": "single-category",
             "message": "Code allows one value; C1 and C2 were given."
           },
           {
-            "constraintId": "_invalid_render",
+            "id": "e2",
+            "kind": "invalid-render",
             "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "HOLD",
-              "UNTIL",
-              "C1",
-              "C2"
+              "HOLD"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept all facts because the highest-ranked contributors tied for the latest end date.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept all facts because the highest-ranked contributors tied for the latest end date."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "[unrepresentable:unframable]",
         "valid": false,
         "warnings": []
@@ -1174,48 +929,37 @@
         "errors": [
           {
             "affectedConcepts": [
-              "OPEN",
-              "HOLD"
+              {
+                "categoryId": "kind",
+                "conceptId": "OPEN"
+              },
+              {
+                "categoryId": "kind",
+                "conceptId": "HOLD"
+              }
             ],
             "categoryId": "kind",
-            "constraintId": "_single-category:kind",
+            "id": "e1",
+            "kind": "single-category",
             "message": "Kind allows one value; OPEN and HOLD were given."
           },
           {
-            "constraintId": "_invalid_render",
+            "id": "e2",
+            "kind": "invalid-render",
             "message": "`default` could not write `OPEN` (unframable): `kind`: this field was given 2 values (`OPEN`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
           {
-            "category": "kind",
-            "operation": "pipeline",
-            "pipelineId": "ends",
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code.",
-            "step": 1
-          },
-          {
-            "categories": [
-              "kind",
-              "until",
-              "code",
-              "tag"
-            ],
-            "category": "kind",
+            "categoryId": "kind",
             "concepts": [
-              "HOLD",
-              "UNTIL",
-              "C1",
-              "OPEN"
+              "OPEN",
+              "HOLD"
             ],
-            "operation": "latest",
-            "pipelineId": "ends",
-            "reason": "Kept all facts because a lower-ranked contributor ended later or had no end date.",
-            "step": 1
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept all facts because a lower-ranked contributor ended later or had no end date."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "[unrepresentable:unframable]",
         "valid": false,
         "warnings": []
@@ -1243,24 +987,21 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "HIGH"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           },
           {
-            "category": "controls",
+            "categoryId": "controls",
             "concepts": [
               "CTRL-A"
             ],
-            "operation": "union",
             "reason": "Kept every distinct value from the participating inputs."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HIGH/CTRL-A",
         "valid": true,
         "warnings": []
@@ -1282,16 +1023,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "LOW"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "LOW",
         "valid": true,
         "warnings": []
@@ -1313,16 +1052,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "HIGH"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HIGH",
         "valid": true,
         "warnings": []

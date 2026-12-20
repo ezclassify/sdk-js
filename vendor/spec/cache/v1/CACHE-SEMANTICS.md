@@ -189,7 +189,7 @@ A client sends each request member as the caller gives it and checks nothing
 of its own beyond what the transport needs to send it. A `guideId` in
 particular goes out as given, in a query or a body, and the server answers an
 unknown or blank one: an id the Context does not hold answers 404 with
-`code: guide_not_found`, and each route's contract says how it answers a
+`code: NOT_FOUND` and `detail.resource.kind: guide`, and each route's contract says how it answers a
 blank one. That 404 names a missing resource, so it is not cached and it
 leaves the cache in place.
 
@@ -339,8 +339,8 @@ body. It does not name who asked, so a client instance is scoped to one caller
 identity. A host that switches to a different person builds a new client. A
 token supplier refreshing the same person's credential needs nothing extra.
 The client drops every response entry when it observes an HTTP 401 or the
-runtime's constant denial-shaped 404, `{"error":"not_found"}`, whatever
-credential the client holds: a bearer, a context token alone, or a static
+runtime's constant denial-shaped 404 (`NOT_FOUND` without `detail`),
+whatever credential the client holds, including a bearer, a context token alone, or a static
 credential that cannot be replayed. A 404 that names a missing resource
 leaves the cache in place. When the client replays with a fresh credential, it
 clears first, since what comes back may not belong to the caller the held

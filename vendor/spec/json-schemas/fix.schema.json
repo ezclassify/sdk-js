@@ -1,36 +1,57 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "definitions": {
-        "FixConceptReference": {
-            "description": "Stable reference to a concept a fix or change touches.",
+        "AssertionReference": {
+            "description": "Compact reference to an assertion without engine-production metadata.",
             "properties": {
                 "categoryId": {
-                    "description": "Owning category identifier.",
+                    "description": "Category containing the asserted concept.",
                     "type": "string"
                 },
                 "conceptId": {
-                    "description": "Concept identifier.",
+                    "description": "Asserted concept identifier.",
+                    "type": "string"
+                },
+                "value": {
+                    "description": "Captured value for value-bearing concepts.",
                     "type": "string"
                 }
             },
-            "required": ["conceptId", "categoryId"],
+            "required": ["categoryId", "conceptId"],
+            "type": "object"
+        },
+        "ConceptColor": {
+            "description": "Portable scheme-default display colors, carried as a text/background pair so contrast is authored together. In category mode they are declared only on concepts in the category named by `render.color_from`; consuming hosts may override them.\n\nBoth values are CSS hex (`#rgb` or `#rrggbb`). The pair travels together so a host never composes one authored color against an unknown surface (the white-on-white failure mode).",
+            "properties": {
+                "background": {
+                    "description": "Background color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                },
+                "text": {
+                    "description": "Text/foreground color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                }
+            },
+            "required": ["background", "text"],
             "type": "object"
         }
     },
-    "description": "One way to make the marking valid. Every change in it answers an error.\n\nA fix is a whole marking, not a patch: `rendered` is the complete marking the author would end up with. The engine proves each one before offering it: it reads the marking back, judges it the way it judges any input, and offers only those that read back valid.",
+    "description": "A whole marking the engine has proven clears the errors in `resolves` and adds none. The engine reads the replacement back and judges it the same way as the original. The marking becomes valid when the fix clears every error. A fix may leave errors for the author to address.",
     "properties": {
         "adds": {
             "description": "Concepts introduced by the correction.",
-            "items": {
-                "$ref": "#/definitions/FixConceptReference"
-            },
+            "items": { "$ref": "#/definitions/AssertionReference" },
             "type": "array"
+        },
+        "displayColor": {
+            "$ref": "#/definitions/ConceptColor",
+            "description": "Resolved color of the proposed marking, when the scheme supplies one."
         },
         "keeps": {
             "description": "Concepts of the author's marking this fix keeps.",
-            "items": {
-                "$ref": "#/definitions/FixConceptReference"
-            },
+            "items": { "$ref": "#/definitions/AssertionReference" },
             "type": "array"
         },
         "message": {
@@ -39,16 +60,21 @@
         },
         "removes": {
             "description": "Concepts of the author's marking this fix removes because an error names them.",
-            "items": {
-                "$ref": "#/definitions/FixConceptReference"
-            },
+            "items": { "$ref": "#/definitions/AssertionReference" },
             "type": "array"
         },
         "rendered": {
             "description": "The complete corrected marking, verified by reading it back. For a wrapped scan occurrence this replaces the inner text only.",
             "type": "string"
+        },
+        "resolves": {
+            "description": "The `ValidationError.id` of each error this fix clears, in report order. Read these ids against the originating report. For a scan match that is its nested validation, and for an unread mark it is the mark itself. An error left standing by this fix can still have a fix of its own.",
+            "items": { "type": "string" },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
         }
     },
-    "required": ["message", "rendered", "keeps", "adds", "removes"],
+    "required": ["message", "rendered", "keeps", "adds", "removes", "resolves"],
     "type": "object"
 }

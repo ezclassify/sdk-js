@@ -49,7 +49,7 @@
                         "const": "recorded"
                     },
                     "number": {
-                        "maximum": 55,
+                        "maximum": 58,
                         "minimum": 1,
                         "type": "integer"
                     },

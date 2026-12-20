@@ -2,64 +2,28 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "definitions": {
         "AggregateExplanation": {
-            "description": "One decision in a rollup. Later steps can replace an intermediate result. Read the final marking from the result that carries these decisions.",
+            "description": "Why the combined marking holds what it does in one category.",
             "properties": {
-                "categories": {
-                    "description": "Category ids considered together by a cross-category operation.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "category": {
-                    "description": "Id of the category the decision concerns.",
+                "categoryId": {
+                    "description": "Category the explanation concerns.",
                     "type": "string"
                 },
                 "concepts": {
-                    "description": "Concept ids selected or affected by the operation.",
-                    "items": {
-                        "type": "string"
-                    },
+                    "description": "Concept ids in the final result for `categoryId`, when applicable.",
+                    "items": { "type": "string" },
                     "type": "array"
-                },
-                "fallbackApplied": {
-                    "description": "Id of the concept the scheme substituted for the intersection.",
-                    "type": "string"
-                },
-                "intersection": {
-                    "description": "Concept ids common to the contributors before any fallback. An empty array means they shared no concept in the intersection.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "operation": {
-                    "description": "The rollup operator or pipeline action that made the decision.",
-                    "type": "string"
-                },
-                "pipelineId": {
-                    "description": "Id of the rollup pipeline that made this decision.",
-                    "type": "string"
                 },
                 "reason": {
-                    "description": "Why the operation produced this outcome for the contributing markings.",
+                    "description": "Why these markings produced this outcome.",
                     "type": "string"
-                },
-                "schemeId": {
-                    "description": "Target scheme id when the evaluation combines results from several schemes.",
-                    "type": "string"
-                },
-                "step": {
-                    "description": "One-based position of the step within its pipeline.",
-                    "minimum": 1,
-                    "type": "integer"
                 }
             },
-            "required": ["operation", "category", "reason"],
+            "required": ["categoryId", "reason"],
             "type": "object"
         },
         "Assertion": {
             "description": "A concept asserted in a category during processing, with how it was produced and where it came from.\n\nAssertions are the core data unit flowing through the engine pipeline. `confidence` records how the assertion was produced: `'certain'` when read or handed in as stated, `'inferred'` when an inference rule added it, and `'repaired'` when the engine added or rewrote it while repairing the marking. `source` says where the assertion came from.",
+            "not": { "required": ["sourceRule", "sourceCode"] },
             "properties": {
                 "categoryId": {
                     "description": "The id of the category the concept is asserted in.",
@@ -78,15 +42,19 @@
                     "type": "string"
                 },
                 "source": {
-                    "description": "Where this assertion came from. An open string: the engine labels the facts it adds, and a caller or a host may label the facts it hands in however it likes.\n\nFour labels mean the engine derived the fact, so it derives the fact again each time it settles a marking: `infer`, and `repair` with a `sourceRule`, a fact a scheme rule adds; `default`, a category's default concept; and `context`, a value a part took from its whole. When validate, process or explain settles a marking, a fact handed in under one of them is set aside and comes back only if the engine derives it again, so no label can make a removal silent.\n\nEvery other label is the author's statement and is kept as given: `parse` (read from text), `user` (handed in by a caller), `aggregate` (a value a rollup states as its own, even one a contributor derived or took from its whole), every other label the engine writes on a result, and any label a caller or host chooses, such as `stated`.",
+                    "description": "Where this assertion came from. An open string: the engine labels the facts it adds, and a caller or a host may label the facts it hands in however it likes.\n\nFour labels mean the engine derived the fact, so it derives the fact again each time it settles a marking. These are `infer`, `repair` with either `sourceRule` or `sourceCode`, `default` for a category default, and `whole` for a value a part took from its whole. When validate, process or explain settles a marking, a fact handed in under one of them is set aside and comes back only if the engine derives it again, so no label can make a removal silent.\n\nEvery other label is the author's statement and is kept as given: `parse` (read from text), `user` (handed in by a caller), `aggregate` (a value a rollup states as its own, even one a contributor derived or took from its whole), every other label the engine writes on a result, and any label a caller or host chooses, such as `stated`.",
+                    "type": "string"
+                },
+                "sourceCode": {
+                    "description": "Engine cause of a derived fact when no authored rule produced it. Examples include `tier-child-requires-parent` and `header-of-stated-member`. The set is open. An assertion cannot have both `sourceCode` and `sourceRule`.",
                     "type": "string"
                 },
                 "sourceRule": {
-                    "description": "The id of the scheme rule that produced this assertion, when one did. Otherwise an engine-owned id beginning with `_`, set when the scheme's structure, not a rule, added the assertion. The engine writes two: `_tier_child_requires_parent` (a tier parent required by a stated child) and `_header_of_stated_member` (a header filled in for a stated member). A scheme rule id never begins with `_`.",
+                    "description": "The authored rule that produced this assertion, when one did.",
                     "type": "string"
                 },
                 "value": {
-                    "description": "The value of a concept that takes one (`text_input`).\n\nA value handed in is read the way a value in text is: it settles in the spelling the concept's encoding stores. One the encoding cannot read is reported as the error `_invalid_assertion_value`, and a concept that takes a value, handed in with none, as `_missing_assertion_value`. See `ValidationError`.",
+                    "description": "The value of a concept that takes one (`text_input`).\n\nA value handed in is read the way a value in text is: it settles in the spelling the concept's encoding stores. One the encoding cannot read is reported as the error `invalid-assertion-value`, and a concept that takes a value, handed in with none, as `missing-assertion-value`. See `ValidationError`.",
                     "type": "string"
                 }
             },
@@ -98,101 +66,79 @@
             "enum": ["certain", "inferred", "repaired"],
             "type": "string"
         },
-        "AssertionRef": {
-            "description": "A reference to one assertion of the state being rendered.",
+        "AssertionReference": {
+            "description": "Compact reference to an assertion without engine-production metadata.",
             "properties": {
                 "categoryId": {
-                    "description": "The category it was asserted in.",
+                    "description": "Category containing the asserted concept.",
                     "type": "string"
                 },
                 "conceptId": {
-                    "description": "The concept asserted.",
+                    "description": "Asserted concept identifier.",
                     "type": "string"
                 },
                 "value": {
-                    "description": "Its value, for a concept that carries free text.",
+                    "description": "Captured value for value-bearing concepts.",
                     "type": "string"
                 }
             },
-            "required": ["conceptId", "categoryId"],
+            "required": ["categoryId", "conceptId"],
             "type": "object"
         },
         "Change": {
             "description": "A change the engine actually made while processing. Lives in `appliedFixes`; a declined addition is not a change.",
+            "else": { "not": { "required": ["ruleId"] } },
+            "if": {
+                "properties": {
+                    "kind": {
+                        "const": "rule",
+                        "description": "An authored rule."
+                    }
+                },
+                "required": ["kind"]
+            },
             "properties": {
                 "action": {
-                    "$ref": "#/definitions/FixAction",
-                    "description": "'add' (only `add` set), 'remove' (only `remove` set), 'replace' (both), 'reorder' (neither: the input parsed via a tolerant rule; the canonical form is in the result's `rendered`)."
+                    "$ref": "#/definitions/ChangeAction",
+                    "description": "'add' (only `adds` set), 'remove' (only `removes` set), 'replace' (both), 'reorder' (neither: the input parsed via a tolerant rule; the canonical form is in the result's `rendered`)."
                 },
-                "add": {
+                "adds": {
                     "description": "Concepts the change added. Set for `add` and `replace`.",
-                    "items": {
-                        "$ref": "#/definitions/FixConceptReference"
-                    },
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
+                },
+                "kind": {
+                    "description": "Cause of the change. `rule` identifies an authored rule. Other causes include `deprecation`, `recognition-role`, `recognition-case`, `recognition-alias`, `recognition-order` and `recognition-separator`. Display `message` for an unfamiliar kind.",
+                    "minLength": 1,
+                    "type": "string"
                 },
                 "message": {
                     "description": "What the change did, in words.",
                     "type": "string"
                 },
-                "remove": {
+                "removes": {
                     "description": "Concepts the change removed. Set for `remove` and `replace`.",
-                    "items": {
-                        "$ref": "#/definitions/FixConceptReference"
-                    },
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
                 },
                 "ruleId": {
-                    "description": "Rule that made this change: a scheme rule's id, or an id the engine keeps for a change no scheme rule names.\n\n`_recognition_role` is one of them: the text was read as a view of one role, for a request whose context names the other. See `ValidateResult.inputWasValid`, and `ValidateResult.appliedFixes` for how it is shown.",
+                    "description": "The authored rule id. Present exactly when `kind` is `rule`.",
                     "type": "string"
                 },
                 "triggerConceptIds": {
-                    "description": "Concept IDs whose presence triggered the rule that made this change.",
-                    "items": {
-                        "type": "string"
-                    },
+                    "description": "Concepts that prompted this change, independent of category and value.",
+                    "items": { "type": "string" },
                     "type": "array"
                 }
             },
-            "required": ["ruleId", "action", "message"],
+            "required": ["kind", "action", "message"],
+            "then": { "required": ["ruleId"] },
             "type": "object"
         },
-        "CollectedNotice": {
-            "description": "A notice that was resolved and collected for a specific concept in a processed marking. Notices originate from the concept's `documentation.notices` definitions and may be conditional (only fire when another concept is simultaneously asserted) or unconditional.\n\nReturned by `SchemeEngine.collectNotices()`, and carried on every result that describes a marking, so reading the notices for a processed marking does not take a second call. The `required` flag indicates whether the notice represents a mandatory acknowledgment the UI must surface before the user can submit the marking.",
-            "properties": {
-                "conceptId": {
-                    "description": "The concept the notice is attached to.",
-                    "type": "string"
-                },
-                "conceptName": {
-                    "description": "The concept's display name, for showing beside the notice.",
-                    "type": "string"
-                },
-                "required": {
-                    "description": "Whether the notice must be shown. A host surfaces a required notice before the marking is accepted.",
-                    "type": "boolean"
-                },
-                "text": {
-                    "description": "The notice text the marking requires.",
-                    "type": "string"
-                },
-                "type": {
-                    "$ref": "#/definitions/ConceptNoticeType",
-                    "description": "What kind of notice this is."
-                },
-                "views": {
-                    "$ref": "#/definitions/NoticeViewValues",
-                    "description": "The notice's own `ConceptNotice.views`, carried through unchanged.\n\nA host that emits a notice into a structured form needs the value the form's own vocabulary registers it under, and it has the collected notice rather than the concept it came from. Absent when the notice declares no registration at all."
-                }
-            },
-            "required": [
-                "conceptId",
-                "conceptName",
-                "type",
-                "text",
-                "required"
-            ],
-            "type": "object"
+        "ChangeAction": {
+            "description": "Discrete mutation represented by an engine `Change`.",
+            "enum": ["add", "remove", "replace", "reorder"],
+            "type": "string"
         },
         "ConceptColor": {
             "description": "Portable scheme-default display colors, carried as a text/background pair so contrast is authored together. In category mode they are declared only on concepts in the category named by `render.color_from`; consuming hosts may override them.\n\nBoth values are CSS hex (`#rgb` or `#rrggbb`). The pair travels together so a host never composes one authored color against an unknown surface (the white-on-white failure mode).",
@@ -216,21 +162,117 @@
             "enum": ["warning", "admonition"],
             "type": "string"
         },
+        "ConceptSuggestion": {
+            "description": "A concept a picker may offer, with its selection state and display views.",
+            "not": { "required": ["presetId"] },
+            "properties": {
+                "categoryId": {
+                    "description": "The category the concept belongs to.",
+                    "type": "string"
+                },
+                "conceptId": {
+                    "description": "The id of the suggested concept.",
+                    "type": "string"
+                },
+                "depth": {
+                    "description": "Zero-based indentation level in the returned browse order. Omitted when the result supplies no hierarchy for the suggestion.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "description": {
+                    "description": "Secondary label (longer name or alternate view).",
+                    "type": "string"
+                },
+                "gated": {
+                    "description": "True when this concept matches the active filter but cannot sit with what the marking holds: a forbidden combination or an exclusive choice. Gated suggestions are surfaced as non-selectable, explanatory rows so the user can see why the concept is unavailable. Only populated when the caller passes `includeGated: true` and a filter is active. An ordinary requirement gives a hint in `requires`. Choices withheld until the marking is established are absent.",
+                    "type": "boolean"
+                },
+                "group": {
+                    "description": "Category label for UI grouping.",
+                    "type": "string"
+                },
+                "kind": {
+                    "const": "concept",
+                    "description": "A concept in one category.",
+                    "type": "string"
+                },
+                "label": {
+                    "description": "Primary display label in the current render format.",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Human-readable concept name.",
+                    "type": "string"
+                },
+                "order": {
+                    "description": "Zero-based dense ordinal of the concept's resolved position. Concepts at the same authored position share an ordinal. Authored positions may be fractional. This value is always a whole number.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "requires": {
+                    "description": "Concepts this choice would newly require. The option stays selectable. Once chosen, each unmet requirement is an ordinary validation error. Omitted when the choice creates no new requirements.",
+                    "items": { "$ref": "#/definitions/SuggestionRequirement" },
+                    "type": "array"
+                },
+                "selected": {
+                    "description": "True if this concept is already in the current marking.",
+                    "type": "boolean"
+                },
+                "source": {
+                    "description": "How the concept matched the input, when reported.",
+                    "enum": ["parse", "alias"],
+                    "type": "string"
+                },
+                "views": {
+                    "$ref": "#/definitions/Record%3Cstring%2Cstring%3E",
+                    "description": "All views for this concept."
+                }
+            },
+            "required": [
+                "kind",
+                "conceptId",
+                "categoryId",
+                "label",
+                "description",
+                "name",
+                "views",
+                "group",
+                "selected",
+                "order"
+            ],
+            "type": "object"
+        },
+        "ConditionResult": {
+            "description": "One named condition evaluated against the settled marking.",
+            "properties": {
+                "name": {
+                    "description": "Condition name supplied in `evaluateConditions`.",
+                    "type": "string"
+                },
+                "outcome": {
+                    "description": "Unsettled means that the required evidence was unavailable.",
+                    "enum": ["holds", "fails", "unsettled"],
+                    "type": "string"
+                }
+            },
+            "required": ["name", "outcome"],
+            "type": "object"
+        },
         "Fix": {
-            "description": "One way to make the marking valid. Every change in it answers an error.\n\nA fix is a whole marking, not a patch: `rendered` is the complete marking the author would end up with. The engine proves each one before offering it: it reads the marking back, judges it the way it judges any input, and offers only those that read back valid.",
+            "description": "A whole marking the engine has proven clears the errors in `resolves` and adds none. The engine reads the replacement back and judges it the same way as the original. The marking becomes valid when the fix clears every error. A fix may leave errors for the author to address.",
             "properties": {
                 "adds": {
                     "description": "Concepts introduced by the correction.",
-                    "items": {
-                        "$ref": "#/definitions/FixConceptReference"
-                    },
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
+                },
+                "displayColor": {
+                    "$ref": "#/definitions/ConceptColor",
+                    "description": "Resolved color of the proposed marking, when the scheme supplies one."
                 },
                 "keeps": {
                     "description": "Concepts of the author's marking this fix keeps.",
-                    "items": {
-                        "$ref": "#/definitions/FixConceptReference"
-                    },
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
                 },
                 "message": {
@@ -239,61 +281,130 @@
                 },
                 "removes": {
                     "description": "Concepts of the author's marking this fix removes because an error names them.",
-                    "items": {
-                        "$ref": "#/definitions/FixConceptReference"
-                    },
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
                 },
                 "rendered": {
                     "description": "The complete corrected marking, verified by reading it back. For a wrapped scan occurrence this replaces the inner text only.",
                     "type": "string"
-                }
-            },
-            "required": ["message", "rendered", "keeps", "adds", "removes"],
-            "type": "object"
-        },
-        "FixAction": {
-            "description": "Discrete mutation represented by an engine `Change`.",
-            "enum": ["add", "remove", "replace", "reorder"],
-            "type": "string"
-        },
-        "FixConceptReference": {
-            "description": "Stable reference to a concept a fix or change touches.",
-            "properties": {
-                "categoryId": {
-                    "description": "Owning category identifier.",
-                    "type": "string"
                 },
-                "conceptId": {
-                    "description": "Concept identifier.",
-                    "type": "string"
+                "resolves": {
+                    "description": "The `ValidationError.id` of each error this fix clears, in report order. Read these ids against the originating report. For a scan match that is its nested validation, and for an unread mark it is the mark itself. An error left standing by this fix can still have a fix of its own.",
+                    "items": { "type": "string" },
+                    "minItems": 1,
+                    "type": "array",
+                    "uniqueItems": true
                 }
             },
-            "required": ["conceptId", "categoryId"],
+            "required": [
+                "message",
+                "rendered",
+                "keeps",
+                "adds",
+                "removes",
+                "resolves"
+            ],
             "type": "object"
         },
         "InputSpan": {
             "description": "One span of the input, by offset and text.",
             "properties": {
-                "end": {
-                    "description": "End offset in the input string.",
-                    "type": "integer"
-                },
-                "start": {
-                    "description": "Start offset in the input string.",
-                    "type": "integer"
+                "span": {
+                    "$ref": "#/definitions/TextSpan",
+                    "description": "UTF-8 byte range in the submitted marking. In a scan use the matched `marking` including its wrapper. In an audit use the part's `marking` or the report's combined `whole`."
                 },
                 "text": {
                     "description": "The text at that span.",
                     "type": "string"
                 }
             },
-            "required": ["start", "end", "text"],
+            "required": ["span", "text"],
+            "type": "object"
+        },
+        "Notice": {
+            "description": "A notice that applies to this marking. The scheme declares it on a concept. Processing, validation, aggregation and `collectNotices` return the notices that apply to the settled assertions. Show the full text of each required notice before accepting the marking.",
+            "properties": {
+                "conceptId": {
+                    "description": "The concept the notice is attached to.",
+                    "type": "string"
+                },
+                "conceptName": {
+                    "description": "The concept's display name, for showing beside the notice.",
+                    "type": "string"
+                },
+                "required": {
+                    "description": "Whether the notice must be shown. A host surfaces a required notice before the marking is accepted.",
+                    "type": "boolean"
+                },
+                "text": {
+                    "description": "The notice text the marking requires.",
+                    "type": "string"
+                },
+                "type": {
+                    "$ref": "#/definitions/ConceptNoticeType",
+                    "description": "What kind of notice this is."
+                },
+                "views": {
+                    "$ref": "#/definitions/NoticeViewValues",
+                    "description": "Registered notice types by view. For structured output, use the value registered for the selected view. Absent when the notice has no registration."
+                }
+            },
+            "required": [
+                "conceptId",
+                "conceptName",
+                "type",
+                "text",
+                "required"
+            ],
             "type": "object"
         },
         "NoticeViewValues": {
             "$ref": "#/definitions/Record%3Cstring%2Cstring%3E",
             "description": "The value a notice is registered under, keyed by view name, e.g. `{ ism: 'RD' }`.\n\nStructurally the same map as `ViewLabels` and deliberately not the same type. A view label is how a view spells something for a reader; this is the token a view's own vocabulary files the notice under, and one is never substitutable for the other."
+        },
+        "PresetSuggestion": {
+            "description": "A shortcut the caller applies by passing `presetId` to `applyPreset`.",
+            "not": { "required": ["conceptId"] },
+            "properties": {
+                "description": {
+                    "description": "Supplementary text for the picker.",
+                    "type": "string"
+                },
+                "displayColor": {
+                    "$ref": "#/definitions/ConceptColor",
+                    "description": "Resolved color of the preset marking, when available."
+                },
+                "group": {
+                    "description": "Display label of the group in which the shortcut appears.",
+                    "type": "string"
+                },
+                "kind": {
+                    "const": "preset",
+                    "description": "A named label preset.",
+                    "type": "string"
+                },
+                "label": {
+                    "description": "The preset marking as displayed in the picker.",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Human-readable preset name.",
+                    "type": "string"
+                },
+                "presetId": {
+                    "description": "The id assigned by the scheme.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "kind",
+                "presetId",
+                "label",
+                "name",
+                "description",
+                "group"
+            ],
+            "type": "object"
         },
         "ProcessingRole": {
             "description": "Structural role of a marking within a processing operation.",
@@ -303,10 +414,6 @@
         "RecognitionCorrection": {
             "description": "One span recognition rewrote, with what it was and what it became.",
             "properties": {
-                "end": {
-                    "description": "End offset in the input string.",
-                    "type": "integer"
-                },
                 "original": {
                     "description": "The text as supplied.",
                     "type": "string"
@@ -319,12 +426,12 @@
                     "description": "The canonical text it was read as.",
                     "type": "string"
                 },
-                "start": {
-                    "description": "Start offset in the input string.",
-                    "type": "integer"
+                "span": {
+                    "$ref": "#/definitions/TextSpan",
+                    "description": "UTF-8 byte range in the submitted marking. In a scan use the matched `marking` including its wrapper. In an audit use the part's `marking` or the report's combined `whole`."
                 }
             },
-            "required": ["start", "end", "original", "replacement", "reason"],
+            "required": ["span", "original", "replacement", "reason"],
             "type": "object"
         },
         "RecognitionCorrectionReason": {
@@ -348,9 +455,7 @@
             "properties": {
                 "corrections": {
                     "description": "Departures from canonical that recognition read through.",
-                    "items": {
-                        "$ref": "#/definitions/RecognitionCorrection"
-                    },
+                    "items": { "$ref": "#/definitions/RecognitionCorrection" },
                     "type": "array"
                 },
                 "inputFormat": {
@@ -359,21 +464,19 @@
                 },
                 "role": {
                     "$ref": "#/definitions/ProcessingRole",
-                    "description": "Whether the text is spelled as a whole or a part marking: the role of the view it was read as, or, when no one view is decided, the role `RenderConfigDoc.surfaces` decides for it.\n\nPresent only for a scheme that declares `render.surfaces`, and only when that role is decided, as `RenderConfigDoc.surfaces` states. A request that names no output and gives no context role is written in its surfaces' defaults for this role. A context role the request gives, or the place a document gives the marking, decides the role it is judged and written in."
+                    "description": "Whether the text is spelled as a whole or a part marking: the role of the view it was read as, or, when no one view is decided, the role `RenderConfigDoc.surfaces` decides for it.\n\nPresent only for a scheme that declares `render.surfaces`, and only when that role is decided, as `RenderConfigDoc.surfaces` states. A request that names no output and gives no role is written in its surfaces' defaults for this role. A role the request gives, or the place a document gives the marking, decides the role it is judged and written in."
+                },
+                "scope": {
+                    "description": "Scheme scope the caller requested, or the one the recognized input identifies. Absent when neither supplies a unique scope.",
+                    "type": "string"
                 },
                 "status": {
                     "$ref": "#/definitions/RecognitionStatus",
                     "description": "How far recognition got."
                 },
-                "surface": {
-                    "description": "The surface the input was read as, by scheme scope id.\n\nA caller that named a surface gets it back. A caller that named none gets the surface the recognized format declares, or with `render.surfaces` the surface whose categories the text carries, which tells it which part of a marking the text turned out to be. Absent for text that carries the categories of more than one surface, unless the caller named one.",
-                    "type": "string"
-                },
                 "unmatched": {
                     "description": "Input not accounted for as content, syntax, or permitted whitespace.",
-                    "items": {
-                        "$ref": "#/definitions/InputSpan"
-                    },
+                    "items": { "$ref": "#/definitions/InputSpan" },
                     "type": "array"
                 }
             },
@@ -381,21 +484,15 @@
             "type": "object"
         },
         "Record<string,RenderResult>": {
-            "additionalProperties": {
-                "$ref": "#/definitions/RenderResult"
-            },
+            "additionalProperties": { "$ref": "#/definitions/RenderResult" },
             "type": "object"
         },
         "Record<string,SuggestResult>": {
-            "additionalProperties": {
-                "$ref": "#/definitions/SuggestResult"
-            },
+            "additionalProperties": { "$ref": "#/definitions/SuggestResult" },
             "type": "object"
         },
         "Record<string,string>": {
-            "additionalProperties": {
-                "type": "string"
-            },
+            "additionalProperties": { "type": "string" },
             "type": "object"
         },
         "RenderAssessment": {
@@ -404,39 +501,29 @@
                 "collapsed": {
                     "description": "Groups of facts that collapsed into one written equivalent.",
                     "items": {
-                        "items": {
-                            "$ref": "#/definitions/AssertionRef"
-                        },
+                        "items": { "$ref": "#/definitions/AssertionReference" },
                         "type": "array"
                     },
                     "type": "array"
                 },
                 "conflicts": {
                     "description": "Fields that two assertions both claim.",
-                    "items": {
-                        "$ref": "#/definitions/RenderFieldConflict"
-                    },
+                    "items": { "$ref": "#/definitions/RenderFieldConflict" },
                     "type": "array"
                 },
                 "emitted": {
                     "description": "Facts this render wrote.",
-                    "items": {
-                        "$ref": "#/definitions/AssertionRef"
-                    },
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
                 },
                 "omitted": {
                     "description": "Facts this render did not write.\n\nSome of them come back when the written text is read in the same context, because the scheme derives them from what was written: a fact a rule adds, a category's default, a value a part takes from its whole. The rest are lost to the string, such as a fact of a scope or a surface this render does not write, or one a field that writes only its own view's spellings has no spelling for (`view_only`). Either way the string is a projection of the facts, and a `'full'` render refuses any omission.",
-                    "items": {
-                        "$ref": "#/definitions/AssertionRef"
-                    },
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
                 },
                 "unrepresentable": {
                     "description": "Facts that cannot be written in this format at all, and outputs refused whole.",
-                    "items": {
-                        "$ref": "#/definitions/UnrepresentableValue"
-                    },
+                    "items": { "$ref": "#/definitions/UnrepresentableValue" },
                     "type": "array"
                 }
             },
@@ -454,9 +541,7 @@
             "properties": {
                 "assertions": {
                     "description": "The assertions in conflict.",
-                    "items": {
-                        "$ref": "#/definitions/AssertionRef"
-                    },
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
                 },
                 "field": {
@@ -491,20 +576,16 @@
             "description": "Renders of one state, one per output, keyed by output address.\n\nFor a scheme without `render.surfaces` the outputs are its formats, keyed by format id. For a scheme with them they are the views of its surfaces, keyed `surface/view` with each id percent-encoded, surfaces in declared order and each surface's views in theirs. Every view a surface's default names is one of its views, so a default has no entry of its own, and a format no view writes has none either.\n\nOn a process result it holds exactly the outputs the request named in `outputs`. An output that was asked for and could not write the state says so in its assessment rather than being left out, because a missing key would mean nobody asked for it."
         },
         "SuggestResult": {
-            "description": "What suggest answers: the concepts a picker may offer, and nothing about the marking itself.\n\nHow the current marking reads and whether it stands are what validate and process answer, and suggest does not repeat them. A caller that wants both in one round trip asks process for them with `suggestFor`.",
+            "description": "Choices a picker may offer. Omit the scope to ask about the complete marking. A named scope limits the answer to that scope.\n\nThe engine checks establishing requirements on the settled facts before asking about replacements. Until every applicable one holds, new choices are limited to their members (including alternatives for satisfied groups) and presets that establish the marking. A scope with no applicable establishing requirement has no such restriction.\n\nIf no establishing choice is available in the underlying picker, ordinary choices remain available. The engine decides this before filtering by search text or requested categories and before paging. An incomplete answer cannot trigger this fallback. Ordinary unmet requirements never withhold a choice. Absence from a suggestion list does not remove a fact or pending value. The caller may always submit text or assertions.\n\nHow the current marking reads and whether it stands are what validate and process answer, and suggest does not repeat them. A caller that wants both in one round trip asks process for them with `suggestFor`.",
             "properties": {
                 "suggestions": {
-                    "description": "The concepts on offer, in display order.",
-                    "items": {
-                        "$ref": "#/definitions/Suggestion"
-                    },
+                    "description": "The concepts and label presets on offer, in display order.",
+                    "items": { "$ref": "#/definitions/Suggestion" },
                     "type": "array"
                 },
                 "warnings": {
                     "description": "Advisories raised while building the options, such as a concept source that could not answer in full. Empty when there were none. Advisories about the marking itself belong to validate and process.",
-                    "items": {
-                        "$ref": "#/definitions/Warning"
-                    },
+                    "items": { "$ref": "#/definitions/Warning" },
                     "type": "array"
                 }
             },
@@ -516,7 +597,17 @@
             "description": "Suggestions for several categories, keyed by category id.\n\nEach entry holds the options for its own category and no other, answered as if that category's own assertions were not yet chosen, so a picker can offer the alternatives to its current selection, not only what can still be added beside it. A label preset belongs to no category, so no entry offers one. `suggestForCategories` returns this, and so does a process call that names categories in `suggestFor`."
         },
         "Suggestion": {
-            "description": "A concept offered to the user in the suggest UI, with label, description, group, and current selection state.\n\nReturned in `SuggestResult.suggestions`. `selected: true` means the concept is already in the current marking; clicking it again removes it. `order` controls display position within the group. `views` carries all render-format representations so the UI can switch formats without a second query. `source` distinguishes concepts from parsing the input (`'parse'`), preset shortcuts (`'preset'`), or alias matches (`'alias'`).",
+            "description": "A picker row. Its kind identifies the operation that applies the choice.",
+            "else": { "$ref": "#/definitions/PresetSuggestion" },
+            "if": {
+                "properties": {
+                    "kind": {
+                        "const": "concept",
+                        "description": "A concept in one category.",
+                        "type": "string"
+                    }
+                }
+            },
             "properties": {
                 "categoryId": {
                     "description": "The category the concept belongs to.",
@@ -532,41 +623,46 @@
                     "type": "integer"
                 },
                 "description": {
-                    "description": "Secondary label (longer name or alternate view).",
+                    "description": "Supplementary text for the picker.",
                     "type": "string"
                 },
+                "displayColor": {
+                    "$ref": "#/definitions/ConceptColor",
+                    "description": "Resolved color of the preset marking, when available."
+                },
                 "gated": {
-                    "description": "True when this concept matches the active filter but is currently gated by the scheme's rules (a rule prerequisite is unmet, or a constraint forbids it). Gated suggestions are surfaced as non-selectable, explanatory rows so the user can see why the concept is unavailable. Only populated when the caller passes `includeGated: true` and a filter is active.",
+                    "description": "True when this concept matches the active filter but cannot sit with what the marking holds: a forbidden combination or an exclusive choice. Gated suggestions are surfaced as non-selectable, explanatory rows so the user can see why the concept is unavailable. Only populated when the caller passes `includeGated: true` and a filter is active. An ordinary requirement gives a hint in `requires`. Choices withheld until the marking is established are absent.",
                     "type": "boolean"
                 },
                 "group": {
-                    "description": "Category label for UI grouping.",
+                    "description": "Display label of the group in which the shortcut appears.",
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Which kind of choice the picker offers.",
+                    "enum": ["concept", "preset"],
                     "type": "string"
                 },
                 "label": {
-                    "description": "Primary display label in the current render format.",
+                    "description": "The preset marking as displayed in the picker.",
                     "type": "string"
                 },
                 "name": {
-                    "description": "Human-readable concept name.",
+                    "description": "Human-readable preset name.",
                     "type": "string"
                 },
                 "order": {
-                    "description": "The concept's authored position.",
+                    "description": "Zero-based dense ordinal of the concept's resolved position. Concepts at the same authored position share an ordinal. Authored positions may be fractional. This value is always a whole number.",
+                    "minimum": 0,
                     "type": "integer"
                 },
-                "requires": {
-                    "description": "When `gated` is true, the unmet prerequisite concept ids that would unlock this concept. Empty array when the concept is gated by a constraint with no specific prerequisite (e.g. mutual exclusion).",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
+                "presetId": {
+                    "description": "The id assigned by the scheme.",
+                    "type": "string"
                 },
-                "requiresDisplay": {
-                    "description": "Resolved operational display (rendered marking view) for each id in `requires`, index-aligned, so the unlock row can read \"add X first\" with the marking rather than the raw id. `requires` stays as the machine keys.",
-                    "items": {
-                        "type": "string"
-                    },
+                "requires": {
+                    "description": "Concepts this choice would newly require. The option stays selectable. Once chosen, each unmet requirement is an ordinary validation error. Omitted when the choice creates no new requirements.",
+                    "items": { "$ref": "#/definitions/SuggestionRequirement" },
                     "type": "array"
                 },
                 "selected": {
@@ -574,8 +670,8 @@
                     "type": "boolean"
                 },
                 "source": {
-                    "description": "`preset` on a row that offers a label preset, whose `conceptId` is `preset:` followed by the preset id. A concept row leaves it unset.",
-                    "enum": ["parse", "preset", "alias"],
+                    "description": "How the concept matched the input, when reported.",
+                    "enum": ["parse", "alias"],
                     "type": "string"
                 },
                 "views": {
@@ -583,24 +679,51 @@
                     "description": "All views for this concept."
                 }
             },
-            "required": [
-                "conceptId",
-                "categoryId",
-                "label",
-                "description",
-                "name",
-                "views",
-                "group",
-                "selected",
-                "order"
-            ],
+            "required": ["kind", "label", "description", "name", "group"],
+            "then": { "$ref": "#/definitions/ConceptSuggestion" },
+            "type": "object"
+        },
+        "SuggestionRequirement": {
+            "description": "A concept the choice would require and the spelling to show for it.",
+            "properties": {
+                "conceptId": {
+                    "description": "Required concept, before the author chooses where to state it.",
+                    "type": "string"
+                },
+                "display": {
+                    "description": "Operational display in the requested marking view.",
+                    "type": "string"
+                }
+            },
+            "required": ["conceptId", "display"],
+            "type": "object"
+        },
+        "TextSpan": {
+            "description": "Half-open byte range in the UTF-8 string named by the enclosing field, counted as sent without normalization. Offsets must be Unicode scalar boundaries in ascending order within the source. Equal offsets denote an empty range.",
+            "properties": {
+                "end": {
+                    "description": "Zero-based exclusive byte offset.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "start": {
+                    "description": "Zero-based inclusive byte offset.",
+                    "minimum": 0,
+                    "type": "integer"
+                }
+            },
+            "required": ["start", "end"],
             "type": "object"
         },
         "UnrepresentableFact": {
             "description": "A fact this format has no way to write.",
             "properties": {
+                "categoryId": {
+                    "description": "Category containing the asserted concept.",
+                    "type": "string"
+                },
                 "conceptId": {
-                    "description": "The concept that cannot be written.",
+                    "description": "Asserted concept identifier.",
                     "type": "string"
                 },
                 "detail": {
@@ -610,9 +733,13 @@
                 "reason": {
                     "$ref": "#/definitions/UnrepresentableFactReason",
                     "description": "Why this format cannot write it."
+                },
+                "value": {
+                    "description": "Captured value for value-bearing concepts.",
+                    "type": "string"
                 }
             },
-            "required": ["conceptId", "reason"],
+            "required": ["categoryId", "conceptId", "reason"],
             "type": "object"
         },
         "UnrepresentableFactReason": {
@@ -653,54 +780,104 @@
         },
         "UnrepresentableValue": {
             "anyOf": [
-                {
-                    "$ref": "#/definitions/UnrepresentableFact"
-                },
-                {
-                    "$ref": "#/definitions/UnrepresentableOutput"
-                }
+                { "$ref": "#/definitions/UnrepresentableFact" },
+                { "$ref": "#/definitions/UnrepresentableOutput" }
             ],
             "description": "Something a render could not write: one fact, or a whole output. `reason` tells the two apart, and only a fact carries a `conceptId`."
         },
         "ValidationError": {
-            "description": "A constraint violation detected during validation, referencing the constraint ID and a human-readable message.\n\nCarried in the `errors` of every result that judges a marking. `constraintId` identifies the rule that fired; `message` is human-readable. Every entry sets `valid` to `false`; advisories are warnings, not errors. Use `categoryId` and `affectedConcepts` to highlight the specific UI elements involved.\n\nTwo of the ids the engine keeps for itself are for a fact a caller hands in that cannot be settled as given: `_missing_assertion_value`, a concept that takes a value handed in with none, and `_invalid_assertion_value`, a value the concept's encoding cannot read. Each is an error on the result, not a refused request: the fact is left out of the settled marking and named in `affectedConcepts`.\n\nAnother, `_exceeds_whole`, is a part that carries more than the whole it is read in: the whole does not cover a value the part holds, carries one the part does not allow, or, in a category a rollup pipeline resolves, would change if rolled up with the part. It is given only for a part that is valid on its own, read in a whole that reads and is valid. `affectedConcepts` names every finding, and no fix answers it. See `ProcessingContext.partOf`.\n\nAnd `_stand_in_requires_whole` is a part that leaves a category to a stand-in, a concept that declares `stands_for_whole`, with no verified whole to take the values from. `affectedConcepts` names the stand-in and `categoryId` its category.",
+            "description": "One error that makes the marking invalid. Use `kind` to classify it, `id` to relate it to fixes and `message` for display.\n\nA supplied fact with a missing or invalid value is excluded from the settled marking. Its error identifies the fact, including the rejected value when supplied. Other accepted values of the same concept survive. A part that needs a verified whole for a stand-in reports the stand-in in `affectedConcepts`. See `MarkingDocument.whole`.",
+            "else": {
+                "if": {
+                    "properties": {
+                        "kind": {
+                            "description": "A submitted value could not be accepted.",
+                            "enum": [
+                                "invalid-assertion-value",
+                                "missing-assertion-value"
+                            ]
+                        }
+                    }
+                },
+                "not": { "required": ["ruleId"] },
+                "then": {
+                    "properties": {
+                        "affectedConcepts": {
+                            "description": "The single rejected fact.",
+                            "maxItems": 1,
+                            "minItems": 1
+                        }
+                    },
+                    "required": ["affectedConcepts"]
+                }
+            },
+            "if": {
+                "properties": {
+                    "kind": {
+                        "description": "An authored rule or category requirement.",
+                        "enum": ["rule", "required-category"]
+                    }
+                },
+                "required": ["kind"]
+            },
             "properties": {
                 "affectedConcepts": {
-                    "description": "Concept IDs involved in this validation failure.",
-                    "items": {
-                        "type": "string"
-                    },
+                    "description": "Facts involved, qualified by category and value. An `invalid-assertion-value` or `missing-assertion-value` error identifies exactly one submitted fact. Its value is the exact string supplied, even if empty. Omit the value only when the caller omitted it.",
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
                 },
-                "categoryId": {
-                    "description": "Category ID this error relates to (when determinable from the constraint).",
-                    "type": "string"
+                "assertionIndex": {
+                    "description": "Zero-based position in the request's `assertions` array for a rejected supplied value. Counts every submitted entry before filtering or deduplication. Omitted for errors in text or a different input.",
+                    "minimum": 0,
+                    "type": "integer"
                 },
-                "constraintId": {
-                    "description": "The id of the constraint that was violated: a scheme rule's id, or an engine-reserved id beginning with `_`.",
+                "categoryId": {
+                    "description": "Category the error concerns. Each missing category in `all_of` has its own error. A single error for an `any_of` group omits this field and `affectedConcepts`.",
                     "type": "string"
                 },
                 "didYouMean": {
-                    "description": "The ids of the concepts the unread token was likely meant as. Never empty. They are ids for a program to act on, not spellings to show an author: `message` gives the same hint in words, naming the spellings.\n\nSet only on an `_unmatched_token` error, which is about one token the engine could not read, and only when that token reads as a misspelling of some concept's spelling. The concepts named are tied for nearest, so their order ranks none above another.\n\nIts absence is no evidence that the token is stray text. A token too short to judge carries none, and so does one equally near to too many concepts. A token that already spells a concept, apart from case, carries none even when it is also near another concept: it was left unread for another reason, such as where it stands, and naming a different concept would point the author away from a word they spelled right.\n\nA hint alone cannot authorize an edit. Only proposedFixes supplies verified replacements. A missing separator can produce a verified correction without a single-concept spelling hint.",
-                    "items": {
-                        "type": "string"
-                    },
+                    "description": "The concepts the unread token was likely meant as. Never empty. `message` gives the same hint in words, naming the spellings.\n\nSet only on an `unmatched-token` error, which is about one token the engine could not read, and only when that token reads as a misspelling of some concept's spelling. The concepts named are tied for nearest, so their order ranks none above another.\n\nIts absence is no evidence that the token is stray text. A token too short to judge carries none, and so does one equally near to too many concepts. A token that already spells a concept, apart from case, carries none even when it is also near another concept: it was left unread for another reason, such as where it stands, and naming a different concept would point the author away from a word they spelled right.\n\nA hint alone cannot authorize an edit. Only proposedFixes supplies verified replacements. A missing separator can produce a verified correction without a single-concept spelling hint.",
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "minItems": 1,
                     "type": "array"
+                },
+                "id": {
+                    "description": "Opaque identifier unique within this report's errors. Deterministic for an identical report. Never use it to join separate calls.",
+                    "minLength": 1,
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Classifies the error. A rule failure has kind `rule`. A missing category or an unmet group has kind `required-category`. Both carry the authored id in `ruleId`. Other kinds include `single-category`, `part-coverage`, `part-excess`, `invalid-part`, `exceeds-whole`, `stand-in-requires-whole`, `unmatched-token`, `missing-assertion-value` and `invalid-assertion-value`. The set is open. Display `message` for an unfamiliar kind.",
+                    "minLength": 1,
+                    "type": "string"
                 },
                 "message": {
                     "description": "What is wrong, in words a person can act on.",
                     "type": "string"
+                },
+                "partIndex": {
+                    "description": "Zero-based position in the supplied parts when the error concerns one part in particular. Empty parts retain their positions.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "ruleId": {
+                    "description": "Id of the authored rule or category requirement. Use `id` to identify this error.",
+                    "type": "string"
                 }
             },
-            "required": ["constraintId", "message"],
+            "required": ["id", "kind", "message"],
+            "then": { "required": ["ruleId"] },
             "type": "object"
         },
         "Warning": {
-            "description": "A non-blocking informational signal surfaced in a result's `warnings`.\n\nUnlike `ValidationError`, warnings never affect `valid`. `kind: 'deprecation'` fires when a deprecated concept is asserted, and `replacement` names a suggested successor concept. `kind: 'rule'` fires when a scheme's authored `warn` rule matches the marking, with the rule's id as `ruleId`. `kind: 'notice'` is the engine speaking about the operation itself rather than about anything the scheme declares; its `ruleId`, when present, is an engine-reserved id beginning with `_`, the same convention a `ValidationError` follows.\n\nA marking's warnings come in a fixed order: deprecations first, then the scheme's rule warnings in the order the scheme declares its rules, then the engine's notices. An aggregate's warnings are about the rolled-up marking, not about each marking that fed it.",
+            "description": "A non-blocking informational signal surfaced in a result's `warnings`.\n\nUnlike `ValidationError`, warnings never affect `valid`. `kind: 'deprecation'` fires when a deprecated concept is asserted, and `replacement` names a suggested successor concept. `kind: 'rule'` fires when a scheme's authored `warn` rule matches the marking, with the rule's id as `ruleId`. A `notice` explains the operation itself and can carry a machine-readable code such as `whole-unverified`.\n\nA marking's warnings come in a fixed order: deprecations first, then the scheme's rule warnings in the order the scheme declares its rules, then the engine's notices. An aggregate's warnings are about the rolled-up marking, not about each marking that fed it.",
             "properties": {
                 "categoryId": {
                     "description": "Category this warning relates to (when applicable)",
+                    "type": "string"
+                },
+                "code": {
+                    "description": "Open engine code for a notice, when one is available.",
                     "type": "string"
                 },
                 "conceptId": {
@@ -728,7 +905,7 @@
                     "type": "string"
                 },
                 "ruleId": {
-                    "description": "The scheme rule that gave a `rule` warning, or the engine-reserved id of a `notice`. Absent on a deprecation warning.",
+                    "description": "Authored rule id for a rule warning.",
                     "type": "string"
                 }
             },
@@ -741,20 +918,16 @@
             "type": "string"
         }
     },
-    "description": "What process answers: everything validate answers, plus what an author needs to correct and finish the marking.\n\nProcess is the author's call. A composer, a picker or an editor that helps someone write a marking calls it, often on every keystroke, and can send what was typed together with the facts already chosen. Beside the validate answer it carries:\n\n- the corrections that turn the text into canonical text, inside `recognition`;\n- what was read before repair, when repair changed it;\n- the fix paths, each a whole valid marking the engine has proven;\n- the outputs the request named in `outputs`, and only those;\n- the options for the categories the request named in `suggestFor`, only when it named some.\n\nThe step-by-step trace of how the engine got here is not part of it. That is what explain answers, from the same request.",
+    "description": "What process answers: everything validate answers, plus what an author needs to correct and finish the marking.\n\nProcess is the author's call. A composer, a picker or an editor that helps someone write a marking calls it, often on every keystroke, and can send what was typed together with the facts already chosen. Beside the validate answer it carries:\n\n- the corrections that turn the text into canonical text, inside `recognition`;\n- what was read before repair, when repair changed it;\n- the fix paths, each a whole marking the engine has proven to clear the errors it names;\n- the outputs the request named in `outputs`, and only those;\n- the options for the categories the request named in `suggestFor`, only when it named some.\n\nThe step-by-step trace of how the engine got here is not part of it. That is what explain answers, from the same request.",
     "properties": {
         "appliedFixes": {
-            "description": "Every change the engine actually made while settling the marking: a departure from canonical spelling or order that recognition read through, a repair, a fact a rule required, a handed-in fact settling removed, or text read in the other role from the one the request names. A removed fact is named with the reason it was removed, including a fact handed in with a derived source label that the run does not derive again. A requirement that conflicts with an existing concept is not added and appears in errors and proposed fixes, with no applied change. Repair never removes an author-stated concept. These are the reasons a marking can be `valid` while `inputWasValid` is false.\n\nA departure from spelling or order is reported here without a position. On a process result, `recognition.corrections` reports the same departure with the span of the text it covers. They are one change seen two ways, so a display shows one of them, not both. The role departure, `_recognition_role`, is about the whole text: it has no span and no entry in `recognition.corrections`, so it is reported only here, and a display that shows corrections in place of this list still shows it.",
-            "items": {
-                "$ref": "#/definitions/Change"
-            },
+            "description": "Every change the engine actually made while settling the marking: a departure from canonical spelling or order that recognition read through, a repair, a fact a rule required, a handed-in fact settling removed, or text read in the other role from the one the request names. A removed fact is named with the reason it was removed, including a fact handed in with a derived source label that the run does not derive again. A requirement that conflicts with an existing concept is not added and appears in errors and proposed fixes, with no applied change. Repair never removes an author-stated concept. These are the reasons a marking can be `valid` while `inputWasValid` is false.\n\nA departure from spelling or order is reported here without a position. On a process result, `recognition.corrections` reports the same departure with the span of the text it covers. They are one change seen two ways, so a display shows one of them, not both. The role departure, `recognition-role`, is about the whole text: it has no span and no entry in `recognition.corrections`, so it is reported only here, and a display that shows corrections in place of this list still shows it.",
+            "items": { "$ref": "#/definitions/Change" },
             "type": "array"
         },
         "assertions": {
             "description": "The facts the marking states, as the engine settled them.\n\nListed in print order: the order the rendered marking places each concept; a concept the rendering leaves out appears where it would print. A concept the rendering has no place for at all follows the others of its category, or comes last when its category has none, in the order the scheme declares.",
-            "items": {
-                "$ref": "#/definitions/Assertion"
-            },
+            "items": { "$ref": "#/definitions/Assertion" },
             "type": "array"
         },
         "assessment": {
@@ -762,10 +935,8 @@
             "description": "The assessment of `rendered`: what it wrote of these facts, what it left out, what collapsed into an equivalent, and what it could not write at all. When `rendered` carries more than one surface, this is the combined assessment `RenderResult` describes. Read it before treating `rendered` as a transport."
         },
         "conditionResults": {
-            "description": "Results in evaluateConditions order. Null means the available evidence cannot settle the condition.",
-            "items": {
-                "type": ["boolean", "null"]
-            },
+            "description": "One result per requested name in request order, including repeated names.",
+            "items": { "$ref": "#/definitions/ConditionResult" },
             "type": "array"
         },
         "displayColor": {
@@ -774,34 +945,26 @@
         },
         "errors": {
             "description": "What the scheme's rules find wrong with the settled marking. Any entry makes `valid` false.",
-            "items": {
-                "$ref": "#/definitions/ValidationError"
-            },
+            "items": { "$ref": "#/definitions/ValidationError" },
             "type": "array"
         },
         "explanations": {
-            "description": "How the supplied `parts` combined for comparison with the whole. Omitted when the engine made no rollup decisions for those parts.",
-            "items": {
-                "$ref": "#/definitions/AggregateExplanation"
-            },
+            "description": "How `document.parts` combined for comparison with the whole. Omitted when the engine made no rollup decisions for those parts.",
+            "items": { "$ref": "#/definitions/AggregateExplanation" },
             "type": "array"
         },
         "inputWasValid": {
-            "description": "True when the text or facts as given needed no change to stand.\n\nDefined here once, and judged after the same settling as `valid`. A marking can be `valid` without having been valid as given: the engine settled it into one that stands. A result whose `inputWasValid` is false always says why: each change the engine made is in `appliedFixes`, and whatever it could not settle is in `errors`.\n\nRight as written is judged against the view the text was read as, the one `recognition.inputFormat` reports, or for text read on more than one surface, the view each surface's part was read as. A fact settling adds, including a restored tier parent, counts against it only when that view writes the fact. A view that leaves the fact out writes the same text with the fact as without it, so the text was right already. Text read as no single view counts the fact when any view that read it writes it. Facts handed in with no text are judged against what a request that names no output writes them in, by the rule `rendered` follows.\n\nText is also not right as written when the request's context names a role and recognition decided the text is a view of the other role, as `recognition.role` reports. The result carries that departure in `appliedFixes` under `_recognition_role`, and `valid` is judged as it would be without it. A request that names its input format has said which view the text is: the text is judged as that view, and no role departure is raised. On a scan region and on a marking a document audit judges, the role the marking's place gives it stands for the context's role: a region found inside a wrapper is a part, and an audit judges each marking in the role it has in the document.",
+            "description": "True when the text or facts as given needed no change to stand.\n\nDefined here once, and judged after the same settling as `valid`. A marking can be `valid` without having been valid as given: the engine settled it into one that stands. A result whose `inputWasValid` is false always says why: each change the engine made is in `appliedFixes`, and whatever it could not settle is in `errors`.\n\nRight as written is judged against the view the text was read as, the one `recognition.inputFormat` reports, or for text read on more than one surface, the view each surface's part was read as. A fact settling adds, including a restored tier parent, counts against it only when that view writes the fact. A view that leaves the fact out writes the same text with the fact as without it, so the text was right already. Text read as no single view counts the fact when any view that read it writes it. Facts handed in with no text are judged against what a request that names no output writes them in, by the rule `rendered` follows.\n\nText is also not right as written when the request names a role and recognition decided the text is a view of the other role, as `recognition.role` reports. The result carries that departure in `appliedFixes` under `recognition-role`, and `valid` is judged as it would be without it. A request that names its input format has said which view the text is: the text is judged as that view, and no role departure is raised. On a scan region and on a marking a document audit judges, the role the marking's place gives it stands for the request's role: a region found inside a wrapper is a part, and an audit judges each marking in the role it has in the document.",
             "type": "boolean"
         },
         "notices": {
             "description": "The notices the scheme attaches to the concepts in `assertions`, collected the same way `SchemeEngine.collectNotices()` collects them. Always present, empty when the marking carries none, so a consumer can read the field without checking that it exists.",
-            "items": {
-                "$ref": "#/definitions/CollectedNotice"
-            },
+            "items": { "$ref": "#/definitions/Notice" },
             "type": "array"
         },
         "proposedFixes": {
-            "description": "The ways to make the resulting value valid, computed from that value after applied changes, each a whole marking the engine has read back and found valid before offering it. Empty when the marking is valid, or when no change the engine could prove would make it so.\n\nA request's `parts` go back in with each fix, as the caller will send them, so they are read again in the fix's whole and the fix is judged with them: every part that read as a valid part marking in the call still does, and the fix covers every part that does. A part that did not read as a valid part marking in the call is one no fix to the whole can mend, so it does not keep a fix from being offered, and it may still fail beside the fix.\n\nProofs spend the call's work budget like the rest of the call. A call that reaches the deployment's work ceiling while proving is refused with `WORK_LIMIT`, never answered with a shorter list.",
-            "items": {
-                "$ref": "#/definitions/Fix"
-            },
+            "description": "The proven fixes for the resulting value's errors, computed from that value after applied changes. Each is a whole marking the engine has read back before offering it, clears the errors it names in `resolves`, and brings no error the value did not already have. Fixes that make the value valid come first. Empty when the marking is valid, or when no change the engine could prove clears an error.\n\nA request's `document.parts` go back in with each fix, as the caller will send them, so they are read again in the fix's whole and the fix is judged with them: every part that read as a valid part marking in the call still does, and the fix covers every part that does. A part that did not read as a valid part marking in the call is one no fix to the whole can mend, so it does not keep a fix from being offered, and it may still fail beside the fix.\n\nProofs spend the call's work budget like the rest of the call. A call that reaches the deployment's work ceiling while proving is refused with `WORK_LIMIT`, never answered with a shorter list.",
+            "items": { "$ref": "#/definitions/Fix" },
             "type": "array"
         },
         "recognition": {
@@ -818,17 +981,15 @@
         },
         "suggestionsFor": {
             "$ref": "#/definitions/SuggestResultsByCategory",
-            "description": "The options for each category the request named in `suggestFor`, answered against these settled facts exactly as `suggestForCategories` answers them, in the request's output format and surface.\n\nComputed only when asked. Present when the request named `suggestFor`, with one entry per category named; absent otherwise. It is how a composer keystroke gets the reading and the next picker's options in one round trip instead of two."
+            "description": "The options for each category the request named in `suggestFor`, answered against these settled facts exactly as `suggestForCategories` answers them, in the request's output format and scope.\n\nComputed only when asked. Present when the request named `suggestFor`, with one entry per category named; absent otherwise. It is how a composer keystroke gets the reading and the next picker's options in one round trip instead of two."
         },
         "valid": {
-            "description": "True when the marking stands once the engine has settled it: read, repaired, completed by what the scheme's rules imply, and judged with no error left.\n\nDefined here once, and every result that reports `valid` means this, whichever operation produced it and whichever door it came through. Reading is tolerant on purpose, so the engine settles what it can. Whether the text was right as written is what `inputWasValid` and `appliedFixes` answer; no request asks the engine to settle less, so validate and process give the same `valid` for the same input, context, surface and parts.",
+            "description": "True when the marking stands once the engine has settled it: read, repaired, completed by what the scheme's rules imply, and judged with no error left.\n\nDefined here once, and every result that reports `valid` means this, whichever operation produced it and whichever door it came through. Reading is tolerant on purpose, so the engine settles what it can. Whether the text was right as written is what `inputWasValid` and `appliedFixes` answer; no request asks the engine to settle less, so validate and process give the same `valid` for the same input, role, scope and document.",
             "type": "boolean"
         },
         "warnings": {
             "description": "Advisories that do not affect `valid`, such as a deprecated concept.",
-            "items": {
-                "$ref": "#/definitions/Warning"
-            },
+            "items": { "$ref": "#/definitions/Warning" },
             "type": "array"
         }
     },
