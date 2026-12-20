@@ -46,7 +46,7 @@ Contexts, such as `capco-demo` and `cedar-valley`, over real HTTP. It needs no
 license file, account, or email.
 
 ```bash
-docker run --rm -p 3000:8080 ghcr.io/ezclassify/developer-runtime
+docker run --rm -p 3000:8080 ghcr.io/ezclassify/dev
 npm install @ezclassify/rest-client
 ```
 
