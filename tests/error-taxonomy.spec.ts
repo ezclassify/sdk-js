@@ -54,7 +54,7 @@ describe('isDenialShapedBody', () => {
             isDenialShapedBody({
                 code: 'NOT_FOUND',
                 message: 'Not found.',
-                id: 'scheme-a',
+                detail: { resource: { kind: 'scheme', id: 'scheme-a' } },
             }),
         ).toBe(false);
     });
@@ -66,7 +66,7 @@ describe('isDenialShapedBody', () => {
     });
 
     it('rejects a non-object body', () => {
-        expect(isDenialShapedBody('not_found')).toBe(false);
+        expect(isDenialShapedBody('Not found.')).toBe(false);
         expect(isDenialShapedBody(null)).toBe(false);
         expect(isDenialShapedBody(undefined)).toBe(false);
         expect(
@@ -381,8 +381,15 @@ describe('failure classification', () => {
             const err = await grab(() =>
                 client({ auth: { token: 'token' } })._request('GET', '/v1/ctx'),
             );
-            expect(err.message).toMatch(
-                /check the caller credentials before assuming the route or resource is missing/,
+            expect(err.code).toBe(ErrorCodes.NOT_FOUND);
+            expect(err.body).toEqual({
+                code: 'NOT_FOUND',
+                message: 'Not found.',
+            });
+            expect(err.message).toBe(
+                'API error 404 from GET /v1/ctx: Not found. This deployment answers ' +
+                    'unauthenticated requests with a constant not-found response, so check the ' +
+                    'caller credentials before assuming the route or resource is missing.',
             );
         });
 
@@ -426,7 +433,9 @@ describe('failure classification', () => {
                     JSON.stringify({
                         code: 'NOT_FOUND',
                         message: 'Not found.',
-                        id: 'scheme-a',
+                        detail: {
+                            resource: { kind: 'scheme', id: 'scheme-a' },
+                        },
                     }),
                 ),
             );
@@ -434,7 +443,13 @@ describe('failure classification', () => {
                 client({ auth: { token: 'token' } })._request('GET', '/v1/ctx'),
             );
             expect(err.possiblyUnauthenticated).toBeUndefined();
-            expect(err.message).not.toMatch(/check the caller credentials/);
+            expect(err.detail?.resource).toEqual({
+                kind: 'scheme',
+                id: 'scheme-a',
+            });
+            expect(err.message).toBe(
+                'API error 404 from GET /v1/ctx: Not found.',
+            );
         });
     });
 });
