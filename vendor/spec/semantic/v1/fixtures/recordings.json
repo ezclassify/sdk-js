@@ -42634,11 +42634,13 @@
                       "affectedConcepts": [
                         {
                           "categoryId": "lasts",
-                          "conceptId": "ENDS_ON"
+                          "conceptId": "ENDS_ON",
+                          "value": "2036-12-05"
                         },
                         {
                           "categoryId": "lasts",
-                          "conceptId": "ENDS_WHEN"
+                          "conceptId": "ENDS_WHEN",
+                          "value": "completion of the relocation"
                         }
                       ],
                       "categoryId": "lasts",
@@ -43150,11 +43152,13 @@
                             "affectedConcepts": [
                               {
                                 "categoryId": "lasts",
-                                "conceptId": "ENDS_ON"
+                                "conceptId": "ENDS_ON",
+                                "value": "2036-12-05"
                               },
                               {
                                 "categoryId": "lasts",
-                                "conceptId": "ENDS_WHEN"
+                                "conceptId": "ENDS_WHEN",
+                                "value": "completion of the relocation"
                               }
                             ],
                             "categoryId": "lasts",
@@ -43288,11 +43292,13 @@
                             "affectedConcepts": [
                               {
                                 "categoryId": "lasts",
-                                "conceptId": "ENDS_ON"
+                                "conceptId": "ENDS_ON",
+                                "value": "2036-12-05"
                               },
                               {
                                 "categoryId": "lasts",
-                                "conceptId": "ENDS_WHEN"
+                                "conceptId": "ENDS_WHEN",
+                                "value": "completion of the relocation"
                               }
                             ],
                             "categoryId": "lasts",
@@ -43588,11 +43594,13 @@
                       "affectedConcepts": [
                         {
                           "categoryId": "lasts",
-                          "conceptId": "ENDS_ON"
+                          "conceptId": "ENDS_ON",
+                          "value": "2036-12-05"
                         },
                         {
                           "categoryId": "lasts",
-                          "conceptId": "ENDS_WHEN"
+                          "conceptId": "ENDS_WHEN",
+                          "value": "completion of the relocation"
                         }
                       ],
                       "categoryId": "lasts",

@@ -36,10 +36,10 @@ the reference contract.
 | `openapiVersion`          | `1.0.0-dev.30`          |
 | `abiVersion`              | `v1`              |
 | `replayerContractVersion` | `1` |
-| `contracts@`              | `5dd4113c50ab1100607fa5de5353ee4a8828ed3f`      |
-| `specSourceUrl`           | https://github.com/ezclassify/contracts/tree/5dd4113c50ab1100607fa5de5353ee4a8828ed3f/libs/openapi/openapi.yaml             |
+| `contracts@`              | `2bb5302dbbfa6770422321bb9f27852ef9d2aa9f`      |
+| `specSourceUrl`           | https://github.com/ezclassify/contracts/tree/2bb5302dbbfa6770422321bb9f27852ef9d2aa9f/libs/openapi/openapi.yaml             |
 | `targetRepo`              | `sdk-js`          |
-| `releaseDateUtc`          | `2026-12-20T06:21:13.000Z`          |
+| `releaseDateUtc`          | `2026-12-20T07:09:15.000Z`          |
 | `generatorScript@`        | `25b26389979b`      |
 
 `abiVersion` is the wire interface version the server reports on `/v1/health`. It is fixed at `v1`.

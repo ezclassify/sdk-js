@@ -109,7 +109,8 @@
             "affectedConcepts": [
               {
                 "categoryId": "kind",
-                "conceptId": "ON"
+                "conceptId": "ON",
+                "value": "2051-12-05"
               },
               {
                 "categoryId": "kind",
@@ -486,7 +487,13 @@
             "affectedConcepts": [
               {
                 "categoryId": "kind",
-                "conceptId": "ON"
+                "conceptId": "ON",
+                "value": "2036-12-05"
+              },
+              {
+                "categoryId": "kind",
+                "conceptId": "ON",
+                "value": "2051-12-05"
               }
             ],
             "categoryId": "kind",
@@ -689,7 +696,8 @@
             "affectedConcepts": [
               {
                 "categoryId": "kind",
-                "conceptId": "ON"
+                "conceptId": "ON",
+                "value": "2051-12-05"
               },
               {
                 "categoryId": "kind",
