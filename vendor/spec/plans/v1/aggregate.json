@@ -347,7 +347,7 @@
                     {
                         "categoryId": "kind",
                         "conceptId": "ON",
-                        "value": "20511205"
+                        "value": "2051-12-05"
                     }
                 ],
                 "valid": true
@@ -530,7 +530,7 @@
                     {
                         "categoryId": "kind",
                         "conceptId": "ON",
-                        "value": "20511205"
+                        "value": "2051-12-05"
                     },
                     {
                         "categoryId": "kind",
@@ -539,7 +539,7 @@
                     {
                         "categoryId": "until",
                         "conceptId": "UNTIL",
-                        "value": "20501231"
+                        "value": "2050-12-31"
                     },
                     {
                         "categoryId": "code",
@@ -824,7 +824,7 @@
                     {
                         "categoryId": "kind",
                         "conceptId": "ON",
-                        "value": "20511205"
+                        "value": "2051-12-05"
                     }
                 ],
                 "valid": true

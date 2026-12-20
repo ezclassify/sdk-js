@@ -305,7 +305,7 @@
             "conceptId": "ON",
             "confidence": "certain",
             "source": "user",
-            "value": "20511205"
+            "value": "2051-12-05"
           }
         ],
         "errors": [],
@@ -364,7 +364,7 @@
             "conceptId": "ON",
             "confidence": "certain",
             "source": "user",
-            "value": "20511205"
+            "value": "2051-12-05"
           }
         ],
         "errors": [],
@@ -662,7 +662,7 @@
             "conceptId": "ON",
             "confidence": "certain",
             "source": "user",
-            "value": "20511205"
+            "value": "2051-12-05"
           },
           {
             "categoryId": "kind",
@@ -675,7 +675,7 @@
             "conceptId": "UNTIL",
             "confidence": "certain",
             "source": "user",
-            "value": "20501231"
+            "value": "2050-12-31"
           },
           {
             "categoryId": "code",
@@ -699,7 +699,7 @@
             "categoryId": "kind",
             "id": "e1",
             "kind": "single-category",
-            "message": "Kind allows one value; ON \"20511205\" and HOLD were given."
+            "message": "Kind allows one value; ON \"2051-12-05\" and HOLD were given."
           },
           {
             "id": "e2",
