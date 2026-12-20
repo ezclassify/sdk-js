@@ -217,6 +217,8 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
         // result itself so a caller does not take a second round trip for
         // them, and only the compiler can tell whether this client declares
         // the member or leaves a caller to widen the type to reach it.
+        const collected = (): Promise<Notice[]> =>
+            client.scheme.collectNotices([]);
         const processed = async (): Promise<Notice[]> =>
             (await client.scheme.process('HIGH')).notices;
         const validated = async (): Promise<Notice[]> =>
@@ -227,7 +229,7 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
             (await client.scheme.scan('a document')).results[0].validation
                 .notices;
         expect(
-            [processed, validated, rolledUp, scanned].every(
+            [collected, processed, validated, rolledUp, scanned].every(
                 (f) => typeof f === 'function',
             ),
         ).toBe(true);

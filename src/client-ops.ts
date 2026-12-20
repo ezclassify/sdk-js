@@ -8,6 +8,7 @@
 import { GENERIC_REFERENCE_SURFACE_NOUNS } from '@ezclassify/types';
 import type {
     Assertion,
+    Notice,
     DiffResult,
     SuggestResult,
     AccessDecision,
@@ -767,24 +768,10 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
      * so a caller that has just processed, validated, aggregated or scanned has
      * the notices in hand and does not need this call.
      */
-    async collectNotices(assertions: Assertion[]): Promise<
-        Array<{
-            conceptId: string;
-            conceptName: string;
-            type: string;
-            text: string;
-            required: boolean;
-        }>
-    > {
-        return this._c._requestEngine<
-            Array<{
-                conceptId: string;
-                conceptName: string;
-                type: string;
-                text: string;
-                required: boolean;
-            }>
-        >('POST', this._path('notices'), { assertions });
+    async collectNotices(assertions: Assertion[]): Promise<Notice[]> {
+        return this._c._requestEngine<Notice[]>('POST', this._path('notices'), {
+            assertions,
+        });
     }
 
     /**

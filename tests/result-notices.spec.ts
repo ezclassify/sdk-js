@@ -27,6 +27,7 @@ const NOTICES = [
         type: 'handling',
         text: 'Handle per the owning program agreement.',
         required: true,
+        views: { printed: 'A' },
     },
     {
         conceptId: 'CONCEPT-B',
@@ -71,6 +72,18 @@ describe('notices on a marking result', () => {
             disableCache: true,
         });
     }
+
+    it('keeps the registered view values when collecting notices for assertions', async () => {
+        fetchMock.mockResolvedValue(
+            mockResponse(200, JSON.stringify(envelope(NOTICES))),
+        );
+        const result = await client().scheme.collectNotices([
+            { conceptId: 'CONCEPT-A', categoryId: 'level' },
+            { conceptId: 'CONCEPT-B', categoryId: 'handling' },
+        ]);
+        expect(result).toEqual(NOTICES);
+        expect(result[0].views?.printed).toBe('A');
+    });
 
     it('reaches the caller from process in the order the server sent', async () => {
         fetchMock.mockResolvedValue(
