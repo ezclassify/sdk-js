@@ -633,10 +633,9 @@ paths:
       operationId: ctxSchemeCategories
       summary: Get the scheme categories in a context
       description: >-
-        Returns every category of the context's composed scheme as a category view, in declared order: label, scopes,
-        default concept, rollup, and concept sort order, the same shape a local engine's scheme view carries. The
-        :version segment may be omitted to default to "latest"; the resolved version is returned in the
-        X-EzClassify-Resolved-Version response header.
+        Returns the categories of the composed scheme in declared order. Each view gives the category label and any
+        declared scopes and sort order. Omit :version to use the latest version. The X-EzClassify-Resolved-Version
+        header identifies the version used.
       tags:
         - context
         - scheme
@@ -1802,11 +1801,9 @@ paths:
       operationId: ctxSchemeSuggestForCategories
       summary: Suggest completions for several categories in a context
       description: >-
-        Returns the suggestion result for each requested category within the context's composed scheme, keyed by
-        category id, each computed as if that category's own assertions were not present. The map is the same one a
-        process request that names `suggestFor` returns in `suggestionsFor`. Each result carries the options only;
-        whether the marking stands is what validate and process answer. An unknown category id is refused. The :version
-        segment may be omitted to default to "latest".
+        Returns alternatives keyed by category id, as in `suggestionsFor` on a process result. The engine checks
+        establishing requirements on the settled marking before computing replacements. An unknown category id is
+        refused. Omit :version to use the latest version.
       tags:
         - context
         - scheme
@@ -4892,8 +4889,9 @@ components:
           items:
             $ref: "#/components/schemas/Assertion"
           description: >-
-            The caller's full committed assertion set. Each category is answered as if its own assertions were not
-            present.
+            Supply all committed assertions. The engine checks establishing requirements on the settled marking before
+            computing replacements. It normally sets aside each category's current choices. For a part with multiple
+            selections, it can use them to determine what the enclosing whole permits.
         categoryIds:
           type: array
           items:
@@ -4935,7 +4933,7 @@ components:
       properties:
         marking:
           type: string
-          description: The marking as text, which may be empty to ask for every option. Provide this or `assertions`, never both.
+          description: The marking as text. An empty string asks for the initial choices. Provide this or `assertions`, never both.
         inputFormat:
           type: string
           description: >-
