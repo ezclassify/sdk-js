@@ -49,18 +49,19 @@
             "args": [
                 "H",
                 {
-                    "context": {
-                        "partOf": {
-                            "rendered": "LOW"
-                        },
-                        "role": "part"
+                    "role": "part",
+                    "document": {
+                        "whole": {
+                            "marking": "LOW"
+                        }
                     }
                 }
             ],
             "expect": {
                 "errors": [
                     {
-                        "constraintId": "part-above-whole"
+                        "kind": "rule",
+                        "ruleId": "part-above-whole"
                     }
                 ],
                 "valid": false
@@ -73,18 +74,19 @@
             "args": [
                 "H",
                 {
-                    "context": {
-                        "partOf": {
-                            "rendered": "OLD-LOW"
-                        },
-                        "role": "part"
+                    "role": "part",
+                    "document": {
+                        "whole": {
+                            "marking": "OLD-LOW"
+                        }
                     }
                 }
             ],
             "expect": {
                 "errors": [
                     {
-                        "constraintId": "part-above-whole"
+                        "kind": "rule",
+                        "ruleId": "part-above-whole"
                     }
                 ],
                 "valid": false
@@ -97,20 +99,25 @@
             "args": [
                 "HIGH",
                 {
-                    "context": {
-                        "partOf": {
-                            "rendered": "MED"
-                        },
-                        "role": "part"
+                    "role": "part",
+                    "document": {
+                        "whole": {
+                            "marking": "MED"
+                        }
                     }
                 }
             ],
             "expect": {
                 "errors": [
                     {
-                        "affectedConcepts": ["HIGH"],
+                        "affectedConcepts": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "HIGH"
+                            }
+                        ],
                         "categoryId": "level",
-                        "constraintId": "_exceeds_whole"
+                        "kind": "exceeds-whole"
                     }
                 ],
                 "valid": false
@@ -123,11 +130,11 @@
             "args": [
                 "HIGH",
                 {
-                    "context": {
-                        "partOf": {
-                            "rendered": "CTRL-A"
-                        },
-                        "role": "part"
+                    "role": "part",
+                    "document": {
+                        "whole": {
+                            "marking": "CTRL-A"
+                        }
                     }
                 }
             ],
@@ -136,7 +143,7 @@
                 "warnings": [
                     {
                         "kind": "notice",
-                        "ruleId": "_whole_unverified"
+                        "code": "whole-unverified"
                     }
                 ]
             },
@@ -148,11 +155,11 @@
             "args": [
                 "HIGH",
                 {
-                    "context": {
-                        "partOf": {
-                            "rendered": "LOW/MED"
-                        },
-                        "role": "part"
+                    "role": "part",
+                    "document": {
+                        "whole": {
+                            "marking": "LOW/MED"
+                        }
                     }
                 }
             ],
@@ -161,7 +168,7 @@
                 "warnings": [
                     {
                         "kind": "notice",
-                        "ruleId": "_whole_unverified"
+                        "code": "whole-unverified"
                     }
                 ]
             },
@@ -274,8 +281,14 @@
             "expect": {
                 "errors": [
                     {
-                        "affectedConcepts": ["REVIEW_ON"],
-                        "constraintId": "_missing_assertion_value"
+                        "affectedConcepts": [
+                            {
+                                "categoryId": "review",
+                                "conceptId": "REVIEW_ON"
+                            }
+                        ],
+                        "kind": "missing-assertion-value",
+                        "assertionIndex": 2
                     }
                 ],
                 "valid": false
@@ -311,8 +324,15 @@
             "expect": {
                 "errors": [
                     {
-                        "affectedConcepts": ["REVIEW_ON"],
-                        "constraintId": "_invalid_assertion_value"
+                        "affectedConcepts": [
+                            {
+                                "categoryId": "review",
+                                "conceptId": "REVIEW_ON",
+                                "value": "20350231"
+                            }
+                        ],
+                        "kind": "invalid-assertion-value",
+                        "assertionIndex": 2
                     }
                 ],
                 "valid": false

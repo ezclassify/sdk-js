@@ -234,7 +234,8 @@ describe('connectContext: named/versioned context connections', () => {
                         mockResponse(
                             404,
                             JSON.stringify({
-                                error: { code: 'NOT_FOUND', message: url },
+                                code: 'NOT_FOUND',
+                                message: url,
                             }),
                         ),
                     );
@@ -367,7 +368,7 @@ describe('connectContext: named/versioned context connections', () => {
             // The outputs are surface/view addresses. Each view states the
             // role of the markings it is a view of, and which view a role is
             // written in by default is the server's answer, carried on the
-            // summary and on each view as `defaultFor`. `contextFormats` lists
+            // summary and on each view as `defaultFor`. `roleFormats` lists
             // the forms each role is read in, which the server works out from
             // the views that state that role; this client carries it as sent.
             const layout = {
@@ -383,10 +384,11 @@ describe('connectContext: named/versioned context connections', () => {
                 if (url.endsWith('/scheme')) {
                     body = {
                         ...(body as Record<string, unknown>),
-                        defaultRenderFormat: 'record/wide',
-                        defaultPartRenderFormat: 'record/compact',
-                        defaultWholeRenderFormat: 'record/wide',
-                        contextFormats: {
+                        defaultOutputFormat: 'record/wide',
+                        hasParts: true,
+                        defaultPartOutputFormat: 'record/compact',
+                        defaultWholeOutputFormat: 'record/wide',
+                        roleFormats: {
                             part: ['compact_line'],
                             whole: ['wide_line', 'wide_line_2019'],
                         },
@@ -426,9 +428,9 @@ describe('connectContext: named/versioned context connections', () => {
             await client.load();
 
             const meta = client.scheme.getSchemeMeta();
-            expect(meta.defaultRenderFormat).toBe('record/wide');
-            expect(meta.defaultPartRenderFormat).toBe('record/compact');
-            expect(meta.defaultWholeRenderFormat).toBe('record/wide');
+            expect(meta.defaultOutputFormat).toBe('record/wide');
+            expect(meta.defaultPartOutputFormat).toBe('record/compact');
+            expect(meta.defaultWholeOutputFormat).toBe('record/wide');
             const views = [
                 {
                     id: 'record/compact',
@@ -467,7 +469,7 @@ describe('connectContext: named/versioned context connections', () => {
             expect(client.scheme.getScheme().formats[2]).not.toHaveProperty(
                 'role',
             );
-            expect(client.scheme.getScheme().contextFormats).toEqual({
+            expect(client.scheme.getScheme().roleFormats).toEqual({
                 part: ['compact_line'],
                 whole: ['wide_line', 'wide_line_2019'],
             });
@@ -480,14 +482,15 @@ describe('connectContext: named/versioned context connections', () => {
             client.destroy();
         });
 
-        it('resolves role defaults from contextFormats for a scheme whose formats are its outputs', async () => {
+        it('resolves role defaults from roleFormats for a scheme whose formats are its outputs', async () => {
             fetchMock.mockImplementation((url: string) => {
                 let body = connectBody(url);
                 if (url.endsWith('/scheme')) {
                     body = {
                         ...(body as Record<string, unknown>),
-                        defaultRenderFormat: 'long',
-                        contextFormats: { part: ['short'], whole: ['long'] },
+                        defaultOutputFormat: 'long',
+                        hasParts: true,
+                        roleFormats: { part: ['short'], whole: ['long'] },
                     };
                 }
                 if (url.endsWith('/scheme/formats')) {
@@ -512,8 +515,8 @@ describe('connectContext: named/versioned context connections', () => {
             await client.load();
 
             const meta = client.scheme.getSchemeMeta();
-            expect(meta.defaultPartRenderFormat).toBe('short');
-            expect(meta.defaultWholeRenderFormat).toBe('long');
+            expect(meta.defaultPartOutputFormat).toBe('short');
+            expect(meta.defaultWholeOutputFormat).toBe('long');
             // Nothing is invented for a scheme without surfaces: no view
             // name, no `defaultFor`, which would claim a role default, and no
             // `role`, which only a view states.
@@ -533,12 +536,12 @@ describe('connectContext: named/versioned context connections', () => {
         });
 
         it('renders in the first declared format when the scheme names no default', async () => {
-            // The contract omits `defaultRenderFormat` for a scheme that names
+            // The contract omits `defaultOutputFormat` for a scheme that names
             // no default and states the first declared format as the rule.
             fetchMock.mockImplementation((url: string) => {
                 let body = connectBody(url);
                 if (url.endsWith('/scheme')) {
-                    const { defaultRenderFormat: _omitted, ...summary } =
+                    const { defaultOutputFormat: _omitted, ...summary } =
                         body as Record<string, unknown>;
                     body = summary;
                 }
@@ -561,7 +564,7 @@ describe('connectContext: named/versioned context connections', () => {
             });
             await client.load();
 
-            expect(client.scheme.getScheme().defaultRenderFormat).toBe('short');
+            expect(client.scheme.getScheme().defaultOutputFormat).toBe('short');
             client.destroy();
         });
 
@@ -576,7 +579,7 @@ describe('connectContext: named/versioned context connections', () => {
             });
             await client.load();
             expect(client.scheme.getSchemeMeta().id).toBe('levels');
-            expect(client.scheme.getSchemeMeta().defaultRenderFormat).toBe(
+            expect(client.scheme.getSchemeMeta().defaultOutputFormat).toBe(
                 'default',
             );
             expect(client.scheme.getSchemeMeta().formats).toEqual([
@@ -664,7 +667,13 @@ describe('connectContext: named/versioned context connections', () => {
             fetchMock.mockImplementation((url: string) =>
                 Promise.resolve(
                     url.endsWith('/scheme/concepts')
-                        ? mockResponse(500, JSON.stringify({ error: 'boom' }))
+                        ? mockResponse(
+                              500,
+                              JSON.stringify({
+                                  code: 'INTERNAL',
+                                  message: 'boom',
+                              }),
+                          )
                         : mockResponse(200, JSON.stringify(connectBody(url))),
                 ),
             );
@@ -730,7 +739,10 @@ describe('connectContext: named/versioned context connections', () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     404,
-                    JSON.stringify({ error: 'Context not found: missing-ctx' }),
+                    JSON.stringify({
+                        code: 'NOT_FOUND',
+                        message: 'Context not found: missing-ctx',
+                    }),
                 ),
             );
             let caught: EzClassifyError | null = null;
@@ -752,7 +764,10 @@ describe('connectContext: named/versioned context connections', () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     404,
-                    JSON.stringify({ error: 'Context not found' }),
+                    JSON.stringify({
+                        code: 'NOT_FOUND',
+                        message: 'Context not found',
+                    }),
                 ),
             );
             const c = new EzClassifyClient('https://api.example.com', {
@@ -773,7 +788,10 @@ describe('connectContext: named/versioned context connections', () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     404,
-                    JSON.stringify({ error: 'Context not found' }),
+                    JSON.stringify({
+                        code: 'NOT_FOUND',
+                        message: 'Context not found',
+                    }),
                 ),
             );
             const c = new EzClassifyClient('https://api.example.com', {
@@ -784,7 +802,10 @@ describe('connectContext: named/versioned context connections', () => {
         });
 
         it('404 body from the server is exposed on the error', async () => {
-            const body = { error: 'Context not found: missing-ctx' };
+            const body = {
+                code: 'NOT_FOUND',
+                message: 'Context not found: missing-ctx',
+            };
             fetchMock.mockResolvedValue(
                 mockResponse(404, JSON.stringify(body)),
             );
@@ -807,7 +828,10 @@ describe('connectContext: named/versioned context connections', () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     404,
-                    JSON.stringify({ error: 'Context not found' }),
+                    JSON.stringify({
+                        code: 'NOT_FOUND',
+                        message: 'Context not found',
+                    }),
                 ),
             );
             const c = new EzClassifyClient('https://api.example.com', {
@@ -830,7 +854,10 @@ describe('connectContext: named/versioned context connections', () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     404,
-                    JSON.stringify({ error: 'Context not found: missing' }),
+                    JSON.stringify({
+                        code: 'NOT_FOUND',
+                        message: 'Context not found: missing',
+                    }),
                 ),
             );
             await expect(
@@ -855,8 +882,6 @@ describe('connectContext: named/versioned context connections', () => {
                     JSON.stringify({
                         status: 'ok',
                         engineVersion,
-                        engineSha: 'abc123',
-                        gitTag: 'test-tag',
                     }),
                 ),
             );
@@ -867,8 +892,6 @@ describe('connectContext: named/versioned context connections', () => {
             const result = await c.ping();
             expect(result).toEqual({
                 engineVersion,
-                engineSha: 'abc123',
-                gitTag: 'test-tag',
             });
         });
 
@@ -879,8 +902,6 @@ describe('connectContext: named/versioned context connections', () => {
                     JSON.stringify({
                         status: 'ok',
                         engineVersion: CLIENT_SPEC_VERSION,
-                        engineSha: '',
-                        gitTag: '',
                     }),
                 ),
             );
@@ -897,8 +918,6 @@ describe('connectContext: named/versioned context connections', () => {
             const healthPayload = JSON.stringify({
                 status: 'ok',
                 engineVersion: '99.0.0',
-                engineSha: '',
-                gitTag: '',
             });
             fetchMock.mockResolvedValue(mockResponse(200, healthPayload));
             const warnSpy = vi
@@ -924,8 +943,6 @@ describe('connectContext: named/versioned context connections', () => {
                     JSON.stringify({
                         status: 'ok',
                         engineVersion: CLIENT_SPEC_VERSION,
-                        engineSha: '',
-                        gitTag: '',
                     }),
                 ),
             );
@@ -980,7 +997,7 @@ describe('connectContext: named/versioned context connections', () => {
     describe('error propagation from context-bound ops', () => {
         it('401 Unauthorized surfaces as EzClassifyError with status 401', async () => {
             fetchMock.mockResolvedValue(
-                mockResponse(401, JSON.stringify({ error: 'unauthorized' })),
+                mockResponse(401, JSON.stringify({ message: 'unauthorized' })),
             );
             const c = new EzClassifyClient('https://api.example.com', {
                 contextId: 'acme-prod',

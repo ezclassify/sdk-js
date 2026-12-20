@@ -7,7 +7,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { EzClassifyClient } from '../src/ezclassify-client';
 import { EzClassifyError, ErrorCodes } from '../src/errors';
-import { coerceRenderedString } from '../src/client-ops';
 import { mockResponse, stubFetch } from './fetch-mock';
 
 const BASE_URL = 'https://api.example.com';
@@ -45,33 +44,31 @@ describe('checkCoverage operand guards', () => {
         });
     }
 
-    it('refuses children with no parent to check them against', async () => {
-        let caught: EzClassifyError | null = null;
-        try {
-            await client().scheme.checkCoverage(['LEVEL-A'], '');
-        } catch (err) {
-            caught = err as EzClassifyError;
-        }
-        expect(caught).toBeInstanceOf(EzClassifyError);
-        expect(caught?.code).toBe(ErrorCodes.INVALID_INPUT);
-        expect(fetchMock).not.toHaveBeenCalled();
-    });
-
-    it('reports no children as covered without asking the server', async () => {
-        const report = await client().scheme.checkCoverage([], 'LEVEL-HIGH');
-        expect(report.covered).toBe(true);
-        expect(report.missing).toEqual([]);
-        expect(report.missingLabels).toEqual([]);
-        expect(report.excess).toEqual([]);
-        expect(report.excessLabels).toEqual([]);
-        expect(fetchMock).not.toHaveBeenCalled();
-    });
-
-    it('reports children that are all empty strings as covered', async () => {
-        const report = await client().scheme.checkCoverage(['', ''], '');
-        expect(report.covered).toBe(true);
-        expect(fetchMock).not.toHaveBeenCalled();
-    });
+    it.each([
+        ['', ['LEVEL-A']],
+        ['LEVEL-HIGH', []],
+        ['', ['', '']],
+    ] as const)(
+        'leaves coverage of %j and %j to the scheme',
+        async (whole, parts) => {
+            fetchMock.mockResolvedValue(
+                mockResponse(
+                    400,
+                    JSON.stringify({
+                        code: 'INVALID_INPUT',
+                        message: 'Invalid contributors.',
+                    }),
+                ),
+            );
+            await expect(
+                client().scheme.checkCoverage(whole, [...parts]),
+            ).rejects.toMatchObject({ code: ErrorCodes.INVALID_INPUT });
+            expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+                whole,
+                parts,
+            });
+        },
+    );
 
     it('asks the server once both operands are real', async () => {
         const excess = {
@@ -93,39 +90,13 @@ describe('checkCoverage operand guards', () => {
                 }),
             ),
         );
-        const report = await client().scheme.checkCoverage(
-            ['LEVEL-A'],
-            'LEVEL-HIGH',
-        );
+        const report = await client().scheme.checkCoverage('LEVEL-HIGH', [
+            'LEVEL-A',
+        ]);
         expect(report.covered).toBe(false);
         expect(report.excess).toEqual([excess]);
         expect(report.excessLabels).toEqual(['Share B']);
         expect(fetchMock).toHaveBeenCalledOnce();
-    });
-});
-
-describe('coerceRenderedString', () => {
-    it('passes a bare string through', () => {
-        expect(coerceRenderedString('LEVEL-HIGH')).toBe('LEVEL-HIGH');
-    });
-
-    it('reads the two documented wrapper shapes', () => {
-        expect(coerceRenderedString({ result: 'LEVEL-HIGH' })).toBe(
-            'LEVEL-HIGH',
-        );
-        expect(coerceRenderedString({ rendered: 'LEVEL-HIGH' })).toBe(
-            'LEVEL-HIGH',
-        );
-    });
-
-    it('keeps an empty string the server actually sent', () => {
-        expect(coerceRenderedString({ result: '' })).toBe('');
-    });
-
-    it('fails on a body carrying no marking string', () => {
-        for (const body of [{ marking: 'LEVEL-HIGH' }, {}, null, 42]) {
-            expect(() => coerceRenderedString(body)).toThrow(EzClassifyError);
-        }
     });
 });
 

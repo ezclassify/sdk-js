@@ -44,24 +44,34 @@ async function grab(fn: () => Promise<unknown>): Promise<EzClassifyError> {
 // ---------------------------------------------------------------------------
 describe('isDenialShapedBody', () => {
     it('matches the constant denial body', () => {
-        expect(isDenialShapedBody({ error: 'not_found' })).toBe(true);
+        expect(
+            isDenialShapedBody({ code: 'NOT_FOUND', message: 'Not found.' }),
+        ).toBe(true);
     });
 
     it('rejects a not-found body that names the missing thing', () => {
-        expect(isDenialShapedBody({ error: 'not_found', id: 'scheme-a' })).toBe(
-            false,
-        );
+        expect(
+            isDenialShapedBody({
+                code: 'NOT_FOUND',
+                message: 'Not found.',
+                id: 'scheme-a',
+            }),
+        ).toBe(false);
     });
 
     it('rejects a different error value', () => {
-        expect(isDenialShapedBody({ error: 'forbidden' })).toBe(false);
+        expect(
+            isDenialShapedBody({ code: 'NOT_FOUND', message: 'Forbidden.' }),
+        ).toBe(false);
     });
 
     it('rejects a non-object body', () => {
         expect(isDenialShapedBody('not_found')).toBe(false);
         expect(isDenialShapedBody(null)).toBe(false);
         expect(isDenialShapedBody(undefined)).toBe(false);
-        expect(isDenialShapedBody([{ error: 'not_found' }])).toBe(false);
+        expect(
+            isDenialShapedBody([{ code: 'NOT_FOUND', message: 'Not found.' }]),
+        ).toBe(false);
     });
 });
 
@@ -173,7 +183,10 @@ describe('failure classification', () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     409,
-                    JSON.stringify({ code: 'SCHEME_CONFLICT', error: 'clash' }),
+                    JSON.stringify({
+                        code: 'SCHEME_CONFLICT',
+                        message: 'clash',
+                    }),
                 ),
             );
             const err = await grab(() => client()._request('GET', '/v1/ctx'));
@@ -182,7 +195,7 @@ describe('failure classification', () => {
 
         it('falls back to HTTP when the body carries no code', async () => {
             fetchMock.mockResolvedValue(
-                mockResponse(500, JSON.stringify({ error: 'boom' })),
+                mockResponse(500, JSON.stringify({ message: 'boom' })),
             );
             const err = await grab(() => client()._request('GET', '/v1/ctx'));
             expect(err.code).toBe(ErrorCodes.HTTP);
@@ -195,8 +208,9 @@ describe('failure classification', () => {
                     413,
                     JSON.stringify({
                         code: 'WORK_LIMIT',
-                        detail: 'workLimit: sweep',
-                        error: 'The operation reached its "sweep" work limit before it finished, so it gives no answer.',
+                        detail: { limit: 'sweep' },
+                        message:
+                            'The operation reached its "sweep" work limit before it finished, so it gives no answer.',
                     }),
                 ),
             );
@@ -210,7 +224,7 @@ describe('failure classification', () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     413,
-                    JSON.stringify({ code: 'WORK_LIMIT', error: 'too much' }),
+                    JSON.stringify({ code: 'WORK_LIMIT', message: 'too much' }),
                 ),
             );
             const err = await grab(() => client()._request('GET', '/v1/ctx'));
@@ -222,7 +236,10 @@ describe('failure classification', () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     413,
-                    JSON.stringify({ code: 'BODY_LIMIT', error: 'too large' }),
+                    JSON.stringify({
+                        code: 'BODY_LIMIT',
+                        message: 'too large',
+                    }),
                 ),
             );
             const err = await grab(() => client()._request('GET', '/v1/ctx'));
@@ -230,18 +247,18 @@ describe('failure classification', () => {
             expect(err.workLimit).toBeUndefined();
         });
 
-        it('carries SERVICE_UNAVAILABLE and the wait on a 503', async () => {
+        it('carries UNAVAILABLE and the wait on a 503', async () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     503,
                     JSON.stringify({
-                        error: 'The service is busy; retry shortly.',
+                        message: 'The service is busy; retry shortly.',
                     }),
                     { 'Retry-After': '2' },
                 ),
             );
             const err = await grab(() => client()._request('GET', '/v1/ctx'));
-            expect(err.code).toBe(ErrorCodes.SERVICE_UNAVAILABLE);
+            expect(err.code).toBe(ErrorCodes.UNAVAILABLE);
             expect(err.retryAfter).toBe(2);
         });
 
@@ -249,23 +266,23 @@ describe('failure classification', () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     503,
-                    JSON.stringify({ error: 'busy', retryAfter: 9 }),
+                    JSON.stringify({ message: 'busy', retryAfter: 9 }),
                 ),
             );
             const err = await grab(() => client()._request('GET', '/v1/ctx'));
-            expect(err.code).toBe(ErrorCodes.SERVICE_UNAVAILABLE);
+            expect(err.code).toBe(ErrorCodes.UNAVAILABLE);
             expect(err.retryAfter).toBeUndefined();
         });
 
-        it('carries GATEWAY_TIMEOUT on a 504, apart from the client TIMEOUT', async () => {
+        it('carries TIMEOUT on a 504, apart from the client TIMEOUT', async () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     504,
-                    JSON.stringify({ error: 'Request timed out' }),
+                    JSON.stringify({ message: 'Request timed out' }),
                 ),
             );
             const err = await grab(() => client()._request('GET', '/v1/ctx'));
-            expect(err.code).toBe(ErrorCodes.GATEWAY_TIMEOUT);
+            expect(err.code).toBe(ErrorCodes.TIMEOUT);
             expect(err.status).toBe(504);
         });
 
@@ -336,7 +353,13 @@ describe('failure classification', () => {
     describe('denial-shaped 404', () => {
         it('is flagged possiblyUnauthenticated when a token is configured', async () => {
             fetchMock.mockResolvedValue(
-                mockResponse(404, JSON.stringify({ error: 'not_found' })),
+                mockResponse(
+                    404,
+                    JSON.stringify({
+                        code: 'NOT_FOUND',
+                        message: 'Not found.',
+                    }),
+                ),
             );
             const err = await grab(() =>
                 client({ auth: { token: 'token' } })._request('GET', '/v1/ctx'),
@@ -347,7 +370,13 @@ describe('failure classification', () => {
 
         it('says to check the credentials before blaming the route', async () => {
             fetchMock.mockResolvedValue(
-                mockResponse(404, JSON.stringify({ error: 'not_found' })),
+                mockResponse(
+                    404,
+                    JSON.stringify({
+                        code: 'NOT_FOUND',
+                        message: 'Not found.',
+                    }),
+                ),
             );
             const err = await grab(() =>
                 client({ auth: { token: 'token' } })._request('GET', '/v1/ctx'),
@@ -359,7 +388,13 @@ describe('failure classification', () => {
 
         it('is flagged when the caller supplied the Authorization header itself', async () => {
             fetchMock.mockResolvedValue(
-                mockResponse(404, JSON.stringify({ error: 'not_found' })),
+                mockResponse(
+                    404,
+                    JSON.stringify({
+                        code: 'NOT_FOUND',
+                        message: 'Not found.',
+                    }),
+                ),
             );
             const err = await grab(() =>
                 client({ headers: { Authorization: 'Bearer own' } })._request(
@@ -372,7 +407,13 @@ describe('failure classification', () => {
 
         it('is not flagged when no caller credential is in play', async () => {
             fetchMock.mockResolvedValue(
-                mockResponse(404, JSON.stringify({ error: 'not_found' })),
+                mockResponse(
+                    404,
+                    JSON.stringify({
+                        code: 'NOT_FOUND',
+                        message: 'Not found.',
+                    }),
+                ),
             );
             const err = await grab(() => client()._request('GET', '/v1/ctx'));
             expect(err.possiblyUnauthenticated).toBeUndefined();
@@ -382,7 +423,11 @@ describe('failure classification', () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     404,
-                    JSON.stringify({ error: 'not_found', id: 'scheme-a' }),
+                    JSON.stringify({
+                        code: 'NOT_FOUND',
+                        message: 'Not found.',
+                        id: 'scheme-a',
+                    }),
                 ),
             );
             const err = await grab(() =>

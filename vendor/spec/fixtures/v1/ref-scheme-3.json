@@ -1,12 +1,19 @@
 {
   "scheme": {
+    "requirements": [
+      {
+        "id": "level-required",
+        "all_of": [
+          "level"
+        ]
+      }
+    ],
     "data": {
       "categories": [
         {
           "id": "level",
           "label": "Level",
           "position": 0,
-          "required": true,
           "rollup": "max",
           "single": true
         },
@@ -14,7 +21,6 @@
           "id": "controls",
           "label": "Controls",
           "position": 1,
-          "required": false,
           "rollup": "union",
           "single": false
         },
@@ -22,7 +28,6 @@
           "id": "source",
           "label": "Basis",
           "position": 2,
-          "required": false,
           "rollup": "union",
           "scopes": [
             "authority"
@@ -33,7 +38,6 @@
           "id": "by",
           "label": "Applied by",
           "position": 3,
-          "required": false,
           "rollup": "union",
           "scopes": [
             "authority"
@@ -44,7 +48,6 @@
           "id": "lasts",
           "label": "Lasts until",
           "position": 4,
-          "required": false,
           "rollup": "pipeline",
           "scopes": [
             "authority"
@@ -55,7 +58,6 @@
           "id": "cited",
           "label": "Sources",
           "position": 5,
-          "required": false,
           "rollup": "union",
           "scopes": [
             "authority"

@@ -46,7 +46,7 @@ Contexts, such as `capco-demo` and `cedar-valley`, over real HTTP. It needs no
 license file, account, or email.
 
 ```bash
-docker run --rm -p 3000:8080 ghcr.io/ezclassify/developer-runtime
+docker run --rm -p 3000:8080 ghcr.io/ezclassify/dev
 npm install @ezclassify/rest-client
 ```
 
@@ -106,10 +106,13 @@ try {
     ]);
     console.log(overall.rendered); // SECRET//REL TO USA, GBR
 
-    const decision = await client.context.checkAccess('SECRET//NOFORN', {
-        clearance: 'SECRET',
-        nationality: 'GBR',
-    });
+    const decision = await client.context.checkAccess(
+        { marking: 'SECRET//NOFORN' },
+        {
+            clearance: 'SECRET',
+            nationality: 'GBR',
+        },
+    );
     console.log(decision.result.granted); // false
 } finally {
     client.destroy();
@@ -150,7 +153,7 @@ Operations are grouped by what they act on:
 | Group            | Examples                                                            |
 | ---------------- | ------------------------------------------------------------------- |
 | `client.scheme`  | `validate`, `process`, `explain`, `suggest`, `aggregate`, `scan`    |
-| `client.guide`   | `scan`, `evaluate`, `evaluateMany`, `buildGuideViews`               |
+| `client.guide`   | `scan`, `evaluate`, `buildGuideViews`                               |
 | `client.access`  | `check`, `describeAllAccessRules`, `describeAccessMarking`          |
 | `client.context` | `audit`, `decide`, `checkAccess`, `translate`, `describeCrosswalks` |
 
@@ -167,19 +170,18 @@ outputs as `surface/view` addresses, such as `sensitivity/short`, and leaving
 `outputFormat` out writes each surface in its default for the marking's role,
 so a part and a whole can come back in different views, unless one default
 writes every other surface's scope beside its own, which is then written
-alone. An output you name is always written alone. `surface` names which
-of the scheme's scopes the input is, for a fragment such as a portion; leave it
-out and the input is a whole marking. Each operation takes only the ones its
+alone. An output you name is always written alone. `scope` limits a request to one scheme scope.
+Omit it to judge the complete marking. Use `role: 'part'` to judge a part. Each operation takes only the ones its
 request declares, so `diff` has `inputFormat` alone and `suggestForCategories`
 has no `inputFormat`. `render` and `applyPreset` only produce output, so they
 take one output format: `render(assertions, format)` as its second argument, and
 `applyPreset(presetId, { outputFormat })` as an option.
 
 The defaults are in the profile, so a picker does not have to guess them.
-`getSchemeMeta()` reports `defaultPartRenderFormat` and
-`defaultWholeRenderFormat`. For a scheme that declares surfaces, each entry in
+`getSchemeMeta()` reports `defaultPartOutputFormat` and
+`defaultWholeOutputFormat`. For a scheme that declares surfaces, each entry in
 `formats` also lists in `defaultFor` the roles it is the default for. A
-scheme without surfaces has one default, `defaultRenderFormat`, and its entries
+scheme without surfaces has one default, `defaultOutputFormat`, and its entries
 carry no `defaultFor`.
 
 The profile a connected client holds is shared by every caller of `getScheme()`,
@@ -222,6 +224,10 @@ const draft = await client.scheme.process(typed, {
 preview(draft.renders.short.rendered);
 offer(draft.suggestionsFor?.level.suggestions);
 ```
+
+`proposedFixes` lists changes the engine has checked. Each fix names the
+error ids it clears in `resolves`. Match those ids against the same result's
+`errors`. Other errors may still need attention after applying the fix.
 
 `renders` holds only the outputs you name, and `suggestionsFor` is there only
 when you ask for it. Outputs are spelled the way the scheme declares them: a
@@ -338,19 +344,16 @@ answers apart from the primary's. `client.load()` reads the profile of every
 scheme the Context lists, so their synchronous reads answer once it settles. A
 view's own `fetchProfile()` answers its profile asynchronously without waiting
 for the rest. The server decides which keys exist:
-an operation on a key the Context does not hold rejects with a 404
-`scheme_not_found`, and nothing falls back to the primary.
+an unknown key returns 404 `NOT_FOUND` with `detail.resource.kind` set to
+`scheme`. A missing guide has the same code with kind `guide`.
 
-`guide.evaluate(guideId, ruleIds)` evaluates one guide. A guide id goes out as
-you give it; one the Context does not hold, a blank one included, rejects with a
-404 whose `code` is `guide_not_found`, which an unknown Context or scheme never
-carries. `guide.evaluateMany` rolls up a selection that spans guides, and each
-selection names its guide, because two guides can use the same rule id:
+Group rule ids by guide, even if the selection names only one guide. Two
+guides can use the same rule id.
 
 ```ts
-await client.guide.evaluateMany([
-    { guideId: 'records-guide', ruleId: 'personnel-file' },
-    { guideId: 'legal-guide', ruleId: 'personnel-file' },
+await client.guide.evaluate([
+    { guideId: 'records-guide', ruleIds: ['personnel-file'] },
+    { guideId: 'legal-guide', ruleIds: ['personnel-file'] },
 ]);
 ```
 
@@ -529,9 +532,10 @@ If the same edit also processes the marking, name the categories in
 `suggestFor` on that `process` call instead. The same map comes back in
 `suggestionsFor`, and the edit costs one request instead of two.
 
-The route is part of the 1.0 Context contract. A deployment that does not serve
-it is version-incompatible, and the call reports that rather than fanning out
-one request per category behind your back.
+A scheme can require an initial choice to establish the marking.
+Until then the picker offers establishing choices when available. An empty
+list for a category does not remove selected facts or invalidate typed text.
+Use the processed assertions and errors to display what the author entered.
 
 ## Notices come back with the marking
 
@@ -549,7 +553,7 @@ for (const notice of result.notices) {
 
 The list is always present, empty when the marking has none, so there is
 nothing to check for before reading it. `process`, `validate`, `applyPreset`,
-`aggregate` and every span in the `results` of a `scan` carry the same list. A
+`aggregate` and the `validation` on each scan result carry the same list. A
 `scan` answers `{ results, unread, unmarked, limits }`: `limits.status` tells a
 clean document from one the scan stopped reading, which an empty list alone
 cannot.
@@ -562,24 +566,28 @@ second call buys you nothing.
 ## Text that needs a part marking
 
 When a scheme requires part markings, `scan` lists the text no part marking
-governs in `unmarked`, as `{ start, end }` offsets in UTF-16 code units, the
-same offsets JavaScript string indexes use. The list is empty when the scheme
-has no parts or does not require one for this document.
+governs in `unmarked`. Every span measures UTF-8 bytes from `start` up to
+but excluding `end`. Use `sliceText` on the exact string named by the field.
+For a span inside a marking, pass the marking text. Normalizing the string
+can change byte positions.
 
 A text field is often one piece of a larger document: the whole marking sits in
 a header field and other paragraphs carry their own part markings. Whether a
 part marking is required can depend on those, so pass them as `document`:
 
 ```ts
-const outcome = await client.scheme.scan(field.value, {
+import { sliceText } from '@ezclassify/rest-client';
+
+const text = field.value;
+const outcome = await client.scheme.scan(text, {
     document: {
-        whole: headerField.value,
+        whole: { marking: headerField.value },
         parts: siblingFields.map((sibling) => sibling.partMarking),
     },
 });
 
 for (const span of outcome.unmarked) {
-    highlight(field, span.start, span.end);
+    console.log(sliceText(text, span));
 }
 ```
 
@@ -600,19 +608,23 @@ try {
     await client.context.audit({ text: '' });
 } catch (err) {
     if (err instanceof EzClassifyError) {
-        console.error(err.status, err.code, err.detail);
+        console.error(err.status, err.code, err.detail?.reason);
         // 400 INVALID_INPUT empty-document
     }
 }
 ```
 
-`detail` says what the failure is about. When a request names a format, a
-concept or a category the scheme does not declare, it is the field and the id,
-written `field: id`. An output format the scheme lacks comes back as a 400
-`INVALID_INPUT` with `outputFormat: nope`, and an unknown concept passed to
-`describeConcept` as a 404 `NOT_FOUND` with `conceptId: NOPE`. The server
-refuses a query parameter or body field an operation does not declare in the
-same way, with `query: name` or `body: name`; the client sends none.
+`detail.reason` identifies the cause. A location is a JSON Pointer in
+`detail.field` or a query or path parameter name in `detail.parameter`.
+When a resource is missing, `detail.resource` names its kind and id.
+Document audit and decision reject unpaired UTF-16 surrogates before
+sending text. That client-side error has code `INVALID_INPUT` and reason
+`invalid-unicode`.
+
+To trace a request, read `err.requestId` or supply an `onResponse` callback
+when connecting. It receives the method, path, HTTP status and request id
+for each HTTP response. A cache hit makes no request. The id is available
+when the server sends `X-Request-Id` and the browser can read that header.
 
 ### Limits and busy servers
 
@@ -628,11 +640,9 @@ The same request gets the same refusal, so send less: fewer entries or a
 shorter document. `scan` is the exception to `WORK_LIMIT`: it answers with what
 it read and reports how far it got in `limits`.
 
-A 503 comes back as `SERVICE_UNAVAILABLE`: the server is handling as many
-requests as the deployment allows, or a source the Context resolves from is
-down. A 504 is `GATEWAY_TIMEOUT`, the server's own time limit for one request,
-which is not the client's `timeout` (`TIMEOUT`). Both may succeed if you try
-again later.
+A busy service or an unavailable source can return 503 `UNAVAILABLE`.
+A server deadline returns 504 `TIMEOUT`. A client deadline also gives
+`TIMEOUT`, with no HTTP status.
 
 ### Rate limits
 
@@ -671,7 +681,7 @@ server refuses, or one that never completes, throws.
 | `MALFORMED_RESPONSE` | The server answered 2xx with a body the contract does not allow.            |
 
 A non-2xx response keeps whatever `code` the server sent. When the body carries
-none, `code` is `HTTP` and `status` is the thing to branch on.
+none, a 503 gives `UNAVAILABLE`, a 504 gives `TIMEOUT` and any other status gives `HTTP`.
 
 ### A 404 may mean you are not authenticated
 
@@ -680,7 +690,7 @@ checks the credential before it routes the request, and an unauthenticated
 request gets back a 404 with a constant body:
 
 ```json
-{ "error": "not_found" }
+{ "code": "NOT_FOUND", "message": "Not found." }
 ```
 
 That is deliberate. The server will not tell an anonymous caller which routes
@@ -897,7 +907,7 @@ try {
     const result = await client.scheme.process('INTERNAL');
     console.log(result.rendered, result.valid);
     const decision = await client.context.checkAccess(
-        'CONFIDENTIAL',
+        { marking: 'CONFIDENTIAL' },
         {},
         {
             audit: {
@@ -908,9 +918,9 @@ try {
     );
     console.log({
         granted: decision.result.granted,
-        rules: decision.result.rules.map(({ rule, granted, reason }) => ({
+        rules: decision.result.rules.map(({ rule, outcome, reason }) => ({
             rule,
-            granted,
+            outcome,
             reason,
         })),
     });

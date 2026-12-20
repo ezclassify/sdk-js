@@ -59,8 +59,6 @@ describe('spec-version compatibility via ping()', () => {
         return JSON.stringify({
             status: 'ok',
             engineVersion,
-            engineSha: 'abc',
-            gitTag: '',
         });
     }
 
@@ -125,23 +123,19 @@ describe('spec-version compatibility via ping()', () => {
         expect(warnSpy).toHaveBeenCalledOnce();
     });
 
-    it('ping returns engineVersion, engineSha, and gitTag from the health response', async () => {
+    it('ping returns engineVersion from the health response', async () => {
         fetchStub.mockResolvedValueOnce(
             mockResponse(
                 200,
                 JSON.stringify({
                     status: 'ok',
                     engineVersion: MATCHING_WIRE,
-                    engineSha: 'deadbeef',
-                    gitTag: 'v0.1.999',
                 }),
             ),
         );
         const c = new EzClassifyClient('https://api.example.com');
         const result = await c.ping();
         expect(result.engineVersion).toBe(MATCHING_WIRE);
-        expect(result.engineSha).toBe('deadbeef');
-        expect(result.gitTag).toBe('v0.1.999');
     });
 });
 
@@ -172,8 +166,6 @@ describe('_majorMinor parsing edge cases (via ping warn/no-warn)', () => {
                 JSON.stringify({
                     status: 'ok',
                     engineVersion: engineVersion,
-                    engineSha: '',
-                    gitTag: '',
                 }),
             ),
         );

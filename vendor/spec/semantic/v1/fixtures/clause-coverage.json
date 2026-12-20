@@ -555,7 +555,7 @@
       "expectedAssertionId": "case-27-expected-04",
       "operation": "auditDocument",
       "fixtureScope": "case-27",
-      "expectedOutcome": "detail is empty-document"
+      "expectedOutcome": "detail.reason is empty-document"
     },
     {
       "clauseId": "case-27-clause-05",
@@ -571,28 +571,28 @@
       "expectedAssertionId": "case-28-expected-01",
       "operation": "auditDocument",
       "fixtureScope": "case-28",
-      "expectedOutcome": "unpaired UTF-16 fails"
+      "expectedOutcome": "the client refuses an unpaired UTF-16 surrogate"
     },
     {
       "clauseId": "case-28-clause-02",
       "expectedAssertionId": "case-28-expected-02",
       "operation": "auditDocument",
       "fixtureScope": "case-28",
-      "expectedOutcome": "invalid UTF-8 fails"
+      "expectedOutcome": "the client refuses malformed UTF-8 bytes"
     },
     {
       "clauseId": "case-28-clause-03",
       "expectedAssertionId": "case-28-expected-03",
       "operation": "auditDocument",
       "fixtureScope": "case-28",
-      "expectedOutcome": "escaped JSON invalid scalar fails"
+      "expectedOutcome": "the client refuses an unpaired surrogate escaped in JSON"
     },
     {
       "clauseId": "case-28-clause-04",
       "expectedAssertionId": "case-28-expected-04",
       "operation": "auditDocument",
       "fixtureScope": "case-28",
-      "expectedOutcome": "detail is invalid-unicode"
+      "expectedOutcome": "the client reports INVALID_INPUT with detail.reason invalid-unicode"
     },
     {
       "clauseId": "case-28-clause-05",
@@ -615,7 +615,7 @@
       "expectedAssertionId": "case-29-expected-02",
       "operation": "auditDocument",
       "fixtureScope": "case-29",
-      "expectedOutcome": "collision detail is stable"
+      "expectedOutcome": "detail.reason is manual-selection-duplicates-finding"
     },
     {
       "clauseId": "case-29-clause-03",
@@ -827,7 +827,7 @@
       "expectedAssertionId": "case-39-expected-02",
       "operation": "documentDecision",
       "fixtureScope": "case-39",
-      "expectedOutcome": "the refusal is an invalid-input error with the detail unknown-finding"
+      "expectedOutcome": "the client receives INVALID_INPUT with detail.reason unknown-finding"
     }
   ],
   "case-40": [
@@ -1013,7 +1013,7 @@
       "expectedAssertionId": "case-48-expected-02",
       "operation": "documentDecision",
       "fixtureScope": "case-48",
-      "expectedOutcome": "the refusal is an invalid-input error with the detail invalid-actor"
+      "expectedOutcome": "the client receives INVALID_INPUT with detail.reason invalid-actor"
     }
   ],
   "case-49": [
@@ -1029,7 +1029,7 @@
       "expectedAssertionId": "case-49-expected-02",
       "operation": "documentDecision",
       "fixtureScope": "case-49",
-      "expectedOutcome": "the refusal is an invalid-input error with the detail invalid-document-date"
+      "expectedOutcome": "the client receives INVALID_INPUT with detail.reason invalid-document-date"
     }
   ],
   "case-50": [
@@ -1045,7 +1045,7 @@
       "expectedAssertionId": "case-50-expected-02",
       "operation": "documentDecision",
       "fixtureScope": "case-50",
-      "expectedOutcome": "the refusal is an invalid-input error with the detail invalid-reason"
+      "expectedOutcome": "the client receives INVALID_INPUT with detail.reason invalid-reason"
     }
   ],
   "case-51": [

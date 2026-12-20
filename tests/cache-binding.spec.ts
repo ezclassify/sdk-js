@@ -241,7 +241,7 @@ describe('render and normalize cache the coerced string, not the raw body', () =
                 200,
                 JSON.stringify(
                     envelope({
-                        result: 'TOP SECRET//NF',
+                        rendered: 'TOP SECRET//NF',
                         assessment: {
                             emitted: [],
                             omitted: [],
@@ -281,7 +281,7 @@ describe('render and normalize cache the coerced string, not the raw body', () =
                     200,
                     JSON.stringify(
                         envelope({
-                            result: 'TS',
+                            rendered: 'TS',
                             assessment,
                             ...(body.outputFormat === 'colored' && {
                                 displayColor,
@@ -312,7 +312,7 @@ describe('render and normalize cache the coerced string, not the raw body', () =
                     200,
                     JSON.stringify(
                         envelope({
-                            result: body.preservation ?? 'projection',
+                            rendered: body.preservation ?? 'projection',
                             assessment: {
                                 emitted: [],
                                 omitted: [],
@@ -369,7 +369,7 @@ describe('render and normalize cache the coerced string, not the raw body', () =
                 200,
                 JSON.stringify(
                     envelope({
-                        result: 'full',
+                        rendered: 'full',
                         assessment: {
                             emitted: [],
                             omitted: [],
@@ -440,8 +440,14 @@ describe('access decisions are never cached', () => {
         );
         const c = pinnedClient();
 
-        await c.context.checkAccess(DATA, { clearance: 'HIGH' });
-        await c.context.checkAccess(DATA, { clearance: 'HIGH' });
+        await c.context.checkAccess(
+            { assertions: DATA },
+            { clearance: 'HIGH' },
+        );
+        await c.context.checkAccess(
+            { assertions: DATA },
+            { clearance: 'HIGH' },
+        );
 
         expect(fetchMock).toHaveBeenCalledTimes(2);
     });
@@ -454,8 +460,8 @@ describe('access decisions are never cached', () => {
         );
         const c = pinnedClient();
 
-        await c.checkContextAccess(DATA, { clearance: 'HIGH' });
-        await c.checkContextAccess(DATA, { clearance: 'HIGH' });
+        await c.checkContextAccess({ assertions: DATA }, { clearance: 'HIGH' });
+        await c.checkContextAccess({ assertions: DATA }, { clearance: 'HIGH' });
         expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 });
@@ -514,11 +520,14 @@ describe('a malformed response is not held', () => {
         const c = pinnedClient();
 
         await expect(
-            c.context.checkAccess(DATA, { clearance: 'HIGH' }),
+            c.context.checkAccess({ assertions: DATA }, { clearance: 'HIGH' }),
         ).rejects.toThrow(EzClassifyError);
-        const recovered = await c.context.checkAccess(DATA, {
-            clearance: 'HIGH',
-        });
+        const recovered = await c.context.checkAccess(
+            { assertions: DATA },
+            {
+                clearance: 'HIGH',
+            },
+        );
 
         expect(recovered.result).toEqual(DECISION);
         expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -657,9 +666,13 @@ describe('every request field that changes the answer is part of the key', () =>
         ],
         ['inputFormat', { inputFormat: 'short' }, { inputFormat: 'long' }],
         ['assertions', {}, { assertions: CHOSEN }],
-        ['surface', {}, { surface: 'portion' }],
-        ['parts', { parts: ['(P)'] }, { parts: ['(P)', '(Q)'] }],
-        ['context', {}, { context: { role: 'part' as const } }],
+        ['scope', {}, { scope: 'portion' }],
+        [
+            'parts',
+            { document: { parts: ['(P)'] } },
+            { document: { parts: ['(P)', '(Q)'] } },
+        ],
+        ['role', {}, { role: 'part' as const }],
     ])('process keeps %s apart', async (_field, first, second) => {
         const c = pinnedClient();
 
@@ -702,9 +715,9 @@ describe('every request field that changes the answer is part of the key', () =>
             { outputFormat: 'records/long' },
         ],
         ['inputFormat', { inputFormat: 'short' }, { inputFormat: 'long' }],
-        ['surface', {}, { surface: 'portion' }],
-        ['parts', {}, { parts: ['(P)'] }],
-        ['context', {}, { context: { role: 'part' as const } }],
+        ['scope', {}, { scope: 'portion' }],
+        ['parts', {}, { document: { parts: ['(P)'] } }],
+        ['role', {}, { role: 'part' as const }],
     ])('validate keeps %s apart', async (_field, first, second) => {
         const c = pinnedClient();
 
@@ -723,9 +736,9 @@ describe('every request field that changes the answer is part of the key', () =>
         ],
         ['inputFormat', { inputFormat: 'short' }, { inputFormat: 'long' }],
         ['assertions', {}, { assertions: CHOSEN }],
-        ['surface', {}, { surface: 'portion' }],
-        ['parts', {}, { parts: ['(P)'] }],
-        ['context', {}, { context: { role: 'part' as const } }],
+        ['scope', {}, { scope: 'portion' }],
+        ['parts', {}, { document: { parts: ['(P)'] } }],
+        ['role', {}, { role: 'part' as const }],
     ])('explain keeps %s apart', async (_field, first, second) => {
         const c = pinnedClient();
 
@@ -737,11 +750,11 @@ describe('every request field that changes the answer is part of the key', () =>
     });
 
     it.each([
-        ['document', {}, { document: { whole: 'PRINCIPAL' } }],
+        ['document', {}, { document: { whole: { marking: 'PRINCIPAL' } } }],
         [
             'document whole',
-            { document: { whole: 'PRINCIPAL' } },
-            { document: { whole: 'RESTRICTED' } },
+            { document: { whole: { marking: 'PRINCIPAL' } } },
+            { document: { whole: { marking: 'RESTRICTED' } } },
         ],
         [
             'document parts',
@@ -879,8 +892,8 @@ describe('cache identity and authorization refusal', () => {
     }
 
     it.each([
-        ['explicit 401', 401, { error: 'unauthorized' }],
-        ['masked denial', 404, { error: 'not_found' }],
+        ['explicit 401', 401, { message: 'unauthorized' }],
+        ['masked denial', 404, { code: 'NOT_FOUND', message: 'Not found.' }],
     ])(
         'invalidates a pinned safe read after %s with a static token',
         async (_label, status, denialBody) => {
@@ -920,8 +933,8 @@ describe('cache identity and authorization refusal', () => {
                           status,
                           JSON.stringify(
                               status === 404
-                                  ? { error: 'not_found' }
-                                  : { error: 'unauthorized' },
+                                  ? { code: 'NOT_FOUND', message: 'Not found.' }
+                                  : { message: 'unauthorized' },
                           ),
                       )
                     : mockResponse(
@@ -964,7 +977,11 @@ describe('cache identity and authorization refusal', () => {
             String(url).includes('/missing')
                 ? mockResponse(
                       404,
-                      JSON.stringify({ error: 'not_found', id: 'missing' }),
+                      JSON.stringify({
+                          code: 'NOT_FOUND',
+                          message: 'Not found.',
+                          id: 'missing',
+                      }),
                   )
                 : mockResponse(200, JSON.stringify(envelope(PROCESS_RESULT))),
         ) as unknown as typeof fetch;
@@ -987,9 +1004,9 @@ describe('cache identity and authorization refusal', () => {
         // `error` is the refusal's own word here, so the code and the detail
         // are what tell the two apart.
         const unknown = {
-            error: 'not_found',
+            message: 'Concept not found.',
             code: 'NOT_FOUND',
-            detail: 'conceptId: NOPE',
+            detail: { resource: { kind: 'concept', id: 'NOPE' } },
         };
         const fetchImpl = vi.fn(async (url: string | URL | Request) =>
             String(url).includes('/scheme/describe-concept')
@@ -1006,7 +1023,7 @@ describe('cache identity and authorization refusal', () => {
             expect(refused).toMatchObject({
                 status: 404,
                 code: 'NOT_FOUND',
-                detail: 'conceptId: NOPE',
+                detail: { resource: { kind: 'concept', id: 'NOPE' } },
                 body: unknown,
             });
             expect(

@@ -44,6 +44,17 @@ describe('application id', () => {
 
     it('keeps the id off health and other non-Context paths', async () => {
         const c = client({ applicationId: 'case-intake-portal' });
+        transport.mockResolvedValueOnce(
+            mockResponse(
+                200,
+                JSON.stringify({
+                    status: 'ok',
+                    engineVersion: '1.0.0',
+                    openapiVersion: '1.0.0',
+                    abiVersion: 'v1',
+                }),
+            ),
+        );
         for (const path of ['/v1/health', '/v1/ready', '/v1/ctx-other']) {
             await c._request('GET', path);
             expect(Object.keys(sentHeaders(transport))).not.toContain(header);

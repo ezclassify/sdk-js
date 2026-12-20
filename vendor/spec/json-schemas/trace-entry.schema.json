@@ -28,14 +28,12 @@
             "type": "string"
         },
         "stage": {
-            "description": "The pipeline stage that acted, such as `parse`, `normalize`, `repair`, `infer`, `validate`, `render`, `aggregate` or `context`. An open string.",
+            "description": "The pipeline stage that acted, such as `parse`, `normalize`, `repair`, `infer`, `validate`, `render`, `aggregate` or `whole`. The latter records a value a part took from its whole. The set is open.",
             "type": "string"
         },
         "triggerConceptIds": {
             "description": "Concept IDs that triggered the rule producing this entry.",
-            "items": {
-                "type": "string"
-            },
+            "items": { "type": "string" },
             "type": "array"
         }
     },

@@ -59,16 +59,17 @@ cancellation.
 `EzClassifyClient` also satisfies `RemoteContextAdapter`, so consumers can use
 its adapter methods directly. Public operations can reject with
 `EzClassifyError`; inspect `code`, `status`, and the documented error fields.
-A 429 or 503 response sets `retryAfter`, the seconds the server asked the
-caller to wait. `ErrorCodes` names the codes a caller branches on: the ones the
-client raises itself (transport failures, `TIMEOUT`, `ABORTED`, `NOT_LOADED`,
-and `MALFORMED_RESPONSE` for a 2xx body the contract does not allow, which is
-never cached), the server's `INVALID_INPUT`, `BODY_LIMIT` and `WORK_LIMIT`, and
-the codes given to a body that names none: `SERVICE_UNAVAILABLE` for a 503,
-`GATEWAY_TIMEOUT` for a 504 and `HTTP` otherwise. Server responses can carry
-other codes, such as `scheme_not_found` and `guide_not_found`, so `ErrorCode` is
-a string rather than a closed enum. `isDenialShapedBody` recognizes the constant denial
-body; it does not make an authorization decision.
+A 429 or 503 may carry `retryAfter`, the seconds to wait before retrying.
+`ErrorCodes` lists the known client and service codes. The set is open.
+Use `detail.reason` for operation-specific failures and `detail.resource` to
+identify a missing resource. Audit and decision reject malformed Unicode
+locally with `INVALID_INPUT` and reason `invalid-unicode`.
+Use `requestId` on the error or the `onResponse` callback to trace an HTTP
+response through its `X-Request-Id` header.
+
+Use `sliceText(text, span)` to read UTF-8 byte spans without splitting a
+character. Pass the exact string the field describes, including any combining
+marks.
 
 ## Caching
 

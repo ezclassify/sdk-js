@@ -1,12 +1,25 @@
 {
   "scheme": {
+    "requirements": [
+      {
+        "id": "level-required",
+        "all_of": [
+          "level"
+        ]
+      },
+      {
+        "id": "authority-required",
+        "all_of": [
+          "authority"
+        ]
+      }
+    ],
     "data": {
       "categories": [
         {
           "id": "level",
           "label": "Level",
           "position": 0,
-          "required": true,
           "rollup": "max",
           "single": true
         },
@@ -14,7 +27,6 @@
           "id": "authority",
           "label": "Authority",
           "position": 1,
-          "required": true,
           "rollup": "union",
           "scopes": [
             "alt"
@@ -25,7 +37,6 @@
           "id": "origin",
           "label": "Origin",
           "position": 2,
-          "required": false,
           "rollup": "union",
           "scopes": [
             "alt"

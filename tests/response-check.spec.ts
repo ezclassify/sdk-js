@@ -109,10 +109,15 @@ describe('assertResponseShape', () => {
         ).toThrow(/GET scheme\/describe-concept/);
     });
 
-    it('lets a path the contract declares no shape for through', () => {
+    it('checks the engine version before comparing it to the client version', () => {
+        expect(() => assertResponseShape('GET', '/v1/health', {})).toThrow(
+            /engineVersion/,
+        );
         expect(() =>
-            assertResponseShape('GET', '/v1/health', {}),
-        ).not.toThrow();
+            assertResponseShape('GET', '/v1/health', { engineVersion: 42 }),
+        ).toThrow(/engineVersion/);
+    });
+    it('passes through responses without a declared shape', () => {
         expect(() =>
             assertResponseShape('GET', '/v1/ctx/c/1.0.0', {}),
         ).not.toThrow();

@@ -3,10 +3,16 @@
         {
             "args": [["rule-high"]],
             "expect": {
-                "aggregatedMarking": "HIGH",
                 "selectedRules": [
                     {
-                        "id": "rule-high"
+                        "rule": {
+                            "ruleId": "rule-high"
+                        }
+                    }
+                ],
+                "targets": [
+                    {
+                        "rendered": "HIGH"
                     }
                 ]
             },
@@ -18,10 +24,16 @@
         {
             "args": [["rule-low"]],
             "expect": {
-                "aggregatedMarking": "LOW",
                 "selectedRules": [
                     {
-                        "id": "rule-low"
+                        "rule": {
+                            "ruleId": "rule-low"
+                        }
+                    }
+                ],
+                "targets": [
+                    {
+                        "rendered": "LOW"
                     }
                 ]
             },
@@ -33,13 +45,21 @@
         {
             "args": [["rule-high", "rule-ctrl-a"]],
             "expect": {
-                "aggregatedMarking": "HIGH/CTRL-A",
                 "selectedRules": [
                     {
-                        "id": "rule-high"
+                        "rule": {
+                            "ruleId": "rule-high"
+                        }
                     },
                     {
-                        "id": "rule-ctrl-a"
+                        "rule": {
+                            "ruleId": "rule-ctrl-a"
+                        }
+                    }
+                ],
+                "targets": [
+                    {
+                        "rendered": "HIGH/CTRL-A"
                     }
                 ]
             },
@@ -51,8 +71,8 @@
         {
             "args": [[]],
             "expect": {
-                "aggregatedMarking": "",
-                "selectedRules": []
+                "selectedRules": [],
+                "targets": []
             },
             "fixture": "ref-scheme-1",
             "guideFixture": "ref-guide-1",
@@ -94,16 +114,26 @@
         {
             "args": [["rule-high", "rule-low", "rule-ctrl-a"]],
             "expect": {
-                "aggregatedMarking": "HIGH/CTRL-A",
                 "selectedRules": [
                     {
-                        "id": "rule-high"
+                        "rule": {
+                            "ruleId": "rule-high"
+                        }
                     },
                     {
-                        "id": "rule-low"
+                        "rule": {
+                            "ruleId": "rule-low"
+                        }
                     },
                     {
-                        "id": "rule-ctrl-a"
+                        "rule": {
+                            "ruleId": "rule-ctrl-a"
+                        }
+                    }
+                ],
+                "targets": [
+                    {
+                        "rendered": "HIGH/CTRL-A"
                     }
                 ]
             },
@@ -137,12 +167,18 @@
             "name": "guideScan-span-position-first-hit"
         },
         {
-            "args": [[{ "guideId": "ref-guide-1", "ruleId": "rule-high" }]],
+            "args": [[{ "guideId": "ref-guide-1", "ruleIds": ["rule-high"]}]],
             "expect": {
-                "aggregatedMarking": "HIGH",
                 "selectedRules": [
                     {
-                        "id": "rule-high"
+                        "rule": {
+                            "ruleId": "rule-high"
+                        }
+                    }
+                ],
+                "targets": [
+                    {
+                        "rendered": "HIGH"
                     }
                 ]
             },
@@ -152,15 +188,23 @@
             "name": "evaluateMany-single-guide-rule-high"
         },
         {
-            "args": [[{ "guideId": "ref-guide-1", "ruleId": "rule-high" }, { "guideId": "ref-guide-1", "ruleId": "rule-low" }]],
+            "args": [[{ "guideId": "ref-guide-1", "ruleIds": ["rule-high", "rule-low"]}]],
             "expect": {
-                "aggregatedMarking": "HIGH",
                 "selectedRules": [
                     {
-                        "id": "rule-high"
+                        "rule": {
+                            "ruleId": "rule-high"
+                        }
                     },
                     {
-                        "id": "rule-low"
+                        "rule": {
+                            "ruleId": "rule-low"
+                        }
+                    }
+                ],
+                "targets": [
+                    {
+                        "rendered": "HIGH"
                     }
                 ]
             },
@@ -172,10 +216,16 @@
         {
             "args": [["rule-high"]],
             "expect": {
-                "aggregatedMarking": "HIGH",
                 "selectedRules": [
                     {
-                        "id": "rule-high"
+                        "rule": {
+                            "ruleId": "rule-high"
+                        }
+                    }
+                ],
+                "targets": [
+                    {
+                        "rendered": "HIGH"
                     }
                 ]
             },

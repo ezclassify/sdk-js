@@ -3,6 +3,36 @@
   "type": "object", "additionalProperties": false, "required": ["status", "cases"],
   "properties": {
     "status": { "const": "recorded-operation-output" },
-    "cases": { "type": "object", "minProperties": 46, "maxProperties": 46, "patternProperties": { "^case-[0-9]{2}$": { "type": "object", "additionalProperties": false, "required": ["execution", "output"], "properties": { "execution": { "type": "string", "minLength": 1 }, "output": { "type": "object" } } } }, "additionalProperties": false }
+    "cases": {
+      "type": "object", "minProperties": 46, "maxProperties": 46, "additionalProperties": false,
+      "patternProperties": { "^case-[0-9]{2}$": { "$ref": "#/$defs/recording" } }
+    }
+  },
+  "$defs": {
+    "recording": {
+      "type": "object", "additionalProperties": false, "required": ["execution", "output"],
+      "properties": {
+        "execution": { "type": "string", "minLength": 1 },
+        "output": {
+          "type": "object",
+          "oneOf": [
+            { "required": ["resolution", "result"] },
+            { "required": ["error"], "properties": { "error": { "$ref": "#/$defs/refusal" } } }
+          ]
+        }
+      }
+    },
+    "refusal": {
+      "description": "The operation error, including the structured reason for a refused document.",
+      "type": "object", "required": ["code", "message", "detail"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 },
+        "detail": {
+          "type": "object", "required": ["reason"],
+          "properties": { "reason": { "type": "string", "minLength": 1 }, "field": { "type": "string" } }
+        }
+      }
+    }
   }
 }

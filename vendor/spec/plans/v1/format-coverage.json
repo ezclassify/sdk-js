@@ -119,7 +119,7 @@
         {
             "args": [],
             "expect": {
-                "defaultRenderFormat": "default",
+                "defaultOutputFormat": "default",
                 "formats": [
                     {
                         "categoryOrder": {

@@ -6,7 +6,6 @@
           "id": "kind",
           "label": "Kind",
           "position": 0,
-          "required": false,
           "rollup": "pipeline",
           "single": true
         },
@@ -14,7 +13,6 @@
           "id": "until",
           "label": "Until",
           "position": 1,
-          "required": false,
           "rollup": "pipeline",
           "single": true
         },
@@ -22,7 +20,6 @@
           "id": "code",
           "label": "Code",
           "position": 2,
-          "required": false,
           "rollup": "pipeline",
           "single": true
         },
@@ -30,7 +27,6 @@
           "id": "tag",
           "label": "Tag",
           "position": 3,
-          "required": false,
           "rollup": "pipeline",
           "single": false
         }

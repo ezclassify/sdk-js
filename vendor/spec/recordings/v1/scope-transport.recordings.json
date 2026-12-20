@@ -2,6 +2,41 @@
   "engineVersion": "1.0.0-dev.30",
   "openapiVersion": "1.0.0-dev.30",
   "responses": {
+    "11b38dfcc4eeb35653fc793bc8783db59a6ac3f3de174b4800a14ac18832d6a3": {
+      "argsSummary": "[[{\"categoryId\":\"authority\",\"conceptId\":\"AUTH-X\",\"confidence\":\"certain\",\"sour...",
+      "method": "process",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "authority",
+            "conceptId": "AUTH-X",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "authority",
+              "conceptId": "AUTH-X"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [],
+        "inputWasValid": true,
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "AUTH-X",
+        "renders": {},
+        "valid": true,
+        "warnings": []
+      }
+    },
     "11eeff2b12fad88d57314e91da58d420a1b99169509c4f4496606dda44e11abf": {
       "argsSummary": "[[[{\"categoryId\":\"level\",\"conceptId\":\"LOW\",\"confidence\":\"certain\",\"source\":\"u...",
       "method": "aggregateAssertions",
@@ -31,40 +66,36 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "HIGH"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           },
           {
-            "category": "authority",
+            "categoryId": "authority",
             "concepts": [
               "AUTH-X"
             ],
-            "operation": "union",
             "reason": "Kept every distinct value from the participating inputs."
           },
           {
-            "category": "origin",
+            "categoryId": "origin",
             "concepts": [
               "ORIG"
             ],
-            "operation": "union",
             "reason": "Kept every distinct value from the participating inputs."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HIGH",
         "valid": true,
         "warnings": []
       }
     },
-    "2237808f6a6672c46285a394d977213051568b283e8dade5fda40ecff591568a": {
-      "argsSummary": "[[[{\"categoryId\":\"origin\",\"conceptId\":\"ORIG\",\"confidence\":\"certain\",\"source\":...",
-      "method": "aggregateAssertions",
+    "270ad48ea818d1a8705e0dc9cfe0d00f4fcc875ec68f1c34e21f3fbb8612bd03": {
+      "argsSummary": "[[{\"categoryId\":\"origin\",\"conceptId\":\"ORIG\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "process",
       "response": {
         "appliedFixes": [],
         "assertions": [
@@ -76,58 +107,34 @@
             "value": "ABCXYZ"
           }
         ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "origin",
+              "conceptId": "ORIG",
+              "value": "ABCXYZ"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
         "errors": [
           {
             "categoryId": "authority",
-            "constraintId": "_required-category:authority",
-            "message": "Authority is required."
+            "id": "e1",
+            "kind": "required-category",
+            "message": "Authority is required.",
+            "ruleId": "authority-required"
           }
         ],
-        "explanations": [
-          {
-            "category": "origin",
-            "concepts": [
-              "ORIG"
-            ],
-            "operation": "union",
-            "reason": "Kept every distinct value from the participating inputs."
-          }
-        ],
+        "inputWasValid": false,
         "notices": [],
         "proposedFixes": [],
         "rendered": "ORIG=ABCXYZ",
+        "renders": {},
         "valid": false,
-        "warnings": []
-      }
-    },
-    "29e1f058424e139f731d62c6cadabca0eee6b753eedd0a93d160c7dd07fb3966": {
-      "argsSummary": "[[[{\"categoryId\":\"authority\",\"conceptId\":\"AUTH-X\",\"confidence\":\"certain\",\"sou...",
-      "method": "aggregateAssertions",
-      "response": {
-        "appliedFixes": [],
-        "assertions": [
-          {
-            "categoryId": "authority",
-            "conceptId": "AUTH-X",
-            "confidence": "certain",
-            "source": "user"
-          }
-        ],
-        "errors": [],
-        "explanations": [
-          {
-            "category": "authority",
-            "concepts": [
-              "AUTH-X"
-            ],
-            "operation": "union",
-            "reason": "Kept every distinct value from the participating inputs."
-          }
-        ],
-        "notices": [],
-        "proposedFixes": [],
-        "rendered": "AUTH-X",
-        "valid": true,
         "warnings": []
       }
     },
@@ -135,42 +142,23 @@
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"HIGH\",\"confidence\":\"certain\",\"source\":\"u...",
       "method": "render",
       "response": {
-        "result": "HIGH/AUTH-X"
-      }
-    },
-    "353ea26dbaef0be8082b69b5275b54731e7e74655a6beab22d90ca6b6be19873": {
-      "argsSummary": "[[{\"categoryId\":\"authority\",\"conceptId\":\"AUTH-Y\",\"confidence\":\"certain\",\"sour...",
-      "method": "process",
-      "response": {
-        "appliedFixes": [],
-        "assertions": [
-          {
-            "categoryId": "authority",
-            "conceptId": "AUTH-Y",
-            "confidence": "certain",
-            "source": "user"
-          }
-        ],
         "assessment": {
           "collapsed": [],
           "conflicts": [],
           "emitted": [
             {
+              "categoryId": "level",
+              "conceptId": "HIGH"
+            },
+            {
               "categoryId": "authority",
-              "conceptId": "AUTH-Y"
+              "conceptId": "AUTH-X"
             }
           ],
           "omitted": [],
           "unrepresentable": []
         },
-        "errors": [],
-        "inputWasValid": true,
-        "notices": [],
-        "proposedFixes": [],
-        "rendered": "AUTH-Y",
-        "renders": {},
-        "valid": true,
-        "warnings": []
+        "rendered": "HIGH/AUTH-X"
       }
     },
     "3d2736d89ca5bd8060e4c6e47a6bd6d8922939afa172583416b3dacbffcabc21": {
@@ -202,32 +190,28 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "HIGH"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           },
           {
-            "category": "authority",
+            "categoryId": "authority",
             "concepts": [
               "AUTH-X"
             ],
-            "operation": "union",
             "reason": "Kept every distinct value from the participating inputs."
           },
           {
-            "category": "origin",
+            "categoryId": "origin",
             "concepts": [
               "ORIG"
             ],
-            "operation": "union",
             "reason": "Kept every distinct value from the participating inputs."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HIGH/AUTH-X/ORIG=ABCXYZ",
         "valid": true,
         "warnings": []
@@ -319,32 +303,28 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "HIGH"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           },
           {
-            "category": "authority",
+            "categoryId": "authority",
             "concepts": [
               "AUTH-X"
             ],
-            "operation": "union",
             "reason": "Kept every distinct value from the participating inputs."
           },
           {
-            "category": "origin",
+            "categoryId": "origin",
             "concepts": [
               "ORIG"
             ],
-            "operation": "union",
             "reason": "Kept every distinct value from the participating inputs."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HIGH/AUTH-X/ORIG=ABCXYZ",
         "valid": true,
         "warnings": []
@@ -380,8 +360,17 @@
         "errors": [
           {
             "categoryId": "level",
-            "constraintId": "_required-category:level",
-            "message": "Level is required."
+            "id": "e1",
+            "kind": "required-category",
+            "message": "Level is required.",
+            "ruleId": "level-required"
+          },
+          {
+            "categoryId": "authority",
+            "id": "e2",
+            "kind": "required-category",
+            "message": "Authority is required.",
+            "ruleId": "authority-required"
           }
         ],
         "inputWasValid": false,
@@ -393,15 +382,50 @@
         "warnings": []
       }
     },
-    "8556c35c4c9c9296270a280e2f9ca92e812d6d96ad097a1c656ad954b8702158": {
-      "argsSummary": "[[{\"categoryId\":\"authority\",\"conceptId\":\"AUTH-X\",\"confidence\":\"certain\",\"sour...",
+    "83f5b5f083a17c3000de80e609cfa37cd126ad0c7551ba38f29f71e4689b630d": {
+      "argsSummary": "[[{\"categoryId\":\"authority\",\"conceptId\":\"AUTH-Y\",\"confidence\":\"certain\",\"sour...",
       "method": "process",
       "response": {
         "appliedFixes": [],
         "assertions": [
           {
             "categoryId": "authority",
-            "conceptId": "AUTH-X",
+            "conceptId": "AUTH-Y",
+            "confidence": "certain",
+            "source": "user"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [],
+          "omitted": [
+            {
+              "categoryId": "authority",
+              "conceptId": "AUTH-Y"
+            }
+          ],
+          "unrepresentable": []
+        },
+        "errors": [],
+        "inputWasValid": true,
+        "notices": [],
+        "proposedFixes": [],
+        "rendered": "",
+        "renders": {},
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "85b890c961edfca9377756f62d5302f5862d9b0118abcbbca350e21ddc9ed538": {
+      "argsSummary": "[[{\"categoryId\":\"authority\",\"conceptId\":\"AUTH-Y\",\"confidence\":\"certain\",\"sour...",
+      "method": "process",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "authority",
+            "conceptId": "AUTH-Y",
             "confidence": "certain",
             "source": "user"
           }
@@ -412,7 +436,7 @@
           "emitted": [
             {
               "categoryId": "authority",
-              "conceptId": "AUTH-X"
+              "conceptId": "AUTH-Y"
             }
           ],
           "omitted": [],
@@ -422,15 +446,15 @@
         "inputWasValid": true,
         "notices": [],
         "proposedFixes": [],
-        "rendered": "AUTH-X",
+        "rendered": "AUTH-Y",
         "renders": {},
         "valid": true,
         "warnings": []
       }
     },
-    "8da300bfe683ef42ec79e11f3421dbb28a536da0925d2232c1e8243faba3075e": {
-      "argsSummary": "[[{\"categoryId\":\"origin\",\"conceptId\":\"ORIG\",\"confidence\":\"certain\",\"source\":\"...",
-      "method": "process",
+    "8bfef0e8f48f8d3caa25a393c58d62e9c9101669f237c384c8694171a2b96950": {
+      "argsSummary": "[[[{\"categoryId\":\"origin\",\"conceptId\":\"ORIG\",\"confidence\":\"certain\",\"source\":...",
+      "method": "aggregateAssertions",
       "response": {
         "appliedFixes": [],
         "assertions": [
@@ -442,31 +466,26 @@
             "value": "ABCXYZ"
           }
         ],
-        "assessment": {
-          "collapsed": [],
-          "conflicts": [],
-          "emitted": [
-            {
-              "categoryId": "origin",
-              "conceptId": "ORIG",
-              "value": "ABCXYZ"
-            }
-          ],
-          "omitted": [],
-          "unrepresentable": []
-        },
         "errors": [
           {
             "categoryId": "authority",
-            "constraintId": "_required-category:authority",
-            "message": "Authority is required."
+            "id": "e1",
+            "kind": "required-category",
+            "message": "Authority is required.",
+            "ruleId": "authority-required"
           }
         ],
-        "inputWasValid": false,
+        "explanations": [
+          {
+            "categoryId": "origin",
+            "concepts": [
+              "ORIG"
+            ],
+            "reason": "Kept every distinct value from the participating inputs."
+          }
+        ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "ORIG=ABCXYZ",
-        "renders": {},
         "valid": false,
         "warnings": []
       }
@@ -520,7 +539,20 @@
       "argsSummary": "[[{\"categoryId\":\"origin\",\"conceptId\":\"ORIG\",\"confidence\":\"certain\",\"source\":\"...",
       "method": "render",
       "response": {
-        "result": ""
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [],
+          "omitted": [
+            {
+              "categoryId": "origin",
+              "conceptId": "ORIG",
+              "value": "ABCXYZ"
+            }
+          ],
+          "unrepresentable": []
+        },
+        "rendered": ""
       }
     },
     "acb13d0a87e5d306d8d14f9a98cd2288e9ca0fc780cc108a1fc1e655fb7d7db9": {
@@ -540,57 +572,66 @@
         "errors": [
           {
             "categoryId": "level",
-            "constraintId": "_required-category:level",
-            "message": "Level is required."
+            "id": "e1",
+            "kind": "required-category",
+            "message": "Level is required.",
+            "ruleId": "level-required"
+          },
+          {
+            "categoryId": "authority",
+            "id": "e2",
+            "kind": "required-category",
+            "message": "Authority is required.",
+            "ruleId": "authority-required"
           }
         ],
         "explanations": [
           {
-            "category": "origin",
+            "categoryId": "origin",
             "concepts": [
               "ORIG"
             ],
-            "operation": "union",
             "reason": "Kept every distinct value from the participating inputs."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "ORIG=ABCXYZ",
         "valid": false,
         "warnings": []
       }
     },
-    "b24c0f697e647cbe1f7453ddeb05b0fc05f6647dc93205d73418c5433cdc4ea4": {
-      "argsSummary": "[[{\"categoryId\":\"authority\",\"conceptId\":\"AUTH-Y\",\"confidence\":\"certain\",\"sour...",
+    "b39cfaa77a7c05834084206c72ccd1a08fa966c33c1cc3e16424728173a5a9bd": {
+      "argsSummary": "[[{\"categoryId\":\"origin\",\"conceptId\":\"ORIG\",\"confidence\":\"certain\",\"source\":\"...",
       "method": "process",
       "response": {
         "appliedFixes": [],
         "assertions": [
           {
-            "categoryId": "authority",
-            "conceptId": "AUTH-Y",
+            "categoryId": "origin",
+            "conceptId": "ORIG",
             "confidence": "certain",
-            "source": "user"
+            "source": "user",
+            "value": "ABCXYZ"
           }
         ],
         "assessment": {
           "collapsed": [],
           "conflicts": [],
-          "emitted": [],
-          "omitted": [
+          "emitted": [
             {
-              "categoryId": "authority",
-              "conceptId": "AUTH-Y"
+              "categoryId": "origin",
+              "conceptId": "ORIG",
+              "value": "ABCXYZ"
             }
           ],
+          "omitted": [],
           "unrepresentable": []
         },
         "errors": [],
         "inputWasValid": true,
         "notices": [],
         "proposedFixes": [],
-        "rendered": "",
+        "rendered": "ORIG=ABCXYZ",
         "renders": {},
         "valid": true,
         "warnings": []
@@ -642,39 +683,31 @@
         "warnings": []
       }
     },
-    "d6301e7c9fd4305df0b666f440c8d630dd85867be7e95743eebc44417fa75358": {
-      "argsSummary": "[[{\"categoryId\":\"origin\",\"conceptId\":\"ORIG\",\"confidence\":\"certain\",\"source\":\"...",
-      "method": "process",
+    "d963967fe5ca523347a0fa4fe01b18f7057bc7f1f8fdd82d2b389999f000e9d8": {
+      "argsSummary": "[[[{\"categoryId\":\"authority\",\"conceptId\":\"AUTH-X\",\"confidence\":\"certain\",\"sou...",
+      "method": "aggregateAssertions",
       "response": {
         "appliedFixes": [],
         "assertions": [
           {
-            "categoryId": "origin",
-            "conceptId": "ORIG",
+            "categoryId": "authority",
+            "conceptId": "AUTH-X",
             "confidence": "certain",
-            "source": "user",
-            "value": "ABCXYZ"
+            "source": "user"
           }
         ],
-        "assessment": {
-          "collapsed": [],
-          "conflicts": [],
-          "emitted": [
-            {
-              "categoryId": "origin",
-              "conceptId": "ORIG",
-              "value": "ABCXYZ"
-            }
-          ],
-          "omitted": [],
-          "unrepresentable": []
-        },
         "errors": [],
-        "inputWasValid": true,
+        "explanations": [
+          {
+            "categoryId": "authority",
+            "concepts": [
+              "AUTH-X"
+            ],
+            "reason": "Kept every distinct value from the participating inputs."
+          }
+        ],
         "notices": [],
-        "proposedFixes": [],
-        "rendered": "ORIG=ABCXYZ",
-        "renders": {},
+        "rendered": "AUTH-X",
         "valid": true,
         "warnings": []
       }
@@ -683,7 +716,24 @@
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"HIGH\",\"confidence\":\"certain\",\"source\":\"u...",
       "method": "render",
       "response": {
-        "result": "HIGH"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "HIGH"
+            }
+          ],
+          "omitted": [
+            {
+              "categoryId": "authority",
+              "conceptId": "AUTH-X"
+            }
+          ],
+          "unrepresentable": []
+        },
+        "rendered": "HIGH"
       }
     }
   },

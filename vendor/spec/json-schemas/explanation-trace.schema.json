@@ -2,64 +2,28 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "definitions": {
         "AggregateExplanation": {
-            "description": "One decision in a rollup. Later steps can replace an intermediate result. Read the final marking from the result that carries these decisions.",
+            "description": "Why the combined marking holds what it does in one category.",
             "properties": {
-                "categories": {
-                    "description": "Category ids considered together by a cross-category operation.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "category": {
-                    "description": "Id of the category the decision concerns.",
+                "categoryId": {
+                    "description": "Category the explanation concerns.",
                     "type": "string"
                 },
                 "concepts": {
-                    "description": "Concept ids selected or affected by the operation.",
-                    "items": {
-                        "type": "string"
-                    },
+                    "description": "Concept ids in the final result for `categoryId`, when applicable.",
+                    "items": { "type": "string" },
                     "type": "array"
-                },
-                "fallbackApplied": {
-                    "description": "Id of the concept the scheme substituted for the intersection.",
-                    "type": "string"
-                },
-                "intersection": {
-                    "description": "Concept ids common to the contributors before any fallback. An empty array means they shared no concept in the intersection.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "operation": {
-                    "description": "The rollup operator or pipeline action that made the decision.",
-                    "type": "string"
-                },
-                "pipelineId": {
-                    "description": "Id of the rollup pipeline that made this decision.",
-                    "type": "string"
                 },
                 "reason": {
-                    "description": "Why the operation produced this outcome for the contributing markings.",
+                    "description": "Why these markings produced this outcome.",
                     "type": "string"
-                },
-                "schemeId": {
-                    "description": "Target scheme id when the evaluation combines results from several schemes.",
-                    "type": "string"
-                },
-                "step": {
-                    "description": "One-based position of the step within its pipeline.",
-                    "minimum": 1,
-                    "type": "integer"
                 }
             },
-            "required": ["operation", "category", "reason"],
+            "required": ["categoryId", "reason"],
             "type": "object"
         },
         "Assertion": {
             "description": "A concept asserted in a category during processing, with how it was produced and where it came from.\n\nAssertions are the core data unit flowing through the engine pipeline. `confidence` records how the assertion was produced: `'certain'` when read or handed in as stated, `'inferred'` when an inference rule added it, and `'repaired'` when the engine added or rewrote it while repairing the marking. `source` says where the assertion came from.",
+            "not": { "required": ["sourceRule", "sourceCode"] },
             "properties": {
                 "categoryId": {
                     "description": "The id of the category the concept is asserted in.",
@@ -78,15 +42,19 @@
                     "type": "string"
                 },
                 "source": {
-                    "description": "Where this assertion came from. An open string: the engine labels the facts it adds, and a caller or a host may label the facts it hands in however it likes.\n\nFour labels mean the engine derived the fact, so it derives the fact again each time it settles a marking: `infer`, and `repair` with a `sourceRule`, a fact a scheme rule adds; `default`, a category's default concept; and `context`, a value a part took from its whole. When validate, process or explain settles a marking, a fact handed in under one of them is set aside and comes back only if the engine derives it again, so no label can make a removal silent.\n\nEvery other label is the author's statement and is kept as given: `parse` (read from text), `user` (handed in by a caller), `aggregate` (a value a rollup states as its own, even one a contributor derived or took from its whole), every other label the engine writes on a result, and any label a caller or host chooses, such as `stated`.",
+                    "description": "Where this assertion came from. An open string: the engine labels the facts it adds, and a caller or a host may label the facts it hands in however it likes.\n\nFour labels mean the engine derived the fact, so it derives the fact again each time it settles a marking. These are `infer`, `repair` with either `sourceRule` or `sourceCode`, `default` for a category default, and `whole` for a value a part took from its whole. When validate, process or explain settles a marking, a fact handed in under one of them is set aside and comes back only if the engine derives it again, so no label can make a removal silent.\n\nEvery other label is the author's statement and is kept as given: `parse` (read from text), `user` (handed in by a caller), `aggregate` (a value a rollup states as its own, even one a contributor derived or took from its whole), every other label the engine writes on a result, and any label a caller or host chooses, such as `stated`.",
+                    "type": "string"
+                },
+                "sourceCode": {
+                    "description": "Engine cause of a derived fact when no authored rule produced it. Examples include `tier-child-requires-parent` and `header-of-stated-member`. The set is open. An assertion cannot have both `sourceCode` and `sourceRule`.",
                     "type": "string"
                 },
                 "sourceRule": {
-                    "description": "The id of the scheme rule that produced this assertion, when one did. Otherwise an engine-owned id beginning with `_`, set when the scheme's structure, not a rule, added the assertion. The engine writes two: `_tier_child_requires_parent` (a tier parent required by a stated child) and `_header_of_stated_member` (a header filled in for a stated member). A scheme rule id never begins with `_`.",
+                    "description": "The authored rule that produced this assertion, when one did.",
                     "type": "string"
                 },
                 "value": {
-                    "description": "The value of a concept that takes one (`text_input`).\n\nA value handed in is read the way a value in text is: it settles in the spelling the concept's encoding stores. One the encoding cannot read is reported as the error `_invalid_assertion_value`, and a concept that takes a value, handed in with none, as `_missing_assertion_value`. See `ValidationError`.",
+                    "description": "The value of a concept that takes one (`text_input`).\n\nA value handed in is read the way a value in text is: it settles in the spelling the concept's encoding stores. One the encoding cannot read is reported as the error `invalid-assertion-value`, and a concept that takes a value, handed in with none, as `missing-assertion-value`. See `ValidationError`.",
                     "type": "string"
                 }
             },
@@ -97,6 +65,23 @@
             "description": "Confidence assigned to an assertion by the processing pipeline.",
             "enum": ["certain", "inferred", "repaired"],
             "type": "string"
+        },
+        "ConceptColor": {
+            "description": "Portable scheme-default display colors, carried as a text/background pair so contrast is authored together. In category mode they are declared only on concepts in the category named by `render.color_from`; consuming hosts may override them.\n\nBoth values are CSS hex (`#rgb` or `#rrggbb`). The pair travels together so a host never composes one authored color against an unknown surface (the white-on-white failure mode).",
+            "properties": {
+                "background": {
+                    "description": "Background color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                },
+                "text": {
+                    "description": "Text/foreground color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                }
+            },
+            "required": ["background", "text"],
+            "type": "object"
         },
         "TraceEntry": {
             "description": "One step in the engine's explanation trace: which stage acted, what it did, and which concept/rule was involved.\n\nLives in `ExplanationTrace.entries`. Consumers use the trace to render a \"why was this marking produced?\" breakdown. `stage` is one of `parse | repair | infer | validate | render`; `conceptId` and `ruleId` identify the specific element that drove the action.",
@@ -126,14 +111,12 @@
                     "type": "string"
                 },
                 "stage": {
-                    "description": "The pipeline stage that acted, such as `parse`, `normalize`, `repair`, `infer`, `validate`, `render`, `aggregate` or `context`. An open string.",
+                    "description": "The pipeline stage that acted, such as `parse`, `normalize`, `repair`, `infer`, `validate`, `render`, `aggregate` or `whole`. The latter records a value a part took from its whole. The set is open.",
                     "type": "string"
                 },
                 "triggerConceptIds": {
                     "description": "Concept IDs that triggered the rule producing this entry.",
-                    "items": {
-                        "type": "string"
-                    },
+                    "items": { "type": "string" },
                     "type": "array"
                 }
             },
@@ -193,47 +176,47 @@
         "TraceValidationIssue": {
             "description": "Validation issue recorded in an explanation trace: the constraint that failed and its message, and nothing else. The category, severity and concepts of the error it came from belong to the error, which a validate or process result reports in `errors`.",
             "properties": {
-                "constraintId": {
-                    "description": "The id of the constraint that failed.",
+                "kind": {
+                    "description": "The same open classification as `ValidationError.kind`.",
                     "type": "string"
                 },
                 "message": {
                     "description": "What is wrong, in words.",
                     "type": "string"
+                },
+                "ruleId": {
+                    "description": "The authored rule's id, present only for a rule failure.",
+                    "type": "string"
                 }
             },
-            "required": ["constraintId", "message"],
+            "required": ["kind", "message"],
             "type": "object"
         }
     },
     "description": "Full pipeline trace for one marking: parse input, repairs applied, inferences drawn, validation errors, and the final output.\n\nWhat `explain` returns, and nothing else. It takes what `process` takes and answers why the engine settled the marking the way it did, step by step. No other result carries it, because their callers want the answer rather than the working. Debug tools use this to explain why a marking was accepted or rejected. `repairs` lists each repair rule that fired and the before/after strings. `inferences` lists each inference rule that added a concept and the reason text.",
     "properties": {
+        "displayColor": {
+            "$ref": "#/definitions/ConceptColor",
+            "description": "Resolved color of the settled marking, when available."
+        },
         "entries": {
             "description": "Every step the pipeline took, in the order it took them.",
-            "items": {
-                "$ref": "#/definitions/TraceEntry"
-            },
+            "items": { "$ref": "#/definitions/TraceEntry" },
             "type": "array"
         },
         "explanations": {
-            "description": "How the supplied `parts` combined for comparison with the whole. Omitted when the engine made no rollup decisions for those parts.",
-            "items": {
-                "$ref": "#/definitions/AggregateExplanation"
-            },
+            "description": "How `document.parts` combined for comparison with the whole. Omitted when the engine made no rollup decisions for those parts.",
+            "items": { "$ref": "#/definitions/AggregateExplanation" },
             "type": "array"
         },
         "finalAssertions": {
             "description": "The assertions the pipeline settled on, listed in print order as a validate result's `assertions` are.",
-            "items": {
-                "$ref": "#/definitions/Assertion"
-            },
+            "items": { "$ref": "#/definitions/Assertion" },
             "type": "array"
         },
         "inferences": {
             "description": "Each concept an inference rule added, in the order added.",
-            "items": {
-                "$ref": "#/definitions/TraceInference"
-            },
+            "items": { "$ref": "#/definitions/TraceInference" },
             "type": "array"
         },
         "input": {
@@ -246,9 +229,7 @@
         },
         "repairs": {
             "description": "Each repair rule that rewrote the input, in the order applied.",
-            "items": {
-                "$ref": "#/definitions/TraceRepair"
-            },
+            "items": { "$ref": "#/definitions/TraceRepair" },
             "type": "array"
         },
         "schemeId": {
@@ -257,9 +238,7 @@
         },
         "validationErrors": {
             "description": "The constraints the settled marking violates.",
-            "items": {
-                "$ref": "#/definitions/TraceValidationIssue"
-            },
+            "items": { "$ref": "#/definitions/TraceValidationIssue" },
             "type": "array"
         }
     },

@@ -1,148 +1,45 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "definitions": {
-        "AccessComparisonResult": {
-            "description": "Machine-readable result of one access-rule comparison.",
-            "properties": {
-                "left": {
-                    "$ref": "#/definitions/AccessOperand",
-                    "description": "Left comparison operand."
-                },
-                "matched": {
-                    "description": "Whether the comparison succeeded.",
-                    "type": "boolean"
-                },
-                "missing": {
-                    "description": "Required values missing from the evaluated operand, when applicable.",
-                    "items": {},
-                    "type": "array"
-                },
-                "operator": {
-                    "description": "Policy operator applied to the operands.",
-                    "type": "string"
-                },
-                "right": {
-                    "$ref": "#/definitions/AccessOperand",
-                    "description": "Right comparison operand."
-                }
-            },
-            "required": ["left", "operator", "right", "matched"],
-            "type": "object"
-        },
-        "AccessOperand": {
-            "description": "Typed operand captured while an access rule is evaluated.",
-            "properties": {
-                "assertions": {
-                    "description": "Assertions addressed by an assertion operand.",
-                    "items": {
-                        "$ref": "#/definitions/AssertionReference"
-                    },
-                    "type": "array"
-                },
-                "categoryId": {
-                    "description": "Category addressed by an assertion operand.",
-                    "type": "string"
-                },
-                "path": {
-                    "description": "Dot-path for subject or context operands.",
-                    "type": "string"
-                },
-                "source": {
-                    "$ref": "#/definitions/AccessOperandSource",
-                    "description": "Source domain from which the value was read."
-                },
-                "value": {
-                    "description": "Literal or resolved opaque value."
-                }
-            },
-            "required": ["source"],
-            "type": "object"
-        },
-        "AccessOperandSource": {
-            "description": "Source of one operand in an access-policy comparison.",
-            "enum": ["subject", "context", "assertion", "literal"],
-            "type": "string"
-        },
-        "AccessRuleActivation": {
-            "description": "Machine-readable record of why an access rule activated.",
-            "properties": {
-                "assertions": {
-                    "description": "Assertions that activated the rule.",
-                    "items": {
-                        "$ref": "#/definitions/AssertionReference"
-                    },
-                    "type": "array"
-                },
-                "contextPaths": {
-                    "description": "Context paths consulted by activation.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "matched": {
-                    "description": "Whether the rule's activation predicate matched.",
-                    "type": "boolean"
-                }
-            },
-            "required": ["matched", "assertions", "contextPaths"],
-            "type": "object"
-        },
         "AccessRuleResult": {
-            "description": "Result of evaluating a single qualified access rule entry.",
+            "description": "What a single qualified access rule decided about the marking.",
+            "if": {
+                "properties": {
+                    "outcome": {
+                        "const": "denied",
+                        "description": "The rule applied and denied access.",
+                        "type": "string"
+                    }
+                },
+                "required": ["outcome"]
+            },
             "properties": {
-                "activation": {
-                    "$ref": "#/definitions/AccessRuleActivation",
-                    "description": "Machine-readable activation basis."
-                },
-                "comparisons": {
-                    "description": "Machine-readable comparisons evaluated by the rule.",
-                    "items": {
-                        "$ref": "#/definitions/AccessComparisonResult"
-                    },
-                    "type": "array"
-                },
-                "granted": {
-                    "description": "Whether this rule passed.",
-                    "type": "boolean"
-                },
                 "modernizedFrom": {
-                    "description": "Deprecated-to-current concept substitutions that processing applied to the data before this rule was evaluated.\n\nPresent only when the data carried a deprecated concept. It completes the explanation of the decision: the marking the document bears, the current concept it resolved to, and the comparison this rule actually made. A consumer showing why access was granted or denied should surface it, so the verdict is never reported against a concept the reader never saw.",
-                    "items": {
-                        "$ref": "#/definitions/ConceptModernization"
-                    },
+                    "description": "Deprecated-to-current concept substitutions that processing applied to the data before this rule was evaluated.\n\nPresent only when the data carried a deprecated concept. It completes the explanation of the decision: the marking the document bears, the current concept it resolved to, and the outcome for that concept. A consumer showing why access was granted or denied should surface it, so the verdict is never reported against a concept the reader never saw.",
+                    "items": { "$ref": "#/definitions/ConceptModernization" },
                     "type": "array"
                 },
                 "name": {
-                    "description": "Rule name from the access policy (for display).",
+                    "description": "Name to show in a decision explanation.",
+                    "type": "string"
+                },
+                "outcome": {
+                    "description": "Granted or denied when the rule applied, not-applicable when it did not match the marking.",
+                    "enum": ["granted", "not-applicable", "denied"],
                     "type": "string"
                 },
                 "reason": {
-                    "description": "Denial reason from the rule definition or generated explanation.",
+                    "description": "Why the rule reached its decision. Required for a denial.",
+                    "minLength": 1,
                     "type": "string"
                 },
                 "rule": {
                     "$ref": "#/definitions/RuleReference",
                     "description": "Qualified rule identity and semantic digest."
-                },
-                "ruleIndex": {
-                    "description": "Zero-based index of the rule in the access policy's evaluated rules.",
-                    "type": "integer"
-                },
-                "skipped": {
-                    "description": "Whether the rule was skipped because its activation did not match.",
-                    "type": "boolean"
                 }
             },
-            "required": [
-                "ruleIndex",
-                "name",
-                "granted",
-                "skipped",
-                "activation",
-                "comparisons",
-                "rule"
-            ],
+            "required": ["name", "outcome", "rule"],
+            "then": { "required": ["reason"] },
             "type": "object"
         },
         "ArtifactKind": {
@@ -180,27 +77,8 @@
             "required": ["kind", "id", "version"],
             "type": "object"
         },
-        "AssertionReference": {
-            "description": "Compact reference to an assertion without engine-production metadata.",
-            "properties": {
-                "categoryId": {
-                    "description": "Category containing the asserted concept.",
-                    "type": "string"
-                },
-                "conceptId": {
-                    "description": "Asserted concept identifier.",
-                    "type": "string"
-                },
-                "value": {
-                    "description": "Captured value for value-bearing concepts.",
-                    "type": "string"
-                }
-            },
-            "required": ["categoryId", "conceptId"],
-            "type": "object"
-        },
         "ConceptModernization": {
-            "description": "One deprecated-to-current concept substitution that processing applied before an access rule was evaluated.\n\nThe id fields are machine keys; the `*Display` companions carry the rendered marking view, following the same split as `missing` / `missingDisplay`.",
+            "description": "One deprecated-to-current concept substitution that processing applied before an access rule was evaluated.\n\nThe two display strings are the forms a reader sees in the marking.",
             "properties": {
                 "conceptDisplay": {
                     "description": "Resolved operational display for `conceptId`.",
@@ -247,10 +125,14 @@
             "type": "object"
         },
         "Warning": {
-            "description": "A non-blocking informational signal surfaced in a result's `warnings`.\n\nUnlike `ValidationError`, warnings never affect `valid`. `kind: 'deprecation'` fires when a deprecated concept is asserted, and `replacement` names a suggested successor concept. `kind: 'rule'` fires when a scheme's authored `warn` rule matches the marking, with the rule's id as `ruleId`. `kind: 'notice'` is the engine speaking about the operation itself rather than about anything the scheme declares; its `ruleId`, when present, is an engine-reserved id beginning with `_`, the same convention a `ValidationError` follows.\n\nA marking's warnings come in a fixed order: deprecations first, then the scheme's rule warnings in the order the scheme declares its rules, then the engine's notices. An aggregate's warnings are about the rolled-up marking, not about each marking that fed it.",
+            "description": "A non-blocking informational signal surfaced in a result's `warnings`.\n\nUnlike `ValidationError`, warnings never affect `valid`. `kind: 'deprecation'` fires when a deprecated concept is asserted, and `replacement` names a suggested successor concept. `kind: 'rule'` fires when a scheme's authored `warn` rule matches the marking, with the rule's id as `ruleId`. A `notice` explains the operation itself and can carry a machine-readable code such as `whole-unverified`.\n\nA marking's warnings come in a fixed order: deprecations first, then the scheme's rule warnings in the order the scheme declares its rules, then the engine's notices. An aggregate's warnings are about the rolled-up marking, not about each marking that fed it.",
             "properties": {
                 "categoryId": {
                     "description": "Category this warning relates to (when applicable)",
+                    "type": "string"
+                },
+                "code": {
+                    "description": "Open engine code for a notice, when one is available.",
                     "type": "string"
                 },
                 "conceptId": {
@@ -278,7 +160,7 @@
                     "type": "string"
                 },
                 "ruleId": {
-                    "description": "The scheme rule that gave a `rule` warning, or the engine-reserved id of a `notice`. Absent on a deprecation warning.",
+                    "description": "Authored rule id for a rule warning.",
                     "type": "string"
                 }
             },
@@ -291,24 +173,20 @@
             "type": "string"
         }
     },
-    "description": "Overall access decision with per-rule breakdown.\n\nReturned by `AccessEngineAdapter.check()`. `granted` is `true` only when every non-skipped rule granted access. Inspect `rules` to surface per-category denial reasons in an authorization UI: each `AccessRuleResult` carries a human-readable `reason` field. A check that reaches its work ceiling is refused rather than answered, so `granted: false` always means a rule denied.",
+    "description": "Overall access decision with per-rule breakdown.\n\nReturned by `AccessEngineAdapter.check()`. `granted` is `true` only when every applicable rule granted access. Inspect `rules` to surface per-category denial reasons in an authorization UI: every denial carries a human-readable `reason`. A check that reaches its work ceiling is refused rather than answered, so `granted: false` always means a rule denied.",
     "properties": {
         "granted": {
-            "description": "True when every rule that was not skipped granted access.",
+            "description": "True when all applicable rules granted access.",
             "type": "boolean"
         },
         "rules": {
             "description": "One result per rule in the policy, in policy order.",
-            "items": {
-                "$ref": "#/definitions/AccessRuleResult"
-            },
+            "items": { "$ref": "#/definitions/AccessRuleResult" },
             "type": "array"
         },
         "warnings": {
             "description": "Warnings from preparing and evaluating the target, including automatic changes. Present on granted and denied decisions; empty when none apply.",
-            "items": {
-                "$ref": "#/definitions/Warning"
-            },
+            "items": { "$ref": "#/definitions/Warning" },
             "type": "array"
         }
     },

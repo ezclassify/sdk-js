@@ -65,7 +65,7 @@
                         "source": "user"
                     }
                 ],
-                { "surface": "alt" }
+                { "scope": "alt" }
             ],
             "expect": {
                 "assertions": [
@@ -88,7 +88,7 @@
                         "source": "user"
                     }
                 ],
-                { "outputFormat": "full", "surface": "alt" }
+                { "outputFormat": "full", "scope": "alt" }
             ],
             "expect": {
                 "assertions": [
@@ -119,7 +119,7 @@
                 ],
                 "banner"
             ],
-            "expect": { "result": "HIGH" },
+            "expect": { "rendered": "HIGH" },
             "fixture": "ref-scope-1",
             "method": "render",
             "name": "c2-render-banner-subset-format-emits-only-covered-level"
@@ -142,7 +142,7 @@
                 ],
                 "full"
             ],
-            "expect": { "result": "HIGH/AUTH-X" },
+            "expect": { "rendered": "HIGH/AUTH-X" },
             "fixture": "ref-scope-1",
             "method": "render",
             "name": "c2-render-full-format-emits-coverage-boundary"
@@ -158,7 +158,7 @@
                         "value": "ABCXYZ"
                     }
                 ],
-                { "outputFormat": "full", "surface": "alt" }
+                { "outputFormat": "full", "scope": "alt" }
             ],
             "expect": {
                 "assertions": [
@@ -188,7 +188,7 @@
                 ],
                 "banner"
             ],
-            "expect": { "result": "" },
+            "expect": { "rendered": "" },
             "fixture": "ref-scope-1",
             "method": "render",
             "name": "c3-render-capture-value-dropped-by-banner-projection"
@@ -307,7 +307,7 @@
                         "source": "user"
                     }
                 ],
-                { "outputFormat": "full", "surface": "alt" }
+                { "outputFormat": "full", "scope": "alt" }
             ],
             "expect": { "rendered": "AUTH-X", "valid": true },
             "fixture": "ref-scope-2",
@@ -325,11 +325,11 @@
                         "value": "ABCXYZ"
                     }
                 ],
-                { "outputFormat": "full", "surface": "alt" }
+                { "outputFormat": "full", "scope": "alt" }
             ],
             "expect": {
                 "errors": [
-                    { "categoryId": "authority", "constraintId": "_required-category:authority" }
+                    { "categoryId": "authority", "kind": "required-category", "ruleId": "authority-required" }
                 ],
                 "rendered": "ORIG=ABCXYZ",
                 "valid": false
@@ -352,7 +352,7 @@
                 { "outputFormat": "full" }
             ],
             "expect": {
-                "errors": [{ "categoryId": "level", "constraintId": "_required-category:level" }],
+                "errors": [{ "categoryId": "level", "kind": "required-category", "ruleId": "level-required" }, { "categoryId": "authority", "kind": "required-category", "ruleId": "authority-required" }],
                 "rendered": "ORIG=ABCXYZ",
                 "valid": false
             },
@@ -405,7 +405,7 @@
                         }
                     ]
                 ],
-                { "outputFormat": "full", "surface": "alt" }
+                { "outputFormat": "full", "scope": "alt" }
             ],
             "expect": { "rendered": "AUTH-X", "valid": true },
             "fixture": "ref-scope-2",
@@ -425,10 +425,10 @@
                         }
                     ]
                 ],
-                { "outputFormat": "full", "surface": "alt" }
+                { "outputFormat": "full", "scope": "alt" }
             ],
             "expect": {
-                "errors": [{ "categoryId": "authority", "constraintId": "_required-category:authority" }],
+                "errors": [{ "categoryId": "authority", "kind": "required-category", "ruleId": "authority-required" }],
                 "rendered": "ORIG=ABCXYZ",
                 "valid": false
             },
@@ -452,7 +452,7 @@
                 { "outputFormat": "full" }
             ],
             "expect": {
-                "errors": [{ "categoryId": "level", "constraintId": "_required-category:level" }],
+                "errors": [{ "categoryId": "level", "kind": "required-category", "ruleId": "level-required" }, { "categoryId": "authority", "kind": "required-category", "ruleId": "authority-required" }],
                 "rendered": "ORIG=ABCXYZ",
                 "valid": false
             },

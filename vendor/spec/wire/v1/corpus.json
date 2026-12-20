@@ -16,9 +16,7 @@
             "response": {
                 "body": {
                     "abiVersion": "v1",
-                    "engineSha": "",
                     "engineVersion": "1.0.0-dev.30",
-                    "gitTag": "",
                     "openapiVersion": "1.0.0-dev.30",
                     "status": "ok"
                 },
@@ -161,7 +159,7 @@
                     "content-type": "application/json",
                     "etag": "\"24582938fea639e1ddb8e671d66c58835c32633056b07b152dbefcdef24490e7\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -224,7 +222,7 @@
                     "content-type": "application/json",
                     "etag": "\"cb7852d210ea0ced6880519e63d62f6b18069ae33f7309182d731bae27ae875b\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "d8f7794274410313d668ffcb420853470f9968a627782115cff4986742c3c2d5",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -299,7 +297,7 @@
                     "content-type": "application/json",
                     "etag": "\"25108e7a3871b928d1f0bdc2edc22c2c3280f422472d46287dd1ee236cd4b143\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "26a2187951f62714f9cfb6221c086ab33a2e19435059708bccb7a29ad603acdb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -401,7 +399,7 @@
                                 {
                                     "determinedCoverage": null,
                                     "projectedCoverage": null,
-                                    "scopeId": "document"
+                                    "unitId": "document"
                                 }
                             ],
                             "unresolvedCount": 0
@@ -433,8 +431,8 @@
                             "proposedFixes": [],
                             "recognition": {
                                 "inputFormat": "default",
+                                "scope": "banner",
                                 "status": "complete",
-                                "surface": "banner",
                                 "unmatched": []
                             },
                             "rendered": "OPEN",
@@ -444,7 +442,6 @@
                             {
                                 "end": 4,
                                 "marking": "OPEN",
-                                "offsetEncoding": "utf-8-bytes",
                                 "start": 0
                             }
                         ]
@@ -452,7 +449,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -563,7 +560,6 @@
                                         "origin": "lexical",
                                         "passage": {
                                             "end": 33,
-                                            "offsetEncoding": "utf-8-bytes",
                                             "start": 5,
                                             "text": "This paragraph is sensitive."
                                         },
@@ -584,7 +580,7 @@
                                             "ruleId": "rule-sensitive"
                                         },
                                         "ruleName": "Sensitive Content",
-                                        "scopeId": "document"
+                                        "unitId": "document"
                                     }
                                 ],
                                 "rejectedFindingIds": [],
@@ -634,7 +630,6 @@
                                     {
                                         "determined": null,
                                         "end": 33,
-                                        "offsetEncoding": "utf-8-bytes",
                                         "projected": {
                                             "assertions": [
                                                 {
@@ -667,8 +662,8 @@
                                             "valid": true,
                                             "warnings": []
                                         },
-                                        "scopeId": "document",
-                                        "start": 0
+                                        "start": 0,
+                                        "unitId": "document"
                                     }
                                 ],
                                 "unresolvedFindingIds": [
@@ -723,11 +718,10 @@
                                 "excessLabels": [],
                                 "explanations": [
                                     {
-                                        "category": "level",
+                                        "categoryId": "level",
                                         "concepts": [
                                             "SENSITIVE"
                                         ],
-                                        "operation": "max",
                                         "reason": "Selected the highest severity."
                                     }
                                 ],
@@ -755,11 +749,10 @@
                                         "excessLabels": [],
                                         "explanations": [
                                             {
-                                                "category": "level",
+                                                "categoryId": "level",
                                                 "concepts": [
                                                     "SENSITIVE"
                                                 ],
-                                                "operation": "max",
                                                 "reason": "Selected the highest severity."
                                             }
                                         ],
@@ -776,7 +769,7 @@
                                         ],
                                         "rendered": "SENSITIVE"
                                     },
-                                    "scopeId": "document"
+                                    "unitId": "document"
                                 }
                             ],
                             "unresolvedCount": 1
@@ -808,8 +801,8 @@
                             "proposedFixes": [],
                             "recognition": {
                                 "inputFormat": "default",
+                                "scope": "banner",
                                 "status": "complete",
-                                "surface": "banner",
                                 "unmatched": []
                             },
                             "rendered": "OPEN",
@@ -819,7 +812,6 @@
                             {
                                 "end": 4,
                                 "marking": "OPEN",
-                                "offsetEncoding": "utf-8-bytes",
                                 "start": 0
                             }
                         ]
@@ -827,7 +819,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -950,7 +942,6 @@
                                         "origin": "lexical",
                                         "passage": {
                                             "end": 39,
-                                            "offsetEncoding": "utf-8-bytes",
                                             "start": 4,
                                             "text": "The launch date is in the handbook."
                                         },
@@ -972,7 +963,7 @@
                                             "ruleId": "rule-launch"
                                         },
                                         "ruleName": "Launch dates",
-                                        "scopeId": "document"
+                                        "unitId": "document"
                                     }
                                 ],
                                 "rejectedFindingIds": [],
@@ -1146,7 +1137,6 @@
                                     {
                                         "determined": null,
                                         "end": 39,
-                                        "offsetEncoding": "utf-8-bytes",
                                         "projected": {
                                             "assertions": [
                                                 {
@@ -1209,15 +1199,15 @@
                                                     "errors": [],
                                                     "label": "Record",
                                                     "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | Ends on 2036-12-05",
-                                                    "scopeId": "record",
+                                                    "scope": "record",
                                                     "valid": true
                                                 }
                                             ],
                                             "valid": true,
                                             "warnings": []
                                         },
-                                        "scopeId": "document",
-                                        "start": 0
+                                        "start": 0,
+                                        "unitId": "document"
                                     }
                                 ],
                                 "unresolvedFindingIds": [
@@ -1296,7 +1286,7 @@
                                         "errors": [],
                                         "label": "Record",
                                         "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | Ends on 2036-12-05",
-                                        "scopeId": "record",
+                                        "scope": "record",
                                         "valid": true
                                     }
                                 ],
@@ -1309,11 +1299,10 @@
                                 "excessLabels": [],
                                 "explanations": [
                                     {
-                                        "category": "level",
+                                        "categoryId": "level",
                                         "concepts": [
                                             "HIGH"
                                         ],
-                                        "operation": "max",
                                         "reason": "Selected the highest severity."
                                     }
                                 ],
@@ -1341,11 +1330,10 @@
                                         "excessLabels": [],
                                         "explanations": [
                                             {
-                                                "category": "level",
+                                                "categoryId": "level",
                                                 "concepts": [
                                                     "HIGH"
                                                 ],
-                                                "operation": "max",
                                                 "reason": "Selected the highest severity."
                                             }
                                         ],
@@ -1362,7 +1350,7 @@
                                         ],
                                         "rendered": "HIGH"
                                     },
-                                    "scopeId": "document"
+                                    "unitId": "document"
                                 }
                             ],
                             "unresolvedCount": 1
@@ -1394,8 +1382,8 @@
                             "proposedFixes": [],
                             "recognition": {
                                 "inputFormat": "marking/line",
+                                "scope": "marking",
                                 "status": "complete",
-                                "surface": "marking",
                                 "unmatched": []
                             },
                             "rendered": "LOW",
@@ -1405,7 +1393,6 @@
                             {
                                 "end": 3,
                                 "marking": "LOW",
-                                "offsetEncoding": "utf-8-bytes",
                                 "start": 0
                             }
                         ]
@@ -1413,7 +1400,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "5fc9f54110a41cbd75c8a5ce65bf719ae7e8881be90d31f26214671db6e5c8c6",
+                    "x-ezclassify-resolved-composition": "f0edb9f76e94d1e67f4fb2adf33d34962bd69969662494e4f087547ed1af7e6c",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -1450,18 +1437,20 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "unknown-finding",
-                    "error": "invalid_input"
+                    "detail": {
+                        "reason": "unknown-finding"
+                    },
+                    "message": "The document request is invalid."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
                 "statusDeclaredInContract": true
             },
-            "summary": "A decision on a finding the document does not hold is refused with the stable detail unknown-finding."
+            "summary": "A finding outside the current document returns INVALID_INPUT with reason unknown-finding."
         },
         {
             "assignedPerCall": [
@@ -1635,7 +1624,7 @@
                                         "errors": [],
                                         "label": "Record",
                                         "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
-                                        "scopeId": "record",
+                                        "scope": "record",
                                         "valid": true
                                     }
                                 ]
@@ -1726,7 +1715,7 @@
                                             "errors": [],
                                             "label": "Record",
                                             "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
-                                            "scopeId": "record",
+                                            "scope": "record",
                                             "valid": true
                                         }
                                     ],
@@ -1739,11 +1728,10 @@
                                     "excessLabels": [],
                                     "explanations": [
                                         {
-                                            "category": "level",
+                                            "categoryId": "level",
                                             "concepts": [
                                                 "HIGH"
                                             ],
-                                            "operation": "max",
                                             "reason": "Selected the highest severity."
                                         }
                                     ],
@@ -1814,7 +1802,6 @@
                                             "origin": "lexical",
                                             "passage": {
                                                 "end": 39,
-                                                "offsetEncoding": "utf-8-bytes",
                                                 "start": 4,
                                                 "text": "The launch date is in the handbook."
                                             },
@@ -1836,7 +1823,7 @@
                                                 "ruleId": "rule-launch"
                                             },
                                             "ruleName": "Launch dates",
-                                            "scopeId": "document"
+                                            "unitId": "document"
                                         }
                                     ],
                                     "rejectedFindingIds": [],
@@ -2133,7 +2120,7 @@
                                                         "errors": [],
                                                         "label": "Record",
                                                         "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
-                                                        "scopeId": "record",
+                                                        "scope": "record",
                                                         "valid": true
                                                     }
                                                 ],
@@ -2141,7 +2128,6 @@
                                                 "warnings": []
                                             },
                                             "end": 39,
-                                            "offsetEncoding": "utf-8-bytes",
                                             "projected": {
                                                 "assertions": [
                                                     {
@@ -2212,15 +2198,15 @@
                                                         "errors": [],
                                                         "label": "Record",
                                                         "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
-                                                        "scopeId": "record",
+                                                        "scope": "record",
                                                         "valid": true
                                                     }
                                                 ],
                                                 "valid": true,
                                                 "warnings": []
                                             },
-                                            "scopeId": "document",
-                                            "start": 0
+                                            "start": 0,
+                                            "unitId": "document"
                                         }
                                     ],
                                     "unresolvedFindingIds": []
@@ -2305,7 +2291,7 @@
                                             "errors": [],
                                             "label": "Record",
                                             "rendered": "Basis: EzRecord Handbook, EzRecord Office, rule 4.2 | By A. Reviewer | Ends on 2036-12-05",
-                                            "scopeId": "record",
+                                            "scope": "record",
                                             "valid": true
                                         }
                                     ],
@@ -2318,11 +2304,10 @@
                                     "excessLabels": [],
                                     "explanations": [
                                         {
-                                            "category": "level",
+                                            "categoryId": "level",
                                             "concepts": [
                                                 "HIGH"
                                             ],
-                                            "operation": "max",
                                             "reason": "Selected the highest severity."
                                         }
                                     ],
@@ -2349,11 +2334,10 @@
                                             "excessLabels": [],
                                             "explanations": [
                                                 {
-                                                    "category": "level",
+                                                    "categoryId": "level",
                                                     "concepts": [
                                                         "HIGH"
                                                     ],
-                                                    "operation": "max",
                                                     "reason": "Selected the highest severity."
                                                 }
                                             ],
@@ -2376,11 +2360,10 @@
                                             "excessLabels": [],
                                             "explanations": [
                                                 {
-                                                    "category": "level",
+                                                    "categoryId": "level",
                                                     "concepts": [
                                                         "HIGH"
                                                     ],
-                                                    "operation": "max",
                                                     "reason": "Selected the highest severity."
                                                 }
                                             ],
@@ -2397,7 +2380,7 @@
                                             ],
                                             "rendered": "HIGH"
                                         },
-                                        "scopeId": "document"
+                                        "unitId": "document"
                                     }
                                 ],
                                 "unresolvedCount": 0
@@ -2429,8 +2412,8 @@
                                 "proposedFixes": [],
                                 "recognition": {
                                     "inputFormat": "marking/line",
+                                    "scope": "marking",
                                     "status": "complete",
-                                    "surface": "marking",
                                     "unmatched": []
                                 },
                                 "rendered": "LOW",
@@ -2440,7 +2423,6 @@
                                 {
                                     "end": 3,
                                     "marking": "LOW",
-                                    "offsetEncoding": "utf-8-bytes",
                                     "start": 0
                                 }
                             ]
@@ -2449,7 +2431,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "5fc9f54110a41cbd75c8a5ce65bf719ae7e8881be90d31f26214671db6e5c8c6",
+                    "x-ezclassify-resolved-composition": "f0edb9f76e94d1e67f4fb2adf33d34962bd69969662494e4f087547ed1af7e6c",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2478,18 +2460,20 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "empty-document",
-                    "error": "invalid_input"
+                    "detail": {
+                        "reason": "empty-document"
+                    },
+                    "message": "The document request is invalid."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
                 "statusDeclaredInContract": true
             },
-            "summary": "An empty document is refused with a stable machine-readable detail."
+            "summary": "An empty document returns INVALID_INPUT with reason empty-document."
         },
         {
             "auth": {
@@ -2530,7 +2514,7 @@
                     "content-type": "application/json",
                     "etag": "\"9e366c420d7465805765f6bc079b5149873dc9d91b8b2276dffe37689dfdce89\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
+                    "x-ezclassify-resolved-composition": "e4b7bd2967e053924e290307a286f3c6193a5481eed995b9a05539717e4edddb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2584,7 +2568,7 @@
                     "content-type": "application/json",
                     "etag": "\"365f2fd99a5c7df963487be20f1902b14de570256d142e3459470a2820282732\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "5fc9f54110a41cbd75c8a5ce65bf719ae7e8881be90d31f26214671db6e5c8c6",
+                    "x-ezclassify-resolved-composition": "f0edb9f76e94d1e67f4fb2adf33d34962bd69969662494e4f087547ed1af7e6c",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2643,7 +2627,7 @@
                     "content-type": "application/json",
                     "etag": "\"dcd63050e86050978c7c479bbb349e382a09cad9a590c261ae180790d59bbb7b\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "d90216659fc12af0560c7e32c045266a671aa46805a9e8bd3dadaa1b5e8216fb",
+                    "x-ezclassify-resolved-composition": "44f380f1871f805df8da0d9042edeac0e95f2600ea59052ffea0ad2ab351afba",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2666,8 +2650,9 @@
             },
             "response": {
                 "body": {
-                    "defaultRenderFormat": "default",
+                    "defaultOutputFormat": "default",
                     "defaultScope": "classification",
+                    "defaultWholeOutputFormat": "default",
                     "description": "Taxonomy carrying label presets, so the corpus can record the preset listing and expansion operations against a real preset instead of an empty list.",
                     "hasParts": false,
                     "hasWholeCategoryRequirements": false,
@@ -2683,15 +2668,15 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"fe4bacbf01db2ed6562b222b9a26887f7ab4f43ab3402422423ecc6f9e6fce7d\"",
+                    "etag": "\"e258742546c96edf9ad33ca25fdff39a7ee98035ab7446c572849af7e6161137\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
+                    "x-ezclassify-resolved-composition": "e4b7bd2967e053924e290307a286f3c6193a5481eed995b9a05539717e4edddb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Summary of the context's scheme, carrying the default render format a remote adapter cannot otherwise know."
+            "summary": "The scheme summary includes the default output format for a whole marking."
         },
         {
             "auth": {
@@ -2746,7 +2731,7 @@
                     "content-type": "application/json",
                     "etag": "\"4b40614949273a1aae3289206f5776605a55615d9c099d100f7d471c9c17c296\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
+                    "x-ezclassify-resolved-composition": "e4b7bd2967e053924e290307a286f3c6193a5481eed995b9a05539717e4edddb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2774,7 +2759,6 @@
                         "label": "Level",
                         "position": 0,
                         "required": true,
-                        "rollup": "max",
                         "scopes": [
                             "classification"
                         ],
@@ -2784,9 +2768,9 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"b61b5eb386cec425743c19fc454bd56c8f40e0808f6e464b0c02e181cbe9bf5b\"",
+                    "etag": "\"66416402452026f8327fffb7b95941ce8943d72df229020f901e3c31cec16a83\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
+                    "x-ezclassify-resolved-composition": "e4b7bd2967e053924e290307a286f3c6193a5481eed995b9a05539717e4edddb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2809,8 +2793,9 @@
             },
             "response": {
                 "body": {
-                    "defaultRenderFormat": "default",
+                    "defaultOutputFormat": "default",
                     "defaultScope": "banner",
+                    "defaultWholeOutputFormat": "default",
                     "description": "Minimal two-concept taxonomy for ctx-route integration tests.",
                     "hasParts": false,
                     "hasWholeCategoryRequirements": false,
@@ -2826,9 +2811,9 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"7f7bd3a8c3145f0a60d6e5eac5a1935ef0c91c4d42b0e9dd01a69e6edbc5e518\"",
+                    "etag": "\"dcae01e622edd6203e00e594fea328f7af0a56a3aade5ecda2f150cc822f3067\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "fddab065c0d3c693775a8056f4ee14441f345be25b5f87a46ec3e062f9b277b5",
+                    "x-ezclassify-resolved-composition": "eeed703f2c432f8ed0943d55a2a6c4eeaccb7e43903a288d132f1f987e5f8469",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2899,7 +2884,7 @@
                     "content-type": "application/json",
                     "etag": "\"bd70659ab5861f5705f9fd1b782cf1a063a9fbabb3c715ddb5812bcd49514319\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "fddab065c0d3c693775a8056f4ee14441f345be25b5f87a46ec3e062f9b277b5",
+                    "x-ezclassify-resolved-composition": "eeed703f2c432f8ed0943d55a2a6c4eeaccb7e43903a288d132f1f987e5f8469",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2927,7 +2912,6 @@
                         "label": "Level",
                         "position": 0,
                         "required": true,
-                        "rollup": "max",
                         "single": true
                     },
                     {
@@ -2935,16 +2919,15 @@
                         "label": "Caveats",
                         "position": 1,
                         "required": false,
-                        "rollup": "union",
                         "single": false
                     }
                 ],
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"d2f0ee197d7c8fe1f108012de22af4b8e1efdefc3b71fd8a04eb6371bfe64ef4\"",
+                    "etag": "\"bf8dec1bf61e682531caec74c5151b8c721e1d8f6236eb80a0b693a33996e3d1\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "fddab065c0d3c693775a8056f4ee14441f345be25b5f87a46ec3e062f9b277b5",
+                    "x-ezclassify-resolved-composition": "eeed703f2c432f8ed0943d55a2a6c4eeaccb7e43903a288d132f1f987e5f8469",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2999,7 +2982,7 @@
                     "content-type": "application/json",
                     "etag": "\"d809b560c9c451c3d15a52c4dc033eb8b726bd25b3a0c7f9c27541390802e451\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
+                    "x-ezclassify-resolved-composition": "e4b7bd2967e053924e290307a286f3c6193a5481eed995b9a05539717e4edddb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3032,7 +3015,7 @@
                     "content-type": "application/json",
                     "etag": "\"75cc699a1df62e1990b3f0abe52fb6d74188db2a82946d269d8d11318daa4d11\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
+                    "x-ezclassify-resolved-composition": "e4b7bd2967e053924e290307a286f3c6193a5481eed995b9a05539717e4edddb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3060,7 +3043,7 @@
                     "content-type": "application/json",
                     "etag": "\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "aa410ce5aed5a45988ee58f0f5da638926a29955ac8dad39fdc47dda68f95238",
+                    "x-ezclassify-resolved-composition": "8b579421e4ae94da8a2c6b278919819acba0f11006588830046c9156b72a9853",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3095,13 +3078,13 @@
                     "content-type": "application/json",
                     "etag": "\"845d98c818d354126f4af2ae8facc599ad8c0798cf1a8f61e29a5f1e32c75033\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
+                    "x-ezclassify-resolved-composition": "e4b7bd2967e053924e290307a286f3c6193a5481eed995b9a05539717e4edddb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Public preset projection: the marking string and tags stay server-side, the same way they do on the flat surface."
+            "summary": "The preset list names each preset and its scope. Expansion stays on the server."
         },
         {
             "auth": {
@@ -3166,8 +3149,8 @@
                         "inputWasValid": true,
                         "notices": [],
                         "recognition": {
+                            "scope": "classification",
                             "status": "complete",
-                            "surface": "classification",
                             "unmatched": []
                         },
                         "rendered": "SENSITIVE",
@@ -3177,7 +3160,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
+                    "x-ezclassify-resolved-composition": "e4b7bd2967e053924e290307a286f3c6193a5481eed995b9a05539717e4edddb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3205,17 +3188,24 @@
             },
             "response": {
                 "body": {
-                    "error": "Unknown label preset: no-such-preset"
+                    "code": "NOT_FOUND",
+                    "detail": {
+                        "resource": {
+                            "id": "no-such-preset",
+                            "kind": "preset"
+                        }
+                    },
+                    "message": "Unknown label preset: no-such-preset"
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "4647e267ef77b7cc3e832f809af7619bc944cd295605ba7d40a9dab35714512d",
+                    "x-ezclassify-resolved-composition": "e4b7bd2967e053924e290307a286f3c6193a5481eed995b9a05539717e4edddb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 404,
                 "statusDeclaredInContract": true
             },
-            "summary": "A preset that does not exist: a resource-level 404 carrying a message and no code."
+            "summary": "An unknown preset returns NOT_FOUND with the preset id."
         },
         {
             "auth": {
@@ -3232,8 +3222,9 @@
             },
             "response": {
                 "body": {
-                    "defaultRenderFormat": "default",
+                    "defaultOutputFormat": "default",
                     "defaultScope": "banner",
+                    "defaultWholeOutputFormat": "default",
                     "description": "Minimal two-concept taxonomy for ctx-route integration tests.",
                     "hasParts": false,
                     "hasWholeCategoryRequirements": false,
@@ -3249,9 +3240,9 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"8059b7d73a99f3410a44ebd0a1cf1b4efaf245d56b42ca730f23483c5a38ac2c\"",
+                    "etag": "\"0a62f9bd6a3fe14818c15a4fed8b64ddf0773a136d3ee70a32216e8520d6f233\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3268,7 +3259,7 @@
             "operationId": "ctxSchemeSummary",
             "request": {
                 "headers": {
-                    "if-none-match": "\"8059b7d73a99f3410a44ebd0a1cf1b4efaf245d56b42ca730f23483c5a38ac2c\""
+                    "if-none-match": "\"0a62f9bd6a3fe14818c15a4fed8b64ddf0773a136d3ee70a32216e8520d6f233\""
                 },
                 "method": "GET",
                 "path": "/v1/ctx/ez-full/1.0.0/scheme",
@@ -3278,9 +3269,9 @@
                 "body": null,
                 "headers": {
                     "cache-control": "private, no-cache",
-                    "etag": "\"8059b7d73a99f3410a44ebd0a1cf1b4efaf245d56b42ca730f23483c5a38ac2c\"",
+                    "etag": "\"0a62f9bd6a3fe14818c15a4fed8b64ddf0773a136d3ee70a32216e8520d6f233\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 304,
@@ -3338,7 +3329,7 @@
                     "content-type": "application/json",
                     "etag": "\"49c0e796e5b7ddc2f4d8c1811a85ba41ef9147fc75943ea7651a60033fcd163c\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3366,16 +3357,15 @@
                         "label": "Level",
                         "position": 0,
                         "required": true,
-                        "rollup": "max",
                         "single": true
                     }
                 ],
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"918dc1b4826d364428e688f6a7c23c83defbbdef22ac53b3ae7398c18cf1bf8b\"",
+                    "etag": "\"5ae61166a2c707a5e8d2d05e7da19b8304fb74c1f5a1f424866d02659d80d888\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3417,13 +3407,13 @@
                     "content-type": "application/json",
                     "etag": "\"7b62c0f5a08f397869d36384d077f000e7c864dcb7aebac95e18620208d20f6b\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Render formats a scheme that declares none still answers with."
+            "summary": "The default output format, including its layout and scope."
         },
         {
             "auth": {
@@ -3450,13 +3440,13 @@
                     "content-type": "application/json",
                     "etag": "\"5c05c0c49e0454a0afbb467c2c17bf5d610b246e9a5a0859c3d256d0a14e8450\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "The empty scopes answer, on the composition the fixtures bind to."
+            "summary": "The scope of the scheme used to process this marking."
         },
         {
             "auth": {
@@ -3478,7 +3468,7 @@
                     "content-type": "application/json",
                     "etag": "\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3495,7 +3485,7 @@
             "operationId": "ctxSchemeProcess",
             "request": {
                 "body": {
-                    "input": "OPEN"
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -3562,8 +3552,8 @@
                         "recognition": {
                             "corrections": [],
                             "inputFormat": "default",
+                            "scope": "banner",
                             "status": "complete",
-                            "surface": "banner",
                             "unmatched": []
                         },
                         "rendered": "OPEN",
@@ -3574,7 +3564,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3591,7 +3581,7 @@
             "operationId": "ctxSchemeProcess",
             "request": {
                 "body": {
-                    "input": "",
+                    "marking": "",
                     "outputFormat": "default"
                 },
                 "headers": {
@@ -3657,7 +3647,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3674,7 +3664,7 @@
             "operationId": "ctxSchemeProcess",
             "request": {
                 "body": {
-                    "input": "OPEN",
+                    "marking": "OPEN",
                     "outputs": [
                         "default"
                     ],
@@ -3747,8 +3737,8 @@
                         "recognition": {
                             "corrections": [],
                             "inputFormat": "default",
+                            "scope": "banner",
                             "status": "complete",
-                            "surface": "banner",
                             "unmatched": []
                         },
                         "rendered": "OPEN",
@@ -3777,6 +3767,7 @@
                                         "conceptId": "OPEN",
                                         "description": "Open",
                                         "group": "Level",
+                                        "kind": "concept",
                                         "label": "OPEN",
                                         "name": "Open",
                                         "order": 0,
@@ -3790,6 +3781,7 @@
                                         "conceptId": "SENSITIVE",
                                         "description": "Sensitive",
                                         "group": "Level",
+                                        "kind": "concept",
                                         "label": "SENSITIVE",
                                         "name": "Sensitive",
                                         "order": 0,
@@ -3808,7 +3800,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3825,7 +3817,7 @@
             "operationId": "ctxSchemeValidate",
             "request": {
                 "body": {
-                    "input": "OPEN"
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -3890,8 +3882,8 @@
                         "notices": [],
                         "recognition": {
                             "inputFormat": "default",
+                            "scope": "banner",
                             "status": "complete",
-                            "surface": "banner",
                             "unmatched": []
                         },
                         "rendered": "OPEN",
@@ -3901,7 +3893,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -3995,7 +3987,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4020,22 +4012,36 @@
                             "source": "explicit"
                         }
                     ],
-                    "input": "OPEN"
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
                 },
                 "method": "POST",
                 "path": "/v1/ctx/ez-full/1.0.0/scheme/validate",
-                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/validate"
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/validate",
+                "schemaValidation": {
+                    "valid": false,
+                    "violations": [
+                        {
+                            "instancePath": "",
+                            "keyword": "not"
+                        },
+                        {
+                            "instancePath": "",
+                            "keyword": "if"
+                        }
+                    ]
+                }
             },
             "response": {
                 "body": {
-                    "error": "Provide one marking: input or assertions, not both"
+                    "code": "INVALID_INPUT",
+                    "message": "Provide either marking or assertions."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -4057,15 +4063,30 @@
                 },
                 "method": "POST",
                 "path": "/v1/ctx/ez-full/1.0.0/scheme/validate",
-                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/validate"
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/validate",
+                "schemaValidation": {
+                    "valid": false,
+                    "violations": [
+                        {
+                            "instancePath": "",
+                            "keyword": "required",
+                            "property": "assertions"
+                        },
+                        {
+                            "instancePath": "",
+                            "keyword": "if"
+                        }
+                    ]
+                }
             },
             "response": {
                 "body": {
-                    "error": "Provide a marking: input or assertions"
+                    "code": "INVALID_INPUT",
+                    "message": "Provide marking or assertions."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -4082,11 +4103,13 @@
             "operationId": "ctxSchemeProcess",
             "request": {
                 "body": {
-                    "input": "OPEN",
-                    "parts": [
-                        "SENSITIVE"
-                    ],
-                    "surface": "banner"
+                    "document": {
+                        "parts": [
+                            "SENSITIVE"
+                        ]
+                    },
+                    "marking": "OPEN",
+                    "scope": "banner"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -4139,20 +4162,23 @@
                         "errors": [
                             {
                                 "affectedConcepts": [
-                                    "SENSITIVE"
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "SENSITIVE"
+                                    }
                                 ],
                                 "categoryId": "level",
-                                "constraintId": "_part-coverage:level:SENSITIVE",
+                                "id": "e1",
+                                "kind": "part-coverage",
                                 "message": "The whole does not cover SENSITIVE, which a part carries."
                             }
                         ],
                         "explanations": [
                             {
-                                "category": "level",
+                                "categoryId": "level",
                                 "concepts": [
                                     "SENSITIVE"
                                 ],
-                                "operation": "max",
                                 "reason": "Selected the highest severity."
                             }
                         ],
@@ -4174,14 +4200,17 @@
                                         "conceptId": "OPEN"
                                     }
                                 ],
-                                "rendered": "SENSITIVE"
+                                "rendered": "SENSITIVE",
+                                "resolves": [
+                                    "e1"
+                                ]
                             }
                         ],
                         "recognition": {
                             "corrections": [],
                             "inputFormat": "banner/line",
+                            "scope": "banner",
                             "status": "complete",
-                            "surface": "banner",
                             "unmatched": []
                         },
                         "rendered": "OPEN",
@@ -4192,13 +4221,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "75c9f7e24a88c40119a476a1ea576a047f109c20876e781ad35846e259c17ff9",
+                    "x-ezclassify-resolved-composition": "509f92b434bc171c0b1c94ee26fdcb533906d1ac8adeb9416f24a7845c93728f",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "A banner surface call with the document's parts states only the banner: the source the document needs on another scope is not judged from its silence, and the coverage fix is offered."
+            "summary": "A call limited to the banner scope checks coverage against the parts. It offers a coverage fix without asking for a source on a different scope."
         },
         {
             "auth": {
@@ -4217,11 +4246,13 @@
                             "source": "user"
                         }
                     ],
-                    "input": "SENSITIVE",
-                    "parts": [
-                        "SENSITIVE"
-                    ],
-                    "surface": "banner"
+                    "document": {
+                        "parts": [
+                            "SENSITIVE"
+                        ]
+                    },
+                    "marking": "SENSITIVE",
+                    "scope": "banner"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -4285,11 +4316,10 @@
                         "errors": [],
                         "explanations": [
                             {
-                                "category": "level",
+                                "categoryId": "level",
                                 "concepts": [
                                     "SENSITIVE"
                                 ],
-                                "operation": "max",
                                 "reason": "Selected the highest severity."
                             }
                         ],
@@ -4299,8 +4329,8 @@
                         "recognition": {
                             "corrections": [],
                             "inputFormat": "banner/line",
+                            "scope": "banner",
                             "status": "complete",
-                            "surface": "banner",
                             "unmatched": []
                         },
                         "rendered": "SENSITIVE",
@@ -4311,13 +4341,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "75c9f7e24a88c40119a476a1ea576a047f109c20876e781ad35846e259c17ff9",
+                    "x-ezclassify-resolved-composition": "509f92b434bc171c0b1c94ee26fdcb533906d1ac8adeb9416f24a7845c93728f",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "A banner surface call with the document's source handed in as a fact states that scope too, and the document's requirement is met."
+            "summary": "A call on the banner scope also supplies the source as an assertion. The source satisfies the document requirement."
         },
         {
             "auth": {
@@ -4328,10 +4358,12 @@
             "operationId": "ctxSchemeProcess",
             "request": {
                 "body": {
-                    "input": "SENSITIVE",
-                    "parts": [
-                        "SENSITIVE"
-                    ]
+                    "document": {
+                        "parts": [
+                            "SENSITIVE"
+                        ]
+                    },
+                    "marking": "SENSITIVE"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -4384,17 +4416,18 @@
                         "errors": [
                             {
                                 "categoryId": "source",
-                                "constraintId": "_required-category:source",
-                                "message": "Source is required."
+                                "id": "e1",
+                                "kind": "required-category",
+                                "message": "Source is required.",
+                                "ruleId": "source-required"
                             }
                         ],
                         "explanations": [
                             {
-                                "category": "level",
+                                "categoryId": "level",
                                 "concepts": [
                                     "SENSITIVE"
                                 ],
-                                "operation": "max",
                                 "reason": "Selected the highest severity."
                             }
                         ],
@@ -4404,8 +4437,8 @@
                         "recognition": {
                             "corrections": [],
                             "inputFormat": "banner/line",
+                            "scope": "banner",
                             "status": "complete",
-                            "surface": "banner",
                             "unmatched": []
                         },
                         "rendered": "SENSITIVE",
@@ -4416,13 +4449,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "75c9f7e24a88c40119a476a1ea576a047f109c20876e781ad35846e259c17ff9",
+                    "x-ezclassify-resolved-composition": "509f92b434bc171c0b1c94ee26fdcb533906d1ac8adeb9416f24a7845c93728f",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "The same whole sent with its parts and no surface states the whole marking, so the document's source requirement is judged."
+            "summary": "The same whole sent with its parts and no scope is judged against the document's source requirement."
         },
         {
             "auth": {
@@ -4433,7 +4466,7 @@
             "operationId": "ctxSchemeProcess",
             "request": {
                 "body": {
-                    "input": "OPEN",
+                    "marking": "OPEN",
                     "outputFormat": "nope"
                 },
                 "headers": {
@@ -4446,12 +4479,18 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "outputFormat: nope",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/outputFormat",
+                        "resource": {
+                            "id": "nope",
+                            "kind": "renderFormat"
+                        }
+                    },
+                    "message": "The marking request is invalid."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -4485,22 +4524,35 @@
                 },
                 "method": "POST",
                 "path": "/v1/ctx/ez-full/1.0.0/scheme/aggregate",
-                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/aggregate"
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/aggregate",
+                "schemaValidation": {
+                    "valid": false,
+                    "violations": [
+                        {
+                            "instancePath": "",
+                            "keyword": "dependentRequired",
+                            "property": "markings"
+                        }
+                    ]
+                }
             },
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/inputFormat"
+                    },
+                    "message": "The marking request is invalid."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
                 "statusDeclaredInContract": true
             },
-            "summary": "An input format beside assertion sets, which carry no text to read: refused with code INVALID_INPUT."
+            "summary": "An input format requires marking text. The refusal identifies the inputFormat field."
         },
         {
             "auth": {
@@ -4511,7 +4563,7 @@
             "operationId": "ctxSchemeExplain",
             "request": {
                 "body": {
-                    "input": "OPEN"
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -4595,7 +4647,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4670,12 +4722,12 @@
                             "omitted": [],
                             "unrepresentable": []
                         },
-                        "result": "OPEN"
+                        "rendered": "OPEN"
                     }
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4739,18 +4791,18 @@
                             "omitted": [],
                             "unrepresentable": []
                         },
-                        "result": ""
+                        "rendered": ""
                     }
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "The empty assertion list a banner renders at mount, before an author commits anything."
+            "summary": "An empty list of assertions renders the initial marking."
         },
         {
             "auth": {
@@ -4822,7 +4874,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4921,7 +4973,7 @@
                     "content-type": "application/json",
                     "etag": "\"a0647eb6d6798c72a670141d5f19152ed2260e7522731c91f8489ef5eb50695a\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -4996,6 +5048,9 @@
                                         "parents": [],
                                         "position": 0,
                                         "rank": -100,
+                                        "rulesReferencing": [
+                                            "export-conflicts-with-open: Forbids Export Controlled"
+                                        ],
                                         "views": {
                                             "default": "OPEN"
                                         }
@@ -5033,7 +5088,8 @@
                                         "parents": [],
                                         "position": 0,
                                         "rulesReferencing": [
-                                            "export-requires-sensitive: Requires Sensitive"
+                                            "export-requires-sensitive: Requires Sensitive",
+                                            "export-conflicts-with-open: Forbids Export Controlled"
                                         ],
                                         "views": {
                                             "default": "EXPORT"
@@ -5043,7 +5099,7 @@
                                 "label": "Handling"
                             }
                         ],
-                        "description": "Taxonomy with a suggest-scoped prerequisite, so one concept is only offered once its unlock is present. Exists for the includeGated option. It marks itself, so the corpus records a scheme view that carries the document's whole marking.",
+                        "description": "Taxonomy with a suggest-scoped prerequisite and a suggest-scoped conflict, so one concept is offered with what it would also require and is withheld beside the level it conflicts with. Exists for requirement hints and the includeGated option. It marks itself, so the corpus records a scheme view that carries the document's whole marking.",
                         "id": "ez-gated",
                         "marking": "OPEN",
                         "name": "EzGated",
@@ -5053,9 +5109,9 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"dd3669ab659314645a331fe3515bcadaa44616f6b16c94b7f586577538ea4e93\"",
+                    "etag": "\"00d7d26a5e7745d55283b1b1c6a6a22671fd8bb6bab39e5d0721ab37e5c9bd45\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "26a2187951f62714f9cfb6221c086ab33a2e19435059708bccb7a29ad603acdb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5121,7 +5177,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5188,7 +5244,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5209,7 +5265,9 @@
                         "parts": [
                             "(OPEN)"
                         ],
-                        "whole": "OPEN"
+                        "whole": {
+                            "marking": "OPEN"
+                        }
                     },
                     "text": "Loose paragraph.\n\nAnother loose paragraph."
                 },
@@ -5261,7 +5319,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5313,9 +5371,15 @@
                         },
                         "results": [
                             {
-                                "end": 4,
+                                "defaultOutputFormat": "default",
                                 "marking": "OPEN",
-                                "result": {
+                                "proposedFixes": [],
+                                "role": "whole",
+                                "span": {
+                                    "end": 4,
+                                    "start": 0
+                                },
+                                "validation": {
                                     "appliedFixes": [],
                                     "assertions": [
                                         {
@@ -5342,24 +5406,27 @@
                                     "notices": [],
                                     "recognition": {
                                         "inputFormat": "default",
+                                        "scope": "banner",
                                         "status": "complete",
-                                        "surface": "banner",
                                         "unmatched": []
                                     },
                                     "rendered": "OPEN",
                                     "valid": true,
                                     "warnings": []
                                 },
-                                "role": "whole",
-                                "start": 0,
-                                "type": "default",
                                 "wrapped": false
                             },
                             {
-                                "end": 12,
+                                "defaultOutputFormat": "default",
                                 "inner": "OPEN",
                                 "marking": "(OPEN)",
-                                "result": {
+                                "proposedFixes": [],
+                                "role": "part",
+                                "span": {
+                                    "end": 12,
+                                    "start": 6
+                                },
+                                "validation": {
                                     "appliedFixes": [],
                                     "assertions": [
                                         {
@@ -5386,17 +5453,14 @@
                                     "notices": [],
                                     "recognition": {
                                         "inputFormat": "default",
+                                        "scope": "banner",
                                         "status": "complete",
-                                        "surface": "banner",
                                         "unmatched": []
                                     },
                                     "rendered": "OPEN",
                                     "valid": true,
                                     "warnings": []
                                 },
-                                "role": "part",
-                                "start": 6,
-                                "type": "default",
                                 "wrapped": true
                             }
                         ],
@@ -5411,7 +5475,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "57a905a5535eb94182bd16496bcaa51db0f6093b395683dd9ce28eb440739812",
+                    "x-ezclassify-resolved-composition": "c2c5abf6b66a8bab9c99100b10b818a89f266ab3f2544499e08ab08e040d67b8",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5429,7 +5493,9 @@
             "request": {
                 "body": {
                     "document": {
-                        "whole": "OPEN"
+                        "whole": {
+                            "marking": "OPEN"
+                        }
                     },
                     "text": "OPEN\n\n(OPEN) Marked paragraph.\n\nLoose paragraph."
                 },
@@ -5466,9 +5532,15 @@
                         },
                         "results": [
                             {
-                                "end": 4,
+                                "defaultOutputFormat": "default",
                                 "marking": "OPEN",
-                                "result": {
+                                "proposedFixes": [],
+                                "role": "whole",
+                                "span": {
+                                    "end": 4,
+                                    "start": 0
+                                },
+                                "validation": {
                                     "appliedFixes": [],
                                     "assertions": [
                                         {
@@ -5495,24 +5567,27 @@
                                     "notices": [],
                                     "recognition": {
                                         "inputFormat": "default",
+                                        "scope": "banner",
                                         "status": "complete",
-                                        "surface": "banner",
                                         "unmatched": []
                                     },
                                     "rendered": "OPEN",
                                     "valid": true,
                                     "warnings": []
                                 },
-                                "role": "whole",
-                                "start": 0,
-                                "type": "default",
                                 "wrapped": false
                             },
                             {
-                                "end": 12,
+                                "defaultOutputFormat": "default",
                                 "inner": "OPEN",
                                 "marking": "(OPEN)",
-                                "result": {
+                                "proposedFixes": [],
+                                "role": "part",
+                                "span": {
+                                    "end": 12,
+                                    "start": 6
+                                },
+                                "validation": {
                                     "appliedFixes": [],
                                     "assertions": [
                                         {
@@ -5539,17 +5614,14 @@
                                     "notices": [],
                                     "recognition": {
                                         "inputFormat": "default",
+                                        "scope": "banner",
                                         "status": "complete",
-                                        "surface": "banner",
                                         "unmatched": []
                                     },
                                     "rendered": "OPEN",
                                     "valid": true,
                                     "warnings": []
                                 },
-                                "role": "part",
-                                "start": 6,
-                                "type": "default",
                                 "wrapped": true
                             }
                         ],
@@ -5559,7 +5631,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "14f3fbf7771756990374af6867205e139cb64bae4f193fc3bc1e1596a7774d5b",
+                    "x-ezclassify-resolved-composition": "659a8775c4fba5beda124d563b6f14a397d9fe4f66abc2f41be9c7f2424ecdf8",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5616,7 +5688,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "ec5d8fdcf87b2beeb5818077f81b3b5aff431a2c6057331f4d263725ceaf3a33",
+                    "x-ezclassify-resolved-composition": "04414615fc611bb7d786750cbacea957e230b7ff5b9ef66eda7d9d1c08b9faf7",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5634,7 +5706,9 @@
             "request": {
                 "body": {
                     "document": {
-                        "whole": "OPEN"
+                        "whole": {
+                            "marking": "OPEN"
+                        }
                     },
                     "text": "Loose paragraph.\n\nAnother loose paragraph."
                 },
@@ -5685,7 +5759,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "ec5d8fdcf87b2beeb5818077f81b3b5aff431a2c6057331f4d263725ceaf3a33",
+                    "x-ezclassify-resolved-composition": "04414615fc611bb7d786750cbacea957e230b7ff5b9ef66eda7d9d1c08b9faf7",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5703,7 +5777,9 @@
             "request": {
                 "body": {
                     "document": {
-                        "whole": "NOT A MARKING"
+                        "whole": {
+                            "marking": "NOT A MARKING"
+                        }
                     },
                     "text": "Loose paragraph.\n\nAnother loose paragraph."
                 },
@@ -5754,7 +5830,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "ec5d8fdcf87b2beeb5818077f81b3b5aff431a2c6057331f4d263725ceaf3a33",
+                    "x-ezclassify-resolved-composition": "04414615fc611bb7d786750cbacea957e230b7ff5b9ef66eda7d9d1c08b9faf7",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5811,7 +5887,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "ea41ef56edcbcd78c8d455f7fc9b18c876bf79e0abc0c4315253baf5dc980250",
+                    "x-ezclassify-resolved-composition": "f7e0b7497cece8c3dd4ce156bcf099909184bf82bc05721c4f03e10936bf46b7",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5882,7 +5958,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "ea41ef56edcbcd78c8d455f7fc9b18c876bf79e0abc0c4315253baf5dc980250",
+                    "x-ezclassify-resolved-composition": "f7e0b7497cece8c3dd4ce156bcf099909184bf82bc05721c4f03e10936bf46b7",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5900,7 +5976,9 @@
             "request": {
                 "body": {
                     "document": {
-                        "whole": "SENSITIVE"
+                        "whole": {
+                            "marking": "SENSITIVE"
+                        }
                     },
                     "text": "Loose paragraph.\n\nAnother loose paragraph."
                 },
@@ -5951,7 +6029,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "f9382440d7f46389398851ce67849d67dacfc98dcd82e87b30b6bc090671a717",
+                    "x-ezclassify-resolved-composition": "74e90adcf4d935508a733f010e0bb33dda19b691f1462f13f036b618a2338342",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -5969,7 +6047,9 @@
             "request": {
                 "body": {
                     "document": {
-                        "whole": "OPEN"
+                        "whole": {
+                            "marking": "OPEN"
+                        }
                     },
                     "text": "Loose paragraph.\n\nAnother loose paragraph."
                 },
@@ -6011,7 +6091,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "f9382440d7f46389398851ce67849d67dacfc98dcd82e87b30b6bc090671a717",
+                    "x-ezclassify-resolved-composition": "74e90adcf4d935508a733f010e0bb33dda19b691f1462f13f036b618a2338342",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6069,7 +6149,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "57a905a5535eb94182bd16496bcaa51db0f6093b395683dd9ce28eb440739812",
+                    "x-ezclassify-resolved-composition": "c2c5abf6b66a8bab9c99100b10b818a89f266ab3f2544499e08ab08e040d67b8",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6086,7 +6166,7 @@
             "operationId": "ctxSchemeAggregate",
             "request": {
                 "body": {
-                    "inputs": [
+                    "markings": [
                         "OPEN",
                         "SENSITIVE"
                     ]
@@ -6140,16 +6220,14 @@
                         "errors": [],
                         "explanations": [
                             {
-                                "category": "level",
+                                "categoryId": "level",
                                 "concepts": [
                                     "SENSITIVE"
                                 ],
-                                "operation": "max",
                                 "reason": "Selected the highest severity."
                             }
                         ],
                         "notices": [],
-                        "proposedFixes": [],
                         "rendered": "SENSITIVE",
                         "valid": true,
                         "warnings": []
@@ -6157,7 +6235,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6242,16 +6320,14 @@
                         "errors": [],
                         "explanations": [
                             {
-                                "category": "level",
+                                "categoryId": "level",
                                 "concepts": [
                                     "SENSITIVE"
                                 ],
-                                "operation": "max",
                                 "reason": "Selected the highest severity."
                             }
                         ],
                         "notices": [],
-                        "proposedFixes": [],
                         "rendered": "SENSITIVE",
                         "valid": true,
                         "warnings": []
@@ -6259,7 +6335,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6276,7 +6352,7 @@
             "operationId": "ctxSchemeSuggest",
             "request": {
                 "body": {
-                    "input": ""
+                    "marking": ""
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -6321,6 +6397,7 @@
                                 "conceptId": "OPEN",
                                 "description": "Open",
                                 "group": "Level",
+                                "kind": "concept",
                                 "label": "OPEN",
                                 "name": "Open",
                                 "order": 0,
@@ -6334,6 +6411,7 @@
                                 "conceptId": "SENSITIVE",
                                 "description": "Sensitive",
                                 "group": "Level",
+                                "kind": "concept",
                                 "label": "SENSITIVE",
                                 "name": "Sensitive",
                                 "order": 0,
@@ -6348,7 +6426,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6361,12 +6439,86 @@
                 "credential": "context-token",
                 "deployment": "open"
             },
+            "id": "ctx-scheme-suggest.requirement-hint",
+            "operationId": "ctxSchemeSuggest",
+            "request": {
+                "body": {
+                    "filter": "export",
+                    "marking": ""
+                },
+                "headers": {
+                    "content-type": "application/json"
+                },
+                "method": "POST",
+                "path": "/v1/ctx/ez-gated/1.0.0/scheme/suggest",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/suggest"
+            },
+            "response": {
+                "body": {
+                    "resolution": {
+                        "artifacts": [
+                            {
+                                "id": "ez-gated",
+                                "kind": "scheme",
+                                "version": "1.0.0"
+                            },
+                            {
+                                "id": "ez-gated",
+                                "kind": "context",
+                                "version": "1.0.0"
+                            }
+                        ],
+                        "contextId": "ez-gated",
+                        "requestedVersion": "1.0.0",
+                        "resolvedVersion": "1.0.0"
+                    },
+                    "result": {
+                        "suggestions": [
+                            {
+                                "categoryId": "handling",
+                                "conceptId": "EXPORT",
+                                "description": "Export Controlled",
+                                "group": "Handling",
+                                "kind": "concept",
+                                "label": "EXPORT",
+                                "name": "Export Controlled",
+                                "order": 0,
+                                "requires": [
+                                    {
+                                        "conceptId": "SENSITIVE",
+                                        "display": "SENSITIVE"
+                                    }
+                                ],
+                                "selected": false,
+                                "views": {
+                                    "default": "EXPORT"
+                                }
+                            }
+                        ],
+                        "warnings": []
+                    }
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "19b704ddd5689c31d0532e8a2e74e148942f2546527829dbb7b40f7fc9549136",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 200,
+                "statusDeclaredInContract": true
+            },
+            "summary": "A concept comes with a hint about what choosing it would require."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
             "id": "ctx-scheme-suggest.gated-hidden",
             "operationId": "ctxSchemeSuggest",
             "request": {
                 "body": {
                     "filter": "export",
-                    "input": ""
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -6401,13 +6553,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "ec3d38b9271bb42d9552e9780d6836a17caab813bd5f4360b8920ece3a5ad3b7",
+                    "x-ezclassify-resolved-composition": "19b704ddd5689c31d0532e8a2e74e148942f2546527829dbb7b40f7fc9549136",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Gated concept withheld under an active filter, context surface."
+            "summary": "A conflict rules out a concept even when it matches the search."
         },
         {
             "auth": {
@@ -6420,7 +6572,7 @@
                 "body": {
                     "filter": "export",
                     "includeGated": true,
-                    "input": ""
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -6456,14 +6608,15 @@
                                 "description": "Export Controlled",
                                 "gated": true,
                                 "group": "Handling",
+                                "kind": "concept",
                                 "label": "EXPORT",
                                 "name": "Export Controlled",
                                 "order": 0,
                                 "requires": [
-                                    "SENSITIVE"
-                                ],
-                                "requiresDisplay": [
-                                    "SENSITIVE"
+                                    {
+                                        "conceptId": "SENSITIVE",
+                                        "display": "SENSITIVE"
+                                    }
                                 ],
                                 "selected": false,
                                 "views": {
@@ -6476,13 +6629,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "ec3d38b9271bb42d9552e9780d6836a17caab813bd5f4360b8920ece3a5ad3b7",
+                    "x-ezclassify-resolved-composition": "19b704ddd5689c31d0532e8a2e74e148942f2546527829dbb7b40f7fc9549136",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "includeGated passes through the envelope and surfaces the unlock ids."
+            "summary": "includeGated returns the conflicting concept with the reason it is unavailable."
         },
         {
             "auth": {
@@ -6545,6 +6698,7 @@
                                 "conceptId": "OPEN",
                                 "description": "Open",
                                 "group": "Level",
+                                "kind": "concept",
                                 "label": "OPEN",
                                 "name": "Open",
                                 "order": 0,
@@ -6559,7 +6713,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6584,22 +6738,36 @@
                             "source": "explicit"
                         }
                     ],
-                    "input": "OPEN"
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
                 },
                 "method": "POST",
                 "path": "/v1/ctx/ez-full/1.0.0/scheme/suggest",
-                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/suggest"
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/suggest",
+                "schemaValidation": {
+                    "valid": false,
+                    "violations": [
+                        {
+                            "instancePath": "",
+                            "keyword": "not"
+                        },
+                        {
+                            "instancePath": "",
+                            "keyword": "if"
+                        }
+                    ]
+                }
             },
             "response": {
                 "body": {
-                    "error": "Provide one marking: input or assertions, not both"
+                    "code": "INVALID_INPUT",
+                    "message": "Provide either marking or assertions."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6621,15 +6789,30 @@
                 },
                 "method": "POST",
                 "path": "/v1/ctx/ez-full/1.0.0/scheme/suggest",
-                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/suggest"
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/suggest",
+                "schemaValidation": {
+                    "valid": false,
+                    "violations": [
+                        {
+                            "instancePath": "",
+                            "keyword": "required",
+                            "property": "assertions"
+                        },
+                        {
+                            "instancePath": "",
+                            "keyword": "if"
+                        }
+                    ]
+                }
             },
             "response": {
                 "body": {
-                    "error": "Provide a marking: input or assertions"
+                    "code": "INVALID_INPUT",
+                    "message": "Provide marking or assertions."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -6661,22 +6844,35 @@
                 },
                 "method": "POST",
                 "path": "/v1/ctx/ez-full/1.0.0/scheme/suggest",
-                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/suggest"
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/suggest",
+                "schemaValidation": {
+                    "valid": false,
+                    "violations": [
+                        {
+                            "instancePath": "",
+                            "keyword": "dependentRequired",
+                            "property": "marking"
+                        }
+                    ]
+                }
             },
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/inputFormat"
+                    },
+                    "message": "The marking request is invalid."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
                 "statusDeclaredInContract": true
             },
-            "summary": "An input format beside facts, which carry no text to read: refused with code INVALID_INPUT."
+            "summary": "An input format requires marking text. The refusal identifies the inputFormat field."
         },
         {
             "auth": {
@@ -6743,6 +6939,7 @@
                                     "conceptId": "OPEN",
                                     "description": "Open",
                                     "group": "Level",
+                                    "kind": "concept",
                                     "label": "OPEN",
                                     "name": "Open",
                                     "order": 0,
@@ -6756,6 +6953,7 @@
                                     "conceptId": "SENSITIVE",
                                     "description": "Sensitive",
                                     "group": "Level",
+                                    "kind": "concept",
                                     "label": "SENSITIVE",
                                     "name": "Sensitive",
                                     "order": 0,
@@ -6771,7 +6969,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6837,6 +7035,7 @@
                                     "conceptId": "OPEN",
                                     "description": "Open",
                                     "group": "Level",
+                                    "kind": "concept",
                                     "label": "OPEN",
                                     "name": "Open",
                                     "order": 0,
@@ -6850,6 +7049,7 @@
                                     "conceptId": "SENSITIVE",
                                     "description": "Sensitive",
                                     "group": "Level",
+                                    "kind": "concept",
                                     "label": "SENSITIVE",
                                     "name": "Sensitive",
                                     "order": 0,
@@ -6865,7 +7065,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6882,10 +7082,10 @@
             "operationId": "ctxSchemeCheckCoverage",
             "request": {
                 "body": {
-                    "children": [
+                    "parts": [
                         "OPEN"
                     ],
-                    "parent": "SENSITIVE"
+                    "whole": "SENSITIVE"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -6929,11 +7129,10 @@
                         "excessLabels": [],
                         "explanations": [
                             {
-                                "category": "level",
+                                "categoryId": "level",
                                 "concepts": [
                                     "OPEN"
                                 ],
-                                "operation": "max",
                                 "reason": "Selected the highest severity."
                             }
                         ],
@@ -6944,7 +7143,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -6961,11 +7160,11 @@
             "operationId": "ctxSchemeCheckCoverage",
             "request": {
                 "body": {
-                    "children": [
+                    "parts": [
                         "OPEN//ALPHA/BRAVO",
                         "OPEN//BRAVO/CHARLIE"
                     ],
-                    "parent": "OPEN//ALPHA/BRAVO/CHARLIE"
+                    "whole": "OPEN//ALPHA/BRAVO/CHARLIE"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -7015,19 +7214,17 @@
                         ],
                         "explanations": [
                             {
-                                "category": "level",
+                                "categoryId": "level",
                                 "concepts": [
                                     "OPEN"
                                 ],
-                                "operation": "max",
                                 "reason": "Selected the highest severity."
                             },
                             {
-                                "category": "share",
-                                "intersection": [
+                                "categoryId": "share",
+                                "concepts": [
                                     "BRAVO"
                                 ],
-                                "operation": "intersection",
                                 "reason": "Kept the concepts shared by every participating input after rollup preparation."
                             }
                         ],
@@ -7038,13 +7235,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "6853f57890387ab777171087a44f863eef8fdabe70ba48bda7c0f0cde000ca21",
+                    "x-ezclassify-resolved-composition": "49a049c0029ea44559482ecd40495a42532987b9304ab49af5bcb85781ae09b0",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Coverage check whose parent shares with more than its children all allow: the extra value comes back in excess."
+            "summary": "The whole shares with more people than its parts allow. The extra value is reported as excess."
         },
         {
             "auth": {
@@ -7055,10 +7252,10 @@
             "operationId": "ctxSchemeCheckCoverage",
             "request": {
                 "body": {
-                    "children": [
+                    "parts": [
                         "OPEN//SHARED ALPHA, BRAVO"
                     ],
-                    "parent": "OPEN//SHARED ALPHA, CHARLIE"
+                    "whole": "OPEN//SHARED ALPHA, CHARLIE"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -7115,46 +7312,25 @@
                         ],
                         "explanations": [
                             {
-                                "category": "mode",
-                                "operation": "pipeline",
-                                "pipelineId": "release",
-                                "reason": "Matched because mode contains SHARED.",
-                                "step": 2
-                            },
-                            {
-                                "category": "share",
-                                "intersection": [
-                                    "ALPHA",
-                                    "BRAVO"
-                                ],
-                                "operation": "intersect",
-                                "pipelineId": "release",
-                                "reason": "Found the concepts shared by every contributor with a participating list.",
-                                "step": 2
-                            },
-                            {
-                                "category": "share",
-                                "operation": "clear_categories",
-                                "pipelineId": "release",
-                                "reason": "Skipped the ordinary rollup so it cannot restore values excluded by this step.",
-                                "step": 2
-                            },
-                            {
-                                "category": "mode",
+                                "categoryId": "mode",
                                 "concepts": [
                                     "SHARED"
                                 ],
-                                "operation": "union",
-                                "pipelineId": "release",
-                                "reason": "Combined the concepts from all contributors before the final exclusions.",
-                                "step": 2
+                                "reason": "Matched because mode contains SHARED. Combined the concepts from all contributors before the final exclusions."
                             },
                             {
-                                "category": "level",
+                                "categoryId": "share",
+                                "concepts": [
+                                    "ALPHA",
+                                    "BRAVO"
+                                ],
+                                "reason": "Found the concepts shared by every contributor with a participating list. Skipped the ordinary rollup so it cannot restore values excluded by this step."
+                            },
+                            {
+                                "categoryId": "level",
                                 "concepts": [
                                     "OPEN"
                                 ],
-                                "operation": "max",
                                 "reason": "Selected the highest severity."
                             }
                         ],
@@ -7174,13 +7350,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "8e789160bb69d4dadfe73a4e0fc5912bdb3482be13e0fbe53612fe3096ec7c24",
+                    "x-ezclassify-resolved-composition": "3b060d371c3f2333881d614d480dc9992d9eccb60b33045a5512778081317734",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Coverage check a rollup pipeline decides: the parent shares with ALPHA and a value its child does not, which leaves only ALPHA, so the pipeline restricts it. The restriction comes back missing, and everything the pipeline drops from the parent comes back in excess, ALPHA included, although the child carries it."
+            "summary": "The whole and its part share only ALPHA, which requires a restriction. The restriction is missing and the excess includes ALPHA even though the part carries it."
         },
         {
             "auth": {
@@ -7191,10 +7367,10 @@
             "operationId": "ctxSchemeCheckCoverage",
             "request": {
                 "body": {
-                    "children": [
+                    "parts": [
                         "OPEN//VIEW ALPHA, BRAVO"
                     ],
-                    "parent": "OPEN//SHARED ALPHA, BRAVO//VIEW ALPHA, BRAVO"
+                    "whole": "OPEN//SHARED ALPHA, BRAVO//VIEW ALPHA, BRAVO"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -7251,46 +7427,25 @@
                         ],
                         "explanations": [
                             {
-                                "category": "mode",
-                                "operation": "pipeline",
-                                "pipelineId": "controls",
-                                "reason": "Matched because mode contains VIEW.",
-                                "step": 5
-                            },
-                            {
-                                "category": "view",
-                                "intersection": [
-                                    "ALPHA",
-                                    "BRAVO"
-                                ],
-                                "operation": "intersect",
-                                "pipelineId": "controls",
-                                "reason": "Found the concepts shared by every contributor with a participating list.",
-                                "step": 5
-                            },
-                            {
-                                "category": "view",
-                                "operation": "clear_categories",
-                                "pipelineId": "controls",
-                                "reason": "Skipped the ordinary rollup so it cannot restore values excluded by this step.",
-                                "step": 5
-                            },
-                            {
-                                "category": "mode",
+                                "categoryId": "mode",
                                 "concepts": [
                                     "VIEW"
                                 ],
-                                "operation": "union",
-                                "pipelineId": "controls",
-                                "reason": "Combined the concepts from all contributors before the final exclusions.",
-                                "step": 5
+                                "reason": "Matched because mode contains VIEW. Combined the concepts from all contributors before the final exclusions."
                             },
                             {
-                                "category": "level",
+                                "categoryId": "view",
+                                "concepts": [
+                                    "ALPHA",
+                                    "BRAVO"
+                                ],
+                                "reason": "Found the concepts shared by every contributor with a participating list. Skipped the ordinary rollup so it cannot restore values excluded by this step."
+                            },
+                            {
+                                "categoryId": "level",
                                 "concepts": [
                                     "OPEN"
                                 ],
-                                "operation": "max",
                                 "reason": "Selected the highest severity."
                             }
                         ],
@@ -7301,13 +7456,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "6b8965ae7ed849747c4998c77f32a7514111b3dc5dbdb99378fdbb73c05b0277",
+                    "x-ezclassify-resolved-composition": "8ee62bf62b8c61306a0422fb545e00ab80f9e334169aa0a15210375e56519e58",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Coverage check a rollup pipeline decides, where the narrowed findings hold: the parent adds a share control its child carries no list for, which restricts the combination. Only the added control and its list come back, in excess; the restriction does not come back missing."
+            "summary": "The whole adds a share control that its part gives no list for. The added control and its list are excess. The restriction is already satisfied."
         },
         {
             "auth": {
@@ -7325,18 +7480,24 @@
             "response": {
                 "body": {
                     "code": "NOT_FOUND",
-                    "detail": "conceptId: NOPE",
-                    "error": "concept_not_found"
+                    "detail": {
+                        "parameter": "conceptId",
+                        "resource": {
+                            "id": "NOPE",
+                            "kind": "concept"
+                        }
+                    },
+                    "message": "Concept not found."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 404,
                 "statusDeclaredInContract": true
             },
-            "summary": "A concept the scheme does not declare: a 404 carrying code NOT_FOUND and a detail naming the query parameter and the id, unlike the codeless refusal a context the caller may not reach gets."
+            "summary": "An unknown concept returns NOT_FOUND with the query parameter and the concept id."
         },
         {
             "auth": {
@@ -7394,13 +7555,13 @@
                     "content-type": "application/json",
                     "etag": "\"16d0acba83c2099ed20362c1980615e08328224b5eee6e8e5f62a3d6d05aa694\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Describe a concept: the one context operation whose inputs ride the query string."
+            "summary": "Describe the concept named by the query."
         },
         {
             "auth": {
@@ -7418,12 +7579,14 @@
             "response": {
                 "body": {
                     "code": "WORK_LIMIT",
-                    "detail": "workLimit: input-length",
-                    "error": "The operation reached its \"input-length\" work limit before it finished, so it gives no answer."
+                    "detail": {
+                        "limit": "input-length"
+                    },
+                    "message": "The operation reached its \"input-length\" work limit before it finished, so it gives no answer."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 413,
@@ -7441,7 +7604,7 @@
             "operationId": "ctxAccessCheck",
             "request": {
                 "body": {
-                    "context": {
+                    "environment": {
                         "audit": {
                             "resourceId": "comparison-resource",
                             "userId": "comparison-user"
@@ -7492,39 +7655,8 @@
                         "granted": true,
                         "rules": [
                             {
-                                "activation": {
-                                    "assertions": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "OPEN"
-                                        }
-                                    ],
-                                    "contextPaths": [],
-                                    "matched": true
-                                },
-                                "comparisons": [
-                                    {
-                                        "left": {
-                                            "path": "clearance",
-                                            "source": "subject",
-                                            "value": "OPEN"
-                                        },
-                                        "matched": true,
-                                        "operator": "gte",
-                                        "right": {
-                                            "assertions": [
-                                                {
-                                                    "categoryId": "level",
-                                                    "conceptId": "OPEN"
-                                                }
-                                            ],
-                                            "categoryId": "level",
-                                            "source": "assertion"
-                                        }
-                                    }
-                                ],
-                                "granted": true,
                                 "name": "Level Access",
+                                "outcome": "granted",
                                 "rule": {
                                     "artifact": {
                                         "id": "ez-test",
@@ -7533,9 +7665,7 @@
                                     },
                                     "ruleDigest": "sha256:8df6d71e8cbf82347e379eb84fb59eda241f1d3134ee0ce265ffa8bfd0ef28c2",
                                     "ruleId": "level-rule"
-                                },
-                                "ruleIndex": 0,
-                                "skipped": false
+                                }
                             }
                         ],
                         "warnings": []
@@ -7543,7 +7673,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -7569,7 +7699,7 @@
                             "source": "explicit"
                         }
                     ],
-                    "context": {
+                    "environment": {
                         "audit": {
                             "resourceId": "comparison-resource",
                             "userId": "comparison-user"
@@ -7619,39 +7749,8 @@
                         "granted": true,
                         "rules": [
                             {
-                                "activation": {
-                                    "assertions": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "OPEN"
-                                        }
-                                    ],
-                                    "contextPaths": [],
-                                    "matched": true
-                                },
-                                "comparisons": [
-                                    {
-                                        "left": {
-                                            "path": "clearance",
-                                            "source": "subject",
-                                            "value": "OPEN"
-                                        },
-                                        "matched": true,
-                                        "operator": "gte",
-                                        "right": {
-                                            "assertions": [
-                                                {
-                                                    "categoryId": "level",
-                                                    "conceptId": "OPEN"
-                                                }
-                                            ],
-                                            "categoryId": "level",
-                                            "source": "assertion"
-                                        }
-                                    }
-                                ],
-                                "granted": true,
                                 "name": "Level Access",
+                                "outcome": "granted",
                                 "rule": {
                                     "artifact": {
                                         "id": "ez-test",
@@ -7660,9 +7759,7 @@
                                     },
                                     "ruleDigest": "sha256:8df6d71e8cbf82347e379eb84fb59eda241f1d3134ee0ce265ffa8bfd0ef28c2",
                                     "ruleId": "level-rule"
-                                },
-                                "ruleIndex": 0,
-                                "skipped": false
+                                }
                             }
                         ],
                         "warnings": []
@@ -7670,13 +7767,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "The same decision with the target given as assertions: two wire fields, one adapter input."
+            "summary": "Check access to the same marking supplied as assertions."
         },
         {
             "auth": {
@@ -7688,7 +7785,7 @@
             "operationId": "ctxAccessCheck",
             "request": {
                 "body": {
-                    "context": {
+                    "environment": {
                         "audit": {
                             "resourceId": "comparison-resource",
                             "userId": "comparison-user"
@@ -7740,39 +7837,8 @@
                         "granted": true,
                         "rules": [
                             {
-                                "activation": {
-                                    "assertions": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "OPEN"
-                                        }
-                                    ],
-                                    "contextPaths": [],
-                                    "matched": true
-                                },
-                                "comparisons": [
-                                    {
-                                        "left": {
-                                            "path": "clearance",
-                                            "source": "subject",
-                                            "value": "OPEN"
-                                        },
-                                        "matched": true,
-                                        "operator": "gte",
-                                        "right": {
-                                            "assertions": [
-                                                {
-                                                    "categoryId": "level",
-                                                    "conceptId": "OPEN"
-                                                }
-                                            ],
-                                            "categoryId": "level",
-                                            "source": "assertion"
-                                        }
-                                    }
-                                ],
-                                "granted": true,
                                 "name": "Level Access",
+                                "outcome": "granted",
                                 "rule": {
                                     "artifact": {
                                         "id": "ez-test",
@@ -7781,9 +7847,7 @@
                                     },
                                     "ruleDigest": "sha256:8df6d71e8cbf82347e379eb84fb59eda241f1d3134ee0ce265ffa8bfd0ef28c2",
                                     "ruleId": "level-rule"
-                                },
-                                "ruleIndex": 0,
-                                "skipped": false
+                                }
                             }
                         ],
                         "warnings": []
@@ -7791,7 +7855,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -7864,15 +7928,15 @@
                                 "ruleId": "level-rule"
                             }
                         ],
-                        "assertionDisplays": [
-                            "OPEN"
-                        ],
                         "assertions": [
                             {
-                                "categoryId": "level",
-                                "conceptId": "OPEN",
-                                "confidence": "certain",
-                                "source": "parse"
+                                "assertion": {
+                                    "categoryId": "level",
+                                    "conceptId": "OPEN",
+                                    "confidence": "certain",
+                                    "source": "parse"
+                                },
+                                "display": "OPEN"
                             }
                         ],
                         "combinedAttributesNeeded": [
@@ -7919,7 +7983,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -7978,13 +8042,13 @@
                     "content-type": "application/json",
                     "etag": "\"8c68267f6177b971b4ba3f524f9a8d952f59b837a52d14f7a6d9c300a51b7e67\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Every rule in the access policy. A flat list, not an envelope, like the crosswalk inventory."
+            "summary": "The access policy describes each rule in declaration order."
         },
         {
             "auth": {
@@ -8038,7 +8102,7 @@
                     "content-type": "application/json",
                     "etag": "\"d96d34b821772f8dd786dc801cc35e373e5325740f7615686736812789e653ac\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "26a2187951f62714f9cfb6221c086ab33a2e19435059708bccb7a29ad603acdb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -8061,11 +8125,12 @@
             },
             "response": {
                 "body": {
-                    "error": "Context has no access policy attached."
+                    "code": "MISSING_COMPONENT",
+                    "message": "Context has no access policy attached."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "aa410ce5aed5a45988ee58f0f5da638926a29955ac8dad39fdc47dda68f95238",
+                    "x-ezclassify-resolved-composition": "8b579421e4ae94da8a2c6b278919819acba0f11006588830046c9156b72a9853",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 422,
@@ -8126,18 +8191,26 @@
                             "matchedKeywords": [
                                 "confidential"
                             ],
+                            "name": "Sensitive Content",
+                            "outcome": {
+                                "rendered": "SENSITIVE"
+                            },
                             "rule": {
-                                "id": "rule-sensitive",
-                                "name": "Sensitive Content",
-                                "outcome": {
-                                    "rendered": "SENSITIVE"
-                                }
+                                "artifact": {
+                                    "id": "ez-test",
+                                    "kind": "guide",
+                                    "version": "1.0.0"
+                                },
+                                "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
+                                "ruleId": "rule-sensitive"
                             },
                             "spans": [
                                 {
-                                    "end": 30,
-                                    "keyword": "confidential",
-                                    "start": 18
+                                    "label": "confidential",
+                                    "span": {
+                                        "end": 30,
+                                        "start": 18
+                                    }
                                 }
                             ]
                         }
@@ -8145,7 +8218,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -8162,9 +8235,13 @@
             "operationId": "ctxGuideEvaluate",
             "request": {
                 "body": {
-                    "guideId": "ez-test",
-                    "selectedRuleIds": [
-                        "rule-sensitive"
+                    "selections": [
+                        {
+                            "guideId": "ez-test",
+                            "ruleIds": [
+                                "rule-sensitive"
+                            ]
+                        }
                     ]
                 },
                 "headers": {
@@ -8205,7 +8282,6 @@
                     },
                     "result": {
                         "activeComputedRules": [],
-                        "aggregatedMarking": "SENSITIVE",
                         "breakdown": [
                             {
                                 "isComputed": false,
@@ -8242,16 +8318,33 @@
                                 "wasOverridden": false
                             }
                         ],
-                        "effectiveMarkings": [
-                            "SENSITIVE"
-                        ],
-                        "guideId": "ez-test",
                         "selectedRules": [
                             {
-                                "id": "rule-sensitive",
                                 "name": "Sensitive Content",
                                 "outcome": {
                                     "rendered": "SENSITIVE"
+                                },
+                                "rule": {
+                                    "artifact": {
+                                        "id": "ez-test",
+                                        "kind": "guide",
+                                        "version": "1.0.0"
+                                    },
+                                    "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
+                                    "ruleId": "rule-sensitive"
+                                }
+                            }
+                        ],
+                        "targets": [
+                            {
+                                "effectiveMarkings": [
+                                    "SENSITIVE"
+                                ],
+                                "rendered": "SENSITIVE",
+                                "scheme": {
+                                    "id": "ez-test",
+                                    "kind": "scheme",
+                                    "version": "1.0.0"
                                 }
                             }
                         ]
@@ -8259,7 +8352,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -8279,7 +8372,7 @@
                     "selections": [
                         {
                             "guideId": "ez-test",
-                            "ruleId": "rule-sensitive"
+                            "ruleIds": []
                         }
                     ]
                 },
@@ -8321,66 +8414,21 @@
                     },
                     "result": {
                         "activeComputedRules": [],
-                        "aggregatedMarking": "SENSITIVE",
-                        "breakdown": [
-                            {
-                                "isComputed": false,
-                                "outcome": {
-                                    "rendered": "SENSITIVE"
-                                },
-                                "rule": {
-                                    "artifact": {
-                                        "id": "ez-test",
-                                        "kind": "guide",
-                                        "version": "1.0.0"
-                                    },
-                                    "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                    "ruleId": "rule-sensitive"
-                                },
-                                "wasOverridden": false
-                            }
-                        ],
-                        "contributingBreakdown": [
-                            {
-                                "isComputed": false,
-                                "outcome": {
-                                    "rendered": "SENSITIVE"
-                                },
-                                "rule": {
-                                    "artifact": {
-                                        "id": "ez-test",
-                                        "kind": "guide",
-                                        "version": "1.0.0"
-                                    },
-                                    "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
-                                    "ruleId": "rule-sensitive"
-                                },
-                                "wasOverridden": false
-                            }
-                        ],
-                        "effectiveMarkings": [
-                            "SENSITIVE"
-                        ],
-                        "selectedRules": [
-                            {
-                                "id": "rule-sensitive",
-                                "name": "Sensitive Content",
-                                "outcome": {
-                                    "rendered": "SENSITIVE"
-                                }
-                            }
-                        ]
+                        "breakdown": [],
+                        "contributingBreakdown": [],
+                        "selectedRules": [],
+                        "targets": []
                     }
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Roll up a selection that names each rule with its guide, the form a selection across guides takes."
+            "summary": "Evaluate a named guide with no rules selected."
         },
         {
             "auth": {
@@ -8432,14 +8480,20 @@
                         "uncategorized": [
                             {
                                 "dependsOn": [],
-                                "dependsOnNames": [],
-                                "id": "rule-sensitive",
                                 "isComputed": false,
                                 "matcherLabels": [],
                                 "name": "Sensitive Content",
                                 "outcomeText": "SENSITIVE",
-                                "overrideNames": [],
-                                "overrides": []
+                                "overrides": [],
+                                "rule": {
+                                    "artifact": {
+                                        "id": "ez-test",
+                                        "kind": "guide",
+                                        "version": "1.0.0"
+                                    },
+                                    "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
+                                    "ruleId": "rule-sensitive"
+                                }
                             }
                         ]
                     }
@@ -8447,9 +8501,9 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"160620f17af799c743a6b3350db793c310d8886213bd55fbebb6376f3afc8011\"",
+                    "etag": "\"97725ecb4724015c1f66e3e528dff882c45106b752cbdd5efeab6726bb8ceddc\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -8472,18 +8526,25 @@
             },
             "response": {
                 "body": {
-                    "code": "guide_not_found",
-                    "error": "Guide not found in context: no-such-guide"
+                    "code": "NOT_FOUND",
+                    "detail": {
+                        "parameter": "guideId",
+                        "resource": {
+                            "id": "no-such-guide",
+                            "kind": "guide"
+                        }
+                    },
+                    "message": "Guide not found in the Context."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 404,
                 "statusDeclaredInContract": true
             },
-            "summary": "A guideId the Context does not hold: a 404 with its own code, and no other guide answers."
+            "summary": "A guideId the Context does not hold returns NOT_FOUND with the guide id."
         },
         {
             "auth": {
@@ -8500,12 +8561,19 @@
             },
             "response": {
                 "body": {
-                    "code": "guide_not_found",
-                    "error": "Guide not found in context: "
+                    "code": "NOT_FOUND",
+                    "detail": {
+                        "parameter": "guideId",
+                        "resource": {
+                            "id": "",
+                            "kind": "guide"
+                        }
+                    },
+                    "message": "Guide not found in the Context."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 404,
@@ -8563,14 +8631,20 @@
                         "uncategorized": [
                             {
                                 "dependsOn": [],
-                                "dependsOnNames": [],
-                                "id": "rule-sensitive",
                                 "isComputed": false,
                                 "matcherLabels": [],
                                 "name": "Sensitive Content",
                                 "outcomeText": "SENSITIVE",
-                                "overrideNames": [],
-                                "overrides": []
+                                "overrides": [],
+                                "rule": {
+                                    "artifact": {
+                                        "id": "ez-test",
+                                        "kind": "guide",
+                                        "version": "1.0.0"
+                                    },
+                                    "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
+                                    "ruleId": "rule-sensitive"
+                                }
                             }
                         ]
                     }
@@ -8578,9 +8652,9 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"160620f17af799c743a6b3350db793c310d8886213bd55fbebb6376f3afc8011\"",
+                    "etag": "\"97725ecb4724015c1f66e3e528dff882c45106b752cbdd5efeab6726bb8ceddc\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -8649,14 +8723,20 @@
                         "uncategorized": [
                             {
                                 "dependsOn": [],
-                                "dependsOnNames": [],
-                                "id": "rule-sensitive",
                                 "isComputed": false,
                                 "matcherLabels": [],
                                 "name": "Sensitive Content",
                                 "outcomeText": "SENSITIVE",
-                                "overrideNames": [],
-                                "overrides": []
+                                "overrides": [],
+                                "rule": {
+                                    "artifact": {
+                                        "id": "ez-marked",
+                                        "kind": "guide",
+                                        "version": "1.0.0"
+                                    },
+                                    "ruleDigest": "sha256:d4a0c42564f9dc5b0751ff8e6043a0cf86409e7f80d3e1531eebb8800383890f",
+                                    "ruleId": "rule-sensitive"
+                                }
                             }
                         ]
                     }
@@ -8664,9 +8744,9 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"03917e3874d7be94e7c2deed6726683ea0bdd4b8b27de8ed8318f65c2622dd47\"",
+                    "etag": "\"acbbadd1900e6e9a4c9162082df80a074d26075003f956ffd465bc778e799b02\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "26a2187951f62714f9cfb6221c086ab33a2e19435059708bccb7a29ad603acdb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -8722,7 +8802,7 @@
                     "content-type": "application/json",
                     "etag": "\"3ccf7a710669cd3caac6b6abda725404317e10cc519281abffa63f99da6f9013\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "d8f7794274410313d668ffcb420853470f9968a627782115cff4986742c3c2d5",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -8806,7 +8886,7 @@
                     "content-type": "application/json",
                     "etag": "\"617b6e8fd181065652e217e279b8bedf0203eb0594a1dc78548e4f5f60e3e9a0\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "26a2187951f62714f9cfb6221c086ab33a2e19435059708bccb7a29ad603acdb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -8952,8 +9032,8 @@
                             "notices": [],
                             "recognition": {
                                 "inputFormat": "default",
+                                "scope": "default",
                                 "status": "complete",
-                                "surface": "default",
                                 "unmatched": []
                             },
                             "rendered": "SENSITIVE / EXPORT",
@@ -9004,7 +9084,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "ecc8dc2547e26dcc5ecc248d944da258993e6e5189a745f8f1af593c3db229ee",
+                    "x-ezclassify-resolved-composition": "26a2187951f62714f9cfb6221c086ab33a2e19435059708bccb7a29ad603acdb",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9112,8 +9192,8 @@
                             "notices": [],
                             "recognition": {
                                 "inputFormat": "default",
+                                "scope": "banner",
                                 "status": "complete",
-                                "surface": "banner",
                                 "unmatched": []
                             },
                             "rendered": "OPEN",
@@ -9164,7 +9244,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "d8f7794274410313d668ffcb420853470f9968a627782115cff4986742c3c2d5",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9278,8 +9358,8 @@
                             "notices": [],
                             "recognition": {
                                 "inputFormat": "default",
+                                "scope": "banner",
                                 "status": "complete",
-                                "surface": "banner",
                                 "unmatched": []
                             },
                             "rendered": "SENSITIVE",
@@ -9301,7 +9381,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "d8f7794274410313d668ffcb420853470f9968a627782115cff4986742c3c2d5",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9330,11 +9410,12 @@
             },
             "response": {
                 "body": {
-                    "error": "Context has no crosswalks attached."
+                    "code": "MISSING_COMPONENT",
+                    "message": "Context has no crosswalks attached."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 422,
@@ -9370,11 +9451,12 @@
             },
             "response": {
                 "body": {
-                    "error": "Context has no crosswalks attached."
+                    "code": "MISSING_COMPONENT",
+                    "message": "Context has no crosswalks attached."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 422,
@@ -9407,15 +9489,29 @@
                 },
                 "method": "POST",
                 "path": "/v1/ctx/ez-full/1.0.0/crosswalk/translate",
-                "pathTemplate": "/v1/ctx/{ctxId}/{version}/crosswalk/translate"
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/crosswalk/translate",
+                "schemaValidation": {
+                    "valid": false,
+                    "violations": [
+                        {
+                            "instancePath": "",
+                            "keyword": "not"
+                        },
+                        {
+                            "instancePath": "",
+                            "keyword": "if"
+                        }
+                    ]
+                }
             },
             "response": {
                 "body": {
-                    "error": "Provide one source: marking or assertions, not both"
+                    "code": "INVALID_INPUT",
+                    "message": "Provide one source: marking or assertions, not both"
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -9439,15 +9535,30 @@
                 },
                 "method": "POST",
                 "path": "/v1/ctx/ez-full/1.0.0/crosswalk/translate",
-                "pathTemplate": "/v1/ctx/{ctxId}/{version}/crosswalk/translate"
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/crosswalk/translate",
+                "schemaValidation": {
+                    "valid": false,
+                    "violations": [
+                        {
+                            "instancePath": "",
+                            "keyword": "required",
+                            "property": "assertions"
+                        },
+                        {
+                            "instancePath": "",
+                            "keyword": "if"
+                        }
+                    ]
+                }
             },
             "response": {
                 "body": {
-                    "error": "Provide a source: marking or assertions"
+                    "code": "INVALID_INPUT",
+                    "message": "Provide a source: marking or assertions"
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -9464,7 +9575,7 @@
             "operationId": "ctxSchemeProcess",
             "request": {
                 "body": {
-                    "input": "SENSITIVE / EXPORT"
+                    "marking": "SENSITIVE / EXPORT"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -9541,8 +9652,8 @@
                         "recognition": {
                             "corrections": [],
                             "inputFormat": "default",
+                            "scope": "default",
                             "status": "complete",
-                            "surface": "default",
                             "unmatched": []
                         },
                         "rendered": "SENSITIVE / EXPORT",
@@ -9553,7 +9664,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "d8f7794274410313d668ffcb420853470f9968a627782115cff4986742c3c2d5",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9570,7 +9681,7 @@
             "operationId": "ctxSchemeValidate",
             "request": {
                 "body": {
-                    "input": "SENSITIVE / EXPORT"
+                    "marking": "SENSITIVE / EXPORT"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -9645,8 +9756,8 @@
                         "notices": [],
                         "recognition": {
                             "inputFormat": "default",
+                            "scope": "default",
                             "status": "complete",
-                            "surface": "default",
                             "unmatched": []
                         },
                         "rendered": "SENSITIVE / EXPORT",
@@ -9656,7 +9767,7 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "d8f7794274410313d668ffcb420853470f9968a627782115cff4986742c3c2d5",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -9673,7 +9784,7 @@
             "operationId": "ctxSchemeAggregate",
             "request": {
                 "body": {
-                    "inputs": [
+                    "markings": [
                         "OPEN / EXPORT",
                         "SENSITIVE"
                     ]
@@ -9733,24 +9844,21 @@
                         "errors": [],
                         "explanations": [
                             {
-                                "category": "level",
+                                "categoryId": "level",
                                 "concepts": [
                                     "SENSITIVE"
                                 ],
-                                "operation": "max",
                                 "reason": "Selected the highest severity."
                             },
                             {
-                                "category": "handling",
+                                "categoryId": "handling",
                                 "concepts": [
                                     "EXPORT"
                                 ],
-                                "operation": "union",
                                 "reason": "Kept every distinct value from the participating inputs."
                             }
                         ],
                         "notices": [],
-                        "proposedFixes": [],
                         "rendered": "SENSITIVE / EXPORT",
                         "valid": true,
                         "warnings": []
@@ -9758,13 +9866,13 @@
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "d8f7794274410313d668ffcb420853470f9968a627782115cff4986742c3c2d5",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
                 "statusDeclaredInContract": true
             },
-            "summary": "Aggregate in the Context's second scheme, named by ?scheme: the parts roll up by that scheme's rules."
+            "summary": "Combine two whole markings under the second scheme selected by the query."
         },
         {
             "auth": {
@@ -9775,7 +9883,7 @@
             "operationId": "ctxSchemeProcess",
             "request": {
                 "body": {
-                    "input": "OPEN"
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -9786,12 +9894,19 @@
             },
             "response": {
                 "body": {
-                    "code": "scheme_not_found",
-                    "error": "Scheme not found in context: no-such-scheme"
+                    "code": "NOT_FOUND",
+                    "detail": {
+                        "parameter": "scheme",
+                        "resource": {
+                            "id": "no-such-scheme",
+                            "kind": "scheme"
+                        }
+                    },
+                    "message": "Scheme not found in the Context."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "336cb322c4d0f547248db8f95fb8bed675060a6585bf6dcafeb99c3af777bfb4",
+                    "x-ezclassify-resolved-composition": "d8f7794274410313d668ffcb420853470f9968a627782115cff4986742c3c2d5",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 404,
@@ -9808,7 +9923,7 @@
             "operationId": "ctxSchemeProcess",
             "request": {
                 "body": {
-                    "input": "OPEN",
+                    "marking": "OPEN",
                     "unknownField": true
                 },
                 "headers": {
@@ -9831,12 +9946,15 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "body: unknownField",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/unknownField",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -9853,7 +9971,7 @@
             "operationId": "ctxSchemeValidate",
             "request": {
                 "body": {
-                    "input": "OPEN",
+                    "marking": "OPEN",
                     "unknownField": true
                 },
                 "headers": {
@@ -9876,12 +9994,15 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "body: unknownField",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/unknownField",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -9898,10 +10019,8 @@
             "operationId": "ctxSchemeValidate",
             "request": {
                 "body": {
-                    "context": {
-                        "role": "part"
-                    },
-                    "input": "OPEN"
+                    "marking": "OPEN",
+                    "role": "part"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -9913,18 +10032,20 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "context.role: part",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/role"
+                    },
+                    "message": "The marking request is invalid."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
                 "statusDeclaredInContract": true
             },
-            "summary": "A marking read as a part under a scheme with no parts: refused as invalid input naming context.role: part."
+            "summary": "A request to judge a part in a scheme without parts identifies the role field."
         },
         {
             "auth": {
@@ -9935,12 +10056,12 @@
             "operationId": "ctxSchemeValidate",
             "request": {
                 "body": {
-                    "context": {
-                        "partOf": {
-                            "rendered": "OPEN"
+                    "document": {
+                        "whole": {
+                            "marking": "OPEN"
                         }
                     },
-                    "input": "OPEN"
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -9952,18 +10073,20 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "context.partOf",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/document/whole"
+                    },
+                    "message": "The marking request is invalid."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
                 "statusDeclaredInContract": true
             },
-            "summary": "A marking given a whole to belong to under a scheme with no parts: refused as invalid input naming context.partOf."
+            "summary": "A containing whole supplied to a scheme without parts is refused at /document/whole."
         },
         {
             "auth": {
@@ -9974,7 +10097,7 @@
             "operationId": "ctxSchemeExplain",
             "request": {
                 "body": {
-                    "input": "OPEN",
+                    "marking": "OPEN",
                     "unknownField": true
                 },
                 "headers": {
@@ -9997,12 +10120,15 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "body: unknownField",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/unknownField",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -10019,7 +10145,7 @@
             "operationId": "ctxSchemeAggregate",
             "request": {
                 "body": {
-                    "inputs": [
+                    "markings": [
                         "OPEN"
                     ],
                     "unknownField": true
@@ -10044,12 +10170,15 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "body: unknownField",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/unknownField",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -10066,7 +10195,7 @@
             "operationId": "ctxSchemeSuggest",
             "request": {
                 "body": {
-                    "input": "OPEN",
+                    "marking": "OPEN",
                     "unknownField": true
                 },
                 "headers": {
@@ -10089,12 +10218,15 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "body: unknownField",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/unknownField",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -10137,12 +10269,15 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "body: unknownField",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/unknownField",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -10189,12 +10324,15 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "body: unknownField",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/unknownField",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -10234,12 +10372,15 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "body: unknownField",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/unknownField",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -10283,12 +10424,15 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "body/guideDeterminations: unknownField",
-                    "error": "invalid_input"
+                    "detail": {
+                        "field": "/guideDeterminations/unknownField",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
@@ -10317,24 +10461,29 @@
                         {
                             "instancePath": "",
                             "keyword": "required",
-                            "property": "input"
+                            "property": "assertions"
+                        },
+                        {
+                            "instancePath": "",
+                            "keyword": "if"
                         }
                     ]
                 }
             },
             "response": {
                 "body": {
-                    "error": "Missing required field: input"
+                    "code": "INVALID_INPUT",
+                    "message": "Provide marking or assertions."
                 },
                 "headers": {
                     "content-type": "application/json",
-                    "x-ezclassify-resolved-composition": "c489269e01c5760ae95060142f0405ddf23ec082fc39310c6267ed992c04e023",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 400,
                 "statusDeclaredInContract": true
             },
-            "summary": "Process refuses a request missing its required input."
+            "summary": "Process requires marking text, assertions or both."
         },
         {
             "auth": {
@@ -10352,8 +10501,11 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "query: layers",
-                    "error": "invalid_input"
+                    "detail": {
+                        "parameter": "layers",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -10372,7 +10524,7 @@
             "operationId": "ctxSchemeProcess",
             "request": {
                 "body": {
-                    "input": "OPEN"
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -10384,8 +10536,11 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "query: outputFormat",
-                    "error": "invalid_input"
+                    "detail": {
+                        "parameter": "outputFormat",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -10393,7 +10548,7 @@
                 "status": 400,
                 "statusDeclaredInContract": true
             },
-            "summary": "An operation that takes its input in the body refuses a query parameter too, even one that spells a body field."
+            "summary": "Process refuses an output format sent as a query parameter."
         },
         {
             "auth": {
@@ -10411,8 +10566,11 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
-                    "detail": "query: verbose",
-                    "error": "invalid_input"
+                    "detail": {
+                        "parameter": "verbose",
+                        "reason": "undeclared-field"
+                    },
+                    "message": "The request names an undeclared field."
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -10430,7 +10588,7 @@
             "id": "denial.authenticated-no-credential",
             "request": {
                 "body": {
-                    "input": "OPEN"
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -10441,7 +10599,8 @@
             },
             "response": {
                 "body": {
-                    "error": "not_found"
+                    "code": "NOT_FOUND",
+                    "message": "Not found."
                 },
                 "headers": {
                     "cache-control": "no-store",
@@ -10461,7 +10620,7 @@
             "id": "denial.authenticated-bad-credential",
             "request": {
                 "body": {
-                    "input": "OPEN"
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -10472,7 +10631,8 @@
             },
             "response": {
                 "body": {
-                    "error": "not_found"
+                    "code": "NOT_FOUND",
+                    "message": "Not found."
                 },
                 "headers": {
                     "cache-control": "no-store",
@@ -10500,9 +10660,7 @@
             "response": {
                 "body": {
                     "abiVersion": "v1",
-                    "engineSha": "",
                     "engineVersion": "1.0.0-dev.30",
-                    "gitTag": "",
                     "openapiVersion": "1.0.0-dev.30",
                     "status": "ok"
                 },
@@ -10522,7 +10680,7 @@
             "id": "denial.context-without-carrier",
             "request": {
                 "body": {
-                    "input": "OPEN"
+                    "marking": "OPEN"
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -10533,7 +10691,8 @@
             },
             "response": {
                 "body": {
-                    "error": "not_found"
+                    "code": "NOT_FOUND",
+                    "message": "Not found."
                 },
                 "headers": {
                     "cache-control": "no-store",
@@ -10559,7 +10718,8 @@
             },
             "response": {
                 "body": {
-                    "error": "not_found"
+                    "code": "NOT_FOUND",
+                    "message": "Not found."
                 },
                 "headers": {
                     "cache-control": "no-store",
@@ -10584,8 +10744,14 @@
             },
             "response": {
                 "body": {
-                    "code": "route_not_found",
-                    "error": "Not found: /v1/no-such-route"
+                    "code": "NOT_FOUND",
+                    "detail": {
+                        "resource": {
+                            "id": "/v1/no-such-route",
+                            "kind": "route"
+                        }
+                    },
+                    "message": "Route not found."
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -10593,7 +10759,7 @@
                 "status": 404,
                 "statusDeclaredInContract": false
             },
-            "summary": "A path in no route table: 404 with code route_not_found."
+            "summary": "An unknown path returns NOT_FOUND with the route."
         },
         {
             "auth": {
@@ -10611,8 +10777,14 @@
             },
             "response": {
                 "body": {
-                    "code": "route_not_found",
-                    "error": "Unknown context operation: /scheme/no-such-operation"
+                    "code": "NOT_FOUND",
+                    "detail": {
+                        "resource": {
+                            "id": "/v1/ctx/ez-full/1.0.0/scheme/no-such-operation",
+                            "kind": "route"
+                        }
+                    },
+                    "message": "Route not found."
                 },
                 "headers": {
                     "content-type": "application/json"
@@ -10620,7 +10792,7 @@
                 "status": 404,
                 "statusDeclaredInContract": false
             },
-            "summary": "A resolvable context and an operation path that does not exist: the same route_not_found code from the context dispatcher."
+            "summary": "A known Context and an unknown operation return NOT_FOUND with the route."
         },
         {
             "auth": {
@@ -10635,7 +10807,8 @@
             },
             "response": {
                 "body": {
-                    "error": "Method GET not allowed on /v1/ctx/ez-full/1.0.0/crosswalk/translate"
+                    "code": "METHOD_NOT_ALLOWED",
+                    "message": "Method GET not allowed on /v1/ctx/ez-full/1.0.0/crosswalk/translate"
                 },
                 "headers": {
                     "allow": "POST",

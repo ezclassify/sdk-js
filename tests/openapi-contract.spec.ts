@@ -240,7 +240,7 @@ const VALIDATE_RESULT = {
         status: 'complete',
         inputFormat: 'marking/long',
         role: 'whole',
-        surface: 'marking',
+        scope: 'marking',
         unmatched: [],
     },
     notices: [],
@@ -287,16 +287,16 @@ describe('openapi-contract: request body shape', () => {
         expect(calls[0].path).toBe('/v1/health');
     });
 
-    it('POST Context scheme/process: body matches CtxSchemeProcessRequestBody', async () => {
+    it('POST Context scheme/process: body matches ContextSchemeProcessRequest', async () => {
         const calls = captureFetch(PROCESS_RESULT);
         const client = makeClient();
         await client.scheme.process('HIGH');
-        assertValidBody('CtxSchemeProcessRequestBody', calls[0].body);
+        assertValidBody('ContextSchemeProcessRequest', calls[0].body);
         expect(calls[0].contentType).toBe('application/json');
         expect(calls[0].path).toBe('/v1/ctx/test-context/1.0.0/scheme/process');
     });
 
-    it('POST Context scheme/process: outputs and suggestFor match CtxSchemeProcessRequestBody', async () => {
+    it('POST Context scheme/process: outputs and suggestFor match ContextSchemeProcessRequest', async () => {
         const calls = captureFetch(PROCESS_RESULT);
         const client = makeClient();
         await client.scheme.process('high', {
@@ -304,21 +304,21 @@ describe('openapi-contract: request body shape', () => {
             outputs: ['marking/short'],
             suggestFor: ['level'],
         });
-        assertValidBody('CtxSchemeProcessRequestBody', calls[0].body);
+        assertValidBody('ContextSchemeProcessRequest', calls[0].body);
         expect(calls[0].body).toEqual({
-            input: 'high',
+            marking: 'high',
             assertions: [HIGH],
             outputs: ['marking/short'],
             suggestFor: ['level'],
         });
     });
 
-    it('POST Context scheme/explain: body matches CtxSchemeExplainRequestBody', async () => {
+    it('POST Context scheme/explain: body matches ContextSchemeExplainRequest', async () => {
         const calls = captureFetch(EXPLANATION_TRACE);
         const client = makeClient();
         const trace = await client.scheme.explain('HIGH');
-        assertValidBody('CtxSchemeExplainRequestBody', calls[0].body);
-        expect(calls[0].body).toEqual({ input: 'HIGH' });
+        assertValidBody('ContextSchemeExplainRequest', calls[0].body);
+        expect(calls[0].body).toEqual({ marking: 'HIGH' });
         expect(calls[0].path).toBe('/v1/ctx/test-context/1.0.0/scheme/explain');
         expect(trace).toEqual(EXPLANATION_TRACE);
     });
@@ -327,8 +327,8 @@ describe('openapi-contract: request body shape', () => {
         const calls = captureFetch(EXPLANATION_TRACE);
         const client = makeClient();
         await client.scheme.explain([HIGH]);
-        assertValidBody('CtxSchemeExplainRequestBody', calls[0].body);
-        expect(calls[0].body).toEqual({ input: '', assertions: [HIGH] });
+        assertValidBody('ContextSchemeExplainRequest', calls[0].body);
+        expect(calls[0].body).toEqual({ assertions: [HIGH] });
     });
 
     it('POST Context scheme/explain: the facts already chosen go out after the facts handed in', async () => {
@@ -337,9 +337,8 @@ describe('openapi-contract: request body shape', () => {
         await client.scheme.explain([HIGH], {
             assertions: [{ ...HIGH, source: 'user' }, STAFF],
         });
-        assertValidBody('CtxSchemeExplainRequestBody', calls[0].body);
+        assertValidBody('ContextSchemeExplainRequest', calls[0].body);
         expect(calls[0].body).toEqual({
-            input: '',
             assertions: [HIGH, STAFF],
         });
     });
@@ -357,9 +356,8 @@ describe('openapi-contract: request body shape', () => {
         await client.scheme.process([HIGH, named('Ruiz')], {
             assertions: [named('Ruiz'), named('Ruiz, M.'), named(''), named()],
         });
-        assertValidBody('CtxSchemeProcessRequestBody', calls[0].body);
+        assertValidBody('ContextSchemeProcessRequest', calls[0].body);
         expect(calls[0].body).toEqual({
-            input: '',
             assertions: [
                 HIGH,
                 named('Ruiz'),
@@ -376,7 +374,7 @@ describe('openapi-contract: request body shape', () => {
         await client.scheme.process([HIGH], {
             assertions: null as unknown as Assertion[],
         });
-        expect(calls[0].body).toEqual({ input: '', assertions: null });
+        expect(calls[0].body).toEqual({ assertions: null });
     });
 
     it('POST Context scheme/suggest: facts go out as assertions, never beside input', async () => {
@@ -389,41 +387,41 @@ describe('openapi-contract: request body shape', () => {
         const client = makeClient();
         await client.scheme.suggest([HIGH], { filter: 'hi' });
         await client.scheme.suggest([]);
-        assertValidBody('CtxSchemeSuggestRequestBody', calls[0].body);
+        assertValidBody('ContextSchemeSuggestRequest', calls[0].body);
         expect(calls[0].body).toEqual({ assertions: [HIGH], filter: 'hi' });
-        assertValidBody('CtxSchemeSuggestRequestBody', calls[1].body);
+        assertValidBody('ContextSchemeSuggestRequest', calls[1].body);
         expect(calls[1].body).toEqual({ assertions: [] });
     });
 
-    it('POST Context scheme/aggregate: body matches CtxSchemeAggregateRequestBody', async () => {
+    it('POST Context scheme/aggregate: body matches ContextSchemeAggregateRequest', async () => {
         const calls = captureFetch(corpusResult('ctx-scheme-aggregate.ok'));
         const client = makeClient();
         await client.scheme.aggregate(['A', 'B']);
-        assertValidBody('CtxSchemeAggregateRequestBody', calls[0].body);
+        assertValidBody('ContextSchemeAggregateRequest', calls[0].body);
         expect(calls[0].path).toBe(
             '/v1/ctx/test-context/1.0.0/scheme/aggregate',
         );
     });
 
-    it('POST Context scheme/suggest: body matches CtxSchemeSuggestRequestBody', async () => {
+    it('POST Context scheme/suggest: body matches ContextSchemeSuggestRequest', async () => {
         const calls = captureFetch(corpusResult('ctx-scheme-suggest.ok'));
         const client = makeClient();
         await client.scheme.suggest('');
-        assertValidBody('CtxSchemeSuggestRequestBody', calls[0].body);
-        expect(calls[0].body).toEqual({ input: '' });
+        assertValidBody('ContextSchemeSuggestRequest', calls[0].body);
+        expect(calls[0].body).toEqual({ marking: '' });
         expect(calls[0].path).toBe('/v1/ctx/test-context/1.0.0/scheme/suggest');
     });
 
-    it('POST Context scheme/suggest: includeGated matches CtxSchemeSuggestRequestBody', async () => {
+    it('POST Context scheme/suggest: includeGated matches ContextSchemeSuggestRequest', async () => {
         const calls = captureFetch(corpusResult('ctx-scheme-suggest.ok'));
         const client = makeClient();
         await client.scheme.suggest('', {
             includeGated: true,
         });
-        assertValidBody('CtxSchemeSuggestRequestBody', calls[0].body);
+        assertValidBody('ContextSchemeSuggestRequest', calls[0].body);
     });
 
-    it('POST Context scheme/suggest-for-categories: body matches CtxSchemeSuggestForCategoriesRequestBody', async () => {
+    it('POST Context scheme/suggest-for-categories: body matches ContextSchemeSuggestForCategoriesRequest', async () => {
         // The response must answer every requested category or the
         // client's missing-category guard rejects it before the request
         // assertion below ever runs.
@@ -441,7 +439,7 @@ describe('openapi-contract: request body shape', () => {
             ['level'],
         );
         assertValidBody(
-            'CtxSchemeSuggestForCategoriesRequestBody',
+            'ContextSchemeSuggestForCategoriesRequest',
             calls[0].body,
         );
         expect(calls[0].path).toBe(
@@ -450,7 +448,7 @@ describe('openapi-contract: request body shape', () => {
         expect(byCategory).toEqual(SUGGESTIONS_BY_CATEGORY);
     });
 
-    it('POST /v1/ctx/.../crosswalk/translate: body matches CtxCrosswalkTranslateRequestBody', async () => {
+    it('POST /v1/ctx/.../crosswalk/translate: body matches ContextCrosswalkTranslateRequest', async () => {
         const calls = captureFetch({
             resolution: {
                 contextId: 'ctx',
@@ -468,7 +466,7 @@ describe('openapi-contract: request body shape', () => {
             crosswalkId: 'state-to-district',
             marking: 'HIGH',
         });
-        assertValidBody('CtxCrosswalkTranslateRequestBody', calls[0].body);
+        assertValidBody('ContextCrosswalkTranslateRequest', calls[0].body);
         expect(calls[0].path).toBe('/v1/ctx/ctx/1.0.0/crosswalk/translate');
     });
 
@@ -488,7 +486,7 @@ describe('openapi-contract: request body shape', () => {
         const calls = captureFetch(corpusResult('ctx-scheme-scan.ok'));
         const client = makeClient();
         await client.scheme.scan('Some document text');
-        assertValidBody('CtxSchemeScanRequestBody', calls[0].body);
+        assertValidBody('ContextSchemeScanRequest', calls[0].body);
         expect(calls[0].path).toBe('/v1/ctx/test-context/1.0.0/scheme/scan');
     });
 
@@ -502,14 +500,14 @@ describe('openapi-contract: request body shape', () => {
 
         await client.scheme.scan('A field of a form.');
         await client.scheme.scan('A field of a form.', {
-            document: { whole: 'HIGH', parts: ['(HIGH)'] },
+            document: { whole: { marking: 'HIGH' }, parts: ['(HIGH)'] },
         });
 
         expect(calls[0].body).toEqual({ text: 'A field of a form.' });
-        assertValidBody('CtxSchemeScanRequestBody', calls[1].body);
+        assertValidBody('ContextSchemeScanRequest', calls[1].body);
         expect(calls[1].body).toEqual({
             text: 'A field of a form.',
-            document: { whole: 'HIGH', parts: ['(HIGH)'] },
+            document: { whole: { marking: 'HIGH' }, parts: ['(HIGH)'] },
         });
     });
 
@@ -517,8 +515,8 @@ describe('openapi-contract: request body shape', () => {
         const calls = captureFetch(VALIDATE_RESULT);
         const client = makeClient();
         await client.scheme.validate('HIGH');
-        assertValidBody('CtxSchemeValidateRequestBody', calls[0].body);
-        expect(calls[0].body).toEqual({ input: 'HIGH' });
+        assertValidBody('ContextSchemeValidateRequest', calls[0].body);
+        expect(calls[0].body).toEqual({ marking: 'HIGH' });
         expect(calls[0].path).toBe(
             '/v1/ctx/test-context/1.0.0/scheme/validate',
         );
@@ -530,17 +528,17 @@ describe('openapi-contract: request body shape', () => {
         // prose rather than as a oneOf, so it is asserted on the body here.
         const calls = captureFetch(VALIDATE_RESULT);
         const client = makeClient();
-        await client.scheme.validate([HIGH], { surface: 'portion' });
-        assertValidBody('CtxSchemeValidateRequestBody', calls[0].body);
+        await client.scheme.validate([HIGH], { scope: 'portion' });
+        assertValidBody('ContextSchemeValidateRequest', calls[0].body);
         expect(calls[0].body).toEqual({
             assertions: [HIGH],
-            surface: 'portion',
+            scope: 'portion',
         });
     });
 
     it('POST /v1/ctx/test-context/1.0.0/scheme/render: body matches RenderRequest', async () => {
         const calls = captureFetch({
-            result: 'HIGH',
+            rendered: 'HIGH',
             assessment: {
                 emitted: [],
                 omitted: [],
@@ -559,7 +557,7 @@ describe('openapi-contract: request body shape', () => {
             },
         ];
         await client.scheme.render(assertions, undefined);
-        assertValidBody('CtxSchemeRenderRequestBody', calls[0].body);
+        assertValidBody('ContextSchemeRenderRequest', calls[0].body);
         expect(calls[0].path).toBe('/v1/ctx/test-context/1.0.0/scheme/render');
     });
 
@@ -567,7 +565,7 @@ describe('openapi-contract: request body shape', () => {
         const calls = captureFetch({ added: [], removed: [], common: [] });
         const client = makeClient();
         await client.scheme.diff('A', 'B');
-        assertValidBody('CtxSchemeDiffRequestBody', calls[0].body);
+        assertValidBody('ContextSchemeDiffRequest', calls[0].body);
         expect(calls[0].path).toBe('/v1/ctx/test-context/1.0.0/scheme/diff');
     });
 
@@ -581,8 +579,8 @@ describe('openapi-contract: request body shape', () => {
             rendered: '',
         });
         const client = makeClient();
-        await client.scheme.checkCoverage(['LEVEL-A', 'LEVEL-B'], 'LEVEL-HIGH');
-        assertValidBody('CtxSchemeCheckCoverageRequestBody', calls[0].body);
+        await client.scheme.checkCoverage('LEVEL-HIGH', ['LEVEL-A', 'LEVEL-B']);
+        assertValidBody('ContextSchemeCheckCoverageRequest', calls[0].body);
         expect(calls[0].path).toBe(
             '/v1/ctx/test-context/1.0.0/scheme/check-coverage',
         );
@@ -613,7 +611,7 @@ describe('openapi-contract: request body shape', () => {
             },
         ];
         await client.scheme.collectNotices(assertions);
-        assertValidBody('CtxSchemeNoticesRequestBody', calls[0].body);
+        assertValidBody('ContextSchemeNoticesRequest', calls[0].body);
         expect(calls[0].contentType).toBe('application/json');
         expect(calls[0].path).toBe('/v1/ctx/test-context/1.0.0/scheme/notices');
     });
@@ -694,9 +692,8 @@ describe('openapi-contract: response deserialization', () => {
         const client = makeClient();
         const result = await client.scheme.aggregate(['OPEN', 'SENSITIVE']);
         expect(result.explanations).toContainEqual({
-            category: 'level',
+            categoryId: 'level',
             concepts: ['SENSITIVE'],
-            operation: 'max',
             reason: 'Selected the highest severity.',
         });
     });

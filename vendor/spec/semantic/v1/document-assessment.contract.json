@@ -125,6 +125,21 @@
                     "operator": "equals",
                     "path": "result.guideAssessment.evaluation.supportCatalog[0].factReferences[0].kind",
                     "value": "manual-selection"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.nominationCount",
+                    "value": 0
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.manualSelections[0].evidence[0].start",
+                    "value": 7
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.manualSelections[0].evidence[0].end",
+                    "value": 17
                 }
             ],
             "implementation": "recorded",
@@ -322,6 +337,25 @@
                     "operator": "contains",
                     "path": "result.combinedAttributesNeeded",
                     "value": "level"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.assertions[0].assertion.categoryId",
+                    "value": "level"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.assertions[0].assertion.conceptId",
+                    "value": "HIGH"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.assertions[0].display",
+                    "value": "HIGH"
+                },
+                {
+                    "operator": "present",
+                    "path": "result.appliedRules[0].ruleId"
                 }
             ],
             "implementation": "recorded",
@@ -337,6 +371,51 @@
                     "operator": "equals",
                     "path": "result.guideAssessment.evaluation.nominations[0].evidence[0].offsetEncoding",
                     "value": "utf-8-bytes"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.nominations[0].unitId",
+                    "value": "unmarked-1"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.nominations[0].evidence[0].start",
+                    "value": 12
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.nominations[0].evidence[0].end",
+                    "value": 20
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.nominations[0].evidence[0].matched",
+                    "value": "critical"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.nominations[0].passage.start",
+                    "value": 0
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.nominations[0].passage.end",
+                    "value": 20
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.nominations[0].passage.text",
+                    "value": "é 😀 é critical"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.unmarkedSpans[0].unitId",
+                    "value": "unmarked-1"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.unmarkedSpans[0].end",
+                    "value": 20
                 }
             ],
             "implementation": "recorded",
@@ -378,8 +457,13 @@
             "assertions": [
                 {
                     "operator": "equals",
-                    "path": "error.detail",
+                    "path": "error.detail.reason",
                     "value": "empty-document"
+                },
+                {
+                    "operator": "equals",
+                    "path": "error.code",
+                    "value": "INVALID_INPUT"
                 }
             ],
             "implementation": "recorded",
@@ -393,8 +477,18 @@
             "assertions": [
                 {
                     "operator": "equals",
-                    "path": "error.detail",
+                    "path": "error.detail.reason",
                     "value": "invalid-unicode"
+                },
+                {
+                    "operator": "equals",
+                    "path": "error.code",
+                    "value": "INVALID_INPUT"
+                },
+                {
+                    "operator": "equals",
+                    "path": "error.detail.field",
+                    "value": "/text"
                 }
             ],
             "implementation": "recorded",
@@ -408,8 +502,13 @@
             "assertions": [
                 {
                     "operator": "equals",
-                    "path": "error.detail",
+                    "path": "error.detail.reason",
                     "value": "manual-selection-duplicates-finding"
+                },
+                {
+                    "operator": "equals",
+                    "path": "error.code",
+                    "value": "INVALID_INPUT"
                 }
             ],
             "implementation": "recorded",
@@ -570,8 +669,17 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].errors[0].constraintId",
-                    "value": "_provenance.duration-not-recorded"
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].errors[0].kind",
+                    "value": "provenance-duration-not-recorded"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].errors[0].categoryId",
+                    "value": "lasts"
+                },
+                {
+                    "operator": "present",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].errors[0].id"
                 }
             ],
             "implementation": "recorded",
@@ -590,7 +698,7 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "error.detail",
+                    "path": "error.detail.reason",
                     "value": "unknown-finding"
                 }
             ],
@@ -650,7 +758,7 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "result.record.result.surfaces[0].scopeId",
+                    "path": "result.record.result.surfaces[0].scope",
                     "value": "authority"
                 },
                 {
@@ -690,7 +798,7 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].scopeId",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].scope",
                     "value": "authority"
                 },
                 {
@@ -815,8 +923,17 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].errors[0].constraintId",
-                    "value": "_provenance.duration-not-recorded"
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].errors[0].kind",
+                    "value": "provenance-duration-not-recorded"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].errors[0].categoryId",
+                    "value": "lasts"
+                },
+                {
+                    "operator": "present",
+                    "path": "result.guideAssessment.evaluation.units[0].determined.surfaces[0].errors[0].id"
                 }
             ],
             "implementation": "recorded",
@@ -1007,7 +1124,7 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "error.detail",
+                    "path": "error.detail.reason",
                     "value": "invalid-actor"
                 }
             ],
@@ -1027,7 +1144,7 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "error.detail",
+                    "path": "error.detail.reason",
                     "value": "invalid-document-date"
                 }
             ],
@@ -1047,7 +1164,7 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "error.detail",
+                    "path": "error.detail.reason",
                     "value": "invalid-reason"
                 }
             ],
@@ -1097,14 +1214,14 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "result.guideAssessment.determinedRequiredWhole.detail.evaluation.effectiveMarkings",
+                    "path": "result.guideAssessment.determinedRequiredWhole.detail.evaluation.targets[0].effectiveMarkings",
                     "value": [
                         "MED"
                     ]
                 },
                 {
                     "operator": "equals",
-                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].scopeId",
+                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].scope",
                     "value": "authority"
                 },
                 {
@@ -1121,6 +1238,16 @@
                     "operator": "equals",
                     "path": "result.guideAssessment.status",
                     "value": "determined-insufficient"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.detail.evaluation.targets[0].scheme.id",
+                    "value": "ref-scheme-3"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.detail.evaluation.targets[0].rendered",
+                    "value": "MED"
                 }
             ],
             "implementation": "recorded",
@@ -1177,8 +1304,8 @@
                             "errors": [],
                             "label": "Record",
                             "rendered": "Basis: Reference Records Guide, Reference Records Office, dated 20260602, item 3.7 | By Records Custodian | Ends on 2040-06-30",
-                            "scopeId": "record",
-                            "valid": true
+                            "valid": true,
+                            "scope": "record"
                         }
                     ]
                 },
@@ -1209,7 +1336,7 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "result.guideAssessment.unitCoverage[1].scopeId",
+                    "path": "result.guideAssessment.unitCoverage[1].unitId",
                     "value": "part-1"
                 },
                 {
@@ -1228,6 +1355,16 @@
                     "operator": "equals",
                     "path": "result.guideAssessment.status",
                     "value": "determined-insufficient"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.parts[0].unitId",
+                    "value": "part-1"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.evaluation.units[1].unitId",
+                    "value": "part-1"
                 }
             ],
             "implementation": "recorded",
@@ -1326,7 +1463,7 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].scopeId",
+                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].scope",
                     "value": "authority"
                 },
                 {
@@ -1336,8 +1473,17 @@
                 },
                 {
                     "operator": "equals",
-                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].errors[0].constraintId",
-                    "value": "_single-category:lasts"
+                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].errors[0].kind",
+                    "value": "single-category"
+                },
+                {
+                    "operator": "equals",
+                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].errors[0].categoryId",
+                    "value": "lasts"
+                },
+                {
+                    "operator": "present",
+                    "path": "result.guideAssessment.determinedRequiredWhole.surfaces[0].errors[0].id"
                 }
             ],
             "implementation": "recorded",

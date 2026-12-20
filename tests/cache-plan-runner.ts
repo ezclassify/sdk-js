@@ -168,7 +168,7 @@ export const CAPABILITIES: Readonly<Record<string, boolean>> = {
 /** How one call departs from the case's recorded request. */
 interface CallOptions {
     signal?: AbortSignal;
-    context?: Record<string, unknown>;
+    environment?: Record<string, unknown>;
     variant?: Variant;
     member?: string;
 }
@@ -290,15 +290,15 @@ const DRIVERS: Readonly<Record<string, CaseDriver>> = {
         client.access.check(
             [OPEN_ASSERTION],
             { clearance: 'OPEN' },
-            options.context,
+            options.environment,
         ),
     ),
     'context.checkAccess|ctx-access-check.marking': noSignal(
         (client, options) =>
             client.context.checkAccess(
-                'OPEN',
+                { marking: 'OPEN' },
                 { clearance: 'OPEN' },
-                options.context,
+                options.environment,
             ),
     ),
     'context.checkAccess|ctx-access-check.two-attributes': (
@@ -310,7 +310,11 @@ const DRIVERS: Readonly<Record<string, CaseDriver>> = {
             options.variant === 'reorderedMembers'
                 ? { organization: 'records', clearance: 'OPEN' }
                 : { clearance: 'OPEN', organization: 'records' };
-        return client.context.checkAccess('OPEN', attributes, options.context);
+        return client.context.checkAccess(
+            { marking: 'OPEN' },
+            attributes,
+            options.environment,
+        );
     },
     'context.audit|ctx-document-audit.ok': noSignal((client) =>
         client.context.audit({
@@ -357,7 +361,7 @@ const DRIVERS: Readonly<Record<string, CaseDriver>> = {
         client.scheme.buildSchemeView(),
     ),
     'scheme.checkCoverage|ctx-scheme-check-coverage.ok': noSignal((client) =>
-        client.scheme.checkCoverage(['OPEN'], 'SENSITIVE'),
+        client.scheme.checkCoverage('SENSITIVE', ['OPEN']),
     ),
     'scheme.collectNotices|ctx-scheme-notices.ok': noSignal((client) =>
         client.scheme.collectNotices([OPEN_ASSERTION]),
@@ -366,7 +370,9 @@ const DRIVERS: Readonly<Record<string, CaseDriver>> = {
         client.guide.scan('This paragraph is confidential.'),
     ),
     'guide.evaluate|ctx-guide-evaluate.ok': noSignal((client) =>
-        client.guide.evaluate('ez-test', ['rule-sensitive']),
+        client.guide.evaluate([
+            { guideId: 'ez-test', ruleIds: ['rule-sensitive'] },
+        ]),
     ),
     'guide.buildGuideView|ctx-guide-view.ok': noSignal((client) =>
         client.guide.buildGuideView(),
@@ -580,11 +586,11 @@ export async function runPlan(plan: Plan, file: PlanFile): Promise<void> {
                             ...(step.preCanceled
                                 ? { signal: controller.signal }
                                 : {}),
-                            context: (
+                            environment: (
                                 corpus.byId.get(step.case)?.request.body as
-                                    | { context?: Record<string, unknown> }
+                                    | { environment?: Record<string, unknown> }
                                     | undefined
-                            )?.context,
+                            )?.environment,
                             variant: step.variant,
                             member: step.member,
                         };
@@ -626,11 +632,11 @@ export async function runPlan(plan: Plan, file: PlanFile): Promise<void> {
                     const waitingBefore = waiting();
                     for (const name of step.callers) {
                         const options: CallOptions = {
-                            context: (
+                            environment: (
                                 corpus.byId.get(step.case)?.request.body as
-                                    | { context?: Record<string, unknown> }
+                                    | { environment?: Record<string, unknown> }
                                     | undefined
-                            )?.context,
+                            )?.environment,
                         };
                         if (step.cancelable?.includes(name)) {
                             const controller = new AbortController();

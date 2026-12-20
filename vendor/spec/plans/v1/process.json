@@ -117,7 +117,7 @@
                 "errors": [
                     {
                         "categoryId": "level",
-                        "constraintId": "_single-category:level"
+                        "kind": "single-category"
                     }
                 ],
                 "rendered": "LOW/HIGH",
@@ -131,13 +131,17 @@
             "args": [
                 "OLD-LOW",
                 {
-                    "parts": ["H"]
+                    "document": {
+                        "parts": [
+                            "H"
+                        ]
+                    }
                 }
             ],
             "expect": {
                 "errors": [
                     {
-                        "constraintId": "_invalid_part"
+                        "kind": "invalid-part"
                     }
                 ],
                 "valid": false
@@ -158,13 +162,17 @@
                             "source": "user"
                         }
                     ],
-                    "parts": ["H"]
+                    "document": {
+                        "parts": [
+                            "H"
+                        ]
+                    }
                 }
             ],
             "expect": {
                 "errors": [
                     {
-                        "constraintId": "_invalid_part"
+                        "kind": "invalid-part"
                     }
                 ],
                 "valid": false

@@ -30,7 +30,10 @@ function contexts(): Response {
 
 /** The constant body a deployment returns for an unauthenticated request. */
 function denial(): Response {
-    return mockResponse(404, JSON.stringify({ error: 'not_found' }));
+    return mockResponse(
+        404,
+        JSON.stringify({ code: 'NOT_FOUND', message: 'Not found.' }),
+    );
 }
 
 /** Settle the call and report how it ended, without letting it throw. */

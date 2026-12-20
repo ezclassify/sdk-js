@@ -106,9 +106,8 @@ describe('ValidationError decode', () => {
 
         expect(result).toEqual(recorded);
         expect(
-            result.errors.find(
-                (error) => error.constraintId === hinted[0]['constraintId'],
-            )?.didYouMean,
+            result.errors.find((error) => error.id === hinted[0]['id'])
+                ?.didYouMean,
         ).toEqual(hinted[0]['didYouMean']);
     });
 });

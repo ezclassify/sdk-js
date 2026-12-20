@@ -7,7 +7,7 @@
                     "inputFormat": "sensitivity/short",
                     "role": "part",
                     "status": "complete",
-                    "surface": "sensitivity"
+                    "scope": "sensitivity"
                 },
                 "rendered": "CONF // PARTNERS",
                 "valid": true
@@ -23,7 +23,7 @@
                     "inputFormat": "sensitivity/full",
                     "role": "whole",
                     "status": "complete",
-                    "surface": "sensitivity"
+                    "scope": "sensitivity"
                 },
                 "rendered": "CONFIDENTIAL // PARTNERS",
                 "valid": true
@@ -37,7 +37,7 @@
             "expect": {
                 "recognition": {
                     "status": "complete",
-                    "surface": "sensitivity"
+                    "scope": "sensitivity"
                 },
                 "rendered": "CONFIDENTIAL",
                 "valid": true
@@ -99,18 +99,22 @@
                 "recognition": {
                     "corrections": [
                         {
-                            "end": 4,
                             "original": "CONF",
                             "reason": "alias",
                             "replacement": "CONFIDENTIAL",
-                            "start": 0
+                            "span": {
+                                "start": 0,
+                                "end": 4
+                            }
                         },
                         {
-                            "end": 5,
                             "original": "/",
                             "reason": "separator",
                             "replacement": " // ",
-                            "start": 4
+                            "span": {
+                                "start": 4,
+                                "end": 5
+                            }
                         }
                     ],
                     "inputFormat": "sensitivity/full",
@@ -172,7 +176,7 @@
                 "recognition": {
                     "inputFormat": "retention/block",
                     "status": "complete",
-                    "surface": "retention"
+                    "scope": "retention"
                 }
             },
             "fixture": "ref-surfaces-1",
@@ -216,7 +220,7 @@
                     {
                         "inner": "CONF // PARTNERS",
                         "role": "part",
-                        "type": "sensitivity/short",
+                        "defaultOutputFormat": "sensitivity/short",
                         "wrapped": true
                     }
                 ]
@@ -244,7 +248,7 @@
                 "full_line_2019"
             ],
             "expect": {
-                "result": "CONFIDENTIAL // PARTNERS"
+                "rendered": "CONFIDENTIAL // PARTNERS"
             },
             "fixture": "ref-surfaces-1",
             "method": "render",
@@ -269,7 +273,7 @@
                 "short"
             ],
             "expect": {
-                "result": "CONF // PARTNERS"
+                "rendered": "CONF // PARTNERS"
             },
             "fixture": "ref-surfaces-1",
             "method": "render",
@@ -288,7 +292,7 @@
                 "short"
             ],
             "expect": {
-                "result": "CONF"
+                "rendered": "CONF"
             },
             "fixture": "ref-surfaces-1",
             "method": "render",
@@ -298,15 +302,13 @@
             "args": [
                 "CONF // PARTNERS",
                 {
-                    "context": {
-                        "role": "whole"
-                    }
+                    "role": "whole"
                 }
             ],
             "expect": {
                 "appliedFixes": [
                     {
-                        "ruleId": "_recognition_role"
+                        "kind": "recognition-role"
                     }
                 ],
                 "inputWasValid": false,
@@ -325,15 +327,13 @@
             "args": [
                 "CONFIDENTIAL // PARTNERS",
                 {
-                    "context": {
-                        "role": "part"
-                    }
+                    "role": "part"
                 }
             ],
             "expect": {
                 "appliedFixes": [
                     {
-                        "ruleId": "_recognition_role"
+                        "kind": "recognition-role"
                     }
                 ],
                 "inputWasValid": false,
@@ -352,10 +352,8 @@
             "args": [
                 "CONF // PARTNERS",
                 {
-                    "context": {
-                        "role": "whole"
-                    },
-                    "inputFormat": "short"
+                    "inputFormat": "short",
+                    "role": "whole"
                 }
             ],
             "expect": {
@@ -374,16 +372,14 @@
             "args": [
                 "CONF",
                 {
-                    "context": {
-                        "role": "part"
-                    }
+                    "role": "part"
                 }
             ],
             "expect": {
                 "inputWasValid": true,
                 "recognition": {
                     "status": "complete",
-                    "surface": "sensitivity"
+                    "scope": "sensitivity"
                 },
                 "valid": true
             },
@@ -410,7 +406,7 @@
                 "sensitivity/full"
             ],
             "expect": {
-                "result": "CONFIDENTIAL"
+                "rendered": "CONFIDENTIAL"
             },
             "fixture": "ref-surfaces-1",
             "method": "render",
@@ -435,7 +431,7 @@
                 "retention"
             ],
             "expect": {
-                "result": "KEEP 7 YEARS"
+                "rendered": "KEEP 7 YEARS"
             },
             "fixture": "ref-surfaces-1",
             "method": "render",
@@ -459,7 +455,7 @@
                 ]
             ],
             "expect": {
-                "result": "CONFIDENTIAL\nKEEP 7 YEARS"
+                "rendered": "CONFIDENTIAL\nKEEP 7 YEARS"
             },
             "fixture": "ref-surfaces-1",
             "method": "render",
@@ -483,7 +479,7 @@
                 ]
             ],
             "expect": {
-                "result": "CONFIDENTIAL // KEEP 7 YEARS"
+                "rendered": "CONFIDENTIAL // KEEP 7 YEARS"
             },
             "fixture": "ref-surfaces-2",
             "method": "render",

@@ -81,7 +81,7 @@ const CANCELLABLE_OPS: Array<{
     },
     {
         name: 'checkCoverage',
-        call: (c, o) => c.scheme.checkCoverage(['A'], 'PARENT', o),
+        call: (c, o) => c.scheme.checkCoverage('PARENT', ['A'], o),
     },
     { name: 'diff', call: (c, o) => c.scheme.diff('A', 'B', o) },
 ];

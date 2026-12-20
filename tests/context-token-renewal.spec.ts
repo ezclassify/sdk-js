@@ -26,9 +26,9 @@ it('reads renewed Context tokens per decision without reconstructing the client'
         fetchImpl: fetch,
     });
     try {
-        await client.context.checkAccess('CONFIDENTIAL', {});
+        await client.context.checkAccess({ marking: 'CONFIDENTIAL' }, {});
         token = 'renewed-signed-token';
-        await client.context.checkAccess('CONFIDENTIAL', {});
+        await client.context.checkAccess({ marking: 'CONFIDENTIAL' }, {});
         expect(
             headers.map((value) => value['X-EzClassify-Context-Token']),
         ).toEqual(['first-signed-token', 'renewed-signed-token']);
@@ -49,7 +49,7 @@ it.each(['', '   '])(
         });
         try {
             await expect(
-                client.context.checkAccess('CONFIDENTIAL', {}),
+                client.context.checkAccess({ marking: 'CONFIDENTIAL' }, {}),
             ).rejects.toThrow('non-empty signed token');
             expect(fetch).not.toHaveBeenCalled();
         } finally {
@@ -90,7 +90,7 @@ it('bounds a stalled Context renewal by the request timeout', async () => {
     });
     try {
         await expect(
-            client.context.checkAccess('CONFIDENTIAL', {}),
+            client.context.checkAccess({ marking: 'CONFIDENTIAL' }, {}),
         ).rejects.toMatchObject({ code: 'TIMEOUT' });
         expect(fetchImpl).not.toHaveBeenCalled();
     } finally {

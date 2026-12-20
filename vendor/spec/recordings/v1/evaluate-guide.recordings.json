@@ -6,15 +6,60 @@
       "argsSummary": "[[\"rule-high\",\"rule-ctrl-a\"]]",
       "method": "evaluateGuide",
       "response": {
-        "aggregatedMarking": "HIGH/CTRL-A",
         "selectedRules": [
           {
-            "id": "rule-high",
-            "name": "High Sensitivity"
+            "name": "High Sensitivity",
+            "rule": {
+              "artifact": {
+                "id": "ref-guide-1",
+                "kind": "guide",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
+              "ruleId": "rule-high"
+            }
           },
           {
-            "id": "rule-ctrl-a",
-            "name": "Control A"
+            "name": "Control A",
+            "rule": {
+              "artifact": {
+                "id": "ref-guide-1",
+                "kind": "guide",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:389d7b7bc994bcab823ad5260007acc0da431128508412fcc32111be1a86b855",
+              "ruleId": "rule-ctrl-a"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "effectiveMarkings": [
+              "HIGH",
+              "HIGH/CTRL-A"
+            ],
+            "explanations": [
+              {
+                "categoryId": "level",
+                "concepts": [
+                  "HIGH"
+                ],
+                "reason": "Selected the highest severity."
+              },
+              {
+                "categoryId": "controls",
+                "concepts": [
+                  "CTRL-A"
+                ],
+                "reason": "Kept every distinct value from the participating inputs."
+              }
+            ],
+            "rendered": "HIGH/CTRL-A",
+            "scheme": {
+              "id": "ref-scheme-1",
+              "kind": "scheme",
+              "version": "1.0.0"
+            }
           }
         ]
       }
@@ -29,15 +74,68 @@
         "firstStart": 10
       }
     },
+    "28d33fa3efc15543387d5c68249d503bd80332657b9539223532314f777e192f": {
+      "argsSummary": "[[{\"guideId\":\"ref-guide-1\",\"ruleIds\":[\"rule-high\"]}]]",
+      "method": "evaluateMany",
+      "response": {
+        "selectedRules": [
+          {
+            "name": "High Sensitivity",
+            "rule": {
+              "artifact": {
+                "id": "ref-guide-1",
+                "kind": "guide",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
+              "ruleId": "rule-high"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "effectiveMarkings": [
+              "HIGH"
+            ],
+            "rendered": "HIGH",
+            "scheme": {
+              "id": "ref-scheme-1",
+              "kind": "scheme",
+              "version": "1.0.0"
+            }
+          }
+        ]
+      }
+    },
     "33027d780f46db57b94c0b019bb03dc85a6509b4baa238a50a3fe0956f84d9a1": {
       "argsSummary": "[[\"rule-high\"]]",
       "method": "evaluateGuide",
       "response": {
-        "aggregatedMarking": "HIGH",
         "selectedRules": [
           {
-            "id": "rule-high",
-            "name": "High Sensitivity"
+            "name": "High Sensitivity",
+            "rule": {
+              "artifact": {
+                "id": "ref-guide-1",
+                "kind": "guide",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
+              "ruleId": "rule-high"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "effectiveMarkings": [
+              "HIGH"
+            ],
+            "rendered": "HIGH",
+            "scheme": {
+              "id": "ref-scheme-1",
+              "kind": "scheme",
+              "version": "1.0.0"
+            }
           }
         ]
       }
@@ -46,36 +144,73 @@
       "argsSummary": "[[\"rule-high\",\"rule-low\",\"rule-ctrl-a\"]]",
       "method": "evaluateGuide",
       "response": {
-        "aggregatedMarking": "HIGH/CTRL-A",
         "selectedRules": [
           {
-            "id": "rule-high",
-            "name": "High Sensitivity"
+            "name": "High Sensitivity",
+            "rule": {
+              "artifact": {
+                "id": "ref-guide-1",
+                "kind": "guide",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
+              "ruleId": "rule-high"
+            }
           },
           {
-            "id": "rule-low",
-            "name": "Low Sensitivity"
+            "name": "Low Sensitivity",
+            "rule": {
+              "artifact": {
+                "id": "ref-guide-1",
+                "kind": "guide",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:9275bb728af0245bd5f0441ad8cd264e557fa8a045a21ae07e925b64ee81b609",
+              "ruleId": "rule-low"
+            }
           },
           {
-            "id": "rule-ctrl-a",
-            "name": "Control A"
+            "name": "Control A",
+            "rule": {
+              "artifact": {
+                "id": "ref-guide-1",
+                "kind": "guide",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:389d7b7bc994bcab823ad5260007acc0da431128508412fcc32111be1a86b855",
+              "ruleId": "rule-ctrl-a"
+            }
           }
-        ]
-      }
-    },
-    "3916bdd071ae9b8dfe7955079c767854a3fbdf4710ebb57f9e1539c036571c90": {
-      "argsSummary": "[[{\"guideId\":\"ref-guide-1\",\"ruleId\":\"rule-high\"},{\"guideId\":\"ref-guide-1\",\"ru...",
-      "method": "evaluateMany",
-      "response": {
-        "aggregatedMarking": "HIGH",
-        "selectedRules": [
+        ],
+        "targets": [
           {
-            "id": "rule-high",
-            "name": "High Sensitivity"
-          },
-          {
-            "id": "rule-low",
-            "name": "Low Sensitivity"
+            "effectiveMarkings": [
+              "HIGH",
+              "LOW",
+              "HIGH/CTRL-A"
+            ],
+            "explanations": [
+              {
+                "categoryId": "level",
+                "concepts": [
+                  "HIGH"
+                ],
+                "reason": "Selected the highest severity."
+              },
+              {
+                "categoryId": "controls",
+                "concepts": [
+                  "CTRL-A"
+                ],
+                "reason": "Kept every distinct value from the participating inputs."
+              }
+            ],
+            "rendered": "HIGH/CTRL-A",
+            "scheme": {
+              "id": "ref-scheme-1",
+              "kind": "scheme",
+              "version": "1.0.0"
+            }
           }
         ]
       }
@@ -84,19 +219,94 @@
       "argsSummary": "[[]]",
       "method": "evaluateGuide",
       "response": {
-        "aggregatedMarking": "",
-        "selectedRules": []
+        "selectedRules": [],
+        "targets": []
       }
     },
     "4d8ed3a01777ef7911cffa521818e98ecf8d2db7af45683d8a2142991e34978f": {
       "argsSummary": "[[\"rule-high\"]]",
       "method": "evaluateGuide",
       "response": {
-        "aggregatedMarking": "HIGH",
         "selectedRules": [
           {
-            "id": "rule-high",
-            "name": "High Sensitivity"
+            "name": "High Sensitivity",
+            "rule": {
+              "artifact": {
+                "id": "ref-marked-guide-1",
+                "kind": "guide",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
+              "ruleId": "rule-high"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "effectiveMarkings": [
+              "HIGH"
+            ],
+            "rendered": "HIGH",
+            "scheme": {
+              "id": "ref-scheme-1",
+              "kind": "scheme",
+              "version": "1.0.0"
+            }
+          }
+        ]
+      }
+    },
+    "7a2ab5901363cf298f1c147117633e864def4e68b6001e96dac89f37a9eec368": {
+      "argsSummary": "[[{\"guideId\":\"ref-guide-1\",\"ruleIds\":[\"rule-high\",\"rule-low\"]}]]",
+      "method": "evaluateMany",
+      "response": {
+        "selectedRules": [
+          {
+            "name": "High Sensitivity",
+            "rule": {
+              "artifact": {
+                "id": "ref-guide-1",
+                "kind": "guide",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
+              "ruleId": "rule-high"
+            }
+          },
+          {
+            "name": "Low Sensitivity",
+            "rule": {
+              "artifact": {
+                "id": "ref-guide-1",
+                "kind": "guide",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:9275bb728af0245bd5f0441ad8cd264e557fa8a045a21ae07e925b64ee81b609",
+              "ruleId": "rule-low"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "effectiveMarkings": [
+              "HIGH",
+              "LOW"
+            ],
+            "explanations": [
+              {
+                "categoryId": "level",
+                "concepts": [
+                  "HIGH"
+                ],
+                "reason": "Selected the highest severity."
+              }
+            ],
+            "rendered": "HIGH",
+            "scheme": {
+              "id": "ref-scheme-1",
+              "kind": "scheme",
+              "version": "1.0.0"
+            }
           }
         ]
       }
@@ -131,28 +341,35 @@
         "firstStart": null
       }
     },
-    "f2eb1d574746f50a3c286d663b85138351e2fc5c120e1db803ef6da4b1c8ac93": {
-      "argsSummary": "[[{\"guideId\":\"ref-guide-1\",\"ruleId\":\"rule-high\"}]]",
-      "method": "evaluateMany",
-      "response": {
-        "aggregatedMarking": "HIGH",
-        "selectedRules": [
-          {
-            "id": "rule-high",
-            "name": "High Sensitivity"
-          }
-        ]
-      }
-    },
     "f5b06c0eb78abeefdbe480c83205021cd98c5533a6edcd5e5d6e3c06c09624fc": {
       "argsSummary": "[[\"rule-low\"]]",
       "method": "evaluateGuide",
       "response": {
-        "aggregatedMarking": "LOW",
         "selectedRules": [
           {
-            "id": "rule-low",
-            "name": "Low Sensitivity"
+            "name": "Low Sensitivity",
+            "rule": {
+              "artifact": {
+                "id": "ref-guide-1",
+                "kind": "guide",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:9275bb728af0245bd5f0441ad8cd264e557fa8a045a21ae07e925b64ee81b609",
+              "ruleId": "rule-low"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "effectiveMarkings": [
+              "LOW"
+            ],
+            "rendered": "LOW",
+            "scheme": {
+              "id": "ref-scheme-1",
+              "kind": "scheme",
+              "version": "1.0.0"
+            }
           }
         ]
       }

@@ -10,20 +10,22 @@
         "assertions": [],
         "errors": [
           {
-            "constraintId": "_invalid_contributor",
+            "id": "e1",
+            "kind": "invalid-contributor",
             "message": "Contributor 1 did not produce a complete valid input outcome."
           },
           {
-            "constraintId": "_unmatched_token",
+            "id": "e2",
+            "kind": "unmatched-token",
             "message": "Contributor 1: \"MED\" was not recognized: this contributor did not account for that part of its input."
           },
           {
-            "constraintId": "_recognition_incomplete",
+            "id": "e3",
+            "kind": "recognition-incomplete",
             "message": "Contributor 1: The input does not read as a marking."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "",
         "valid": false,
         "warnings": []
@@ -45,16 +47,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "HIGH"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "CRITICAL",
         "valid": true,
         "warnings": []
@@ -92,8 +92,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "LOW",
@@ -112,6 +112,7 @@
             "conceptId": "LOW",
             "description": "Low",
             "group": "Level",
+            "kind": "concept",
             "label": "LOW",
             "name": "Low",
             "order": 0,
@@ -126,6 +127,7 @@
             "conceptId": "MED",
             "description": "Med",
             "group": "Level",
+            "kind": "concept",
             "label": "MED",
             "name": "Med",
             "order": 1,
@@ -140,6 +142,7 @@
             "conceptId": "HIGH",
             "description": "High",
             "group": "Level",
+            "kind": "concept",
             "label": "HIGH",
             "name": "High",
             "order": 2,
@@ -154,6 +157,7 @@
             "conceptId": "TAG-A",
             "description": "Tag A",
             "group": "Tags",
+            "kind": "concept",
             "label": "TAG-A",
             "name": "Tag A",
             "order": 0,
@@ -208,8 +212,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "HIGH/CTRL-A",
@@ -250,8 +254,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "HIGH",
@@ -275,14 +279,19 @@
         },
         "errors": [
           {
-            "constraintId": "_recognition_incomplete",
+            "id": "e1",
+            "kind": "recognition-incomplete",
             "message": "The input does not read as a marking."
           },
           {
-            "constraintId": "_unmatched_token",
             "didYouMean": [
-              "HIGH"
+              {
+                "categoryId": "level",
+                "conceptId": "HIGH"
+              }
             ],
+            "id": "e2",
+            "kind": "unmatched-token",
             "message": "\"CRITCAL\" was not recognized: it matched no known concept and will be kept visible in the rendered marking. Did you mean \"CRITICAL\"?"
           }
         ],
@@ -292,8 +301,10 @@
           "status": "unrecognized",
           "unmatched": [
             {
-              "end": 7,
-              "start": 0,
+              "span": {
+                "end": 7,
+                "start": 0
+              },
               "text": "CRITCAL"
             }
           ]
@@ -313,6 +324,7 @@
             "conceptId": "LOW",
             "description": "Low",
             "group": "Level",
+            "kind": "concept",
             "label": "LOW",
             "name": "Low",
             "order": 0,
@@ -327,9 +339,10 @@
             "conceptId": "HIGH",
             "description": "High",
             "group": "Level",
+            "kind": "concept",
             "label": "HIGH",
             "name": "High",
-            "order": 2,
+            "order": 1,
             "selected": false,
             "views": {
               "default": "HIGH",
@@ -355,11 +368,13 @@
         },
         "errors": [
           {
-            "constraintId": "_recognition_incomplete",
+            "id": "e1",
+            "kind": "recognition-incomplete",
             "message": "The input does not read as a marking."
           },
           {
-            "constraintId": "_unmatched_token",
+            "id": "e2",
+            "kind": "unmatched-token",
             "message": "\"CTRL-A\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
           }
         ],
@@ -371,8 +386,10 @@
           "status": "unrecognized",
           "unmatched": [
             {
-              "end": 6,
-              "start": 0,
+              "span": {
+                "end": 6,
+                "start": 0
+              },
               "text": "CTRL-A"
             }
           ]
@@ -399,16 +416,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "HIGH"
             ],
-            "operation": "max",
             "reason": "Selected the highest severity."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "HIGH",
         "valid": true,
         "warnings": []
@@ -418,7 +433,19 @@
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"HIGH\",\"confidence\":\"certain\",\"source\":\"u...",
       "method": "render",
       "response": {
-        "result": "HIGH"
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "HIGH"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "rendered": "HIGH"
       }
     },
     "6ba05923425b81247065f953039f0c5a6a94e8b4d1ed028b1b6300db0e6d0b8d": {
@@ -463,8 +490,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "HIGH/TAG-A",
@@ -483,6 +510,7 @@
             "conceptId": "LOW",
             "description": "Low",
             "group": "Level",
+            "kind": "concept",
             "label": "LOW",
             "name": "Low",
             "order": 0,
@@ -497,6 +525,7 @@
             "conceptId": "MED",
             "description": "Med",
             "group": "Level",
+            "kind": "concept",
             "label": "MED",
             "name": "Med",
             "order": 1,
@@ -511,6 +540,7 @@
             "conceptId": "HIGH",
             "description": "High",
             "group": "Level",
+            "kind": "concept",
             "label": "HIGH",
             "name": "High",
             "order": 2,
@@ -566,8 +596,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "HIGH/CTRL-A",
@@ -608,8 +638,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "CRITICAL",
@@ -650,8 +680,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "[[HIGH]]",
@@ -675,11 +705,13 @@
         },
         "errors": [
           {
-            "constraintId": "_recognition_incomplete",
+            "id": "e1",
+            "kind": "recognition-incomplete",
             "message": "The input does not read as a marking."
           },
           {
-            "constraintId": "_unmatched_token",
+            "id": "e2",
+            "kind": "unmatched-token",
             "message": "\"MED\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
           }
         ],
@@ -691,8 +723,10 @@
           "status": "unrecognized",
           "unmatched": [
             {
-              "end": 3,
-              "start": 0,
+              "span": {
+                "end": 3,
+                "start": 0
+              },
               "text": "MED"
             }
           ]
@@ -735,8 +769,8 @@
         "recognition": {
           "corrections": [],
           "inputFormat": "default",
+          "scope": "banner",
           "status": "complete",
-          "surface": "banner",
           "unmatched": []
         },
         "rendered": "HIGH",
@@ -755,6 +789,7 @@
             "conceptId": "LOW",
             "description": "Low",
             "group": "Level",
+            "kind": "concept",
             "label": "LOW",
             "name": "Low",
             "order": 0,
@@ -769,6 +804,7 @@
             "conceptId": "MED",
             "description": "Med",
             "group": "Level",
+            "kind": "concept",
             "label": "MED",
             "name": "Med",
             "order": 1,
@@ -783,6 +819,7 @@
             "conceptId": "HIGH",
             "description": "High",
             "group": "Level",
+            "kind": "concept",
             "label": "HIGH",
             "name": "High",
             "order": 2,
@@ -812,16 +849,14 @@
         "errors": [],
         "explanations": [
           {
-            "category": "level",
+            "categoryId": "level",
             "concepts": [
               "LOW"
             ],
-            "operation": "min",
             "reason": "Selected the lowest severity."
           }
         ],
         "notices": [],
-        "proposedFixes": [],
         "rendered": "LOW",
         "valid": true,
         "warnings": []

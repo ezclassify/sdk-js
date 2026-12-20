@@ -1,36 +1,106 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "definitions": {},
-    "description": "A constraint violation detected during validation, referencing the constraint ID and a human-readable message.\n\nCarried in the `errors` of every result that judges a marking. `constraintId` identifies the rule that fired; `message` is human-readable. Every entry sets `valid` to `false`; advisories are warnings, not errors. Use `categoryId` and `affectedConcepts` to highlight the specific UI elements involved.\n\nTwo of the ids the engine keeps for itself are for a fact a caller hands in that cannot be settled as given: `_missing_assertion_value`, a concept that takes a value handed in with none, and `_invalid_assertion_value`, a value the concept's encoding cannot read. Each is an error on the result, not a refused request: the fact is left out of the settled marking and named in `affectedConcepts`.\n\nAnother, `_exceeds_whole`, is a part that carries more than the whole it is read in: the whole does not cover a value the part holds, carries one the part does not allow, or, in a category a rollup pipeline resolves, would change if rolled up with the part. It is given only for a part that is valid on its own, read in a whole that reads and is valid. `affectedConcepts` names every finding, and no fix answers it. See `ProcessingContext.partOf`.\n\nAnd `_stand_in_requires_whole` is a part that leaves a category to a stand-in, a concept that declares `stands_for_whole`, with no verified whole to take the values from. `affectedConcepts` names the stand-in and `categoryId` its category.",
+    "definitions": {
+        "AssertionReference": {
+            "description": "Compact reference to an assertion without engine-production metadata.",
+            "properties": {
+                "categoryId": {
+                    "description": "Category containing the asserted concept.",
+                    "type": "string"
+                },
+                "conceptId": {
+                    "description": "Asserted concept identifier.",
+                    "type": "string"
+                },
+                "value": {
+                    "description": "Captured value for value-bearing concepts.",
+                    "type": "string"
+                }
+            },
+            "required": ["categoryId", "conceptId"],
+            "type": "object"
+        }
+    },
+    "description": "One error that makes the marking invalid. Use `kind` to classify it, `id` to relate it to fixes and `message` for display.\n\nA supplied fact with a missing or invalid value is excluded from the settled marking. Its error identifies the fact, including the rejected value when supplied. Other accepted values of the same concept survive. A part that needs a verified whole for a stand-in reports the stand-in in `affectedConcepts`. See `MarkingDocument.whole`.",
+    "else": {
+        "if": {
+            "properties": {
+                "kind": {
+                    "description": "A submitted value could not be accepted.",
+                    "enum": [
+                        "invalid-assertion-value",
+                        "missing-assertion-value"
+                    ]
+                }
+            }
+        },
+        "not": { "required": ["ruleId"] },
+        "then": {
+            "properties": {
+                "affectedConcepts": {
+                    "description": "The single rejected fact.",
+                    "maxItems": 1,
+                    "minItems": 1
+                }
+            },
+            "required": ["affectedConcepts"]
+        }
+    },
+    "if": {
+        "properties": {
+            "kind": {
+                "description": "An authored rule or category requirement.",
+                "enum": ["rule", "required-category"]
+            }
+        },
+        "required": ["kind"]
+    },
     "properties": {
         "affectedConcepts": {
-            "description": "Concept IDs involved in this validation failure.",
-            "items": {
-                "type": "string"
-            },
+            "description": "Facts involved, qualified by category and value. An `invalid-assertion-value` or `missing-assertion-value` error identifies exactly one submitted fact. Its value is the exact string supplied, even if empty. Omit the value only when the caller omitted it.",
+            "items": { "$ref": "#/definitions/AssertionReference" },
             "type": "array"
         },
-        "categoryId": {
-            "description": "Category ID this error relates to (when determinable from the constraint).",
-            "type": "string"
+        "assertionIndex": {
+            "description": "Zero-based position in the request's `assertions` array for a rejected supplied value. Counts every submitted entry before filtering or deduplication. Omitted for errors in text or a different input.",
+            "minimum": 0,
+            "type": "integer"
         },
-        "constraintId": {
-            "description": "The id of the constraint that was violated: a scheme rule's id, or an engine-reserved id beginning with `_`.",
+        "categoryId": {
+            "description": "Category the error concerns. Each missing category in `all_of` has its own error. A single error for an `any_of` group omits this field and `affectedConcepts`.",
             "type": "string"
         },
         "didYouMean": {
-            "description": "The ids of the concepts the unread token was likely meant as. Never empty. They are ids for a program to act on, not spellings to show an author: `message` gives the same hint in words, naming the spellings.\n\nSet only on an `_unmatched_token` error, which is about one token the engine could not read, and only when that token reads as a misspelling of some concept's spelling. The concepts named are tied for nearest, so their order ranks none above another.\n\nIts absence is no evidence that the token is stray text. A token too short to judge carries none, and so does one equally near to too many concepts. A token that already spells a concept, apart from case, carries none even when it is also near another concept: it was left unread for another reason, such as where it stands, and naming a different concept would point the author away from a word they spelled right.\n\nA hint alone cannot authorize an edit. Only proposedFixes supplies verified replacements. A missing separator can produce a verified correction without a single-concept spelling hint.",
-            "items": {
-                "type": "string"
-            },
+            "description": "The concepts the unread token was likely meant as. Never empty. `message` gives the same hint in words, naming the spellings.\n\nSet only on an `unmatched-token` error, which is about one token the engine could not read, and only when that token reads as a misspelling of some concept's spelling. The concepts named are tied for nearest, so their order ranks none above another.\n\nIts absence is no evidence that the token is stray text. A token too short to judge carries none, and so does one equally near to too many concepts. A token that already spells a concept, apart from case, carries none even when it is also near another concept: it was left unread for another reason, such as where it stands, and naming a different concept would point the author away from a word they spelled right.\n\nA hint alone cannot authorize an edit. Only proposedFixes supplies verified replacements. A missing separator can produce a verified correction without a single-concept spelling hint.",
+            "items": { "$ref": "#/definitions/AssertionReference" },
             "minItems": 1,
             "type": "array"
+        },
+        "id": {
+            "description": "Opaque identifier unique within this report's errors. Deterministic for an identical report. Never use it to join separate calls.",
+            "minLength": 1,
+            "type": "string"
+        },
+        "kind": {
+            "description": "Classifies the error. A rule failure has kind `rule`. A missing category or an unmet group has kind `required-category`. Both carry the authored id in `ruleId`. Other kinds include `single-category`, `part-coverage`, `part-excess`, `invalid-part`, `exceeds-whole`, `stand-in-requires-whole`, `unmatched-token`, `missing-assertion-value` and `invalid-assertion-value`. The set is open. Display `message` for an unfamiliar kind.",
+            "minLength": 1,
+            "type": "string"
         },
         "message": {
             "description": "What is wrong, in words a person can act on.",
             "type": "string"
+        },
+        "partIndex": {
+            "description": "Zero-based position in the supplied parts when the error concerns one part in particular. Empty parts retain their positions.",
+            "minimum": 0,
+            "type": "integer"
+        },
+        "ruleId": {
+            "description": "Id of the authored rule or category requirement. Use `id` to identify this error.",
+            "type": "string"
         }
     },
-    "required": ["constraintId", "message"],
+    "required": ["id", "kind", "message"],
+    "then": { "required": ["ruleId"] },
     "type": "object"
 }

@@ -1,14 +1,3 @@
-/**
- * Facts handed in as the marking, together with the facts already chosen.
- *
- * A composer calls `process(facts, { assertions: chosen })`, and the engine
- * settles both lists as one marking. The wire has one `assertions` list, so the
- * client has to send both in it. These tests replay what the runtime answered
- * for that list in the Cedar Valley integration scenario. A client that sends
- * the marking's facts alone puts a request on the wire the runtime never
- * answered, and the transport refuses it.
- */
-
 import { describe, it, expect } from 'vitest';
 import type { Assertion } from '@ezclassify/types';
 import { readScenarioCases } from '@ezclassify/conformance-server';
@@ -59,12 +48,12 @@ const marking = facts.slice(0, 3);
 const chosen = facts.slice(3);
 
 describe('process with facts and the facts already chosen', () => {
-    it('sends both lists and gets what the runtime answered for both', async () => {
+    it('processes an empty text marking with chosen assertions', async () => {
         const transport = new ReplayTransport(scenario, [COMPLEX]);
         const c = client(transport.fetch);
         try {
-            const answer = await c.scheme.process(marking, {
-                assertions: chosen,
+            const answer = await c.scheme.process('', {
+                assertions: facts,
                 outputFormat: 'long',
             });
             expect(answer).toEqual(recordedResult(COMPLEX));
@@ -76,8 +65,11 @@ describe('process with facts and the facts already chosen', () => {
 
     it('sends a fact both lists state once, as the marking states it', async () => {
         const restated: Assertion = { ...marking[0], source: 'user' };
-        const transport = new ReplayTransport(scenario, [COMPLEX]);
-        const c = client(transport.fetch);
+        const requests: unknown[] = [];
+        const c = client(async (_url, init) => {
+            requests.push(JSON.parse(String(init?.body)));
+            return Response.json(recorded(COMPLEX).response.body);
+        });
         try {
             const answer = await c.scheme.process(marking, {
                 assertions: [restated, ...chosen],
@@ -87,7 +79,7 @@ describe('process with facts and the facts already chosen', () => {
         } finally {
             c.destroy();
         }
-        transport.assertEveryCaseEmitted();
+        expect(requests).toEqual([{ assertions: facts, outputFormat: 'long' }]);
     });
 
     it('caches the marking alone and the marking with chosen facts apart', async () => {
@@ -98,20 +90,24 @@ describe('process with facts and the facts already chosen', () => {
         });
         const c = client(transport.fetch);
         try {
-            const alone = await c.scheme.process(level, {
+            const alone = await c.scheme.process('', {
+                assertions: level,
                 outputFormat: 'long',
             });
-            const withChosen = await c.scheme.process(level, {
-                assertions: facts.slice(1),
+            const withChosen = await c.scheme.process('', {
+                assertions: facts,
                 outputFormat: 'long',
             });
             expect(alone).toEqual(recordedResult(LEVEL_ONLY));
             expect(withChosen).toEqual(recordedResult(COMPLEX));
 
             // Each request asked again is answered from the cache.
-            await c.scheme.process(level, { outputFormat: 'long' });
-            await c.scheme.process(level, {
-                assertions: facts.slice(1),
+            await c.scheme.process('', {
+                assertions: level,
+                outputFormat: 'long',
+            });
+            await c.scheme.process('', {
+                assertions: facts,
                 outputFormat: 'long',
             });
         } finally {

@@ -1,11 +1,18 @@
 {
   "scheme": {
+    "requirements": [
+      {
+        "id": "level-required",
+        "all_of": [
+          "level"
+        ]
+      }
+    ],
     "data": {
       "categories": [
         {
           "id": "level",
           "label": "Level",
-          "required": true,
           "rollup": "max",
           "single": true
         },
@@ -162,7 +169,7 @@
         "when": {
           "category": "level",
           "has": "LOW",
-          "target": "context"
+          "target": "whole"
         }
       }
     ],

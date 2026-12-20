@@ -12,7 +12,6 @@
             "label": "Level",
             "position": 0,
             "required": true,
-            "rollup": "max",
             "single": true
           },
           {
@@ -20,7 +19,6 @@
             "label": "Controls",
             "position": 1,
             "required": false,
-            "rollup": "union",
             "single": false
           }
         ],
@@ -86,8 +84,10 @@
             }
           }
         ],
-        "defaultRenderFormat": "default",
+        "defaultOutputFormat": "default",
+        "defaultPartOutputFormat": "default",
         "defaultScope": "banner",
+        "defaultWholeOutputFormat": "default",
         "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
         "formats": [
           {
@@ -278,21 +278,18 @@
             "id": "level",
             "label": "Level",
             "required": true,
-            "rollup": "max",
             "single": true
           },
           {
             "id": "sharing",
             "label": "Sharing",
             "required": false,
-            "rollup": "first",
             "single": true
           },
           {
             "id": "keep",
             "label": "Keep for",
             "required": false,
-            "rollup": "max",
             "scopes": [
               "retention"
             ],
@@ -358,20 +355,10 @@
             }
           }
         ],
-        "contextFormats": {
-          "part": [
-            "short_line",
-            "short_shared_line"
-          ],
-          "whole": [
-            "full_line",
-            "full_line_2019"
-          ]
-        },
-        "defaultPartRenderFormat": "sensitivity/short",
-        "defaultRenderFormat": "sensitivity/full",
+        "defaultOutputFormat": "sensitivity/full",
+        "defaultPartOutputFormat": "sensitivity/short",
         "defaultScope": "sensitivity",
-        "defaultWholeRenderFormat": "sensitivity/full",
+        "defaultWholeOutputFormat": "sensitivity/full",
         "description": "Surface outputs conformance scheme. Two surfaces: sensitivity, with a part view `short` that is written in `short_line` or, for a marking shared with partners, `short_shared_line`; a whole view `full` written in `full_line` and also read in the retired `full_line_2019`; and an `xml` view with no role. Retention has one view, `block`, with no role. Parts are written in parentheses.",
         "embeddedMarking": [
           {
@@ -462,6 +449,16 @@
           "singular": "Handbook"
         },
         "roleAware": false,
+        "roleFormats": {
+          "part": [
+            "short_line",
+            "short_shared_line"
+          ],
+          "whole": [
+            "full_line",
+            "full_line_2019"
+          ]
+        },
         "scopes": [
           {
             "id": "sensitivity",

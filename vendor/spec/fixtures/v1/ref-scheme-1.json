@@ -1,12 +1,19 @@
 {
   "scheme": {
+    "requirements": [
+      {
+        "id": "level-required",
+        "all_of": [
+          "level"
+        ]
+      }
+    ],
     "data": {
       "categories": [
         {
           "id": "level",
           "label": "Level",
           "position": 0,
-          "required": true,
           "rollup": "max",
           "single": true
         },
@@ -14,7 +21,6 @@
           "id": "controls",
           "label": "Controls",
           "position": 1,
-          "required": false,
           "rollup": "union",
           "single": false
         }

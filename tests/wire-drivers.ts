@@ -27,13 +27,15 @@ const CONTEXT_CARRIER = 'conformance-context-carrier';
 const corpus = loadWireCorpus();
 
 /** Caller-supplied Context metadata is an input to the public operation. */
-function requestContext(caseId: string): Record<string, unknown> | undefined {
+function requestEnvironment(
+    caseId: string,
+): Record<string, unknown> | undefined {
     const recorded = corpus.byId.get(caseId);
     if (!recorded) throw new Error(`missing wire case ${caseId}`);
     return (
         recorded.request.body as
-            { context?: Record<string, unknown> } | undefined
-    )?.context;
+            { environment?: Record<string, unknown> } | undefined
+    )?.environment;
 }
 
 /**
@@ -402,8 +404,6 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
                 resolved(outcome),
                 {
                     engineVersion: health['engineVersion'],
-                    engineSha: health['engineSha'],
-                    gitTag: health['gitTag'],
                 },
                 'health.ok: ping did not report the runtime the recording came from',
             );
@@ -807,8 +807,8 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
             const summary = body(recorded, 'ctx-scheme-summary.ok');
             equals(profile['id'], summary['id'], 'the profile id');
             equals(
-                profile['defaultRenderFormat'],
-                summary['defaultRenderFormat'],
+                profile['defaultOutputFormat'],
+                summary['defaultOutputFormat'],
                 'the default render format must come from the summary, not from formats[0]',
             );
             equals(
@@ -882,9 +882,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         (client) => client.scheme.validate('OPEN'),
     ),
 
-    // Facts as stated go out as `assertions` and nothing else. The recording
-    // carries no `input`, so a client that sent the empty one process sends
-    // beside its facts would stop matching here.
+    // The request carries the facts alone.
     'ctx-scheme-validate.assertions': passthrough(
         'ctx:ez-full',
         'ctx-scheme-validate.assertions',
@@ -912,15 +910,17 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx:ez-parts-scoped',
         'ctx-scheme-process.whole-with-parts-judges-the-document',
         (client) =>
-            client.scheme.process('SENSITIVE', { parts: ['SENSITIVE'] }),
+            client.scheme.process('SENSITIVE', {
+                document: { parts: ['SENSITIVE'] },
+            }),
     ),
     'ctx-scheme-process.surface-states-its-own-scope': passthrough(
         'ctx:ez-parts-scoped',
         'ctx-scheme-process.surface-states-its-own-scope',
         (client) =>
             client.scheme.process('OPEN', {
-                parts: ['SENSITIVE'],
-                surface: 'banner',
+                document: { parts: ['SENSITIVE'] },
+                scope: 'banner',
             }),
     ),
     'ctx-scheme-process.surface-with-facts-of-another-scope': passthrough(
@@ -936,8 +936,8 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
                         source: 'user',
                     },
                 ],
-                parts: ['SENSITIVE'],
-                surface: 'banner',
+                document: { parts: ['SENSITIVE'] },
+                scope: 'banner',
             }),
     ),
 
@@ -947,26 +947,11 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         (client) => client.scheme.explain('OPEN'),
     ),
 
-    'ctx-scheme-render.ok': {
-        binding: 'ctx:ez-full',
-        cases: ['ctx-scheme-render.ok'],
-        run: (client) => client.scheme.render([OPEN_ASSERTION]),
-        verify: (outcome, recorded) =>
-            equals(
-                resolved(outcome),
-                (() => {
-                    const wire = result(recorded, 'ctx-scheme-render.ok') as {
-                        result: string;
-                        assessment: unknown;
-                    };
-                    return {
-                        rendered: wire.result,
-                        assessment: wire.assessment,
-                    };
-                })(),
-                'render under a Context returns the rendered marking and assessment',
-            ),
-    },
+    'ctx-scheme-render.ok': passthrough(
+        'ctx:ez-full',
+        'ctx-scheme-render.ok',
+        (client) => client.scheme.render([OPEN_ASSERTION]),
+    ),
 
     // What @ezclassify/ui emits before an author types: an empty marking through
     // process, and the empty assertion list through render. A surface that
@@ -978,26 +963,11 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         (client) => client.scheme.process('', { outputFormat: 'default' }),
     ),
 
-    'ctx-scheme-render.empty': {
-        binding: 'ctx:ez-full',
-        cases: ['ctx-scheme-render.empty'],
-        run: (client) => client.scheme.render([], 'default'),
-        verify: (outcome, recorded) =>
-            equals(
-                resolved(outcome),
-                (() => {
-                    const wire = result(
-                        recorded,
-                        'ctx-scheme-render.empty',
-                    ) as { result: string; assessment: unknown };
-                    return {
-                        rendered: wire.result,
-                        assessment: wire.assessment,
-                    };
-                })(),
-                'an empty render returns its marking and assessment',
-            ),
-    },
+    'ctx-scheme-render.empty': passthrough(
+        'ctx:ez-full',
+        'ctx-scheme-render.empty',
+        (client) => client.scheme.render([], 'default'),
+    ),
 
     'ctx-scheme-diff.ok': passthrough(
         'ctx:ez-full',
@@ -1038,7 +1008,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-scan.unmarked-no-parts',
         (client) =>
             client.scheme.scan(LOOSE_PARAGRAPHS, {
-                document: { whole: 'OPEN', parts: ['(OPEN)'] },
+                document: { whole: { marking: 'OPEN' }, parts: ['(OPEN)'] },
             }),
     ),
     'ctx-scheme-scan.unmarked-always': passthrough(
@@ -1051,7 +1021,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-scan.unmarked-never',
         (client) =>
             client.scheme.scan(MARKED_THEN_LOOSE, {
-                document: { whole: 'OPEN' },
+                document: { whole: { marking: 'OPEN' } },
             }),
     ),
     'ctx-scheme-scan.unmarked-whole-absent': passthrough(
@@ -1064,7 +1034,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-scan.unmarked-whole-outside',
         (client) =>
             client.scheme.scan(LOOSE_PARAGRAPHS, {
-                document: { whole: 'OPEN' },
+                document: { whole: { marking: 'OPEN' } },
             }),
     ),
     'ctx-scheme-scan.unmarked-whole-unreadable': passthrough(
@@ -1072,7 +1042,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-scan.unmarked-whole-unreadable',
         (client) =>
             client.scheme.scan(LOOSE_PARAGRAPHS, {
-                document: { whole: 'NOT A MARKING' },
+                document: { whole: { marking: 'NOT A MARKING' } },
             }),
     ),
     'ctx-scheme-scan.unmarked-part-absent': passthrough(
@@ -1093,7 +1063,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-scan.unmarked-condition-holds',
         (client) =>
             client.scheme.scan(LOOSE_PARAGRAPHS, {
-                document: { whole: 'SENSITIVE' },
+                document: { whole: { marking: 'SENSITIVE' } },
             }),
     ),
     'ctx-scheme-scan.unmarked-condition-fails': passthrough(
@@ -1101,7 +1071,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-scan.unmarked-condition-fails',
         (client) =>
             client.scheme.scan(LOOSE_PARAGRAPHS, {
-                document: { whole: 'OPEN' },
+                document: { whole: { marking: 'OPEN' } },
             }),
     ),
     'ctx-scheme-scan.unmarked-limit': passthrough(
@@ -1137,17 +1107,26 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         (client) => client.scheme.suggest(''),
     ),
 
+    'ctx-scheme-suggest.requirement-hint': passthrough(
+        'ctx:ez-gated',
+        'ctx-scheme-suggest.requirement-hint',
+        (client) => client.scheme.suggest('', { filter: 'export' }),
+    ),
+
     'ctx-scheme-suggest.gated-hidden': passthrough(
         'ctx:ez-gated',
         'ctx-scheme-suggest.gated-hidden',
-        (client) => client.scheme.suggest('', { filter: 'export' }),
+        (client) => client.scheme.suggest('OPEN', { filter: 'export' }),
     ),
 
     'ctx-scheme-suggest.gated-included': passthrough(
         'ctx:ez-gated',
         'ctx-scheme-suggest.gated-included',
         (client) =>
-            client.scheme.suggest('', { filter: 'export', includeGated: true }),
+            client.scheme.suggest('OPEN', {
+                filter: 'export',
+                includeGated: true,
+            }),
     ),
 
     // The answer is the map itself, keyed by the categories named, so the
@@ -1168,27 +1147,26 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
     'ctx-scheme-check-coverage.ok': passthrough(
         'ctx:ez-full',
         'ctx-scheme-check-coverage.ok',
-        (client) => client.scheme.checkCoverage(['OPEN'], 'SENSITIVE'),
+        (client) => client.scheme.checkCoverage('SENSITIVE', ['OPEN']),
     ),
 
     'ctx-scheme-check-coverage.excess': passthrough(
         'ctx:ez-share',
         'ctx-scheme-check-coverage.excess',
         (client) =>
-            client.scheme.checkCoverage(
-                ['OPEN//ALPHA/BRAVO', 'OPEN//BRAVO/CHARLIE'],
-                'OPEN//ALPHA/BRAVO/CHARLIE',
-            ),
+            client.scheme.checkCoverage('OPEN//ALPHA/BRAVO/CHARLIE', [
+                'OPEN//ALPHA/BRAVO',
+                'OPEN//BRAVO/CHARLIE',
+            ]),
     ),
 
     'ctx-scheme-check-coverage.pipeline': passthrough(
         'ctx:ez-release',
         'ctx-scheme-check-coverage.pipeline',
         (client) =>
-            client.scheme.checkCoverage(
-                ['OPEN//SHARED ALPHA, BRAVO'],
-                'OPEN//SHARED ALPHA, CHARLIE',
-            ),
+            client.scheme.checkCoverage('OPEN//SHARED ALPHA, CHARLIE', [
+                'OPEN//SHARED ALPHA, BRAVO',
+            ]),
     ),
 
     'ctx-scheme-check-coverage.pipeline-narrowed': passthrough(
@@ -1196,8 +1174,8 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-check-coverage.pipeline-narrowed',
         (client) =>
             client.scheme.checkCoverage(
-                ['OPEN//VIEW ALPHA, BRAVO'],
                 'OPEN//SHARED ALPHA, BRAVO//VIEW ALPHA, BRAVO',
+                ['OPEN//VIEW ALPHA, BRAVO'],
             ),
     ),
 
@@ -1214,9 +1192,9 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         cases: ['ctx-access-check.marking'],
         run: (client) =>
             client.context.checkAccess(
-                'OPEN',
+                { marking: 'OPEN' },
                 { clearance: 'OPEN' },
-                requestContext('ctx-access-check.marking'),
+                requestEnvironment('ctx-access-check.marking'),
             ),
         verify: (outcome, recorded) =>
             equals(
@@ -1233,12 +1211,12 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         cases: ['ctx-access-check.two-attributes'],
         run: (client) =>
             client.context.checkAccess(
-                'OPEN',
+                { marking: 'OPEN' },
                 {
                     clearance: 'OPEN',
                     organization: 'records',
                 },
-                requestContext('ctx-access-check.two-attributes'),
+                requestEnvironment('ctx-access-check.two-attributes'),
             ),
         verify: (outcome, recorded) =>
             equals(
@@ -1255,7 +1233,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
             client.access.check(
                 [OPEN_ASSERTION],
                 { clearance: 'OPEN' },
-                requestContext('ctx-access-check.assertions'),
+                requestEnvironment('ctx-access-check.assertions'),
             ),
     ),
 
@@ -1318,16 +1296,17 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
     'ctx-guide-evaluate.ok': passthrough(
         'ctx:ez-full',
         'ctx-guide-evaluate.ok',
-        (client) => client.guide.evaluate('ez-test', ['rule-sensitive']),
+        (client) =>
+            client.guide.evaluate([
+                { guideId: 'ez-test', ruleIds: ['rule-sensitive'] },
+            ]),
     ),
 
     'ctx-guide-evaluate.selections': passthrough(
         'ctx:ez-full',
         'ctx-guide-evaluate.selections',
         (client) =>
-            client.guide.evaluateMany([
-                { guideId: 'ez-test', ruleId: 'rule-sensitive' },
-            ]),
+            client.guide.evaluate([{ guideId: 'ez-test', ruleIds: [] }]),
     ),
 
     'ctx-guide-view.ok': passthrough(
@@ -1344,7 +1323,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
     ),
 
     // An id the Context does not hold, and a blank one, each sent as given:
-    // the server answers both with 404 guide_not_found.
+    // the server names the missing guide in the error detail.
     'ctx-guide-view.unknown-guide': recordedRefusal(
         'ctx-guide-view.unknown-guide',
         (client) => client.guide.buildGuideView('no-such-guide'),
@@ -1397,7 +1376,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         (client) =>
             client.context.translate({
                 crosswalkId: 'ez-test-to-ez-gated',
-                marking: [OPEN_ASSERTION],
+                assertions: [OPEN_ASSERTION],
             }),
         (error) => {
             if (error.status !== 422) {
@@ -1554,7 +1533,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         (client) =>
             client._request('POST', '/v1/ctx/ez-full/1.0.0/scheme/suggest', {
                 assertions: [OPEN_ASSERTION],
-                input: 'OPEN',
+                marking: 'OPEN',
             }),
     ),
     'ctx-scheme-suggest.no-source': recordedRefusal(
@@ -1566,27 +1545,26 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-process.undeclared-request-field-unknownField',
         (client) =>
             client._request('POST', '/v1/ctx/ez-full/1.0.0/scheme/process', {
-                input: 'OPEN',
+                marking: 'OPEN',
                 unknownField: true,
             }),
     ),
     'ctx-scheme-validate.part-role-without-parts': recordedRefusal(
         'ctx-scheme-validate.part-role-without-parts',
-        (client) =>
-            client.scheme.validate('OPEN', { context: { role: 'part' } }),
+        (client) => client.scheme.validate('OPEN', { role: 'part' }),
     ),
     'ctx-scheme-validate.part-of-without-parts': recordedRefusal(
         'ctx-scheme-validate.part-of-without-parts',
         (client) =>
             client.scheme.validate('OPEN', {
-                context: { partOf: { rendered: 'OPEN' } },
+                document: { whole: { marking: 'OPEN' } },
             }),
     ),
     'ctx-scheme-validate.undeclared-field': recordedRefusal(
         'ctx-scheme-validate.undeclared-field',
         (client) =>
             client._request('POST', '/v1/ctx/ez-full/1.0.0/scheme/validate', {
-                input: 'OPEN',
+                marking: 'OPEN',
                 unknownField: true,
             }),
     ),
@@ -1594,7 +1572,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-explain.undeclared-field',
         (client) =>
             client._request('POST', '/v1/ctx/ez-full/1.0.0/scheme/explain', {
-                input: 'OPEN',
+                marking: 'OPEN',
                 unknownField: true,
             }),
     ),
@@ -1602,7 +1580,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-aggregate.undeclared-field',
         (client) =>
             client._request('POST', '/v1/ctx/ez-full/1.0.0/scheme/aggregate', {
-                inputs: ['OPEN'],
+                markings: ['OPEN'],
                 unknownField: true,
             }),
     ),
@@ -1610,7 +1588,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'ctx-scheme-suggest.undeclared-field',
         (client) =>
             client._request('POST', '/v1/ctx/ez-full/1.0.0/scheme/suggest', {
-                input: 'OPEN',
+                marking: 'OPEN',
                 unknownField: true,
             }),
     ),
@@ -1677,7 +1655,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
             client._request(
                 'POST',
                 '/v1/ctx/ez-full/1.0.0/scheme/process?outputFormat=default',
-                { input: 'OPEN' },
+                { marking: 'OPEN' },
             ),
     ),
     'health.undeclared-query-parameter': recordedRefusal(
@@ -1791,7 +1769,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         'route-miss.route-not-found',
         (client) => client._request('GET', '/v1/no-such-route'),
         (error) => {
-            if (error.code !== 'route_not_found') {
+            if (error.code !== 'NOT_FOUND') {
                 throw new Error(
                     `a route the deployment does not serve must keep its wire code, got ${String(error.code)}`,
                 );
@@ -1814,7 +1792,7 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
                 {},
             ),
         (error) => {
-            if (error.code !== 'route_not_found') {
+            if (error.code !== 'NOT_FOUND') {
                 throw new Error(
                     `the Context dispatcher's own route miss must keep its wire code, got ${String(error.code)}`,
                 );
@@ -1876,18 +1854,15 @@ export const EXCLUDED_CASES: Readonly<Record<string, string>> = {
 
     'ctx-scheme-validate.both-sources':
         'Not emittable. validate takes its marking as one operand: a string goes out as ' +
-        'input, an array as assertions, never both. ctx-scheme-validate.ok and ' +
+        'marking, an array as assertions, never both. ctx-scheme-validate.ok and ' +
         'ctx-scheme-validate.assertions hold each half, because the replay refuses a body ' +
         'the recording did not carry.',
     'ctx-scheme-validate.no-source':
         'Not emittable. The marking operand is required, and an empty string still goes out ' +
-        'as input. This is the runtime guarding hand-built requests.',
+        'as marking. This is the runtime guarding hand-built requests.',
 
     'ctx-crosswalk-translate.both-sources':
-        'Not emittable. The translate body carries exactly one source by construction: a string ' +
-        'operand goes out as marking, an array as assertions, never both. The two driven ' +
-        'translate cases assert that on the request itself.',
+        'CrosswalkTranslationInput permits only one of marking and assertions.',
     'ctx-crosswalk-translate.no-source':
-        'Not emittable. CrosswalkTranslationInput.marking is required, so a call with no source ' +
-        'does not typecheck. This is the runtime guarding hand-built requests.',
+        'CrosswalkTranslationInput requires marking or assertions.',
 };

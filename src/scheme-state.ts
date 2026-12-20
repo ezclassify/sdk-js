@@ -1,5 +1,4 @@
 import type {
-    Assertion,
     SchemePublicView,
     ConceptView,
     CategoryView,
@@ -123,9 +122,7 @@ function getConceptsInCategory(
         c.categories.includes(categoryId),
     );
     if (category?.sort) {
-        const sortTypes = Array.isArray(category.sort)
-            ? category.sort
-            : [category.sort];
+        const sortTypes = category.sort;
         const positions = new Map(
             Object.entries(category.positionOverrides ?? {}),
         );
@@ -189,58 +186,6 @@ function getConceptsInCategoryNested(
         if (!visited.has(c.id)) walk(c, 0);
     }
     return result;
-}
-
-/**
- * Return the assertions in candidates that are not covered by parent. For
- * hierarchical categories (hierarchyRoot or max rollup), a parent concept whose
- * declared rank meets or exceeds a candidate's counts as covering it. Falls
- * back to strict concept-id inclusion for non-hierarchical categories.
- *
- * Only a declared rank takes part in the comparison. Display position is a
- * different ordering and answering from it would report coverage the scheme
- * never stated, so a concept the profile does not carry, or one that declares
- * no rank, leaves its candidate uncovered. A caller sees an item it has to
- * resolve rather than an item quietly dropped from the list.
- */
-function uncoveredAssertions<
-    A extends { conceptId: string; categoryId: string },
->(
-    candidates: A[],
-    parent: { conceptId: string; categoryId: string }[],
-    profile: ProfileLike,
-): A[] {
-    const parentKey = (a: { conceptId: string; categoryId: string }) =>
-        `${a.conceptId}::${a.categoryId}`;
-    const parentKeys = new Set(parent.map(parentKey));
-    // Built once per call: the filter below is nested, and rebuilding these by
-    // scan would make the work candidates x parents x concepts.
-    const rankById = new Map<string, number | undefined>(
-        (profile.concepts ?? []).map((c) => [c.id, c.rank]),
-    );
-    const categoryById = new Map<string, CategoryView>(
-        (profile.categories ?? []).map((c) => [c.id, c]),
-    );
-
-    const isRankOrdered = (catId: string): boolean => {
-        const cat = categoryById.get(catId);
-        if (!cat) return false;
-        if (cat.hierarchyRoot === true) return true;
-        return cat.rollup === 'max';
-    };
-
-    return candidates.filter((a) => {
-        if (parentKeys.has(parentKey(a))) return false;
-        if (!isRankOrdered(a.categoryId)) return true;
-        const myRank = rankById.get(a.conceptId);
-        if (myRank === undefined) return true;
-        const covered = parent.some((p) => {
-            if (p.categoryId !== a.categoryId) return false;
-            const parentRank = rankById.get(p.conceptId);
-            return parentRank !== undefined && parentRank >= myRank;
-        });
-        return !covered;
-    });
 }
 
 /** Cached-profile state and the synchronous queries over it. */
@@ -356,20 +301,21 @@ export abstract class SchemeState {
                 const { syntax: _syntax, ...layout } = cloneFormat(format);
                 return layout;
             }),
-            defaultRenderFormat: p.defaultRenderFormat,
+            defaultOutputFormat: p.defaultOutputFormat,
             // A scheme that declares surfaces has its role defaults resolved
             // on the server from the default scope's surface `default`, and
             // the profile carries them. Only a scheme whose formats are its
             // outputs leaves them out, and the contract resolves those from
-            // the first format `contextFormats` lists for the role.
-            defaultPartRenderFormat:
-                p.defaultPartRenderFormat ??
-                p.contextFormats?.part?.[0] ??
-                p.defaultRenderFormat,
-            defaultWholeRenderFormat:
-                p.defaultWholeRenderFormat ??
-                p.contextFormats?.whole?.[0] ??
-                p.defaultRenderFormat,
+            // the first format `roleFormats` lists for the role.
+            defaultPartOutputFormat: p.hasParts
+                ? (p.defaultPartOutputFormat ??
+                  p.roleFormats?.part?.[0] ??
+                  p.defaultOutputFormat)
+                : undefined,
+            defaultWholeOutputFormat:
+                p.defaultWholeOutputFormat ??
+                p.roleFormats?.whole?.[0] ??
+                p.defaultOutputFormat,
             // The profile always carries the list, `[]` for a scheme that
             // declares none. The metadata view keeps "no presets" as the
             // absent key, because `[]` and `undefined` are not interchangeable
@@ -446,13 +392,13 @@ export abstract class SchemeState {
      *   status is `unknown` and the reason says what the client lacks.
      *
      * @param formatId - Format to report on; defaults to the scheme's
-     *   `defaultRenderFormat`.
+     *   `defaultOutputFormat`.
      * @throws {EzClassifyError} `INVALID_INPUT` when the scheme declares no
      *   such format.
      */
     getFormatCoverage(formatId?: string): FormatCoverage {
         const profile = this._loadProfile();
-        const id = formatId ?? profile.defaultRenderFormat;
+        const id = formatId ?? profile.defaultOutputFormat;
         const format = profile.formats.find((f) => f.id === id);
         if (id === undefined || !format) {
             throw new EzClassifyError(
@@ -479,13 +425,5 @@ export abstract class SchemeState {
                 ],
             },
         };
-    }
-
-    /** Return assertions in candidates not covered by parent. */
-    uncoveredAssertions(
-        candidates: Assertion[],
-        parent: Assertion[],
-    ): Assertion[] {
-        return uncoveredAssertions(candidates, parent, this._loadProfile());
     }
 }

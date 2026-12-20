@@ -6,7 +6,6 @@
           "id": "level",
           "label": "Level",
           "position": 0,
-          "required": true,
           "rollup": "min",
           "single": true
         }

@@ -11,20 +11,20 @@
  */
 
 import type {
-    Assertion,
     AccessDecision,
     ContextCrosswalkDescriptor,
     ContextSchemeDescriptor,
     ContextSchemeRole,
     RemoteContextAdapter,
     ContextOperationResult,
+    DocumentOperationResult,
     CrosswalkTranslationInput,
     CrosswalkTranslationResult,
     DocumentAssessmentInput,
     DocumentAuditReport,
     DocumentDecisionInput,
     DocumentDecisionResult,
-    AccessRequirementsInput,
+    MarkingInput,
     AccessRequirementsDescription,
     SchemePublicView,
     Vocabulary,
@@ -41,6 +41,7 @@ import {
     defaultCodeForStatus,
     isDenialShapedBody,
     readWorkLimit,
+    readErrorDetail,
 } from './errors';
 import { CLIENT_SPEC_VERSION } from './spec-version';
 import {
@@ -221,13 +222,13 @@ interface SchemeSummaryWire {
     hasWholeCategoryRequirements: boolean;
     vocabulary?: Vocabulary;
     referenceSurfaceLabel: { singular: string; plural: string };
-    contextFormats?: { whole: string[]; part: string[] };
+    roleFormats?: { whole: string[]; part: string[] };
     embeddedMarking?: Array<{ pattern: string; template: string }>;
     defaultScope?: string;
     scopeLabel?: string;
-    defaultRenderFormat?: string;
-    defaultPartRenderFormat?: string;
-    defaultWholeRenderFormat?: string;
+    defaultOutputFormat?: string;
+    defaultPartOutputFormat?: string;
+    defaultWholeOutputFormat?: string;
 }
 
 /**
@@ -255,7 +256,7 @@ function assembleSchemeView(
         concepts: answers.concepts as SchemePublicView['concepts'],
         categories: answers.categories as SchemePublicView['categories'],
         formats,
-        defaultRenderFormat: summary.defaultRenderFormat ?? formats[0]?.id,
+        defaultOutputFormat: summary.defaultOutputFormat ?? formats[0]?.id,
         scopes: answers.scopes as NonNullable<SchemePublicView['scopes']>,
         defaultScope: summary.defaultScope,
         scopeLabel: summary.scopeLabel,
@@ -272,9 +273,9 @@ function assembleSchemeView(
         hasWholeCategoryRequirements: summary.hasWholeCategoryRequirements,
         vocabulary: summary.vocabulary,
         referenceSurfaceLabel: summary.referenceSurfaceLabel,
-        contextFormats: summary.contextFormats,
-        defaultPartRenderFormat: summary.defaultPartRenderFormat,
-        defaultWholeRenderFormat: summary.defaultWholeRenderFormat,
+        roleFormats: summary.roleFormats,
+        defaultPartOutputFormat: summary.defaultPartOutputFormat,
+        defaultWholeOutputFormat: summary.defaultWholeOutputFormat,
         embeddedMarking: summary.embeddedMarking,
         labelPresets: answers.labelPresets as SchemePublicView['labelPresets'],
     };
@@ -394,6 +395,18 @@ export interface ClientAuth {
     token: string | AccessTokenSupplier;
 }
 
+/** Metadata for one HTTP response. A cache hit produces no response. */
+export interface ResponseInfo {
+    /** Server-assigned X-Request-Id when exposed to the caller. */
+    requestId?: string;
+    /** HTTP status. */
+    status: number;
+    /** HTTP method. */
+    method: string;
+    /** Request path and query. */
+    path: string;
+}
+
 /** Options for constructing an EzClassifyClient. */
 export interface EzClassifyClientOptions {
     /**
@@ -479,6 +492,11 @@ export interface EzClassifyClientOptions {
      * redirects.
      */
     fetchImpl?: typeof fetch;
+    /**
+     * Observe each HTTP response, including authentication retries. Observer
+     * failures do not change the request outcome.
+     */
+    onResponse?: (response: ResponseInfo) => void;
 }
 
 const CLIENT_OPTION_KEYS: Record<keyof EzClassifyClientOptions, true> = {
@@ -491,6 +509,7 @@ const CLIENT_OPTION_KEYS: Record<keyof EzClassifyClientOptions, true> = {
     timeout: true,
     disableCache: true,
     fetchImpl: true,
+    onResponse: true,
 };
 
 // ECMAScript Object.prototype metadata, including Annex B accessor helpers.
@@ -514,13 +533,6 @@ const OBJECT_PROTOTYPE_KEYS = new Set([
 export interface PingResult {
     /** Engine version currently running on the server. */
     engineVersion: string;
-    /**
-     * Git commit SHA of the deployed server build (empty string when
-     * unavailable).
-     */
-    engineSha: string;
-    /** Git tag of the deployed server build (empty string when unavailable). */
-    gitTag: string;
 }
 
 /**
@@ -653,7 +665,9 @@ function _majorMinor(version: string): string {
  *     contextVersion: '1.0.0',
  * });
  * await client.scheme.process('HIGH');
- * await client.guide.evaluate('my-guide', ['rule-1']);
+ * await client.guide.evaluate([
+ *     { guideId: 'my-guide', ruleIds: ['rule-1'] },
+ * ]);
  * await client.access.check(assertions, { clearance: 'HIGH' });
  * ```
  */
@@ -661,6 +675,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
     private readonly _baseUrl: string;
     private readonly _authToken?: string | AccessTokenSupplier;
     private readonly _contextToken?: string | ContextTokenSupplier;
+    private readonly _onResponse?: EzClassifyClientOptions['onResponse'];
     private readonly _headers: Record<string, string>;
     private readonly _applicationId?: string;
     /**
@@ -765,7 +780,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
      * diff, …
      */
     readonly scheme: SchemeOps;
-    /** Guide operations: scan, evaluate, evaluateMany, … */
+    /** Scan text, evaluate guide selections and read guide views. */
     readonly guide: GuideOps;
     /** Access-control operations: check, describeAccessRule, … */
     readonly access: AccessOps;
@@ -916,6 +931,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
         // Called as a plain function, never as a method of this client: a
         // browser's `window.fetch` refuses any other receiver, and the client
         // is not something to hand to the caller's transport.
+        this._onResponse = options?.onResponse;
         const fetchImpl = options?.fetchImpl;
         this._fetch = fetchImpl
             ? (url, init) => fetchImpl(url, init)
@@ -976,22 +992,19 @@ export class EzClassifyClient implements RemoteContextAdapter {
     }
 
     /**
-     * Ping the live server and return its engine version, git SHA, and git tag.
+     * Ping the live server and return its engine version.
      *
      * On the first call, if the server's major.minor version differs from
      * {@link engineSpecVersion}, a warning is logged to the console.
      */
     async ping(): Promise<PingResult> {
-        const health = await this._request<{
-            engineVersion: string;
-            engineSha: string;
-            gitTag: string;
-        }>('GET', '/v1/health', undefined, AbortSignal.timeout(5_000));
-        const result: PingResult = {
-            engineVersion: health.engineVersion ?? '',
-            engineSha: health.engineSha ?? '',
-            gitTag: health.gitTag ?? '',
-        };
+        const health = await this._request<PingResult>(
+            'GET',
+            '/v1/health',
+            undefined,
+            AbortSignal.timeout(5_000),
+        );
+        const result: PingResult = { engineVersion: health.engineVersion };
         if (!this._versionWarnEmitted) {
             this._versionWarnEmitted = true;
             const specMinor = _majorMinor(CLIENT_SPEC_VERSION);
@@ -1199,7 +1212,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
      * everything it loaded.
      *
      * @throws {EzClassifyError} The failure of any read it issued, or
-     *   `SERVICE_UNAVAILABLE` when the composition moved under every attempt.
+     *   `UNAVAILABLE` when the composition moved under every attempt.
      */
     load(): Promise<void> {
         if (this._loaded) return Promise.resolve();
@@ -1240,7 +1253,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
         throw new EzClassifyError(
             `load(): the composition of context ${this._contextId} moved during every ` +
                 `attempt to load it. Try again once it has settled.`,
-            ErrorCodes.SERVICE_UNAVAILABLE,
+            ErrorCodes.UNAVAILABLE,
         );
     }
 
@@ -1260,7 +1273,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
         throw new EzClassifyError(
             `The composition of context ${this._contextId} moved during every ` +
                 `attempt to read its description. Try again once it has settled.`,
-            ErrorCodes.SERVICE_UNAVAILABLE,
+            ErrorCodes.UNAVAILABLE,
         );
     }
 
@@ -1292,7 +1305,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
     /** Audit a document through the bound remote Context. */
     async audit(
         input: DocumentAssessmentInput,
-    ): Promise<ContextOperationResult<DocumentAuditReport>> {
+    ): Promise<DocumentOperationResult<DocumentAuditReport>> {
         return this.context.audit(input);
     }
 
@@ -1303,22 +1316,22 @@ export class EzClassifyClient implements RemoteContextAdapter {
      */
     async decide(
         input: DocumentDecisionInput,
-    ): Promise<ContextOperationResult<DocumentDecisionResult>> {
+    ): Promise<DocumentOperationResult<DocumentDecisionResult>> {
         return this.context.decide(input);
     }
 
     /** Evaluate a trusted target and retain the resolved Context envelope. */
     async checkContextAccess(
-        target: string | Assertion[],
+        target: MarkingInput,
         userAttributes: Record<string, unknown>,
-        context?: Record<string, unknown>,
+        environment?: Record<string, unknown>,
     ): Promise<ContextOperationResult<AccessDecision>> {
-        return this.context.checkAccess(target, userAttributes, context);
+        return this.context.checkAccess(target, userAttributes, environment);
     }
 
     /** Describe immutable access requirements through the bound Context. */
     async accessRequirements(
-        input: AccessRequirementsInput,
+        input: MarkingInput,
     ): Promise<ContextOperationResult<AccessRequirementsDescription>> {
         return this.context.accessRequirements(input);
     }
@@ -1949,9 +1962,17 @@ export class EzClassifyClient implements RemoteContextAdapter {
             },
         );
 
-        // Optional on purpose. `fetchImpl` is a caller-supplied seam, and a
-        // host that hands over a minimal response object should not have
-        // every request throw on a header the client only compares.
+        const requestId = response.headers?.get('X-Request-Id') ?? undefined;
+        try {
+            this._onResponse?.({
+                requestId,
+                method,
+                path,
+                status: response.status,
+            });
+        } catch {
+            // Telemetry cannot interrupt credential handling or change a decision.
+        }
         const movedTo = this._noteComposition(
             response.headers?.get(RESOLVED_COMPOSITION_HEADER),
             reporter,
@@ -1970,6 +1991,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
                 {
                     ...(response.status > 0 ? { status: response.status } : {}),
                     requestPath: path,
+                    requestId,
                 },
             );
         }
@@ -1990,11 +2012,11 @@ export class EzClassifyClient implements RemoteContextAdapter {
             } catch {
                 parsedBody = errorBody;
             }
-            const errorField = readStringField(parsedBody, 'error');
+            const errorField = readStringField(parsedBody, 'message');
             const responseCode =
                 readStringField(parsedBody, 'code') ??
                 defaultCodeForStatus(response.status);
-            const responseDetail = readStringField(parsedBody, 'detail');
+            const responseDetail = readErrorDetail(parsedBody);
             const denialShaped =
                 response.status === 404 && isDenialShapedBody(parsedBody);
             const possiblyUnauthenticated =
@@ -2031,6 +2053,7 @@ export class EzClassifyClient implements RemoteContextAdapter {
                 status: response.status,
                 body: parsedBody,
                 requestPath: path,
+                requestId,
                 ...(retryAfter === undefined ? {} : { retryAfter }),
                 ...(workLimit === undefined ? {} : { workLimit }),
                 ...(possiblyUnauthenticated
@@ -2048,6 +2071,8 @@ export class EzClassifyClient implements RemoteContextAdapter {
             throw new EzClassifyError(
                 `Empty response body from ${method} ${path}`,
                 ErrorCodes.MALFORMED_RESPONSE,
+                undefined,
+                { requestId },
             );
         }
         // Every operation the contract declares answers JSON, so a body
@@ -2060,12 +2085,25 @@ export class EzClassifyClient implements RemoteContextAdapter {
             throw new EzClassifyError(
                 `Malformed response from ${method} ${path}: the body is not JSON`,
                 ErrorCodes.MALFORMED_RESPONSE,
+                undefined,
+                { requestId },
             );
         }
         // Checked here, before any caller can file the body: a 200 that
         // lacks a member the contract requires is a failure, and a cache
         // entry settles on whatever its call resolves with.
-        assertResponseShape(method, path, parsed);
+        try {
+            assertResponseShape(method, path, parsed);
+        } catch (error) {
+            if (error instanceof EzClassifyError)
+                throw new EzClassifyError(
+                    error.message,
+                    error.code,
+                    error.detail,
+                    { requestId, requestPath: path },
+                );
+            throw error;
+        }
         return { body: parsed as T, movedTo };
     }
 }

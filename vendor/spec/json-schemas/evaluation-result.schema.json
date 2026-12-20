@@ -2,67 +2,23 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "definitions": {
         "AggregateExplanation": {
-            "description": "One decision in a rollup. Later steps can replace an intermediate result. Read the final marking from the result that carries these decisions.",
+            "description": "Why the combined marking holds what it does in one category.",
             "properties": {
-                "categories": {
-                    "description": "Category ids considered together by a cross-category operation.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "category": {
-                    "description": "Id of the category the decision concerns.",
+                "categoryId": {
+                    "description": "Category the explanation concerns.",
                     "type": "string"
                 },
                 "concepts": {
-                    "description": "Concept ids selected or affected by the operation.",
-                    "items": {
-                        "type": "string"
-                    },
+                    "description": "Concept ids in the final result for `categoryId`, when applicable.",
+                    "items": { "type": "string" },
                     "type": "array"
-                },
-                "fallbackApplied": {
-                    "description": "Id of the concept the scheme substituted for the intersection.",
-                    "type": "string"
-                },
-                "intersection": {
-                    "description": "Concept ids common to the contributors before any fallback. An empty array means they shared no concept in the intersection.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "operation": {
-                    "description": "The rollup operator or pipeline action that made the decision.",
-                    "type": "string"
-                },
-                "pipelineId": {
-                    "description": "Id of the rollup pipeline that made this decision.",
-                    "type": "string"
                 },
                 "reason": {
-                    "description": "Why the operation produced this outcome for the contributing markings.",
+                    "description": "Why these markings produced this outcome.",
                     "type": "string"
-                },
-                "schemeId": {
-                    "description": "Target scheme id when the evaluation combines results from several schemes.",
-                    "type": "string"
-                },
-                "step": {
-                    "description": "One-based position of the step within its pipeline.",
-                    "minimum": 1,
-                    "type": "integer"
                 }
             },
-            "required": ["operation", "category", "reason"],
-            "type": "object"
-        },
-        "AggregatedMarkings": {
-            "additionalProperties": {
-                "type": "string"
-            },
-            "description": "Aggregated guide output: one rolled-up marking per target scheme id.",
+            "required": ["categoryId", "reason"],
             "type": "object"
         },
         "ArtifactKind": {
@@ -100,23 +56,40 @@
             "required": ["kind", "id", "version"],
             "type": "object"
         },
-        "ConceptRef": {
-            "description": "A reference to a concept in a dependent scheme. Resolved to a full Assertion during guide evaluation.",
+        "AssertionReference": {
+            "description": "Compact reference to an assertion without engine-production metadata.",
             "properties": {
-                "category": {
-                    "description": "Category ID: required when the concept belongs to multiple categories.",
+                "categoryId": {
+                    "description": "Category containing the asserted concept.",
                     "type": "string"
                 },
-                "id": {
-                    "description": "Concept ID: must exist in one of the guide's target schemes.",
+                "conceptId": {
+                    "description": "Asserted concept identifier.",
                     "type": "string"
                 },
                 "value": {
-                    "description": "Value for text-input concepts (e.g., country codes, project names).",
+                    "description": "Captured value for value-bearing concepts.",
                     "type": "string"
                 }
             },
-            "required": ["id"],
+            "required": ["categoryId", "conceptId"],
+            "type": "object"
+        },
+        "ConceptColor": {
+            "description": "Portable scheme-default display colors, carried as a text/background pair so contrast is authored together. In category mode they are declared only on concepts in the category named by `render.color_from`; consuming hosts may override them.\n\nBoth values are CSS hex (`#rgb` or `#rrggbb`). The pair travels together so a host never composes one authored color against an unknown surface (the white-on-white failure mode).",
+            "properties": {
+                "background": {
+                    "description": "Background color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                },
+                "text": {
+                    "description": "Text/foreground color as a CSS hex string.",
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "type": "string"
+                }
+            },
+            "required": ["background", "text"],
             "type": "object"
         },
         "GuideBreakdownEntry": {
@@ -184,10 +157,6 @@
                     "$ref": "#/definitions/GuideDuration",
                     "description": "How long the rule's outcome lasts, as the guide states it."
                 },
-                "id": {
-                    "description": "Unique identifier within the guide.",
-                    "type": "string"
-                },
                 "name": {
                     "description": "Human-readable display name.",
                     "type": "string"
@@ -197,10 +166,8 @@
                     "description": "What this rule contributes when active. At least one of rendered or concepts must be set."
                 },
                 "overrides": {
-                    "description": "Rule IDs whose outcomes this rule replaces when active. When omitted (default), this rule's outcome is additive: it contributes alongside the rules it depends on.",
-                    "items": {
-                        "type": "string"
-                    },
+                    "description": "Qualified rules whose outcomes this rule replaces when active.",
+                    "items": { "$ref": "#/definitions/RuleReference" },
                     "type": "array"
                 },
                 "rationale": {
@@ -210,26 +177,61 @@
                 "reference": {
                     "description": "The rule's own reference in its guide, such as an item number. Shown with the guide's name when the rule may apply.",
                     "type": "string"
+                },
+                "rule": {
+                    "$ref": "#/definitions/RuleReference",
+                    "description": "Identity of the rule in the guide or layer that supplied it."
                 }
             },
-            "required": ["id", "name", "outcome"],
+            "required": ["rule", "name", "outcome"],
             "type": "object"
         },
         "GuideRuleOutcome": {
-            "description": "The effect of a guide rule: what it contributes to the marking.",
+            "description": "The marking or resolved facts a guide rule contributes when active.",
             "properties": {
                 "concepts": {
-                    "description": "Direct concept references: converted to assertions, then engine.process()'d.",
-                    "items": {
-                        "$ref": "#/definitions/ConceptRef"
-                    },
+                    "description": "Direct facts with their categories resolved in the target scheme.",
+                    "items": { "$ref": "#/definitions/AssertionReference" },
                     "type": "array"
                 },
+                "displayColor": {
+                    "$ref": "#/definitions/ConceptColor",
+                    "description": "Display color of the marking when the target scheme supplies one."
+                },
                 "rendered": {
-                    "description": "Pre-rendered marking string: parsed by engine.process() during evaluation.",
+                    "description": "Marking text supplied by the rule, when the rule states text.",
                     "type": "string"
                 }
             },
+            "type": "object"
+        },
+        "GuideTargetResult": {
+            "description": "Marking contributed by all active guide rules targeting one scheme.",
+            "properties": {
+                "displayColor": {
+                    "$ref": "#/definitions/ConceptColor",
+                    "description": "Resolved color when the scheme supplies one."
+                },
+                "effectiveMarkings": {
+                    "description": "Nonempty markings contributed to this scheme by rules that survived overrides. Preserve evaluation order and repeated contributions.",
+                    "items": { "type": "string" },
+                    "type": "array"
+                },
+                "explanations": {
+                    "description": "Explanations of this scheme's combined marking. A compiled result carries its explanations directly.",
+                    "items": { "$ref": "#/definitions/AggregateExplanation" },
+                    "type": "array"
+                },
+                "rendered": {
+                    "description": "The marking rendered by this scheme, possibly empty.",
+                    "type": "string"
+                },
+                "scheme": {
+                    "$ref": "#/definitions/ArtifactReference",
+                    "description": "The exact scheme that combined the contributions."
+                }
+            },
+            "required": ["scheme", "effectiveMarkings", "rendered"],
             "type": "object"
         },
         "RuleReference": {
@@ -252,68 +254,38 @@
             "type": "object"
         }
     },
-    "description": "Output of GuideEngine.evaluate(): the aggregate marking produced by evaluating a set of selected guide rules. Parallels SchemeEngine.process() on the scheme side.",
+    "description": "Evaluation of the caller's selections across the named guides.",
     "properties": {
         "activeComputedRules": {
             "description": "The computed rules whose `when` condition the selection satisfied.",
-            "items": {
-                "$ref": "#/definitions/GuideRule"
-            },
+            "items": { "$ref": "#/definitions/GuideRule" },
             "type": "array"
-        },
-        "aggregatedMarking": {
-            "description": "The effective markings rolled up into one marking by the target scheme. Empty when no rule contributed, or when the result spans more than one target scheme, in which case `aggregatedMarkings` holds one per scheme.",
-            "type": "string"
-        },
-        "aggregatedMarkings": {
-            "$ref": "#/definitions/AggregatedMarkings",
-            "description": "Aggregated output keyed by target scheme id. Present when guide evaluation routed through more than one target scheme."
         },
         "breakdown": {
             "description": "One entry per evaluated rule: for each guide, its selected rules, then its computed rules.",
-            "items": {
-                "$ref": "#/definitions/GuideBreakdownEntry"
-            },
+            "items": { "$ref": "#/definitions/GuideBreakdownEntry" },
             "type": "array"
         },
         "contributingBreakdown": {
-            "description": "Subset of `breakdown` that actually contributed to `aggregatedMarking` (i.e. `breakdown.filter(b => !b.wasOverridden)`). Precomputed so UI layers stop re-filtering the full breakdown.",
-            "items": {
-                "$ref": "#/definitions/GuideBreakdownEntry"
-            },
+            "description": "Entries in `breakdown` that contributed to a target marking.",
+            "items": { "$ref": "#/definitions/GuideBreakdownEntry" },
             "type": "array"
-        },
-        "effectiveMarkings": {
-            "description": "The marking each contributing rule's outcome resolves to. Overridden rules contribute none. In the detail of a guide compiled result, each is written as the marking's own text, as `aggregatedMarking` is there.",
-            "items": {
-                "type": "string"
-            },
-            "type": "array"
-        },
-        "explanations": {
-            "description": "Decisions that combined the contributing rules' markings, in execution order within each target scheme. In a compiled result, the decisions appear on the compiled result itself.",
-            "items": {
-                "$ref": "#/definitions/AggregateExplanation"
-            },
-            "type": "array"
-        },
-        "guideId": {
-            "description": "The id of the guide evaluated. Absent when the result combines several guides.",
-            "type": "string"
         },
         "selectedRules": {
             "description": "The selected rules that were evaluated. Rules with a `when` condition are computed, not selected, and are not listed here.",
-            "items": {
-                "$ref": "#/definitions/GuideRule"
-            },
+            "items": { "$ref": "#/definitions/GuideRule" },
+            "type": "array"
+        },
+        "targets": {
+            "description": "One result per target scheme with contributions, in the order each scheme first contributes. Empty when no rule contributed a marking.",
+            "items": { "$ref": "#/definitions/GuideTargetResult" },
             "type": "array"
         }
     },
     "required": [
         "selectedRules",
         "activeComputedRules",
-        "effectiveMarkings",
-        "aggregatedMarking",
+        "targets",
         "breakdown",
         "contributingBreakdown"
     ],

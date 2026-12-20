@@ -4,7 +4,7 @@
  * Every operation can answer 429, so the delay the server asks for reaches the
  * caller on the error type rather than only inside a parsed body. The exchange
  * is built from the vendored contract (the corpus has no 429 recording): the
- * body is the contract's own example, checked against its `RateLimitError`
+ * body is the contract's own example, checked against its `ErrorResponse`
  * schema, and the header is the one the response declares.
  */
 import { describe, it, expect, afterEach } from 'vitest';
@@ -27,7 +27,7 @@ interface RateLimitSpec {
             };
         };
         schemas: {
-            RateLimitError: { required: string[] };
+            ErrorResponse: { required: string[]; then: { required: string[] } };
         };
     };
 }
@@ -73,12 +73,16 @@ describe('429 Too Many Requests', () => {
 
     it('builds from an exchange the contract declares', () => {
         expect(Object.keys(declared.headers)).toContain('Retry-After');
-        expect(spec.components.schemas.RateLimitError.required).toEqual([
-            'error',
+        expect(spec.components.schemas.ErrorResponse.required).toEqual([
+            'code',
+            'message',
+        ]);
+        expect(spec.components.schemas.ErrorResponse.then.required).toEqual([
             'retryAfter',
         ]);
         expect(specBody).toEqual({
-            error: 'Too Many Requests',
+            code: 'RATE_LIMITED',
+            message: 'Too Many Requests',
             retryAfter: expect.any(Number),
         });
     });
@@ -118,7 +122,13 @@ describe('429 Too Many Requests', () => {
 
     it('leaves retryAfter unset when the server named no delay', async () => {
         const err = await refusal(
-            mockResponse(429, JSON.stringify({ error: 'Too Many Requests' })),
+            mockResponse(
+                429,
+                JSON.stringify({
+                    code: 'RATE_LIMITED',
+                    message: 'Too Many Requests',
+                }),
+            ),
         );
         expect(err.status).toBe(429);
         expect(err.retryAfter).toBeUndefined();
@@ -136,9 +146,13 @@ describe('429 Too Many Requests', () => {
 
     it('is not offered on a refusal that asks for no wait', async () => {
         const err = await refusal(
-            mockResponse(500, JSON.stringify({ error: 'boom' }), {
-                'Retry-After': '30',
-            }),
+            mockResponse(
+                500,
+                JSON.stringify({ code: 'INTERNAL', message: 'boom' }),
+                {
+                    'Retry-After': '30',
+                },
+            ),
         );
         expect(err.retryAfter).toBeUndefined();
     });
