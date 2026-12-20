@@ -133,7 +133,9 @@ describe('EzClassifyClient: context-bound URL routing', () => {
             });
 
             await c.guide.scan('customer list');
-            await c.guide.evaluate('guide-a', ['customer-list']);
+            await c.guide.evaluate([
+                { guideId: 'guide-a', ruleIds: ['customer-list'] },
+            ]);
 
             expect(fetchMock.mock.calls[0]![0]).toBe(
                 'https://api.example.com/v1/ctx/acme-prod-marking/0.1.0/guide/scan',
@@ -146,8 +148,9 @@ describe('EzClassifyClient: context-bound URL routing', () => {
                     (fetchMock.mock.calls[1]![1] as RequestInit).body as string,
                 ),
             ).toEqual({
-                guideId: 'guide-a',
-                selectedRuleIds: ['customer-list'],
+                selections: [
+                    { guideId: 'guide-a', ruleIds: ['customer-list'] },
+                ],
             });
         });
 

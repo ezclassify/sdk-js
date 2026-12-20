@@ -114,12 +114,12 @@ describe('notices on a marking result', () => {
                         results: [
                             {
                                 marking: 'LEVEL-HIGH',
-                                start: 0,
-                                end: 10,
-                                type: 'default',
+                                span: { start: 0, end: 10 },
+                                proposedFixes: [],
+                                defaultOutputFormat: 'default',
                                 wrapped: false,
                                 role: 'whole',
-                                result: markingResult(NOTICES),
+                                validation: markingResult(NOTICES),
                             },
                         ],
                         unread: [],
@@ -132,7 +132,7 @@ describe('notices on a marking result', () => {
 
         const { results: spans } = await client().scheme.scan('a document');
 
-        expect(spans[0].result.notices).toEqual(NOTICES);
+        expect(spans[0].validation.notices).toEqual(NOTICES);
     });
 
     it('is an empty list, not a missing field, when the marking carries none', async () => {

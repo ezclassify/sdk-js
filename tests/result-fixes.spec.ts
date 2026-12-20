@@ -1,23 +1,3 @@
-/**
- * `Fix` and `Change` decode.
- *
- * `Fix` describes one way to make a marking valid: what it keeps, what it adds,
- * what it removes, the rendered result, and a message, all required. It only
- * ever appears in a `proposedFixes` list (including `DocumentAuditReport`'s
- * `MarkingValidation.proposedFixes`), since a proposal the caller has not
- * applied has no single rule to point at.
- *
- * `Change` describes a mutation the engine actually made while processing, and
- * lives only in `appliedFixes`. Which of `add`/`remove` are set encodes the
- * action: `add` alone for 'add', `remove` alone for 'remove', both for
- * 'replace', neither for 'reorder' (a tolerant-parse reshuffle with no concept
- * added or removed).
- *
- * The client has no hand-written model, mapper, or validator for either shape;
- * both ride through untouched as `@ezclassify/types` declares them. These tests
- * pin the pass-through so a future field rename or drop shows up here rather
- * than only downstream.
- */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EzClassifyClient } from '../src/ezclassify-client';
 import { mockResponse, stubFetch } from './fetch-mock';
@@ -35,9 +15,19 @@ function markingResult(appliedFixes: unknown[], proposedFixes: unknown[]) {
     return {
         assertions: [],
         rendered: 'LEVEL-HIGH',
-        valid: true,
-        inputWasValid: true,
-        errors: [],
+        valid: proposedFixes.length === 0,
+        inputWasValid: proposedFixes.length === 0,
+        errors: proposedFixes.length
+            ? [
+                  {
+                      id: 'e1',
+                      kind: 'required-category',
+                      ruleId: 'requires-control',
+                      categoryId: 'control',
+                      message: 'Control required.',
+                  },
+              ]
+            : [],
         warnings: [],
         appliedFixes,
         proposedFixes,
@@ -86,6 +76,7 @@ describe('Fix decode on a proposed fix', () => {
 
     it('decodes a fix with two keeps, one add and one remove intact', async () => {
         const fix = {
+            resolves: ['e1'],
             message: 'Add the missing control and drop the superseded level.',
             rendered: 'LEVEL-HIGH//CONTROL-A',
             keeps: [
@@ -105,6 +96,7 @@ describe('Fix decode on a proposed fix', () => {
         const result = await client().scheme.process('LEVEL-HIGH');
 
         expect(result.proposedFixes).toEqual([fix]);
+        expect(result.proposedFixes[0].resolves).toEqual([result.errors[0].id]);
     });
 });
 
@@ -128,11 +120,12 @@ describe('Change decode on an applied fix', () => {
         });
     }
 
-    it('decodes an add change with only add set', async () => {
+    it('decodes an addition', async () => {
         const change = {
+            kind: 'rule',
             ruleId: 'RULE-INFER-CONTROL',
             action: 'add',
-            add: [{ conceptId: 'CONTROL-A', categoryId: 'control' }],
+            adds: [{ conceptId: 'CONTROL-A', categoryId: 'control' }],
             message: 'Inferred the required control.',
         };
         fetchMock.mockResolvedValue(
@@ -147,11 +140,12 @@ describe('Change decode on an applied fix', () => {
         expect(result.appliedFixes).toEqual([change]);
     });
 
-    it('decodes a remove change with only remove set', async () => {
+    it('decodes a removal', async () => {
         const change = {
+            kind: 'rule',
             ruleId: 'RULE-DROP-SUPERSEDED',
             action: 'remove',
-            remove: [{ conceptId: 'LEVEL-LOW', categoryId: 'level' }],
+            removes: [{ conceptId: 'LEVEL-LOW', categoryId: 'level' }],
             message: 'Removed the superseded level.',
         };
         fetchMock.mockResolvedValue(
@@ -166,12 +160,13 @@ describe('Change decode on an applied fix', () => {
         expect(result.appliedFixes).toEqual([change]);
     });
 
-    it('decodes a replace change with both add and remove set', async () => {
+    it('decodes a replacement', async () => {
         const change = {
+            kind: 'rule',
             ruleId: 'RULE-SUPERSEDE-LEVEL',
             action: 'replace',
-            add: [{ conceptId: 'LEVEL-HIGH', categoryId: 'level' }],
-            remove: [{ conceptId: 'LEVEL-LOW', categoryId: 'level' }],
+            adds: [{ conceptId: 'LEVEL-HIGH', categoryId: 'level' }],
+            removes: [{ conceptId: 'LEVEL-LOW', categoryId: 'level' }],
             message: 'Replaced the superseded level.',
         };
         fetchMock.mockResolvedValue(
@@ -186,8 +181,9 @@ describe('Change decode on an applied fix', () => {
         expect(result.appliedFixes).toEqual([change]);
     });
 
-    it('decodes a reorder change with neither add nor remove set', async () => {
+    it('decodes a reorder change', async () => {
         const change = {
+            kind: 'rule',
             ruleId: 'RULE-CANONICAL-ORDER',
             action: 'reorder',
             message: 'Reordered tokens into canonical form.',
@@ -202,8 +198,6 @@ describe('Change decode on an applied fix', () => {
         const result = await client().scheme.process('handling-x level-high');
 
         expect(result.appliedFixes).toEqual([change]);
-        expect(result.appliedFixes[0]).not.toHaveProperty('add');
-        expect(result.appliedFixes[0]).not.toHaveProperty('remove');
     });
 });
 
@@ -264,6 +258,7 @@ describe('MarkingValidation on a document audit', () => {
 
     it('decodes the reorder change the engine made reading the whole', async () => {
         const change = {
+            kind: 'rule',
             ruleId: 'RULE-CANONICAL-ORDER',
             action: 'reorder',
             message: 'Reordered tokens into canonical form.',
@@ -295,7 +290,7 @@ describe('MarkingValidation on a document audit', () => {
             assertions: [LEVEL_HIGH],
             recognition: {
                 status: 'partial',
-                unmatched: [{ start: 11, end: 15, text: 'NOPE' }],
+                unmatched: [{ span: { start: 11, end: 15 }, text: 'NOPE' }],
             },
             valid: false,
             inputWasValid: false,

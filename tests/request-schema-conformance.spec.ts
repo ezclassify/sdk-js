@@ -34,7 +34,6 @@ import type {
     Assertion,
     GuideActor,
     GuideDeterminationInput,
-    ProcessingContext,
 } from '@ezclassify/types';
 import {
     EzClassifyClient,
@@ -318,10 +317,7 @@ const level: Assertion = {
     value: 'H',
 };
 
-const partOf: ProcessingContext = {
-    role: 'part',
-    partOf: { rendered: 'H', assertions: [level] },
-};
+const whole = { marking: 'H', assertions: [level] };
 
 const determinations: GuideDeterminationInput = {
     findings: [
@@ -359,9 +355,9 @@ const CASES: Record<
                 inputFormat: 'portion',
                 outputFormat: 'banner',
                 assertions: [level],
-                context: partOf,
-                surface: 'portion',
-                parts: ['H//A', 'L'],
+                role: 'whole',
+                scope: 'portion',
+                document: { parts: ['H//A', 'L'] },
                 outputs: ['classification/portion', 'classification/banner'],
                 evaluateConditions: ['when-restricted'],
                 suggestFor: ['level', 'audience'],
@@ -373,8 +369,9 @@ const CASES: Record<
         (c) =>
             c.scheme.process([level], {
                 outputFormat: 'banner',
-                context: partOf,
-                surface: 'portion',
+                role: 'part',
+                document: { whole },
+                scope: 'portion',
                 outputs: ['classification/portion'],
                 suggestFor: ['audience'],
             }),
@@ -385,9 +382,9 @@ const CASES: Record<
             c.scheme.validate('H//A', {
                 inputFormat: 'portion',
                 outputFormat: 'banner',
-                context: partOf,
-                surface: 'portion',
-                parts: ['H//A', 'L'],
+                role: 'whole',
+                scope: 'portion',
+                document: { parts: ['H//A', 'L'] },
                 signal,
             }),
     ],
@@ -398,9 +395,9 @@ const CASES: Record<
         (c) =>
             c.scheme.validate([level], {
                 outputFormat: 'banner',
-                context: partOf,
-                surface: 'portion',
-                parts: ['H//A', 'L'],
+                role: 'whole',
+                scope: 'portion',
+                document: { parts: ['H//A', 'L'] },
                 signal,
             }),
     ],
@@ -411,9 +408,9 @@ const CASES: Record<
                 inputFormat: 'portion',
                 outputFormat: 'banner',
                 assertions: [level],
-                context: partOf,
-                surface: 'portion',
-                parts: ['H//A', 'L'],
+                role: 'whole',
+                scope: 'portion',
+                document: { parts: ['H//A', 'L'] },
                 signal,
             }),
     ],
@@ -422,8 +419,9 @@ const CASES: Record<
         (c) =>
             c.scheme.explain([level], {
                 outputFormat: 'banner',
-                context: partOf,
-                surface: 'portion',
+                role: 'part',
+                document: { whole },
+                scope: 'portion',
             }),
     ],
     'scheme.suggest': [
@@ -433,7 +431,7 @@ const CASES: Record<
                 inputFormat: 'portion',
                 outputFormat: 'banner',
                 filter: 'aud',
-                surface: 'portion',
+                scope: 'portion',
                 includeGated: true,
                 signal,
             }),
@@ -444,7 +442,7 @@ const CASES: Record<
             c.scheme.suggest([level], {
                 outputFormat: 'banner',
                 filter: 'aud',
-                surface: 'portion',
+                scope: 'portion',
                 includeGated: true,
             }),
     ],
@@ -453,7 +451,7 @@ const CASES: Record<
         (c) =>
             c.scheme.suggestForCategories([level], ['level', 'audience'], {
                 outputFormat: 'banner',
-                surface: 'portion',
+                scope: 'portion',
                 signal,
             }),
     ],
@@ -463,8 +461,9 @@ const CASES: Record<
             c.scheme.aggregate(['H', 'L'], {
                 inputFormat: 'portion',
                 outputFormat: 'banner',
-                context: partOf,
-                surface: 'portion',
+                role: 'part',
+                document: { whole },
+                scope: 'portion',
                 signal,
             }),
     ],
@@ -473,8 +472,9 @@ const CASES: Record<
         (c) =>
             c.scheme.aggregateAssertions([[level]], {
                 outputFormat: 'banner',
-                context: partOf,
-                surface: 'portion',
+                role: 'part',
+                document: { whole },
+                scope: 'portion',
                 signal,
             }),
     ],
@@ -484,7 +484,7 @@ const CASES: Record<
             c.scheme.scan('text H text', {
                 inputFormat: 'portion',
                 outputFormat: 'banner',
-                document: { whole: 'H', parts: ['(H)'] },
+                document: { whole: { marking: 'H' }, parts: ['(H)'] },
                 signal,
             }),
     ],
@@ -499,7 +499,7 @@ const CASES: Record<
     'scheme.check-coverage': [
         'scheme/check-coverage',
         (c) =>
-            c.scheme.checkCoverage(['L'], 'H', {
+            c.scheme.checkCoverage('H', ['L'], {
                 inputFormat: 'portion',
                 outputFormat: 'banner',
                 signal,
@@ -519,10 +519,13 @@ const CASES: Record<
             c.scheme.applyPreset('default-label', { outputFormat: 'banner' }),
     ],
     'guide.scan': ['guide/scan', (c) => c.guide.scan('secret text', 'g1')],
-    'guide.evaluate': ['guide/evaluate', (c) => c.guide.evaluate('g1', ['r1'])],
-    'guide.evaluateMany': [
+    'guide.evaluate': [
         'guide/evaluate',
-        (c) => c.guide.evaluateMany([{ guideId: 'g1', ruleId: 'r1' }]),
+        (c) => c.guide.evaluate([{ guideId: 'g1', ruleIds: ['r1'] }]),
+    ],
+    'guide.evaluate-empty': [
+        'guide/evaluate',
+        (c) => c.guide.evaluate([{ guideId: 'g1', ruleIds: [] }]),
     ],
     'access.check': [
         'access/check',
@@ -533,7 +536,7 @@ const CASES: Record<
         'access/check',
         (c) =>
             c.context.checkAccess(
-                'H',
+                { marking: 'H' },
                 { clearance: 'high' },
                 { project: 'p1' },
             ),
@@ -542,7 +545,7 @@ const CASES: Record<
         'access/check',
         (c) =>
             c.context.checkAccess(
-                [level],
+                { assertions: [level] },
                 { clearance: 'high' },
                 { project: 'p1' },
             ),
@@ -558,7 +561,8 @@ const CASES: Record<
     ],
     'context.translate-assertions': [
         'crosswalk/translate',
-        (c) => c.context.translate({ crosswalkId: 'cw-1', marking: [level] }),
+        (c) =>
+            c.context.translate({ crosswalkId: 'cw-1', assertions: [level] }),
     ],
     'context.audit': [
         'document/audit',
@@ -592,9 +596,9 @@ const CASES: Record<
                 inputFormat: 'portion',
                 outputFormat: 'banner',
                 assertions: [level],
-                context: partOf,
-                surface: 'portion',
-                parts: ['H//A', 'L'],
+                role: 'whole',
+                scope: 'portion',
+                document: { parts: ['H//A', 'L'] },
                 outputs: ['classification/portion'],
                 suggestFor: ['audience'],
                 signal,
@@ -606,9 +610,9 @@ const CASES: Record<
             c.scheme.validate('H//A', {
                 inputFormat: 'portion',
                 outputFormat: 'banner',
-                context: partOf,
-                surface: 'portion',
-                parts: ['H//A', 'L'],
+                role: 'whole',
+                scope: 'portion',
+                document: { parts: ['H//A', 'L'] },
                 signal,
             }),
     ],
@@ -617,9 +621,9 @@ const CASES: Record<
         (c) =>
             c.scheme.validate([level], {
                 outputFormat: 'banner',
-                context: partOf,
-                surface: 'portion',
-                parts: ['H//A', 'L'],
+                role: 'whole',
+                scope: 'portion',
+                document: { parts: ['H//A', 'L'] },
                 signal,
             }),
     ],
@@ -630,9 +634,9 @@ const CASES: Record<
                 inputFormat: 'portion',
                 outputFormat: 'banner',
                 assertions: [level],
-                context: partOf,
-                surface: 'portion',
-                parts: ['H//A', 'L'],
+                role: 'whole',
+                scope: 'portion',
+                document: { parts: ['H//A', 'L'] },
                 signal,
             }),
     ],
@@ -643,7 +647,7 @@ const CASES: Record<
                 inputFormat: 'portion',
                 outputFormat: 'banner',
                 filter: 'aud',
-                surface: 'portion',
+                scope: 'portion',
                 includeGated: true,
                 signal,
             }),
@@ -653,7 +657,7 @@ const CASES: Record<
         (c) =>
             c.scheme.suggestForCategories([level], ['level'], {
                 outputFormat: 'banner',
-                surface: 'portion',
+                scope: 'portion',
                 signal,
             }),
     ],
@@ -663,8 +667,9 @@ const CASES: Record<
             c.scheme.aggregate(['H', 'L'], {
                 inputFormat: 'portion',
                 outputFormat: 'banner',
-                context: partOf,
-                surface: 'portion',
+                role: 'part',
+                document: { whole },
+                scope: 'portion',
                 signal,
             }),
     ],
@@ -673,8 +678,9 @@ const CASES: Record<
         (c) =>
             c.scheme.aggregateAssertions([[level]], {
                 outputFormat: 'banner',
-                context: partOf,
-                surface: 'portion',
+                role: 'part',
+                document: { whole },
+                scope: 'portion',
                 signal,
             }),
     ],
@@ -684,7 +690,7 @@ const CASES: Record<
             c.scheme.scan('text H text', {
                 inputFormat: 'portion',
                 outputFormat: 'banner',
-                document: { whole: 'H', parts: ['(H)'] },
+                document: { whole: { marking: 'H' }, parts: ['(H)'] },
                 signal,
             }),
     ],
@@ -699,7 +705,7 @@ const CASES: Record<
     'client.check-coverage': [
         'scheme/check-coverage',
         (c) =>
-            c.scheme.checkCoverage(['L'], 'H', {
+            c.scheme.checkCoverage('H', ['L'], {
                 inputFormat: 'portion',
                 outputFormat: 'banner',
                 signal,
@@ -721,7 +727,11 @@ const CASES: Record<
     'client.check-context-access': [
         'access/check',
         (c) =>
-            c.checkContextAccess('H', { clearance: 'high' }, { project: 'p1' }),
+            c.checkContextAccess(
+                { marking: 'H' },
+                { clearance: 'high' },
+                { project: 'p1' },
+            ),
     ],
     'client.access-requirements': [
         'access/describe-requirements',
@@ -960,25 +970,29 @@ describe('the request-schema validator bites', () => {
     it.each([
         [
             'scheme/process',
-            { input: 'H', notAContractField: true },
+            { marking: 'H', notAContractField: true },
             'notAContractField',
         ],
-        ['scheme/validate', { input: 'H', outputs: ['x/y'] }, 'outputs'],
+        ['scheme/validate', { marking: 'H', outputs: ['x/y'] }, 'outputs'],
         [
             'scheme/validate',
-            { input: 'H', suggestFor: ['level'] },
+            { marking: 'H', suggestFor: ['level'] },
             'suggestFor',
         ],
-        ['scheme/explain', { input: 'H', outputs: ['x/y'] }, 'outputs'],
-        ['scheme/explain', { input: 'H', suggestFor: ['level'] }, 'suggestFor'],
+        ['scheme/explain', { marking: 'H', outputs: ['x/y'] }, 'outputs'],
+        [
+            'scheme/explain',
+            { marking: 'H', suggestFor: ['level'] },
+            'suggestFor',
+        ],
         [
             'scheme/suggest',
-            { input: 'H', notAContractField: true },
+            { marking: 'H', notAContractField: true },
             'notAContractField',
         ],
         [
             'scheme/aggregate',
-            { inputs: ['H'], notAContractField: true },
+            { markings: ['H'], notAContractField: true },
             'notAContractField',
         ],
         [
@@ -995,10 +1009,14 @@ describe('the request-schema validator bites', () => {
     );
 
     it('rejects a missing required field and a wrong type', () => {
-        const missing = spec.validate('post', `${CTX_PREFIX}scheme/process`, {
-            surface: 'portion',
-        });
-        expect(missing.some((e) => e.includes("'input'"))).toBe(true);
+        const missing = spec.validate(
+            'post',
+            `${CTX_PREFIX}scheme/check-coverage`,
+            {
+                parts: [],
+            },
+        );
+        expect(missing.some((e) => e.includes("'whole'"))).toBe(true);
 
         const wrongType = spec.validate('post', `${CTX_PREFIX}scheme/render`, {
             assertions: [
@@ -1017,10 +1035,10 @@ describe('the request-schema validator bites', () => {
         for (const route of ['scheme/process', 'scheme/validate']) {
             expect(
                 spec.validate('post', CTX_PREFIX + route, {
-                    input: 'H',
+                    marking: 'H',
                     inputFormat: 'portion',
                     outputFormat: 'banner',
-                    surface: 'portion',
+                    scope: 'portion',
                 }),
             ).toEqual([]);
         }
@@ -1052,7 +1070,7 @@ describe('the request-schema validator bites', () => {
         probe.requestSchemas.set('post /probe', {
             properties: { top: {} },
             anyOf: [
-                { $ref: '#/components/schemas/CtxAccessCheckRequestBody' },
+                { $ref: '#/components/schemas/ContextAccessCheckRequest' },
                 { properties: { fromAnyOf: {} } },
             ],
             if: { properties: { top: { const: 'x' } } },
@@ -1061,7 +1079,7 @@ describe('the request-schema validator bites', () => {
         });
         expect([...probe.declaredProperties('post', '/probe')].sort()).toEqual([
             'assertions',
-            'context',
+            'environment',
             'fromAnyOf',
             'fromElse',
             'fromThen',

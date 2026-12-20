@@ -12,8 +12,9 @@ import type {
     SuggestResult,
     AccessDecision,
     AccessRuleDescription,
-    ProcessingContext,
-    CoverageReport,
+    ProcessingRole,
+    MarkingDocument,
+    CheckCoverageResult,
     ScanOptions,
     SchemePublicView,
     RenderResult,
@@ -24,19 +25,20 @@ import type {
     GuideMetaView,
     GuideScanResult,
     EvaluationResult,
-    GuideRuleSelection,
+    GuideSelection,
     GuideStructuralView,
     SchemeStructuralView,
     ConceptDescription,
     ContextCrosswalkDescriptor,
     ContextOperationResult,
+    DocumentOperationResult,
     CrosswalkTranslationInput,
     CrosswalkTranslationResult,
     DocumentAssessmentInput,
     DocumentAuditReport,
     DocumentDecisionInput,
     DocumentDecisionResult,
-    AccessRequirementsInput,
+    MarkingInput,
     AccessRequirementsDescription,
     RemoteAccessEngineAdapter,
     RemoteGuideEngineAdapter,
@@ -59,6 +61,7 @@ import type {
 } from './ezclassify-client';
 import { SchemeState, deepFreeze } from './scheme-state';
 import { parseContextOperationResult } from './context-envelope';
+import { assertUnicode } from './text';
 import { MAX_UNPINNED_TTL_MS } from './request-cache';
 
 /**
@@ -86,31 +89,21 @@ const SCAN_TTL_MS = 2 * 60 * 1000;
 const GUIDEBOOK_TERM_KEY: ReferenceSurfaceKey = 'guidebook';
 
 /**
- * Build the wire body for `process` and `explain`, which take a marking as text
- * or facts and, in `options.assertions`, the facts already chosen.
- *
- * The wire carries text in `input` and facts in `assertions`, and `input` must
- * be a string or the server answers 400. Facts handed in as the marking go out
- * as `assertions` beside an empty `input`, which the server reads as facts with
- * no text, just as the local engine reads `op(facts)`.
- *
- * The engine settles the facts handed in and the facts already chosen as one
- * marking, so both go out in the one `assertions` list the wire has, in the
- * order the engine reads them (see {@link withChosenFacts}). Sending the
- * marking's facts alone would drop the chosen ones without a word.
+ * Combine chosen facts with the marking in the order the local adapter settles
+ * them.
  */
 function markingBody(
     input: string | Assertion[],
     options?: Record<string, unknown>,
 ): Record<string, unknown> {
-    if (!Array.isArray(input)) return { input, ...(options ?? {}) };
+    if (!Array.isArray(input)) return { marking: input, ...options };
     const chosen = options?.assertions;
     // A chosen value that is not a list goes out as given, for the server to
     // refuse as it does beside text, rather than being dropped here.
     let assertions: unknown = input;
     if (Array.isArray(chosen)) assertions = withChosenFacts(input, chosen);
     else if (chosen !== undefined) assertions = chosen;
-    return { ...(options ?? {}), input: '', assertions };
+    return { ...options, assertions };
 }
 
 /**
@@ -137,24 +130,14 @@ function withChosenFacts(
     return [...stated, ...chosen.filter((fact) => !held.has(factKey(fact)))];
 }
 
-/**
- * Build the wire body for `validate` and `suggest`, whose marking is text or
- * facts and never both.
- *
- * Unlike {@link markingBody}, there is no `input: ''` here. These requests carry
- * the marking in exactly one of `input` and `assertions`, and answer 400 to a
- * body with both or neither, so a string operand goes out as `input` and an
- * array goes out as `assertions`. The server decides by presence, so an empty
- * string is text with nothing typed yet and an empty array is facts with none
- * chosen.
- */
+/** Validate and suggest take one source, including empty text or an empty list. */
 function textOrFactsBody(
     input: string | Assertion[],
     options?: Record<string, unknown>,
 ): Record<string, unknown> {
     return Array.isArray(input)
         ? { ...(options ?? {}), assertions: input }
-        : { ...(options ?? {}), input };
+        : { ...options, marking: input };
 }
 
 /**
@@ -190,25 +173,6 @@ async function checkedMarkingResult<T>(
 }
 
 /**
- * Build the wire body for `crosswalk/translate` from the adapter's
- * `CrosswalkTranslationInput`.
- *
- * `CrosswalkTranslationInput.marking` is the shared `string | Assertion[]`
- * union, but `CtxCrosswalkTranslateRequestBody` carries it as two separate
- * optional fields, `marking` and `assertions`, with exactly one present. A
- * string operand goes out as `marking`; an array goes out as `assertions`,
- * never both.
- */
-function crosswalkTranslateBody(
-    input: CrosswalkTranslationInput,
-): Record<string, unknown> {
-    const { crosswalkId, marking } = input;
-    return Array.isArray(marking)
-        ? { crosswalkId, assertions: marking }
-        : { crosswalkId, marking };
-}
-
-/**
  * Query string for the Context route's `describe-concept`, which carries its
  * arguments in the URL rather than in a body.
  *
@@ -241,38 +205,6 @@ function splitSignal(options?: object): {
     }
     const { signal, ...rest } = record;
     return { signal: signal as AbortSignal | undefined, rest };
-}
-
-/**
- * Coerce a `render`/`normalize` wire response into the plain marking string
- * both operations promise their callers.
- *
- * This runs inside the cached thunk, not after it: the cache holds whatever
- * this returns, so under a version pin a raw, uncoerced response would sit
- * there forever and every caller after the first would get back the wrong
- * shape.
- *
- * A body carrying neither a bare string nor `result` nor `rendered` is a
- * contract mismatch, and it fails here rather than resolving to an empty
- * string. The output of these two operations is the marking itself; a blank one
- * presented as an answer is worse than no answer.
- *
- * @param raw - The parsed wire body
- * @returns The marking string the operation promised
- * @throws {EzClassifyError} When the body carries no marking string
- * @internal
- */
-export function coerceRenderedString(raw: unknown): string {
-    if (typeof raw === 'string') return raw;
-    if (raw !== null && typeof raw === 'object') {
-        const obj = raw as Record<string, unknown>;
-        if (typeof obj.result === 'string') return obj.result;
-        if (typeof obj.rendered === 'string') return obj.rendered;
-    }
-    throw new EzClassifyError(
-        'Render response carried no marking string.',
-        ErrorCodes.MALFORMED_RESPONSE,
-    );
 }
 
 /**
@@ -384,9 +316,9 @@ export class ContextSchemes implements ContextSchemesContract<SchemeOps> {
      *
      * `key` is a scheme's Context-local key, as `describeSchemes()` lists it.
      * The server decides whether the Context holds it: an operation on a key it
-     * does not hold rejects with the server's 404 `scheme_not_found`, and
-     * nothing falls back to the primary, because a marking checked in a scheme
-     * its author did not choose can look valid and be wrong.
+     * does not hold rejects with the server's 404 `NOT_FOUND`, and nothing
+     * falls back to the primary, because a marking checked in a scheme its
+     * author did not choose can look valid and be wrong.
      *
      * The client's `load()` reads the profile of every scheme the Context
      * lists, so their views answer synchronous reads once it settles. The same
@@ -523,78 +455,19 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
     }
 
     /**
-     * Process a marking for someone who is writing it: the author's call.
-     *
-     * `input` is either a marking string to parse or an already-parsed
-     * assertion array, exactly as on the local engine: an array skips the parse
-     * stage and is processed directly. A UI writing facets takes this path, so
-     * the remote and local adapters accept the same operand.
-     * `options.assertions` adds the facts already chosen elsewhere, and text
-     * and chosen facts are settled together as one marking, which is what a
-     * composer sends on a keystroke.
-     *
-     * The answer is everything {@link validate} answers, settled the same way,
-     * plus the corrections to the text, the proven fix paths, a rendering for
-     * each output named in `options.outputs` and, when `options.suggestFor`
-     * names categories, their picker options. Nothing beyond that is written:
-     * `renders` is empty unless outputs are named, and `suggestionsFor` is
-     * absent unless categories are. A reader that only needs the verdict calls
-     * {@link validate}; the trace of how the engine got here is {@link explain}.
-     *
-     * The bound Context selects the composition; the operation accepts no
-     * scheme selector.
+     * Process a marking, including any assertions chosen on other scopes. Name
+     * outputs and suggestion categories to include them in the result.
      */
     async process(
         input: string | Assertion[],
         options?: {
-            /**
-             * The format `input` is written in. For a scheme that declares
-             * surfaces, it may instead name the view the text is read as, by id
-             * or `surface/view` address. Omitted, recognition works it out and
-             * reports what the text was read as in `recognition.inputFormat`.
-             */
             inputFormat?: string;
-            /**
-             * The output `rendered` is written in: a format id, or for a scheme
-             * that declares surfaces a `surface/view` address. Omitted, the
-             * scheme's default format, or for a scheme that declares surfaces,
-             * each surface the result writes in its default for the marking's
-             * role, so a part and a whole can come back in different views, or
-             * the one default that writes every other surface's scope beside
-             * its own, alone. A named output is written alone.
-             */
             outputFormat?: string;
-            /** The facts already chosen, settled together with `input`. */
             assertions?: Assertion[];
-            context?: ProcessingContext;
-            /**
-             * The validation surface `input` is, by scheme scope id. Omitted,
-             * the input is a whole marking.
-             */
-            surface?: string;
-            /**
-             * Part markings the whole must cover. The whole is judged as
-             * covering them: a part it does not cover is an error, and so is a
-             * part that does not read as a marking. Every proposed fix and
-             * every rank floor is worked out against the whole and these parts
-             * together, so a raise never lands below what a part needs. Each
-             * entry is a marking in one of the scheme's part formats, or any
-             * format the scheme reads. Empty or absent, the whole stands
-             * alone.
-             */
-            parts?: string[];
-            /**
-             * The outputs to write into `renders`, each spelled exactly as a
-             * key of `renders` is: `surface/view` for a scheme that declares
-             * surfaces, a format id otherwise. Omitted or empty, `renders` is
-             * empty. An output the scheme does not declare is refused.
-             */
+            role?: ProcessingRole;
+            document?: MarkingDocument;
+            scope?: string;
             outputs?: string[];
-            /**
-             * Category ids to answer picker options for, in `suggestionsFor`.
-             * Omitted, nothing is suggested and the field is absent. A category
-             * the scheme does not declare is refused.
-             */
             suggestFor?: string[];
             evaluateConditions?: string[];
             signal?: AbortSignal;
@@ -620,19 +493,23 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
         );
     }
 
-    /** Aggregate multiple marking strings into a single combined marking. */
+    /**
+     * Combine text markings. Contributors are whole markings unless the role is
+     * part.
+     */
     async aggregate(
-        inputs: string[],
+        markings: string[],
         options?: {
             inputFormat?: string;
             outputFormat?: string;
-            context?: ProcessingContext;
-            surface?: string;
+            role?: ProcessingRole;
+            document?: { whole?: MarkingInput };
+            scope?: string;
             signal?: AbortSignal;
         },
     ): Promise<AggregateResult> {
         const { signal, rest } = splitSignal(options);
-        const body = { inputs, ...(rest ?? {}) };
+        const body = { markings, ...rest };
         return this._c._cachedWire(
             'aggregate',
             this._c._schemeCacheKey(this._selector),
@@ -649,19 +526,16 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
     }
 
     /**
-     * Aggregate already-parsed assertion sets: the lossless sibling of
-     * {@link aggregate}. Sends `assertionSets` (mutually exclusive with
-     * `inputs`) to the same Context aggregate route; the server skips the
-     * string-parse stage and runs the rest of the aggregate pipeline. Use this
-     * to transport scope-only assertions and capture values that no rendered
-     * string can carry.
+     * Combine sets of assertions. Contributors are whole markings unless the
+     * role is part.
      */
     async aggregateAssertions(
         assertionSets: Assertion[][],
         options?: {
             outputFormat?: string;
-            context?: ProcessingContext;
-            surface?: string;
+            role?: ProcessingRole;
+            document?: { whole?: MarkingInput };
+            scope?: string;
             signal?: AbortSignal;
         },
     ): Promise<AggregateResult> {
@@ -727,10 +601,10 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
      * categories to offer options for named in `suggestFor`. `inputFormat` says
      * how text is read, so the server refuses it beside facts.
      *
-     * `includeGated` asks for the concepts an active filter would otherwise
-     * hide because their prerequisites are unmet. Each comes back marked
-     * `gated` with the `requires` ids that would make it available, so a picker
-     * can show an "add X first" row instead of an unexplained absence.
+     * Until the marking is established, suggestions offer the establishing
+     * choices when available. Ordinary requirements give hints in `requires`.
+     * With a filter, `includeGated` adds matching choices that conflict with
+     * the current marking. These rows carry `gated`.
      */
     async suggest(
         input: string | Assertion[],
@@ -738,7 +612,7 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
             inputFormat?: string;
             outputFormat?: string;
             filter?: string;
-            surface?: string;
+            scope?: string;
             includeGated?: boolean;
             signal?: AbortSignal;
         },
@@ -779,7 +653,7 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
      *
      * @param assertions - The caller's full committed assertion set
      * @param categoryIds - Categories to produce suggestions for
-     * @param options - Output format, suggestion surface, and the caller's
+     * @param options - Output format, suggestion scope, and the caller's
      *   cancellation signal
      * @returns One {@link SuggestResult} per requested category id
      */
@@ -788,7 +662,7 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
         categoryIds: string[],
         options?: {
             outputFormat?: string;
-            surface?: string;
+            scope?: string;
             signal?: AbortSignal;
         },
     ): Promise<SuggestResultsByCategory> {
@@ -825,14 +699,10 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
     /**
      * Scan a document and extract all marking strings found within it.
      *
-     * Each hit's `result` is what {@link validate} answers for that marking,
-     * read in the role it was found in. A scan reads documents and does not
-     * author them, so there are no fix paths; a caller that wants to correct
-     * one region processes that region.
-     *
-     * The outcome carries the limit report beside the markings: an empty list
-     * is what a clean document and a scan that stopped before the end of one
-     * both look like, and `limits` says which it was.
+     * Each result carries a validation for the role in which it was found.
+     * Fixes name the error ids in that validation. For an unread mark, they
+     * name its own errors. A mark with no errors member was never evaluated.
+     * Check `limits` to see how far the scan ran.
      *
      * `unmarked` lists the spans of `text` that no part marking governs where
      * the scheme requires one. When `text` is one piece of a larger document,
@@ -870,41 +740,21 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
         options?: RenderOptions,
     ): Promise<RenderResult> {
         const { signal, preservation } = options ?? {};
-        const body = {
-            assertions,
-            outputFormat: format,
-            preservation,
-        };
-        const cacheKey = this._c._schemeCacheKey(this._selector);
-        // Coercion happens inside the thunk so the cache holds the plain
-        // string it promises, not the raw wire body. See
-        // `coerceRenderedString`.
+        const body = { assertions, outputFormat: format, preservation };
         return this._c._cachedWire(
             'render',
-            cacheKey,
+            this._c._schemeCacheKey(this._selector),
             body,
-            async (wireSignal, wireBody) => {
-                const wire = await this._c._requestEngine<{
-                    result: string;
-                    assessment: RenderResult['assessment'];
-                    displayColor?: RenderResult['displayColor'];
-                }>('POST', this._path('render'), wireBody, wireSignal);
-                if (typeof wire.result !== 'string' || !wire.assessment) {
-                    throw new EzClassifyError(
-                        'Render response is missing result or assessment.',
-                        ErrorCodes.MALFORMED_RESPONSE,
-                    );
-                }
-                // The scheme's display color for the settled marking travels
-                // with it when the scheme gives one, as it does in process.
-                return {
-                    rendered: wire.result,
-                    assessment: wire.assessment,
-                    ...(wire.displayColor !== undefined && {
-                        displayColor: wire.displayColor,
-                    }),
-                };
-            },
+            (wireSignal, wireBody) =>
+                checkedMarkingResult<RenderResult>(
+                    this._c._requestEngine(
+                        'POST',
+                        this._path('render'),
+                        wireBody,
+                        wireSignal,
+                    ),
+                    'render',
+                ),
             { signal },
         );
     }
@@ -938,56 +788,23 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
     }
 
     /**
-     * Cover check. Rolls the children up on the server and reports whether the
-     * parent covers them: what the parent is missing, and what it carries in
-     * excess of what the children allow.
+     * Compare the parts with the whole. The scheme decides how to treat empty
+     * markings.
      */
     async checkCoverage(
-        children: string[],
-        parent: string,
+        whole: string,
+        parts: string[],
         options?: {
             inputFormat?: string;
             outputFormat?: string;
             signal?: AbortSignal;
         },
-    ): Promise<CoverageReport> {
+    ): Promise<CheckCoverageResult> {
         const { signal, rest } = splitSignal(options);
-        const nonEmpty = Array.isArray(children)
-            ? children.filter((c) => !!c)
-            : [];
-        // Nothing to cover is covered, and that answer needs no server: with
-        // no children the parent lacks nothing and carries nothing in excess.
-        if (nonEmpty.length === 0) {
-            return {
-                covered: true,
-                missing: [],
-                missingLabels: [],
-                excess: [],
-                excessLabels: [],
-                rendered: '',
-            };
-        }
-        // A caller asking whether children are covered, without naming what is
-        // supposed to cover them, gets told so. Answering "covered" would be
-        // this client inventing a reassuring result for a question nobody
-        // asked the server.
-        if (!parent) {
-            throw new EzClassifyError(
-                'checkCoverage() needs a parent marking to check the children against.',
-                ErrorCodes.INVALID_INPUT,
-            );
-        }
-        return this._c._requestEngine<CoverageReport>(
+        return this._c._requestEngine<CheckCoverageResult>(
             'POST',
             this._path('check-coverage'),
-            {
-                children: nonEmpty,
-                parent,
-                inputFormat: (rest as { inputFormat?: string } | undefined)
-                    ?.inputFormat,
-                outputFormat: (rest as { outputFormat?: string } | undefined)
-                    ?.outputFormat,
-            },
+            { whole, parts, ...rest },
             signal,
         );
     }
@@ -1035,56 +852,17 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
     }
 
     /**
-     * Judge a marking for someone who is reading it: the reader's call.
-     *
-     * `input` is marking text, or facts as stated: what a document or an author
-     * states before any engine has settled them. It is never the `assertions`
-     * of an earlier result. Those are settled already, so validating them can
-     * call a marking valid whose text was not.
-     *
-     * The server settles the input exactly as {@link process} does and then
-     * judges it, so `valid` and `inputWasValid` mean the same here as on every
-     * other operation. `surface`, `context` and `parts` say what the marking is
-     * judged as. The answer is the settled facts, the verdicts, errors and
-     * warnings, the changes settling made, the marking written back with its
-     * assessment, how recognition read it, the notices and the color. Fix paths
-     * and corrections to the text are an author's concern and come from
-     * {@link process}.
+     * Judge the marking for its role. Omit scope to check every applicable
+     * category.
      */
     async validate(
         input: string | Assertion[],
         options?: {
-            /**
-             * The format `input` is written in, when it is text. For a scheme
-             * that declares surfaces, it may instead name the view the text is
-             * read as, by id or `surface/view` address. Omitted, recognition
-             * works it out. The server refuses it with facts, which carry no
-             * text.
-             */
             inputFormat?: string;
-            /**
-             * The output `rendered` is written in: a format id, or for a scheme
-             * that declares surfaces a `surface/view` address. Omitted, the
-             * scheme's default format, or for a scheme that declares surfaces,
-             * each surface the result writes in its default for the marking's
-             * role, or the one default that writes every other surface's scope
-             * beside its own, alone. A named output is written alone.
-             */
             outputFormat?: string;
-            context?: ProcessingContext;
-            /**
-             * The validation surface `input` is, by scheme scope id. Omitted,
-             * the input is a whole marking.
-             */
-            surface?: string;
-            /**
-             * Part markings the whole must cover. The whole is judged as
-             * covering them: a part it does not cover is an error, and so is a
-             * part that does not read as a marking. Each entry is a marking in
-             * one of the scheme's part formats, or any format the scheme reads.
-             * Empty or absent, the whole stands alone.
-             */
-            parts?: string[];
+            role?: ProcessingRole;
+            document?: MarkingDocument;
+            scope?: string;
             signal?: AbortSignal;
         },
     ): Promise<ValidateResult> {
@@ -1108,44 +886,16 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
         );
     }
 
-    /**
-     * Explain, step by step, how the server settles a marking.
-     *
-     * Takes what {@link process} takes apart from `outputs` and `suggestFor`,
-     * which only add to a process result, and returns the trace of that same
-     * processing: what was read, repaired, inferred and found wrong, and what
-     * was written. Reach for it when someone wants to know why a marking came
-     * out the way it did. No other operation returns the trace.
-     */
+    /** Explain how the marking was read, settled and judged. */
     async explain(
         input: string | Assertion[],
         options?: {
-            /**
-             * The format `input` is written in. For a scheme that declares
-             * surfaces, it may instead name the view the text is read as, by id
-             * or `surface/view` address. Omitted, recognition works it out.
-             */
             inputFormat?: string;
-            /**
-             * The output the trace's `rendered` is written in: a format id, or
-             * for a scheme that declares surfaces a `surface/view` address.
-             * Omitted, the scheme's default format, or for a scheme that
-             * declares surfaces, each surface the result writes in its default
-             * for the marking's role, or the one default that writes every
-             * other surface's scope beside its own, alone. A named output is
-             * written alone.
-             */
             outputFormat?: string;
-            /** The facts already chosen, settled together with `input`. */
             assertions?: Assertion[];
-            context?: ProcessingContext;
-            /**
-             * The validation surface `input` is, by scheme scope id. Omitted,
-             * the input is a whole marking.
-             */
-            surface?: string;
-            /** Part markings the whole must cover, judged as on {@link process}. */
-            parts?: string[];
+            role?: ProcessingRole;
+            document?: MarkingDocument;
+            scope?: string;
             signal?: AbortSignal;
         },
     ): Promise<ExplanationTrace> {
@@ -1250,18 +1000,10 @@ export class SchemeOps implements RemoteContextSchemeEngineAdapter {
      * {@link SchemeState.getFormatCoverage}.
      *
      * @param formatId - Format to report on; defaults to the scheme's
-     *   `defaultRenderFormat`.
+     *   `defaultOutputFormat`.
      */
     getFormatCoverage(formatId?: string): FormatCoverage {
         return this._state.getFormatCoverage(formatId);
-    }
-
-    /** Assertions in `candidates` that `parent` does not cover. */
-    uncoveredAssertions(
-        candidates: Assertion[],
-        parent: Assertion[],
-    ): Assertion[] {
-        return this._state.uncoveredAssertions(candidates, parent);
     }
 }
 
@@ -1414,31 +1156,11 @@ export class GuideOps implements RemoteGuideEngineAdapter {
         );
     }
 
-    /** Evaluate selected rules from one guide attached to this Context. */
-    async evaluate(
-        guideId: string,
-        selectedRuleIds: string[],
-    ): Promise<EvaluationResult> {
-        return this._c._requestEngine<EvaluationResult>(
-            'POST',
-            this._c._ctxScopedPath('guide/evaluate'),
-            { guideId, selectedRuleIds },
-        );
-    }
-
     /**
-     * Roll up a selection that spans the guides attached to this Context.
-     *
-     * Each selection names its guide, so a rule id two guides share is two
-     * rules. The server evaluates each guide's selected rules as
-     * {@link evaluate} would and rolls the outcomes up per target scheme; no
-     * guide overrides or depends on another.
-     *
-     * @param selections - The selected rules, each with the guide that holds it
+     * Evaluate rule selections grouped by guide, including explicitly empty
+     * selections.
      */
-    async evaluateMany(
-        selections: GuideRuleSelection[],
-    ): Promise<EvaluationResult> {
+    async evaluate(selections: GuideSelection[]): Promise<EvaluationResult> {
         return this._c._requestEngine<EvaluationResult>(
             'POST',
             this._c._ctxScopedPath('guide/evaluate'),
@@ -1451,7 +1173,7 @@ export class GuideOps implements RemoteGuideEngineAdapter {
      * first the Context declares when `guideId` is omitted. Cached like any
      * other cached operation, keyed by the guide id. An id the Context does not
      * hold, a blank one included, rejects with a 404 whose `code` is
-     * `guide_not_found`, and is not cached.
+     * `NOT_FOUND`, and is not cached.
      */
     async buildGuideView(guideId?: string): Promise<GuideStructuralView> {
         return this._guideView(guideId);
@@ -1466,7 +1188,7 @@ export class GuideOps implements RemoteGuideEngineAdapter {
         answered?: (generation: number) => void,
     ): Promise<GuideStructuralView> {
         // Sent exactly as given, a blank id included: the server answers an id
-        // the Context does not hold with 404 `guide_not_found`.
+        // the Context does not hold with 404 `NOT_FOUND`.
         const query =
             guideId === undefined ? '' : `?${new URLSearchParams({ guideId })}`;
         return this._c._cachedWire(
@@ -1523,10 +1245,14 @@ export class ContextOps {
     /** Audit a document and preserve the server's resolved Context envelope. */
     async audit(
         input: DocumentAssessmentInput,
-    ): Promise<ContextOperationResult<DocumentAuditReport>> {
-        return this._request<DocumentAuditReport>(
-            'document/audit',
-            input,
+    ): Promise<DocumentOperationResult<DocumentAuditReport>> {
+        assertUnicode(input.text);
+        return parseContextOperationResult<DocumentAuditReport>(
+            await this._c._request<unknown>(
+                'POST',
+                this._c._ctxScopedPath('document/audit'),
+                input,
+            ),
             'required',
         );
     }
@@ -1545,7 +1271,8 @@ export class ContextOps {
      */
     async decide(
         input: DocumentDecisionInput,
-    ): Promise<ContextOperationResult<DocumentDecisionResult>> {
+    ): Promise<DocumentOperationResult<DocumentDecisionResult>> {
+        assertUnicode(input.text);
         return parseContextOperationResult<DocumentDecisionResult>(
             await this._c._requestRecording<unknown>(
                 this._c._ctxScopedPath('document/decision'),
@@ -1556,7 +1283,7 @@ export class ContextOps {
     }
 
     /**
-     * Evaluate one trusted marking or structured assertion target.
+     * Evaluate a trusted marking supplied as text, assertions or both.
      *
      * Every call goes to the wire and is never cached. The request is what puts
      * the decision in the runtime's audit record, against the artifact versions
@@ -1564,17 +1291,15 @@ export class ContextOps {
      * one the deployment cannot show anyone.
      */
     async checkAccess(
-        target: string | Assertion[],
+        target: MarkingInput,
         userAttributes: Record<string, unknown>,
-        context?: Record<string, unknown>,
+        environment?: Record<string, unknown>,
     ): Promise<ContextOperationResult<AccessDecision>> {
         const path = this._c._ctxScopedPath('access/check');
         const body = {
-            ...(typeof target === 'string'
-                ? { marking: target }
-                : { assertions: target }),
+            ...target,
             userAttributes,
-            ...(context !== undefined ? { context } : {}),
+            environment,
         };
         return parseContextOperationResult<AccessDecision>(
             await this._c._request<unknown>('POST', path, body),
@@ -1584,12 +1309,11 @@ export class ContextOps {
 
     /** Describe requirements for a marking, assertions, or their merged target. */
     async accessRequirements(
-        input: AccessRequirementsInput,
+        input: MarkingInput,
     ): Promise<ContextOperationResult<AccessRequirementsDescription>> {
         return this._request<AccessRequirementsDescription>(
             'access/describe-requirements',
             input,
-            'forbidden',
         );
     }
 
@@ -1609,8 +1333,7 @@ export class ContextOps {
     ): Promise<ContextOperationResult<CrosswalkTranslationResult>> {
         return this._request<CrosswalkTranslationResult>(
             'crosswalk/translate',
-            crosswalkTranslateBody(input),
-            'forbidden',
+            input,
         );
     }
 
@@ -1650,14 +1373,13 @@ export class ContextOps {
     private async _request<T>(
         suffix: string,
         body: unknown,
-        projection: 'required' | 'forbidden',
     ): Promise<ContextOperationResult<T>> {
         const response = await this._c._request<unknown>(
             'POST',
             this._c._ctxScopedPath(suffix),
             body,
         );
-        return parseContextOperationResult<T>(response, projection);
+        return parseContextOperationResult<T>(response, 'forbidden');
     }
 }
 
@@ -1717,7 +1439,7 @@ export class AccessOps implements RemoteAccessEngineAdapter {
     async check(
         dataAssertions: Assertion[],
         userAttributes: Record<string, unknown>,
-        context?: Record<string, unknown>,
+        environment?: Record<string, unknown>,
     ): Promise<AccessDecision> {
         // The SchemeEngineAdapter surface types userAttributes as `unknown`,
         // so guard at runtime too: an assertion array is a target shape, and
@@ -1737,7 +1459,7 @@ export class AccessOps implements RemoteAccessEngineAdapter {
         const body = {
             assertions: dataAssertions,
             userAttributes,
-            ...(context != null ? { context } : {}),
+            environment,
         };
         return this._c._requestEngine<AccessDecision>('POST', path, body);
     }

@@ -111,6 +111,7 @@ function shapeDifferences(
     }
     for (const name of engineMembers.keys()) {
         if (SERVER_ONLY_MEMBERS.has(name)) continue;
+        if (name === 'defaultPartOutputFormat' && !client.hasParts) continue;
         const always = engine.every(
             (view) =>
                 (view as unknown as Record<string, unknown>)[name] !==
@@ -205,6 +206,12 @@ describe('the scheme view over REST has the shape of the engine view', () => {
     it('reports only members the engine reports, with the same types, and every member the engine always reports', async () => {
         const client = await remoteView();
         expect(client.id).toBe('ez-test');
+        expect(client.hasParts).toBe(false);
+        expect(client.defaultPartOutputFormat).toBeUndefined();
+        for (const view of engine) {
+            expect(view.hasParts).toBe(true);
+            expect(view.defaultPartOutputFormat).toEqual(expect.any(String));
+        }
         expect(shapeDifferences(client, engine)).toEqual([]);
     });
 

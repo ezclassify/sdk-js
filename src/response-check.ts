@@ -7,9 +7,9 @@
  * version pin a filed entry never expires, so a body that decoded to a zero
  * value would answer wrongly for the life of the client.
  *
- * The requirements come from the vendored OpenAPI contract through
- * `scripts/generate-response-shapes.mjs`, not from a list kept here. This file
- * only reads them.
+ * Context operation shapes come from the vendored OpenAPI contract through
+ * `scripts/generate-response-shapes.mjs`. The health check reads only the
+ * engine version used by ping.
  */
 
 import { ErrorCodes, EzClassifyError } from './errors';
@@ -162,11 +162,10 @@ function operationKey(method: string, path: string): string | undefined {
 }
 
 /**
- * Refuse a Context operation response that lacks a member the contract
- * requires.
+ * Check the health data the client reads and required members of Context
+ * responses.
  *
- * A path that is not a Context operation, or that the contract declares no
- * shape for, passes untouched.
+ * Other paths pass through.
  *
  * @param method - The request method
  * @param path - The request path, with its query
@@ -179,6 +178,20 @@ export function assertResponseShape(
     path: string,
     body: unknown,
 ): void {
+    if (method === 'GET' && path === '/v1/health') {
+        if (
+            !body ||
+            typeof body !== 'object' ||
+            !('engineVersion' in body) ||
+            typeof body.engineVersion !== 'string'
+        ) {
+            throw new EzClassifyError(
+                'Malformed health response: engineVersion must be a string',
+                ErrorCodes.MALFORMED_RESPONSE,
+            );
+        }
+        return;
+    }
     const key = operationKey(method, path);
     if (key === undefined) return;
     const violation = findShapeViolation(body, OPERATION_RESPONSE_SHAPES[key]);

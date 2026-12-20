@@ -104,7 +104,10 @@ function contexts(): Response {
 }
 
 function denial(): Response {
-    return mockResponse(404, JSON.stringify({ error: 'not_found' }));
+    return mockResponse(
+        404,
+        JSON.stringify({ code: 'NOT_FOUND', message: 'Not found.' }),
+    );
 }
 
 function build(
@@ -176,7 +179,7 @@ describe('context.decide', () => {
 
         await expect(
             build(fetchImpl as unknown as typeof fetch).decide(input),
-        ).rejects.toThrow(/responseProjection is required/);
+        ).rejects.toThrow(/responseProjection is missing/);
     });
 
     it('keeps the code, detail and status of a decision on an unknown finding', async () => {
@@ -196,7 +199,7 @@ describe('context.decide', () => {
         expect(error).toMatchObject({
             status: 400,
             code: 'INVALID_INPUT',
-            detail: 'unknown-finding',
+            detail: { reason: 'unknown-finding' },
             body: recorded,
         });
     });

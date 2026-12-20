@@ -1,4 +1,7 @@
-import type { ContextOperationResult } from '@ezclassify/types';
+import type {
+    ContextOperationResult,
+    DocumentOperationResult,
+} from '@ezclassify/types';
 import { ErrorCodes, EzClassifyError } from './errors';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -51,6 +54,16 @@ export interface ContextResultShape {
  * @throws {EzClassifyError} If required envelope fields or projection metadata
  *   are malformed.
  */
+export function parseContextOperationResult<T>(
+    value: unknown,
+    projection: 'required',
+    shape?: ContextResultShape,
+): DocumentOperationResult<T>;
+export function parseContextOperationResult<T>(
+    value: unknown,
+    projection: 'forbidden',
+    shape?: ContextResultShape,
+): ContextOperationResult<T>;
 export function parseContextOperationResult<T>(
     value: unknown,
     projection: 'required' | 'forbidden',

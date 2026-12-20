@@ -3,7 +3,7 @@ shape of the public contract and reach past it on purpose, which src/ may not
 do. */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type {
-    CollectedNotice,
+    Notice,
     ContextAdapter,
     ExplanationTrace,
     ProcessResult,
@@ -26,9 +26,10 @@ import type {
     PingResult,
 } from '../src/ezclassify-client';
 import type {
-    CtxComponentDescriptor,
-    CtxDescribeResponseBody,
-    HealthResponseBody,
+    ContextComponentDescriptor,
+    ContextDescription as ContextDescriptionWire,
+    Health,
+    ErrorDetail as WireErrorDetail,
 } from '@ezclassify/openapi/wire';
 
 /**
@@ -85,13 +86,11 @@ const minimalProfile = {
             label: 'Level',
             required: false,
             single: false,
-            rollup: 'union',
+
             position: 0,
         },
     ],
-    tokens: [],
-    normalize: [],
-    rollupPipelines: [],
+
     formats: [
         {
             id: 'default',
@@ -101,8 +100,7 @@ const minimalProfile = {
             view: 'default',
         },
     ],
-    defaultRenderFormat: 'default',
-    parse: { separator: '//', caseSensitive: false, stripWhitespace: true },
+    defaultOutputFormat: 'default',
 } as any;
 
 describe('RemoteContextAdapter contract: EzClassifyClient', () => {
@@ -125,7 +123,7 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
         const guide: RemoteGuideEngineAdapter = client.guide;
         const access: RemoteAccessEngineAdapter = client.access;
         expect(typeof scheme.suggestForCategories).toBe('function');
-        expect(typeof guide.evaluateMany).toBe('function');
+        expect(typeof guide.evaluate).toBe('function');
         expect(typeof guide.buildGuideViews).toBe('function');
         expect(typeof access.describeAllAccessRules).toBe('function');
         expect(typeof access.describeAccessMarking).toBe('function');
@@ -135,23 +133,24 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
         // The operation results are the contract's own types. These three are
         // the client's, so the compiler holds them to the component each one
         // reads: same members, same optionality, same nullability.
-        const componentRef: Same<ContextComponentRef, CtxComponentDescriptor> =
-            true;
+        const componentRef: Same<
+            ContextComponentRef,
+            ContextComponentDescriptor
+        > = true;
         // The description normalizes the collections the wire omits into
         // empty arrays and adds `layers`; every other member is the wire's.
         const description: Same<
             Omit<ContextDescription, 'layers' | 'guides' | 'crosswalks'>,
-            Omit<CtxDescribeResponseBody, 'guides' | 'crosswalks'>
+            Omit<ContextDescriptionWire, 'guides' | 'crosswalks'>
         > = true;
         const collections: Same<
             Pick<ContextDescription, 'guides' | 'crosswalks'>,
-            Required<Pick<CtxDescribeResponseBody, 'guides' | 'crosswalks'>>
+            Required<Pick<ContextDescriptionWire, 'guides' | 'crosswalks'>>
         > = true;
-        const ping: Same<
-            PingResult,
-            Pick<HealthResponseBody, 'engineVersion' | 'engineSha' | 'gitTag'>
-        > = true;
-        expect([componentRef, description, collections, ping]).toEqual([
+        const ping: Same<PingResult, Pick<Health, 'engineVersion'>> = true;
+        const detail: Same<entry.ErrorDetail, WireErrorDetail> = true;
+        expect([componentRef, description, collections, ping, detail]).toEqual([
+            true,
             true,
             true,
             true,
@@ -203,7 +202,7 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
         const batched = (): Promise<unknown> =>
             client.scheme.suggestForCategories([], ['level'], {
                 outputFormat: 'banner',
-                surface: 'portion',
+                scope: 'portion',
             });
         const translated = (): Promise<unknown> =>
             client.translate({ crosswalkId: 'x', marking: 'HIGH' });
@@ -218,14 +217,15 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
         // result itself so a caller does not take a second round trip for
         // them, and only the compiler can tell whether this client declares
         // the member or leaves a caller to widen the type to reach it.
-        const processed = async (): Promise<CollectedNotice[]> =>
+        const processed = async (): Promise<Notice[]> =>
             (await client.scheme.process('HIGH')).notices;
-        const validated = async (): Promise<CollectedNotice[]> =>
+        const validated = async (): Promise<Notice[]> =>
             (await client.scheme.validate('HIGH')).notices;
-        const rolledUp = async (): Promise<CollectedNotice[]> =>
+        const rolledUp = async (): Promise<Notice[]> =>
             (await client.scheme.aggregate(['HIGH'])).notices;
-        const scanned = async (): Promise<CollectedNotice[]> =>
-            (await client.scheme.scan('a document')).results[0].result.notices;
+        const scanned = async (): Promise<Notice[]> =>
+            (await client.scheme.scan('a document')).results[0].validation
+                .notices;
         expect(
             [processed, validated, rolledUp, scanned].every(
                 (f) => typeof f === 'function',
@@ -249,13 +249,16 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
             client.scheme.process('high', { outputs: [], suggestFor: [] });
         const readText = (): Promise<ValidateResult> =>
             client.scheme.validate('HIGH', {
-                context: { role: 'part' },
-                parts: ['(H)'],
+                role: 'part',
+                document: { parts: ['(H)'] },
             });
         const readFacts = (): Promise<ValidateResult> =>
-            client.scheme.validate([], { surface: 'portion' });
+            client.scheme.validate([], { scope: 'portion' });
         const explained = (): Promise<ExplanationTrace> =>
-            client.scheme.explain([], { assertions: [], parts: [] });
+            client.scheme.explain([], {
+                assertions: [],
+                document: { parts: [] },
+            });
         const explainedTop = (): Promise<ExplanationTrace> =>
             client.scheme.explain('HIGH');
         const preset = (): Promise<ValidateResult> =>
@@ -263,19 +266,17 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
         const byCategory = (): Promise<SuggestResultsByCategory> =>
             client.scheme.suggestForCategories([], ['level']);
         const scanned = async (): Promise<ValidateResult> =>
-            (await client.scheme.scan('a document')).results[0].result;
+            (await client.scheme.scan('a document')).results[0].validation;
 
         const refused = [
             // @ts-expect-error a reader names no outputs; renders are process's.
             () => client.scheme.validate('HIGH', { outputs: ['x'] }),
             // @ts-expect-error validate takes the marking as its operand only.
-            () => client.validate('HIGH', { assertions: [] }),
+            () => client.scheme.validate('HIGH', { assertions: [] }),
             // @ts-expect-error picker options only add to a process result.
             () => client.scheme.explain('HIGH', { suggestFor: ['level'] }),
             // @ts-expect-error suggest takes text or facts; both is process's.
             () => client.scheme.suggest('H', { assertions: [] }),
-            // @ts-expect-error suggest takes text or facts; both is process's.
-            () => client.suggest('H', { assertions: [] }),
             async () =>
                 // @ts-expect-error a reader's result carries no fix paths.
                 (await client.scheme.validate('HIGH')).proposedFixes,
@@ -332,20 +333,16 @@ describe('RemoteContextAdapter contract: EzClassifyClient', () => {
         expect(pinned.every((f) => typeof f === 'function')).toBe(true);
     });
 
-    it('declares the validation surface on the three ops that evaluate one', () => {
+    it('accepts a scheme scope when processing, validating and aggregating', () => {
         const client = new EzClassifyClient('http://localhost:0');
-        // Same reasoning as the options test above: surface reaches the wire
-        // by spread whether or not it is declared, so only the compiler can
-        // tell that a caller is allowed to name a surface here. process,
-        // validate and aggregate are the three that evaluate against one.
         const processed = (): Promise<unknown> =>
-            client.scheme.process('HIGH', { surface: 'portion' });
+            client.scheme.process('HIGH', { scope: 'portion' });
         const validated = (): Promise<unknown> =>
-            client.scheme.validate('HIGH', { surface: 'portion' });
+            client.scheme.validate('HIGH', { scope: 'portion' });
         const rolledUp = (): Promise<unknown> =>
-            client.scheme.aggregate(['HIGH'], { surface: 'portion' });
+            client.scheme.aggregate(['HIGH'], { scope: 'portion' });
         const rolledUpLossless = (): Promise<unknown> =>
-            client.scheme.aggregateAssertions([[]], { surface: 'portion' });
+            client.scheme.aggregateAssertions([[]], { scope: 'portion' });
         expect(
             [processed, validated, rolledUp, rolledUpLossless].every(
                 (f) => typeof f === 'function',

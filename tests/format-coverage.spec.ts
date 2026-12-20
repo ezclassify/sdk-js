@@ -117,7 +117,7 @@ describe('getFormatCoverage on a Context-bound scheme', () => {
     it("answers for the scheme's default render format when none is named", async () => {
         const client = await connectOver(LAYERED);
         try {
-            expect(client.scheme.getScheme().defaultRenderFormat).toBe(
+            expect(client.scheme.getScheme().defaultOutputFormat).toBe(
                 'default',
             );
             expect(client.scheme.getFormatCoverage()).toEqual(

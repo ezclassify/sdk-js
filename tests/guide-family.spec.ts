@@ -25,13 +25,15 @@ function envelope(result: unknown) {
 function rule(id: string) {
     return {
         dependsOn: [],
-        dependsOnNames: [],
-        id,
+        rule: {
+            artifact: { kind: 'guide', id: 'records-guide', version: '3.1.0' },
+            ruleId: id,
+            ruleDigest: 'a'.repeat(64),
+        },
         isComputed: false,
         matcherLabels: [],
         name: id,
         outcomeText: '',
-        overrideNames: [],
         overrides: [],
     };
 }
@@ -170,7 +172,10 @@ describe('GuideOps family', () => {
 
     it('a guide-view server failure propagates', async () => {
         fetchMock.mockResolvedValue(
-            mockResponse(500, JSON.stringify({ error: 'boom' })),
+            mockResponse(
+                500,
+                JSON.stringify({ code: 'INTERNAL', message: 'boom' }),
+            ),
         );
 
         await expect(ctxClient().guide.buildGuideViews()).rejects.toThrow();
@@ -182,7 +187,10 @@ describe('GuideOps family', () => {
         fetchMock.mockResolvedValue(
             mockResponse(
                 404,
-                JSON.stringify({ error: 'Context not found: records' }),
+                JSON.stringify({
+                    code: 'NOT_FOUND',
+                    message: 'Context not found: records',
+                }),
             ),
         );
 
@@ -228,9 +236,9 @@ describe('GuideOps family', () => {
         const result = await resolvedClient([
             RECORDS_GUIDE,
             { id: 'legal-guide', version: '1.0.0', resolvedVersion: '1.0.0' },
-        ]).guide.evaluateMany([
-            { guideId: 'records-guide', ruleId: 'shared-rule' },
-            { guideId: 'legal-guide', ruleId: 'shared-rule' },
+        ]).guide.evaluate([
+            { guideId: 'records-guide', ruleIds: ['shared-rule'] },
+            { guideId: 'legal-guide', ruleIds: ['shared-rule'] },
         ]);
 
         expect(result).toEqual(combined);
@@ -240,8 +248,8 @@ describe('GuideOps family', () => {
         );
         expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
             selections: [
-                { guideId: 'records-guide', ruleId: 'shared-rule' },
-                { guideId: 'legal-guide', ruleId: 'shared-rule' },
+                { guideId: 'records-guide', ruleIds: ['shared-rule'] },
+                { guideId: 'legal-guide', ruleIds: ['shared-rule'] },
             ],
         });
     });
@@ -266,13 +274,17 @@ describe('GuideOps family', () => {
         });
     });
 
-    it('surfaces an unknown guide as guide_not_found, apart from an unknown Context', async () => {
+    it('identifies the missing guide in structured error detail', async () => {
         fetchMock.mockResolvedValue(
             mockResponse(
                 404,
                 JSON.stringify({
-                    code: 'guide_not_found',
-                    error: 'Guide not found in context: nope',
+                    code: 'NOT_FOUND',
+                    detail: {
+                        parameter: 'guideId',
+                        resource: { kind: 'guide', id: 'nope' },
+                    },
+                    message: 'Guide not found in context: nope',
                 }),
             ),
         );
@@ -281,7 +293,11 @@ describe('GuideOps family', () => {
             .guide.buildGuideView('nope')
             .catch((error: unknown) => error);
 
-        expect(err).toMatchObject({ status: 404, code: 'guide_not_found' });
+        expect(err).toMatchObject({
+            status: 404,
+            code: 'NOT_FOUND',
+            detail: { resource: { kind: 'guide', id: 'nope' } },
+        });
     });
 
     it('refuses the synchronous metadata accessors until load() settles', () => {
@@ -364,7 +380,10 @@ describe('GuideOps family', () => {
         let legalFails = true;
         serve([], (guideId) =>
             guideId === 'legal-guide' && legalFails
-                ? mockResponse(500, JSON.stringify({ error: 'boom' }))
+                ? mockResponse(
+                      500,
+                      JSON.stringify({ code: 'INTERNAL', message: 'boom' }),
+                  )
                 : mockResponse(
                       200,
                       JSON.stringify(envelope({ ...GUIDE_VIEW, id: guideId })),

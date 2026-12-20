@@ -18,7 +18,10 @@ function ok(): Response {
 
 /** The constant body a deployment returns for an unauthenticated request. */
 function denial(): Response {
-    return mockResponse(404, JSON.stringify({ error: 'not_found' }));
+    return mockResponse(
+        404,
+        JSON.stringify({ code: 'NOT_FOUND', message: 'Not found.' }),
+    );
 }
 
 describe('caller identity supply', () => {
@@ -275,7 +278,11 @@ describe('caller identity supply', () => {
             fetchMock.mockResolvedValue(
                 mockResponse(
                     404,
-                    JSON.stringify({ error: 'not_found', id: 'nope' }),
+                    JSON.stringify({
+                        code: 'NOT_FOUND',
+                        message: 'Not found.',
+                        id: 'nope',
+                    }),
                 ),
             );
 
@@ -288,7 +295,10 @@ describe('caller identity supply', () => {
         it('does not replay a server error', async () => {
             const c = await workingClient({ auth: { token: () => 'token' } });
             fetchMock.mockResolvedValue(
-                mockResponse(500, JSON.stringify({ error: 'boom' })),
+                mockResponse(
+                    500,
+                    JSON.stringify({ code: 'INTERNAL', message: 'boom' }),
+                ),
             );
 
             await expect(c._request('GET', '/v1/ctx')).rejects.toThrow(
@@ -401,7 +411,10 @@ describe('caller identity supply', () => {
             const supplier = vi.fn(() => 'token');
             const c = await workingClient({ auth: { token: supplier } });
             fetchMock.mockResolvedValue(
-                mockResponse(500, JSON.stringify({ error: 'boom' })),
+                mockResponse(
+                    500,
+                    JSON.stringify({ code: 'INTERNAL', message: 'boom' }),
+                ),
             );
 
             await expect(c._request('GET', '/v1/ctx')).rejects.toThrow(

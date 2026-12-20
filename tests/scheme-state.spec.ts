@@ -44,12 +44,13 @@ const FORMATS = [
 ];
 
 /**
- * A minimal but realistic profile fixture. Includes two categories with
- * concepts, one category is flat (union rollup), the other is rank-ordered (max
- * rollup) so uncoveredAssertions rank logic gets exercised.
+ * A minimal but realistic profile fixture. Includes two categories with one
+ * flat category and one ordered by rank.
  */
 const PROFILE = {
     id: 'test-scheme',
+    hasParts: true,
+    hasWholeCategoryRequirements: false,
     version: '1.0.0',
     name: 'Test Scheme',
     description: 'Used in scheme-state tests',
@@ -112,26 +113,23 @@ const PROFILE = {
             label: 'Classification Level',
             required: true,
             single: true,
-            rollup: 'max' as const,
+
             position: 0,
-            sort: 'position' as const,
+            sort: ['position'],
         },
         {
             id: 'caveat',
             label: 'Caveats',
             required: false,
             single: false,
-            rollup: 'union' as const,
+
             position: 1,
         },
     ],
-    tokens: [],
-    normalize: [],
-    rollupPipelines: [],
+
     formats: FORMATS,
     labelPresets: [] as unknown[],
-    defaultRenderFormat: 'default',
-    parse: { separator: '//', caseSensitive: false, stripWhitespace: true },
+    defaultOutputFormat: 'default',
 };
 
 /** Install a profile the way a fetch does. */
@@ -142,7 +140,7 @@ function installProfile(c: SchemeProfileState, view: unknown): void {
 /**
  * Build a client with the fixture profile pre-loaded. `overrides` merges extra
  * profile fields for tests that need a shape the base fixture omits (scopes,
- * context formats, label presets).
+ * role formats, label presets).
  */
 function clientWithProfile(
     overrides?: Record<string, unknown>,
@@ -277,10 +275,10 @@ describe('SchemeState.getSchemeMeta()', () => {
         );
     });
 
-    it('returns defaultRenderFormat', () => {
+    it('returns defaultOutputFormat', () => {
         const c = clientWithProfile();
         const meta = c.getSchemeMeta();
-        expect(meta.defaultRenderFormat).toBe('default');
+        expect(meta.defaultOutputFormat).toBe('default');
     });
 
     it('names the default scope once, in defaultScope, and on no scope', () => {
@@ -301,21 +299,26 @@ describe('SchemeState.getSchemeMeta()', () => {
         ]);
     });
 
-    it('derives the part and whole render formats from contextFormats', () => {
+    it('derives the part and whole render formats from roleFormats', () => {
         const c = clientWithProfile({
-            contextFormats: { whole: ['banner'], part: ['portion'] },
+            roleFormats: { whole: ['banner'], part: ['portion'] },
         });
         const meta = c.getSchemeMeta();
-        expect(meta.defaultPartRenderFormat).toBe('portion');
-        expect(meta.defaultWholeRenderFormat).toBe('banner');
+        expect(meta.defaultPartOutputFormat).toBe('portion');
+        expect(meta.defaultWholeOutputFormat).toBe('banner');
     });
 
-    it('falls back to defaultRenderFormat when the scheme declares no contextFormats', () => {
+    it('falls back to defaultOutputFormat when the scheme declares no roleFormats', () => {
         const meta = clientWithProfile().getSchemeMeta();
-        expect(meta.defaultPartRenderFormat).toBe('default');
-        expect(meta.defaultWholeRenderFormat).toBe('default');
+        expect(meta.defaultPartOutputFormat).toBe('default');
+        expect(meta.defaultWholeOutputFormat).toBe('default');
     });
 
+    it('gives only a whole default when a scheme has no parts', () => {
+        const meta = clientWithProfile({ hasParts: false }).getSchemeMeta();
+        expect(meta.defaultPartOutputFormat).toBeUndefined();
+        expect(meta.defaultWholeOutputFormat).toBe('default');
+    });
     it('maps label presets to id, label, and description', () => {
         const c = clientWithProfile({
             labelPresets: [
@@ -693,126 +696,6 @@ describe('SchemeState.getCategory()', () => {
 });
 
 // -----------------------------------------------------------------------
-// uncoveredAssertions
-// -----------------------------------------------------------------------
-describe('SchemeState.uncoveredAssertions()', () => {
-    it('returns an empty array when all candidates are in the parent', () => {
-        const c = clientWithProfile();
-        const candidates = [{ conceptId: 'NF', categoryId: 'caveat' }];
-        const parent = [{ conceptId: 'NF', categoryId: 'caveat' }];
-        const uncovered = c.uncoveredAssertions(candidates, parent);
-        expect(uncovered).toEqual([]);
-    });
-
-    it('returns candidates not present in the parent', () => {
-        const c = clientWithProfile();
-        const candidates = [
-            { conceptId: 'NF', categoryId: 'caveat' },
-            { conceptId: 'REL', categoryId: 'caveat' },
-        ];
-        const parent = [{ conceptId: 'NF', categoryId: 'caveat' }];
-        const uncovered = c.uncoveredAssertions(candidates, parent);
-        expect(uncovered).toEqual([{ conceptId: 'REL', categoryId: 'caveat' }]);
-    });
-
-    it('covers a lower-rank candidate when parent has a higher-rank concept (max rollup)', () => {
-        // Category 'level' has rollup: 'max'. If parent has S (rank 2) and
-        // candidate has U (rank 0), the candidate is covered.
-        const c = clientWithProfile();
-        const candidates = [{ conceptId: 'U', categoryId: 'level' }];
-        const parent = [{ conceptId: 'S', categoryId: 'level' }];
-        const uncovered = c.uncoveredAssertions(candidates, parent);
-        expect(uncovered).toEqual([]);
-    });
-
-    it('does not cover a higher-rank candidate when parent has a lower-rank concept', () => {
-        const c = clientWithProfile();
-        const candidates = [{ conceptId: 'S', categoryId: 'level' }];
-        const parent = [{ conceptId: 'U', categoryId: 'level' }];
-        const uncovered = c.uncoveredAssertions(candidates, parent);
-        expect(uncovered).toEqual([{ conceptId: 'S', categoryId: 'level' }]);
-    });
-
-    it('returns all candidates when parent is empty', () => {
-        const c = clientWithProfile();
-        const candidates = [
-            { conceptId: 'NF', categoryId: 'caveat' },
-            { conceptId: 'REL', categoryId: 'caveat' },
-        ];
-        const uncovered = c.uncoveredAssertions(candidates, []);
-        expect(uncovered).toHaveLength(2);
-    });
-
-    it('returns empty array when candidates is empty', () => {
-        const c = clientWithProfile();
-        const uncovered = c.uncoveredAssertions(
-            [],
-            [{ conceptId: 'NF', categoryId: 'caveat' }],
-        );
-        expect(uncovered).toEqual([]);
-    });
-
-    it('treats hierarchyRoot:true category as rank-ordered', () => {
-        // hierarchyRoot is the other flag (besides rollup:max) that enables rank coverage
-        const c = new SchemeProfileState();
-        (c as any)._profile = {
-            ...PROFILE,
-            concepts: [
-                {
-                    id: 'L',
-                    name: 'Low',
-                    views: {},
-                    aliases: [],
-                    categories: ['hr-cat'],
-                    parents: [],
-                    position: 0,
-                    rank: 0,
-                },
-                {
-                    id: 'H',
-                    name: 'High',
-                    views: {},
-                    aliases: [],
-                    categories: ['hr-cat'],
-                    parents: [],
-                    position: 1,
-                    rank: 1,
-                },
-            ],
-            categories: [
-                {
-                    id: 'hr-cat',
-                    label: 'HR',
-                    required: false,
-                    single: false,
-                    rollup: 'union' as const,
-                    hierarchyRoot: true,
-                },
-            ],
-        };
-        // H (rank 1) in parent should cover L (rank 0) in candidates
-        const uncovered = c.uncoveredAssertions(
-            [{ conceptId: 'L', categoryId: 'hr-cat' }],
-            [{ conceptId: 'H', categoryId: 'hr-cat' }],
-        );
-        expect(uncovered).toEqual([]);
-    });
-
-    it('unknown category in candidate is not rank-ordered: strict key match required', () => {
-        const c = clientWithProfile();
-        // 'unknown-cat' is not in the profile → isRankOrdered returns false
-        const uncovered = c.uncoveredAssertions(
-            [{ conceptId: 'X', categoryId: 'unknown-cat' }],
-            [{ conceptId: 'Y', categoryId: 'unknown-cat' }],
-        );
-        // Y does not match X by key, and category is not rank-ordered, so X is uncovered
-        expect(uncovered).toEqual([
-            { conceptId: 'X', categoryId: 'unknown-cat' },
-        ]);
-    });
-});
-
-// -----------------------------------------------------------------------
 // getConceptsInCategory: sort variants
 // -----------------------------------------------------------------------
 describe('SchemeState.getConceptsInCategory(): sort variants', () => {
@@ -855,8 +738,8 @@ describe('SchemeState.getConceptsInCategory(): sort variants', () => {
                     label: 'Alpha',
                     required: false,
                     single: false,
-                    rollup: 'union' as const,
-                    sort: 'alphabetical' as const,
+
+                    sort: ['alphabetical'],
                 },
             ],
         };
@@ -901,8 +784,8 @@ describe('SchemeState.getConceptsInCategory(): sort variants', () => {
                     label: 'Numeric',
                     required: false,
                     single: false,
-                    rollup: 'union' as const,
-                    sort: 'numeric' as const,
+
+                    sort: ['numeric'],
                 },
             ],
         };
@@ -950,7 +833,7 @@ describe('SchemeState.getConceptsInCategory(): sort variants', () => {
                     label: 'Arr',
                     required: false,
                     single: false,
-                    rollup: 'union' as const,
+
                     sort: ['position'] as any,
                 },
             ],
@@ -999,7 +882,6 @@ describe('SchemeState.getConceptsInCategory(): sort variants', () => {
                     label: 'No Sort',
                     required: false,
                     single: false,
-                    rollup: 'union' as const,
                 },
             ],
         };
@@ -1123,7 +1005,6 @@ describe('SchemeState.getConceptsInCategory(): nested, edge cases', () => {
                     label: 'OC',
                     required: false,
                     single: false,
-                    rollup: 'union' as const,
                 },
             ],
         };
@@ -1174,7 +1055,6 @@ describe('SchemeState.getConceptsInCategory(): nested, edge cases', () => {
                     label: 'MC',
                     required: false,
                     single: false,
-                    rollup: 'union' as const,
                 },
             ],
         };
@@ -1225,7 +1105,7 @@ describe('SchemeState.getConceptsInCategory(): sort fallbacks', () => {
                     label: 'C',
                     required: false,
                     single: false,
-                    rollup: 'union' as const,
+
                     sort: 'unknown-sort' as any,
                 },
             ],
@@ -1274,8 +1154,8 @@ describe('SchemeState.getConceptsInCategory(): sort fallbacks', () => {
                     label: 'C',
                     required: false,
                     single: false,
-                    rollup: 'union' as const,
-                    sort: 'position' as const,
+
+                    sort: ['position'],
                 },
             ],
         };
@@ -1323,8 +1203,8 @@ describe('SchemeState.getConceptsInCategory(): sort fallbacks', () => {
                     label: 'C',
                     required: false,
                     single: false,
-                    rollup: 'union' as const,
-                    sort: 'numeric' as const,
+
+                    sort: ['numeric'],
                 },
             ],
         };
@@ -1351,7 +1231,6 @@ describe('SchemeState.getConceptsInCategory(): nested, parent cycles', () => {
                     label: 'C',
                     required: false,
                     single: false,
-                    rollup: 'union' as const,
                 },
             ],
         };
@@ -1443,186 +1322,6 @@ describe('SchemeState.getConceptsInCategory(): nested, parent cycles', () => {
         expect(ids).toContain('A');
         expect(ids).toContain('B');
         expect(ids).toContain('C');
-    });
-});
-
-// -----------------------------------------------------------------------
-// uncoveredAssertions: only a declared rank decides coverage
-// -----------------------------------------------------------------------
-describe('SchemeState.uncoveredAssertions(): rank resolution', () => {
-    const MAX_CATEGORY = {
-        id: 'ord',
-        label: 'Ord',
-        required: false,
-        single: true,
-        rollup: 'max' as const,
-    };
-
-    it('a concept with no declared rank is not covered by display position', () => {
-        const c = new SchemeProfileState();
-        (c as any)._profile = {
-            ...PROFILE,
-            concepts: [
-                {
-                    id: 'LOW',
-                    name: 'Low',
-                    views: {},
-                    aliases: [],
-                    categories: ['ord'],
-                    parents: [],
-                    position: 0,
-                },
-                {
-                    id: 'HIGH',
-                    name: 'High',
-                    views: {},
-                    aliases: [],
-                    categories: ['ord'],
-                    parents: [],
-                    position: 1,
-                },
-            ],
-            categories: [MAX_CATEGORY],
-        };
-        // Position is display order, not severity. Neither concept declares a
-        // rank, so nothing here says HIGH covers LOW.
-        const uncovered = c.uncoveredAssertions(
-            [{ conceptId: 'LOW', categoryId: 'ord' }],
-            [{ conceptId: 'HIGH', categoryId: 'ord' }],
-        );
-        expect(uncovered).toEqual([{ conceptId: 'LOW', categoryId: 'ord' }]);
-    });
-
-    it('a candidate whose concept the profile does not carry stays uncovered', () => {
-        const c = new SchemeProfileState();
-        (c as any)._profile = {
-            ...PROFILE,
-            concepts: [
-                {
-                    id: 'H',
-                    name: 'High',
-                    views: {},
-                    aliases: [],
-                    categories: ['ord'],
-                    parents: [],
-                    rank: 5,
-                    position: 1,
-                },
-            ],
-            categories: [MAX_CATEGORY],
-        };
-        const uncovered = c.uncoveredAssertions(
-            [{ conceptId: 'UNKNOWN', categoryId: 'ord' }],
-            [{ conceptId: 'H', categoryId: 'ord' }],
-        );
-        expect(uncovered).toEqual([
-            { conceptId: 'UNKNOWN', categoryId: 'ord' },
-        ]);
-    });
-
-    it('a parent with no declared rank covers nothing', () => {
-        const c = new SchemeProfileState();
-        (c as any)._profile = {
-            ...PROFILE,
-            concepts: [
-                {
-                    id: 'LOW',
-                    name: 'Low',
-                    views: {},
-                    aliases: [],
-                    categories: ['ord'],
-                    parents: [],
-                    rank: 1,
-                    position: 0,
-                },
-                {
-                    id: 'UNRANKED',
-                    name: 'Unranked',
-                    views: {},
-                    aliases: [],
-                    categories: ['ord'],
-                    parents: [],
-                    position: 9,
-                },
-            ],
-            categories: [MAX_CATEGORY],
-        };
-        const uncovered = c.uncoveredAssertions(
-            [{ conceptId: 'LOW', categoryId: 'ord' }],
-            [{ conceptId: 'UNRANKED', categoryId: 'ord' }],
-        );
-        expect(uncovered).toEqual([{ conceptId: 'LOW', categoryId: 'ord' }]);
-    });
-
-    it('a parent in a different category never covers a candidate', () => {
-        const c = new SchemeProfileState();
-        (c as any)._profile = {
-            ...PROFILE,
-            concepts: [
-                {
-                    id: 'X',
-                    name: 'X',
-                    views: {},
-                    aliases: [],
-                    categories: ['ord'],
-                    parents: [],
-                    rank: 2,
-                    position: 1,
-                },
-                {
-                    id: 'Y',
-                    name: 'Y',
-                    views: {},
-                    aliases: [],
-                    categories: ['other'],
-                    parents: [],
-                    rank: 5,
-                    position: 0,
-                },
-            ],
-            categories: [
-                MAX_CATEGORY,
-                {
-                    id: 'other',
-                    label: 'Other',
-                    required: false,
-                    single: true,
-                    rollup: 'max' as const,
-                },
-            ],
-        };
-        // Y outranks X but sits in a different category, so X stays uncovered
-        const uncovered = c.uncoveredAssertions(
-            [{ conceptId: 'X', categoryId: 'ord' }],
-            [{ conceptId: 'Y', categoryId: 'other' }],
-        );
-        expect(uncovered).toEqual([{ conceptId: 'X', categoryId: 'ord' }]);
-    });
-});
-
-// -----------------------------------------------------------------------
-// uncoveredAssertions: degenerate profile shapes
-// -----------------------------------------------------------------------
-describe('SchemeState.uncoveredAssertions(): degenerate profile shapes', () => {
-    it('tolerates a profile with null concepts and categories', () => {
-        const c = new SchemeProfileState();
-        (c as any)._profile = { concepts: null, categories: null };
-        expect(c.uncoveredAssertions([], [])).toEqual([]);
-    });
-
-    it('returns all candidates as uncovered when no categories exist to establish rank order', () => {
-        const c = new SchemeProfileState();
-        (c as any)._profile = { concepts: null, categories: null };
-
-        const candidates = [
-            {
-                conceptId: 'A',
-                categoryId: 'level',
-                confidence: 'certain' as const,
-                source: 'parse' as const,
-            },
-        ];
-        expect(c.uncoveredAssertions(candidates, [])).toEqual(candidates);
     });
 });
 

@@ -15,10 +15,12 @@ export type {
     ContextTokenSupplier,
     EzClassifyClientOptions,
     PingResult,
+    ResponseInfo,
     TokenRequest,
 } from './ezclassify-client';
 export { EzClassifyError, ErrorCodes } from './errors';
-export type { ErrorCode } from './errors';
+export type { ErrorCode, ErrorDetail } from './errors';
+export { sliceText } from './text';
 export { connectContext } from './connect';
 export type { ConnectContextArgs } from './connect';
 export type {
@@ -29,6 +31,7 @@ export type {
     ScanLimits,
     ScanOutcome,
     ScanResult,
+    TextSpan,
     SuggestResult,
     SuggestResultsByCategory,
     ValidateResult,

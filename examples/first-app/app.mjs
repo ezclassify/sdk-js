@@ -15,7 +15,7 @@ import { connectContext } from '@ezclassify/rest-client';
  */
 export async function readDocument(client, document, subject) {
     const decision = await client.context.checkAccess(
-        document.marking,
+        { marking: document.marking },
         subject.attributes,
         { audit: { userId: subject.id, resourceId: document.id } },
     );

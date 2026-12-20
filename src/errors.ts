@@ -1,129 +1,125 @@
 import type { RecognitionLimit } from '@ezclassify/types';
 
-/**
- * String constants for the error codes an `EzClassifyError` carries.
- *
- * The client raises some on its own: a failed transport, a timeout, an abort, a
- * malformed answer, a read before `load()` has settled. A non-2xx response
- * keeps whatever `code` the server put in the body, and the server codes a
- * caller branches on (`INVALID_INPUT`, `BODY_LIMIT`, `WORK_LIMIT`) are named
- * here too. A body with no code is reported as `SERVICE_UNAVAILABLE` for a 503,
- * `GATEWAY_TIMEOUT` for a 504 and {@link ErrorCodes.HTTP} otherwise, where the
- * numeric `status` is the discriminant. The client raises `INVALID_INPUT` only
- * for genuine input and usage validation, so neither a transport failure nor a
- * server answer the contract does not allow wears it.
- */
+/** Stable client codes and the service codes known to this release. */
 export const ErrorCodes = {
-    /** A bad argument or a missing prerequisite on the caller's side. */
+    /** The request is invalid. */
     INVALID_INPUT: 'INVALID_INPUT',
-    /**
-     * A 2xx response the contract does not allow: an empty or non-JSON body, or
-     * one missing a member the contract requires. It is never cached.
-     */
-    MALFORMED_RESPONSE: 'MALFORMED_RESPONSE',
-    /** The request never completed: connection refused, DNS failure, CORS block. */
-    NETWORK: 'NETWORK',
-    /** The client's own per-request deadline elapsed before the response. */
-    TIMEOUT: 'TIMEOUT',
-    /** A caller-supplied `AbortSignal` canceled the request. */
-    ABORTED: 'ABORTED',
-    /** A non-2xx response whose body carried no code of its own. */
-    HTTP: 'HTTP',
-    /**
-     * A synchronous read, such as `scheme.getScheme()` or
-     * `guide.listGuideMeta()`, before the client's `load()` has settled, or
-     * after an answer named a different composition and before the next
-     * `load()` settles. Call `load()` and read again.
-     */
-    NOT_LOADED: 'NOT_LOADED',
-    /**
-     * 413: the request body is over the deployment's size limit. Send less,
-     * such as fewer entries or a shorter document.
-     */
+    /** A resource was not found or access was refused before routing. */
+    NOT_FOUND: 'NOT_FOUND',
+    /** The route does not accept the HTTP method. */
+    METHOD_NOT_ALLOWED: 'METHOD_NOT_ALLOWED',
+    /** The request conflicts with current state. */
+    CONFLICT: 'CONFLICT',
+    /** The request body exceeds the deployment limit. */
     BODY_LIMIT: 'BODY_LIMIT',
-    /**
-     * 413: the call reached the deployment's work ceiling, so it gives no
-     * answer rather than a partial one. `workLimit` names the limit when the
-     * server reported it. The same request gets the same answer.
-     */
+    /** The operation exceeded a work ceiling. */
     WORK_LIMIT: 'WORK_LIMIT',
-    /**
-     * 503: the server cannot answer right now, because it is handling as many
-     * requests as the deployment allows or a source the Context resolves from
-     * is unavailable. `retryAfter` carries the wait when the server named one.
-     * `load()` also reports it when the Context's composition moved under every
-     * attempt to load it.
-     */
-    SERVICE_UNAVAILABLE: 'SERVICE_UNAVAILABLE',
-    /**
-     * 504: the request ran past the deployment's own time limit for one
-     * request. This is the server's limit; the client's `timeout` is
-     * `TIMEOUT`.
-     */
-    GATEWAY_TIMEOUT: 'GATEWAY_TIMEOUT',
+    /** The Context lacks a component the operation needs. */
+    MISSING_COMPONENT: 'MISSING_COMPONENT',
+    /** Wait for the indicated retry interval. */
+    RATE_LIMITED: 'RATE_LIMITED',
+    /** The service cannot answer now. */
+    UNAVAILABLE: 'UNAVAILABLE',
+    /** The request exceeded its deadline. A 504 identifies a server timeout. */
+    TIMEOUT: 'TIMEOUT',
+    /** An internal server failure. */
+    INTERNAL: 'INTERNAL',
+    /** The deployment returned a malformed success response. */
+    MALFORMED_RESPONSE: 'MALFORMED_RESPONSE',
+    /** The transport failed before a response arrived. */
+    NETWORK: 'NETWORK',
+    /** A caller cancelled the request. */
+    ABORTED: 'ABORTED',
+    /** A redirect or an HTTP error without a service code. */
+    HTTP: 'HTTP',
+    /** A synchronous query needs a loaded Context. */
+    NOT_LOADED: 'NOT_LOADED',
 } as const;
 
-/** Stable machine-readable error code returned by the client or server. */
+/**
+ * Machine-readable failure code. Services may return codes beyond
+ * {@link ErrorCodes}.
+ */
 export type ErrorCode = string;
 
-/**
- * The code a failed response is reported under when its body names none.
- *
- * The 503 and 504 envelopes carry no code of their own, and a caller deciding
- * whether to wait and retry should not have to read a status to do it.
- */
+/** Structured information supplied with a refusal. */
+export interface ErrorDetail {
+    /**
+     * Operation-specific reason, including client-side `invalid-unicode` for
+     * document text.
+     */
+    reason?: string;
+    /** JSON Pointer into the request body. */
+    field?: string;
+    /** Query or path parameter name. */
+    parameter?: string;
+    /** The affected resource, when the service can disclose it. */
+    resource?: { kind: string; id: string };
+    /** The work ceiling reached. */
+    limit?: string;
+}
+
+/** Read known fields and preserve additional server detail for the caller. */
+export function readErrorDetail(body: unknown): ErrorDetail | undefined {
+    if (!body || typeof body !== 'object' || !('detail' in body)) return;
+    const detail = body.detail;
+    if (!detail || typeof detail !== 'object' || Array.isArray(detail)) return;
+    const record = detail as Record<string, unknown>;
+    if (
+        ['reason', 'field', 'parameter', 'limit'].some(
+            (key) =>
+                record[key] !== undefined && typeof record[key] !== 'string',
+        )
+    )
+        return;
+    const resource = record.resource;
+    if (
+        resource !== undefined &&
+        (!resource ||
+            typeof resource !== 'object' ||
+            !('kind' in resource) ||
+            typeof resource.kind !== 'string' ||
+            !('id' in resource) ||
+            typeof resource.id !== 'string')
+    )
+        return;
+    return detail;
+}
+
+/** Fallback for an intermediary whose error carries no code. */
 export function defaultCodeForStatus(status: number): ErrorCode {
-    if (status === 503) return ErrorCodes.SERVICE_UNAVAILABLE;
-    if (status === 504) return ErrorCodes.GATEWAY_TIMEOUT;
+    if (status === 503) return ErrorCodes.UNAVAILABLE;
+    if (status === 504) return ErrorCodes.TIMEOUT;
     return ErrorCodes.HTTP;
 }
 
-const WORK_LIMIT_DETAIL =
-    /^workLimit: (input-length|transitions|lookups|live-states|sweep)$/;
-
-/**
- * The limit a `WORK_LIMIT` refusal names in its `detail`, written `workLimit:
- * <limit>`.
- *
- * @param detail - The `detail` member of the error body
- * @returns The limit, or undefined when the detail names none this client knows
- */
+/** Return a recognized work limit. The original spelling remains in the detail. */
 export function readWorkLimit(
-    detail: string | undefined,
+    detail: ErrorDetail | undefined,
 ): RecognitionLimit | undefined {
-    const match = detail === undefined ? null : WORK_LIMIT_DETAIL.exec(detail);
-    return match ? (match[1] as RecognitionLimit) : undefined;
+    switch (detail?.limit) {
+        case 'input-length':
+        case 'transitions':
+        case 'lookups':
+        case 'live-states':
+        case 'sweep':
+            return detail.limit;
+        default:
+            return undefined;
+    }
 }
 
-/**
- * The response body a deployment running authentication returns for every
- * unauthenticated request. Authentication runs before routing, so the runtime
- * cannot say more than this without leaking which routes exist.
- */
-const DENIAL_BODY_FIELD = 'error';
-const DENIAL_BODY_VALUE = 'not_found';
-
-/**
- * Whether a parsed response body is exactly the constant denial shape.
- *
- * A deployment with authentication enabled answers every unauthenticated
- * request with a 404 carrying this body, so a 404 is not proof that a route or
- * a resource is absent. The match is exact: a genuine not-found response that
- * names the missing thing carries extra fields and is not a denial.
- *
- * @param body - Parsed response body, or the raw text when it was not JSON
- * @returns True when the body is the constant denial shape
- */
+/** The pre-routing denial always has exactly these two members. */
 export function isDenialShapedBody(body: unknown): boolean {
-    if (body === null || typeof body !== 'object' || Array.isArray(body)) {
-        return false;
-    }
-    const record = body as Record<string, unknown>;
-    const keys = Object.keys(record);
     return (
-        keys.length === 1 &&
-        keys[0] === DENIAL_BODY_FIELD &&
-        record[DENIAL_BODY_FIELD] === DENIAL_BODY_VALUE
+        body !== null &&
+        typeof body === 'object' &&
+        !Array.isArray(body) &&
+        Object.keys(body).length === 2 &&
+        'code' in body &&
+        body.code === ErrorCodes.NOT_FOUND &&
+        'message' in body &&
+        body.message === 'Not found.'
     );
 }
 
@@ -137,18 +133,14 @@ export class EzClassifyError extends Error {
      * cache lookups, etc).
      */
     public readonly status?: number;
+    /** X-Request-Id of the failing HTTP response, when available. */
+    public readonly requestId?: string;
     /**
      * Parsed response body when the error originated from a non-2xx server
      * response. JSON-decoded when possible, otherwise the raw text.
      */
     public readonly body?: unknown;
-    /**
-     * The resolved request path (after Context-prefix rewriting) when the error
-     * originated from a non-2xx server response. This is the exact `pathname`
-     * the runtime saw, which is what its catch-all 404 body echoes back, the
-     * fingerprint a caller needs to tell a genuinely missing route apart from
-     * any other 404.
-     */
+    /** The path sent to the server after applying the Context prefix. */
     public readonly requestPath?: string;
     /**
      * Set when the failure was a 404 carrying the constant denial shape while
@@ -173,8 +165,9 @@ export class EzClassifyError extends Error {
     constructor(
         message: string,
         code?: ErrorCode,
-        public detail?: string,
+        public readonly detail?: ErrorDetail,
         opts?: {
+            requestId?: string;
             status?: number;
             body?: unknown;
             possiblyUnauthenticated?: true;
@@ -188,6 +181,7 @@ export class EzClassifyError extends Error {
         this.code = code;
         if (opts) {
             this.status = opts.status;
+            this.requestId = opts.requestId;
             this.body = opts.body;
             this.possiblyUnauthenticated = opts.possiblyUnauthenticated;
             this.requestPath = opts.requestPath;

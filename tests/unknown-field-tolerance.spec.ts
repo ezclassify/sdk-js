@@ -206,7 +206,7 @@ describe('unknown fields on a response', () => {
                 409,
                 JSON.stringify({
                     code: 'SCHEME_CONFLICT',
-                    error: 'clash',
+                    message: 'clash',
                     [FUTURE]: 'on the error',
                 }),
             ),

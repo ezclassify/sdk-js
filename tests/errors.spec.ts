@@ -59,12 +59,14 @@ describe('EzClassifyError', () => {
         });
 
         it('detail is set when provided', () => {
-            const err = new EzClassifyError(
-                'msg',
-                ErrorCodes.INVALID_INPUT,
-                'extra context',
-            );
-            expect(err.detail).toBe('extra context');
+            const err = new EzClassifyError('msg', ErrorCodes.INVALID_INPUT, {
+                reason: 'required',
+                field: '/marking',
+            });
+            expect(err.detail).toEqual({
+                reason: 'required',
+                field: '/marking',
+            });
         });
     });
 
@@ -99,8 +101,9 @@ describe('EzClassifyError', () => {
 
         it('body carries through from opts.body (object)', () => {
             const payload = {
-                error: 'forbidden',
-                detail: 'clearance insufficient',
+                code: 'NOT_FOUND',
+                message: 'Forbidden.',
+                detail: { resource: { kind: 'context', id: 'records' } },
             };
             const err = new EzClassifyError(
                 'msg',
@@ -171,18 +174,23 @@ describe('EzClassifyError', () => {
 // ErrorCodes map
 // ---------------------------------------------------------------------------
 describe('ErrorCodes', () => {
-    it('names every client-originated failure class', () => {
+    it('names the known service and client codes', () => {
         expect(Object.keys(ErrorCodes).sort()).toEqual([
             'ABORTED',
             'BODY_LIMIT',
-            'GATEWAY_TIMEOUT',
+            'CONFLICT',
             'HTTP',
+            'INTERNAL',
             'INVALID_INPUT',
             'MALFORMED_RESPONSE',
+            'METHOD_NOT_ALLOWED',
+            'MISSING_COMPONENT',
             'NETWORK',
+            'NOT_FOUND',
             'NOT_LOADED',
-            'SERVICE_UNAVAILABLE',
+            'RATE_LIMITED',
             'TIMEOUT',
+            'UNAVAILABLE',
             'WORK_LIMIT',
         ]);
     });

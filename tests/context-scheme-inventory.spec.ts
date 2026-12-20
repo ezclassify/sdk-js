@@ -442,7 +442,7 @@ describe('context composition', () => {
         const ajv = new Ajv({ strict: false });
         ajv.addSchema(spec, 'spec');
         const valid = ajv.validate(
-            { $ref: 'spec#/components/schemas/CtxDescribeResponseBody' },
+            { $ref: 'spec#/components/schemas/ContextDescription' },
             COMPOSED,
         );
         expect(valid, ajv.errorsText(ajv.errors)).toBe(true);

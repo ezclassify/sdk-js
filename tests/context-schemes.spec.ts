@@ -62,7 +62,7 @@ const OPERATIONS: ReadonlyArray<
     ['aggregate', (v) => v.aggregateAssertions([[]])],
     ['suggest', (v) => v.suggest('A')],
     ['suggest-for-categories', (v) => v.suggestForCategories([], ['c'])],
-    ['check-coverage', (v) => v.checkCoverage(['A'], 'B')],
+    ['check-coverage', (v) => v.checkCoverage('B', ['A'])],
     ['describe-concept', (v) => v.describeConcept('k', 'c')],
     ['apply-preset', (v) => v.applyPreset('p')],
 ];
@@ -83,8 +83,12 @@ function schemeNotFound(key: string) {
     return mockResponse(
         404,
         JSON.stringify({
-            code: 'scheme_not_found',
-            error: `Scheme not found in context: ${key}`,
+            code: 'NOT_FOUND',
+            detail: {
+                parameter: 'scheme',
+                resource: { kind: 'scheme', id: key },
+            },
+            message: `Scheme not found in context: ${key}`,
         }),
     );
 }
@@ -126,7 +130,7 @@ describe('schemes.get', () => {
                     : path.includes('/scheme/')
                       ? envelope({
                             ...corpusResult('ctx-scheme-render.ok'),
-                            result: `from ${selector ?? 'primary'}`,
+                            rendered: `from ${selector ?? 'primary'}`,
                         })
                       : path.startsWith('/v1/ctx/')
                         ? describeAt(state.version, state.schemes)
@@ -276,14 +280,16 @@ describe('schemes.get', () => {
         expect(refusal).toBeInstanceOf(EzClassifyError);
         expect(refusal).toMatchObject({
             status: 404,
-            code: 'scheme_not_found',
+            code: 'NOT_FOUND',
+            detail: { parameter: 'scheme', resource: { kind: 'scheme' } },
         });
         expect(urls()).toHaveLength(1);
         expect(schemeParam(urls()[0]!)).toBe('elsewhere');
 
         await expect(view.fetchProfile()).rejects.toMatchObject({
             status: 404,
-            code: 'scheme_not_found',
+            code: 'NOT_FOUND',
+            detail: { parameter: 'scheme', resource: { kind: 'scheme' } },
         });
         expect(() => view.getScheme()).toThrow(/No scheme profile loaded/);
         client.destroy();
@@ -298,7 +304,8 @@ describe('schemes.get', () => {
 
         await expect(byId.process('A')).rejects.toMatchObject({
             status: 404,
-            code: 'scheme_not_found',
+            code: 'NOT_FOUND',
+            detail: { parameter: 'scheme', resource: { kind: 'scheme' } },
         });
         expect(schemeParam(urls()[0]!)).toBe('levels-legacy');
         client.destroy();
@@ -401,7 +408,8 @@ describe('schemes.get', () => {
         expect(client.schemes.get('previous')).toBe(view);
         await expect(view.process('A')).rejects.toMatchObject({
             status: 404,
-            code: 'scheme_not_found',
+            code: 'NOT_FOUND',
+            detail: { parameter: 'scheme', resource: { kind: 'scheme' } },
         });
         expect(client.scheme.getSchemeMeta().id).toBe('levels');
         client.destroy();

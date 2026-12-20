@@ -90,19 +90,19 @@ describe('EzClassifyClient Context operations', () => {
         );
         const c = client();
         await c.checkContextAccess(
-            'LEVEL',
+            { marking: 'LEVEL' },
             { clearance: 'LEVEL' },
             { tenant: 'a' },
         );
         await c.checkContextAccess(
-            [{ categoryId: 'level', conceptId: 'LEVEL' }],
+            { assertions: [{ categoryId: 'level', conceptId: 'LEVEL' }] },
             { clearance: 'LEVEL' },
         );
 
         expect(JSON.parse(fetchMock.mock.calls[0]![1].body as string)).toEqual({
             marking: 'LEVEL',
             userAttributes: { clearance: 'LEVEL' },
-            context: { tenant: 'a' },
+            environment: { tenant: 'a' },
         });
         expect(JSON.parse(fetchMock.mock.calls[1]![1].body as string)).toEqual({
             assertions: [{ categoryId: 'level', conceptId: 'LEVEL' }],
@@ -171,12 +171,9 @@ describe('EzClassifyClient Context operations', () => {
         );
         const assertions = [{ categoryId: 'level', conceptId: 'LEVEL-HIGH' }];
 
-        // The adapter takes one `marking: string | Assertion[]` field; the wire
-        // splits it into two optional fields so an array operand goes out as
-        // `assertions`, never as `marking`.
         await client().context.translate({
             crosswalkId: 'state-to-district',
-            marking: assertions,
+            assertions,
         });
 
         expect(JSON.parse(fetchMock.mock.calls[0]![1].body as string)).toEqual({
@@ -211,7 +208,7 @@ describe('EzClassifyClient Context operations', () => {
             ),
         );
         await expect(client().audit({ text: 'record' })).rejects.toThrow(
-            /responseProjection is required/,
+            /responseProjection is missing/,
         );
     });
 
@@ -245,7 +242,7 @@ describe('EzClassifyClient Context operations', () => {
         expect(error).toMatchObject({
             status: 400,
             code: 'INVALID_INPUT',
-            detail: 'empty-document',
+            detail: { reason: 'empty-document' },
             body,
         });
     });
