@@ -2701,9 +2701,6 @@ components:
           items:
             $ref: "#/components/schemas/AccessRuleDescription"
           description: Per-rule immutable-policy descriptions.
-        combinedRequirementText:
-          type: string
-          description: Combined human-readable requirement expression.
         combinedAttributesNeeded:
           type: array
           items:
@@ -2715,7 +2712,6 @@ components:
         - scheme
         - appliedRules
         - rules
-        - combinedRequirementText
         - combinedAttributesNeeded
       description: Aggregated immutable-policy requirements for a trusted target.
     AccessRuleDescription:
@@ -2735,13 +2731,7 @@ components:
           description: Human-readable rule name.
         description:
           type: string
-          description: Optional policy-authored description.
-        requirementText:
-          type: string
-          description: Human-readable requirement expression.
-        whenText:
-          type: string
-          description: Human-readable activation expression.
+          description: Public explanation supplied by the policy author.
         attributesNeeded:
           type: array
           items:
@@ -2762,17 +2752,12 @@ components:
         - access
         - scheme
         - name
-        - requirementText
         - attributesNeeded
         - dependsOn
         - overrides
       description: >-
-        Human-readable description of a single access rule.
-
-
-        Returned by `AccessEngineAdapter.describeAllAccessRules`. Tooling (LLM agents, UI tooltips) can render
-        `requirementText` directly or walk `attributesNeeded` to know which `userAttributes` values a caller has to
-        provide.
+        Public information about an access rule. Show the name and any explanation the policy author supplied. Use
+        `attributesNeeded` to collect inputs for an access check.
     AccessRuleResult:
       description: What a single qualified access rule decided about the marking.
       type: object
@@ -7074,9 +7059,6 @@ components:
           description: >-
             The rule's outcome for display: its rendered marking, or its concept ids listed in order when it has none.
             Empty when the outcome carries neither.
-        whenText:
-          type: string
-          description: The rule's `when` condition in words. Set only on a computed rule.
         isComputed:
           type: boolean
           description: True when the rule has a `when` condition and is activated by it.
