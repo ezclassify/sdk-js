@@ -8,7 +8,7 @@ import { EzClassifyClient } from '../src/ezclassify-client';
 import { mockResponse, stubFetch } from './fetch-mock';
 import { corpusResult } from './contract-fixtures';
 
-function ruleDescription(ruleId: string) {
+function ruleDescription(ruleId: string, description?: string) {
     return {
         rule: {
             artifact: {
@@ -22,11 +22,10 @@ function ruleDescription(ruleId: string) {
         access: { id: 'records-access', kind: 'access', version: '1.0.0' },
         scheme: { id: 'levels', kind: 'scheme', version: '2.0.0' },
         name: `Rule ${ruleId}`,
-        requirementText: 'clearance >= LEVEL-HIGH',
+        description,
         attributesNeeded: ['clearance'],
         dependsOn: [],
         overrides: [],
-        lines: [`Rule ${ruleId}`],
     };
 }
 
@@ -66,7 +65,10 @@ describe('AccessOps rule family', () => {
             mockResponse(
                 200,
                 JSON.stringify({
-                    rules: [ruleDescription('r1'), ruleDescription('r2')],
+                    rules: [
+                        ruleDescription('r1', 'Requires high clearance.'),
+                        ruleDescription('r2'),
+                    ],
                 }),
             ),
         );
@@ -78,6 +80,9 @@ describe('AccessOps rule family', () => {
         );
         expect(fetchMock.mock.calls[0][1].method).toBe('GET');
         expect(rules.map((r) => r.rule.ruleId)).toEqual(['r1', 'r2']);
+        expect(rules[0].description).toBe('Requires high clearance.');
+        expect(rules[1].description).toBeUndefined();
+        expect(rules[1].attributesNeeded).toEqual(['clearance']);
     });
 
     it('reports the policy marking off the response the rules already fetched', async () => {

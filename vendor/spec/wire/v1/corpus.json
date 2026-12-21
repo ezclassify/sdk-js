@@ -7942,7 +7942,6 @@
                         "combinedAttributesNeeded": [
                             "clearance"
                         ],
-                        "combinedRequirementText": "(clearance >= data.level)",
                         "marking": "OPEN",
                         "rules": [
                             {
@@ -7957,7 +7956,6 @@
                                 "dependsOn": [],
                                 "name": "Level Access",
                                 "overrides": [],
-                                "requirementText": "clearance >= data.level",
                                 "rule": {
                                     "artifact": {
                                         "id": "ez-test",
@@ -8019,7 +8017,6 @@
                             "dependsOn": [],
                             "name": "Level Access",
                             "overrides": [],
-                            "requirementText": "clearance >= data.level",
                             "rule": {
                                 "artifact": {
                                     "id": "ez-test",
@@ -8040,7 +8037,7 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"8c68267f6177b971b4ba3f524f9a8d952f59b837a52d14f7a6d9c300a51b7e67\"",
+                    "etag": "\"bb7c651818181158f8b2da0294647351c1ad9146d5648fe8233f4d75c4643702\"",
                     "vary": "x-ezclassify-context-token",
                     "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
                     "x-ezclassify-resolved-version": "1.0.0"
@@ -8079,7 +8076,6 @@
                             "dependsOn": [],
                             "name": "Level Access",
                             "overrides": [],
-                            "requirementText": "clearance >= data.level",
                             "rule": {
                                 "artifact": {
                                     "id": "ez-marked",
@@ -8100,7 +8096,7 @@
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"d96d34b821772f8dd786dc801cc35e373e5325740f7615686736812789e653ac\"",
+                    "etag": "\"7eae8475af9e3e4a4f9170e7c918d1612f324c01178f977b829f07826d5062ba\"",
                     "vary": "x-ezclassify-context-token",
                     "x-ezclassify-resolved-composition": "26a2187951f62714f9cfb6221c086ab33a2e19435059708bccb7a29ad603acdb",
                     "x-ezclassify-resolved-version": "1.0.0"

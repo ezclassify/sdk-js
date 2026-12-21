@@ -9995,7 +9995,6 @@
           "combinedAttributesNeeded": [
             "level"
           ],
-          "combinedRequirementText": "(level >= data.level)",
           "marking": "HIGH",
           "rules": [
             {
@@ -10010,7 +10009,6 @@
               "dependsOn": [],
               "name": "Level",
               "overrides": [],
-              "requirementText": "level >= data.level",
               "rule": {
                 "artifact": {
                   "id": "ref-scheme-1-access-rules",
