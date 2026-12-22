@@ -37,7 +37,7 @@ const UNLAYERED: Resources = [
 
 /**
  * `ez-test` composed with the `ez-layer` layer, which adds a `caveats` category
- * and its NOFORN concept and declares no format. The corpus records the
+ * and its CTRL-A concept and declares no format. The corpus records the
  * composed summary, concepts and categories; the composed formats are the base
  * scheme's, which the unlayered recording holds.
  */
@@ -89,10 +89,10 @@ describe('getFormatCoverage on a Context-bound scheme', () => {
     it('reports a category the format never writes, so its concept can be carried', async () => {
         const client = await connectOver(LAYERED);
         try {
-            const noforn = client.scheme
+            const control = client.scheme
                 .getScheme()
-                .concepts.find((concept) => concept.id === 'NOFORN');
-            expect(noforn?.categories).toEqual(['caveats']);
+                .concepts.find((concept) => concept.id === 'CTRL-A');
+            expect(control?.categories).toEqual(['caveats']);
             const requests = fetchMock.mock.calls.length;
 
             const coverage = client.scheme.getFormatCoverage('default');

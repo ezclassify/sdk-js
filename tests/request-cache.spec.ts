@@ -456,7 +456,7 @@ describe('EzClassifyClient cache integration', () => {
     it('serves repeated scheme.process calls from cache (single fetch)', async () => {
         const mockResult = {
             assertions: [],
-            rendered: 'UNCLASSIFIED',
+            rendered: 'PUBLIC',
             valid: true,
             inputWasValid: true,
             errors: [],
@@ -488,18 +488,18 @@ describe('EzClassifyClient cache integration', () => {
             contextId: 'test-context',
             contextVersion: '1.0.0',
         });
-        const r1 = await client.scheme.process('UNCLASSIFIED');
-        const r2 = await client.scheme.process('UNCLASSIFIED');
+        const r1 = await client.scheme.process('PUBLIC');
+        const r2 = await client.scheme.process('PUBLIC');
 
-        expect(r1.rendered).toBe('UNCLASSIFIED');
-        expect(r2.rendered).toBe('UNCLASSIFIED');
+        expect(r1.rendered).toBe('PUBLIC');
+        expect(r2.rendered).toBe('PUBLIC');
         expect(fetch).toHaveBeenCalledTimes(1);
     });
 
     it('sends a second fetch when disableCache is true', async () => {
         const mockResult = {
             assertions: [],
-            rendered: 'UNCLASSIFIED',
+            rendered: 'PUBLIC',
             valid: true,
             inputWasValid: true,
             errors: [],
@@ -532,8 +532,8 @@ describe('EzClassifyClient cache integration', () => {
             contextVersion: '1.0.0',
             disableCache: true,
         });
-        await client.scheme.process('UNCLASSIFIED');
-        await client.scheme.process('UNCLASSIFIED');
+        await client.scheme.process('PUBLIC');
+        await client.scheme.process('PUBLIC');
 
         expect(fetch).toHaveBeenCalledTimes(2);
     });

@@ -42,7 +42,7 @@ the `engines` field cover.
 ## Quickstart
 
 Start with the developer runtime. It is one container that serves the built-in
-Contexts, such as `capco-demo` and `cedar-valley`, over real HTTP. It needs no
+Contexts, such as `tlp` and `cedar-valley`, over real HTTP. It needs no
 license file, account, or email.
 
 ```bash
@@ -83,34 +83,36 @@ runtime's `EZCLASSIFY_ALLOWED_ORIGINS` setting.
 
 ### Validate, roll up, and check access
 
-The `capco-demo` Context on the developer runtime carries a demo subset of
-CAPCO:
+Cedar Valley combines the markings on three files into one label for the packet.
+The district reader has the right clearance but lacks permission to see financial information.
 
 ```js
 import { connectContext } from '@ezclassify/rest-client';
 
 const client = await connectContext({
     baseUrl: 'http://localhost:3000',
-    contextId: 'capco-demo',
+    contextId: 'cedar-valley',
     contextVersion: '1.0.0',
 });
 
 try {
-    const read = await client.scheme.validate('SECRET//NOFORN');
-    console.log(read.rendered, read.valid); // SECRET//NOFORN true
+    const read = await client.scheme.validate(
+        'CONFIDENTIAL//FINANCIAL INFORMATION',
+    );
+    console.log(read.rendered, read.valid); // CONFIDENTIAL//FINANCIAL INFORMATION true
 
     const overall = await client.scheme.aggregate([
-        'SECRET//REL TO USA, GBR, CAN',
-        'CONFIDENTIAL//REL TO USA, GBR',
-        'UNCLASSIFIED',
+        'INTERNAL//STUDENT TRANSPORTATION SERVICES',
+        'CONFIDENTIAL//FINANCIAL INFORMATION',
+        'PUBLIC',
     ]);
-    console.log(overall.rendered); // SECRET//REL TO USA, GBR
+    console.log(overall.rendered); // CONFIDENTIAL//FINANCIAL INFORMATION
 
     const decision = await client.context.checkAccess(
-        { marking: 'SECRET//NOFORN' },
+        { marking: 'CONFIDENTIAL//FINANCIAL INFORMATION' },
         {
-            clearance: 'SECRET',
-            nationality: 'GBR',
+            clearance: 'CONFIDENTIAL',
+            recipient_organizations: ['CEDAR_VALLEY_DISTRICT'],
         },
     );
     console.log(decision.result.granted); // false
@@ -118,9 +120,6 @@ try {
     client.destroy();
 }
 ```
-
-The access policy in the demo Context is notional. It denies this user
-because the NOFORN rule asks for a USA nationality claim.
 
 ### Swap to your runtime
 

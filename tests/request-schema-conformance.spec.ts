@@ -518,7 +518,7 @@ const CASES: Record<
         (c) =>
             c.scheme.applyPreset('default-label', { outputFormat: 'banner' }),
     ],
-    'guide.scan': ['guide/scan', (c) => c.guide.scan('secret text', 'g1')],
+    'guide.scan': ['guide/scan', (c) => c.guide.scan('budget text', 'g1')],
     'guide.evaluate': [
         'guide/evaluate',
         (c) => c.guide.evaluate([{ guideId: 'g1', ruleIds: ['r1'] }]),
