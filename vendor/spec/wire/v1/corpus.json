@@ -2813,7 +2813,7 @@
                     "content-type": "application/json",
                     "etag": "\"dcae01e622edd6203e00e594fea328f7af0a56a3aade5ecda2f150cc822f3067\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "eeed703f2c432f8ed0943d55a2a6c4eeaccb7e43903a288d132f1f987e5f8469",
+                    "x-ezclassify-resolved-composition": "dcf745aa88c81bf11a17b6a9d58c0ca46cc2712a0e25ca689e36e6c79d65fa4c",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2870,21 +2870,21 @@
                         "categories": [
                             "caveats"
                         ],
-                        "id": "NOFORN",
-                        "name": "NOFORN",
+                        "id": "CTRL-A",
+                        "name": "CTRL-A",
                         "parents": [],
                         "position": 0,
                         "views": {
-                            "default": "NOFORN"
+                            "default": "CTRL-A"
                         }
                     }
                 ],
                 "headers": {
                     "cache-control": "private, no-cache",
                     "content-type": "application/json",
-                    "etag": "\"bd70659ab5861f5705f9fd1b782cf1a063a9fbabb3c715ddb5812bcd49514319\"",
+                    "etag": "\"6c116bdccd65d00e902f8d039db6968ef0155825c4f7433686eb2b9b42f8cc5f\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "eeed703f2c432f8ed0943d55a2a6c4eeaccb7e43903a288d132f1f987e5f8469",
+                    "x-ezclassify-resolved-composition": "dcf745aa88c81bf11a17b6a9d58c0ca46cc2712a0e25ca689e36e6c79d65fa4c",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
@@ -2927,7 +2927,7 @@
                     "content-type": "application/json",
                     "etag": "\"bf8dec1bf61e682531caec74c5151b8c721e1d8f6236eb80a0b693a33996e3d1\"",
                     "vary": "x-ezclassify-context-token",
-                    "x-ezclassify-resolved-composition": "eeed703f2c432f8ed0943d55a2a6c4eeaccb7e43903a288d132f1f987e5f8469",
+                    "x-ezclassify-resolved-composition": "dcf745aa88c81bf11a17b6a9d58c0ca46cc2712a0e25ca689e36e6c79d65fa4c",
                     "x-ezclassify-resolved-version": "1.0.0"
                 },
                 "status": 200,
