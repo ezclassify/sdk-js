@@ -31,6 +31,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check public examples
+        run: python3 .github/check-public-examples.py
+
       - uses: ezclassify/.github/actions/setup-node-npm@da1e243029be7e724f808cca11e385e6d79eee8b # v7.0.0
         with:
           node-version: '22'

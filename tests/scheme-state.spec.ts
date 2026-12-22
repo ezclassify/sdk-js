@@ -33,7 +33,7 @@ const FORMATS = [
         categoryEach: { caveat: { prefix: '(', suffix: ')' } },
         headers: [
             {
-                concept: 'REL',
+                concept: 'SHARE',
                 headerCategory: 'caveat',
                 category: 'level',
                 position: 'prefix' as const,
@@ -57,10 +57,10 @@ const PROFILE = {
     referenceSurfaceLabel: { singular: 'Handbook', plural: 'Handbooks' },
     concepts: [
         {
-            id: 'U',
-            name: 'Unclassified',
-            views: { default: 'U', banner: 'UNCLASSIFIED' },
-            aliases: ['unclassified', 'unc'],
+            id: 'P',
+            name: 'Public',
+            views: { default: 'P', banner: 'PUBLIC' },
+            aliases: ['public', 'pub'],
             categories: ['level'],
             parents: [],
             position: 0,
@@ -72,14 +72,14 @@ const PROFILE = {
             views: { default: 'C', banner: 'CONFIDENTIAL' },
             aliases: ['conf'],
             categories: ['level'],
-            parents: ['U'],
+            parents: ['P'],
             position: 1,
             rank: 1,
         },
         {
-            id: 'S',
-            name: 'Secret',
-            views: { default: 'S', banner: 'SECRET' },
+            id: 'R',
+            name: 'Restricted',
+            views: { default: 'R', banner: 'RESTRICTED' },
             aliases: [],
             categories: ['level'],
             parents: ['C'],
@@ -87,19 +87,19 @@ const PROFILE = {
             rank: 2,
         },
         {
-            id: 'NF',
-            name: 'NOFORN',
-            views: { default: 'NF' },
-            aliases: ['noforn'],
+            id: 'STAFF',
+            name: 'Staff only',
+            views: { default: 'STAFF' },
+            aliases: ['staff-only'],
             categories: ['caveat'],
             parents: [],
             position: 0,
             rank: undefined,
         },
         {
-            id: 'REL',
-            name: 'REL TO',
-            views: { default: 'REL' },
+            id: 'SHARE',
+            name: 'Share with',
+            views: { default: 'SHARE' },
             aliases: [],
             categories: ['caveat'],
             parents: [],
@@ -177,14 +177,14 @@ describe('SchemeState: load/unload bookkeeping', () => {
     it('findConcept lazily builds the concept map cache', () => {
         const c = clientWithProfile();
         expect((c as any)._conceptMapCache).toBeNull();
-        c.findConcept('U');
+        c.findConcept('P');
         // Cache is populated after the first findConcept call
         expect((c as any)._conceptMapCache).not.toBeNull();
     });
 
     it('concept map cache is reused on subsequent findConcept calls', () => {
         const c = clientWithProfile();
-        c.findConcept('U');
+        c.findConcept('P');
         const cacheAfterFirst = (c as any)._conceptMapCache;
         c.findConcept('C');
         expect((c as any)._conceptMapCache).toBe(cacheAfterFirst);
@@ -197,7 +197,7 @@ describe('SchemeState: load/unload bookkeeping', () => {
         const cacheAfterCategory = (c as any)._conceptMapCache;
         expect(cacheAfterCategory).not.toBeNull();
         // findConcept must reuse the same map object, no rebuild
-        c.findConcept('U');
+        c.findConcept('P');
         expect((c as any)._conceptMapCache).toBe(cacheAfterCategory);
     });
 
@@ -250,7 +250,7 @@ describe('SchemeState.getSchemeMeta()', () => {
                 categoryEach: { caveat: { prefix: '(', suffix: ')' } },
                 headers: [
                     {
-                        concept: 'REL',
+                        concept: 'SHARE',
                         headerCategory: 'caveat',
                         category: 'level',
                         position: 'prefix',
@@ -364,10 +364,10 @@ describe('SchemeState.listCategories()', () => {
     it('retains category-specific positions in category views', () => {
         const c = clientWithProfile({
             categories: [
-                { ...PROFILE.categories[0], positionOverrides: { S: 0 } },
+                { ...PROFILE.categories[0], positionOverrides: { R: 0 } },
             ],
         });
-        expect(c.listCategories()[0].positionOverrides).toEqual({ S: 0 });
+        expect(c.listCategories()[0].positionOverrides).toEqual({ R: 0 });
     });
     it('returns one view per category', () => {
         const c = clientWithProfile();
@@ -405,19 +405,19 @@ describe('SchemeState.getConceptsInCategory(): flat', () => {
         const c = clientWithProfile();
         const concepts = c.getConceptsInCategory('level');
         const ids = concepts.map((cv: any) => cv.id);
-        expect(ids).toContain('U');
+        expect(ids).toContain('P');
         expect(ids).toContain('C');
-        expect(ids).toContain('S');
-        expect(ids).not.toContain('NF');
+        expect(ids).toContain('R');
+        expect(ids).not.toContain('STAFF');
     });
 
     it('returns concepts for the caveat category separately', () => {
         const c = clientWithProfile();
         const concepts = c.getConceptsInCategory('caveat');
         const ids = concepts.map((cv: any) => cv.id);
-        expect(ids).toContain('NF');
-        expect(ids).toContain('REL');
-        expect(ids).not.toContain('U');
+        expect(ids).toContain('STAFF');
+        expect(ids).toContain('SHARE');
+        expect(ids).not.toContain('P');
     });
 
     it('returns empty array for an unknown category', () => {
@@ -430,8 +430,8 @@ describe('SchemeState.getConceptsInCategory(): flat', () => {
         const c = clientWithProfile();
         const concepts = c.getConceptsInCategory('level');
         const ids = concepts.map((cv: any) => cv.id);
-        // position: U=0, C=1, S=2
-        expect(ids).toEqual(['U', 'C', 'S']);
+        // position: P=0, C=1, R=2
+        expect(ids).toEqual(['P', 'C', 'R']);
     });
 
     it('applies category-specific positions and then the declared alphabetical tie-breaker', () => {
@@ -490,14 +490,14 @@ describe('SchemeState.getConceptsInCategory(): flat', () => {
     it('returned views include id, name, views, aliases', () => {
         const c = clientWithProfile();
         const concepts = c.getConceptsInCategory('level');
-        const u = concepts.find((cv: any) => cv.id === 'U');
-        expect(u).toBeDefined();
-        expect(u!.name).toBe('Unclassified');
-        expect((u as any).views).toEqual({
-            default: 'U',
-            banner: 'UNCLASSIFIED',
+        const publicLevel = concepts.find((cv: any) => cv.id === 'P');
+        expect(publicLevel).toBeDefined();
+        expect(publicLevel!.name).toBe('Public');
+        expect((publicLevel as any).views).toEqual({
+            default: 'P',
+            banner: 'PUBLIC',
         });
-        expect((u as any).aliases).toContain('unclassified');
+        expect((publicLevel as any).aliases).toContain('public');
     });
 
     it('carries color and textInput through to the concept view', () => {
@@ -508,7 +508,7 @@ describe('SchemeState.getConceptsInCategory(): flat', () => {
             concepts: [
                 {
                     id: 'DATE',
-                    name: 'Declassify On',
+                    name: 'Review On',
                     views: { default: '{value}' },
                     aliases: [],
                     categories: ['level'],
@@ -517,7 +517,7 @@ describe('SchemeState.getConceptsInCategory(): flat', () => {
                     color: { background: '#123456', text: '#ffffff' },
                     textInput: {
                         placeholder: 'YYYYMMDD',
-                        label: 'Declassify On',
+                        label: 'Review On',
                         required: true,
                     },
                 },
@@ -527,7 +527,7 @@ describe('SchemeState.getConceptsInCategory(): flat', () => {
         expect(view.color).toEqual({ background: '#123456', text: '#ffffff' });
         expect(view.textInput).toEqual({
             placeholder: 'YYYYMMDD',
-            label: 'Declassify On',
+            label: 'Review On',
             required: true,
         });
     });
@@ -551,9 +551,9 @@ describe('SchemeState.getConceptsInCategory(): nested', () => {
         const nested = c.getConceptsInCategory('level', {
             nested: true,
         }) as Array<{ concept: { id: string }; depth: number }>;
-        const u = nested.find((n) => n.concept.id === 'U');
-        expect(u).toBeDefined();
-        expect(u!.depth).toBe(0);
+        const publicLevel = nested.find((n) => n.concept.id === 'P');
+        expect(publicLevel).toBeDefined();
+        expect(publicLevel!.depth).toBe(0);
     });
 
     it('assigns depth 1 to direct children', () => {
@@ -571,9 +571,9 @@ describe('SchemeState.getConceptsInCategory(): nested', () => {
         const nested = c.getConceptsInCategory('level', {
             nested: true,
         }) as Array<{ concept: { id: string }; depth: number }>;
-        const s = nested.find((n) => n.concept.id === 'S');
-        expect(s).toBeDefined();
-        expect(s!.depth).toBe(2);
+        const restrictedLevel = nested.find((n) => n.concept.id === 'R');
+        expect(restrictedLevel).toBeDefined();
+        expect(restrictedLevel!.depth).toBe(2);
     });
 });
 
@@ -583,16 +583,16 @@ describe('SchemeState.getConceptsInCategory(): nested', () => {
 describe('SchemeState.findConcept()', () => {
     it('finds a concept by id', () => {
         const c = clientWithProfile();
-        const concept = c.findConcept('U');
+        const concept = c.findConcept('P');
         expect(concept).toBeDefined();
-        expect(concept!.name).toBe('Unclassified');
+        expect(concept!.name).toBe('Public');
     });
 
     it('finds a concept by view string', () => {
         const c = clientWithProfile();
-        const concept = c.findConcept('UNCLASSIFIED');
+        const concept = c.findConcept('PUBLIC');
         expect(concept).toBeDefined();
-        expect(concept!.id).toBe('U');
+        expect(concept!.id).toBe('P');
     });
 
     it('finds a concept by alias', () => {
@@ -610,8 +610,8 @@ describe('SchemeState.findConcept()', () => {
     it('id lookup takes priority over view string lookup', () => {
         // The concept map is keyed by id, so an id match short-circuits view search
         const c = clientWithProfile();
-        const concept = c.findConcept('S');
-        expect(concept!.id).toBe('S');
+        const concept = c.findConcept('R');
+        expect(concept!.id).toBe('R');
     });
 
     it('view lookup takes priority over alias lookup', () => {
@@ -660,7 +660,7 @@ describe('SchemeState.findConcept()', () => {
 
     it('answers from the new profile after a swap, not the old index', () => {
         const c = clientWithProfile();
-        expect(c.findConcept('UNCLASSIFIED')!.id).toBe('U');
+        expect(c.findConcept('PUBLIC')!.id).toBe('P');
         installProfile(c, {
             ...PROFILE,
             concepts: [
@@ -672,7 +672,7 @@ describe('SchemeState.findConcept()', () => {
                 },
             ],
         });
-        expect(c.findConcept('UNCLASSIFIED')).toBeUndefined();
+        expect(c.findConcept('PUBLIC')).toBeUndefined();
         expect(c.findConcept('OPEN')!.id).toBe('OPEN');
         expect(c.findConcept('open')!.id).toBe('OPEN');
     });
@@ -901,14 +901,14 @@ describe('SchemeState.getSchemeMeta(): optional fields', () => {
         (c as any)._profile = {
             ...PROFILE,
             scopes: [
-                { id: 'ts', label: 'TOP SECRET' },
-                { id: 's', label: 'SECRET' },
+                { id: 'restricted', label: 'RESTRICTED' },
+                { id: 'internal', label: 'INTERNAL' },
             ],
         };
         const meta = c.getSchemeMeta();
         expect(meta.scopes).toEqual([
-            { id: 'ts', label: 'TOP SECRET' },
-            { id: 's', label: 'SECRET' },
+            { id: 'restricted', label: 'RESTRICTED' },
+            { id: 'internal', label: 'INTERNAL' },
         ]);
     });
 
@@ -955,11 +955,11 @@ describe('SchemeState: concept views as sent', () => {
     });
 
     it('leaves definition and guidance undefined when the view sends none', () => {
-        const u = clientWithProfile()
+        const publicLevel = clientWithProfile()
             .getConceptsInCategory('level')
-            .find((cv) => cv.id === 'U');
-        expect(u?.definition).toBeUndefined();
-        expect(u?.guidance).toBeUndefined();
+            .find((cv) => cv.id === 'P');
+        expect(publicLevel?.definition).toBeUndefined();
+        expect(publicLevel?.guidance).toBeUndefined();
     });
 
     it('lists categories as the view sends them, position included', () => {
@@ -1345,13 +1345,13 @@ describe('SchemeState.getSchemeMeta(): absent formats and label', () => {
         (c as any)._profile = {
             ...PROFILE,
             referenceSurfaceLabel: {
-                singular: 'CAPCO Manual',
-                plural: 'CAPCO Manuals',
+                singular: 'Team Manual',
+                plural: 'Team Manuals',
             },
         };
         expect(c.getSchemeMeta().referenceSurfaceLabel).toEqual({
-            singular: 'CAPCO Manual',
-            plural: 'CAPCO Manuals',
+            singular: 'Team Manual',
+            plural: 'Team Manuals',
         });
     });
 

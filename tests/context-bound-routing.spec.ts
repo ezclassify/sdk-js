@@ -203,7 +203,7 @@ describe('EzClassifyClient: context-bound URL routing', () => {
                 contextVersion: '0.1.0',
             });
 
-            await c.scheme.describeConcept('NF', 'caveat', {
+            await c.scheme.describeConcept('STAFF', 'caveat', {
                 view: 'short',
             });
 
@@ -213,7 +213,7 @@ describe('EzClassifyClient: context-bound URL routing', () => {
             ];
             expect(url).toBe(
                 'https://api.example.com/v1/ctx/acme-prod-marking/0.1.0/scheme/describe-concept' +
-                    '?conceptId=NF&categoryId=caveat&view=short',
+                    '?conceptId=STAFF&categoryId=caveat&view=short',
             );
             expect(init.method).toBe('GET');
             expect(init.body).toBeUndefined();

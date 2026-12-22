@@ -241,7 +241,7 @@ describe('render and normalize cache the coerced string, not the raw body', () =
                 200,
                 JSON.stringify(
                     envelope({
-                        rendered: 'TOP SECRET//NF',
+                        rendered: 'HIGH//STAFF',
                         assessment: {
                             emitted: [],
                             omitted: [],
@@ -255,11 +255,11 @@ describe('render and normalize cache the coerced string, not the raw body', () =
         );
         const c = pinnedClient();
 
-        const first = await c.scheme.render([{ conceptId: 'TS' }]);
-        const second = await c.scheme.render([{ conceptId: 'TS' }]);
+        const first = await c.scheme.render([{ conceptId: 'HIGH' }]);
+        const second = await c.scheme.render([{ conceptId: 'HIGH' }]);
 
         expect(fetchMock).toHaveBeenCalledTimes(1);
-        expect(first.rendered).toBe('TOP SECRET//NF');
+        expect(first.rendered).toBe('HIGH//STAFF');
         expect(second).toEqual(first);
     });
 
@@ -281,7 +281,7 @@ describe('render and normalize cache the coerced string, not the raw body', () =
                     200,
                     JSON.stringify(
                         envelope({
-                            rendered: 'TS',
+                            rendered: 'HIGH',
                             assessment,
                             ...(body.outputFormat === 'colored' && {
                                 displayColor,
@@ -293,11 +293,14 @@ describe('render and normalize cache the coerced string, not the raw body', () =
         });
         const c = pinnedClient();
 
-        const colored = await c.scheme.render([{ conceptId: 'TS' }], 'colored');
-        const plain = await c.scheme.render([{ conceptId: 'TS' }], 'plain');
+        const colored = await c.scheme.render(
+            [{ conceptId: 'HIGH' }],
+            'colored',
+        );
+        const plain = await c.scheme.render([{ conceptId: 'HIGH' }], 'plain');
 
-        expect(colored).toEqual({ rendered: 'TS', assessment, displayColor });
-        expect(plain).toEqual({ rendered: 'TS', assessment });
+        expect(colored).toEqual({ rendered: 'HIGH', assessment, displayColor });
+        expect(plain).toEqual({ rendered: 'HIGH', assessment });
         expect(plain).not.toHaveProperty('displayColor');
     });
 
@@ -326,7 +329,7 @@ describe('render and normalize cache the coerced string, not the raw body', () =
             );
         });
         const c = pinnedClient();
-        const assertions = [{ conceptId: 'TS', categoryId: 'level' }];
+        const assertions = [{ conceptId: 'HIGH', categoryId: 'level' }];
 
         const projection = await c.scheme.render(assertions, 'short', {
             preservation: 'projection',
@@ -385,7 +388,7 @@ describe('render and normalize cache the coerced string, not the raw body', () =
         const controller = new AbortController();
 
         await c.scheme.render(
-            [{ conceptId: 'TS', categoryId: 'level' }],
+            [{ conceptId: 'HIGH', categoryId: 'level' }],
             'short',
             {
                 preservation: 'full',
