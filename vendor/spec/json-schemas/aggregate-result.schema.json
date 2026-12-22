@@ -201,7 +201,7 @@
         },
         "NoticeViewValues": {
             "$ref": "#/definitions/Record%3Cstring%2Cstring%3E",
-            "description": "The value a notice is registered under, keyed by view name, e.g. `{ ism: 'RD' }`.\n\nStructurally the same map as `ViewLabels` and deliberately not the same type. A view label is how a view spells something for a reader; this is the token a view's own vocabulary files the notice under, and one is never substitutable for the other."
+            "description": "The value a notice is registered under, keyed by view name, e.g. `{ xml: 'N1' }`.\n\nStructurally the same map as `ViewLabels` and deliberately not the same type. A view label is how a view spells something for a reader; this is the token a view's own vocabulary files the notice under, and one is never substitutable for the other."
         },
         "Record<string,string>": {
             "additionalProperties": { "type": "string" },
