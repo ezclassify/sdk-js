@@ -2994,6 +2994,11 @@ components:
             make a removal silent.
 
 
+            `replacement` marks a value a rule wrote in place of one the author wrote, with the rule in `sourceRule`.
+            Unlike `infer`, the engine cannot derive it again, because the value that triggered the rule is gone. It is
+            kept as given when a result's facts are handed back.
+
+
             Every other label is the author's statement and is kept as given: `parse` (read from text), `user` (handed
             in by a caller), `aggregate` (a value a rollup states as its own, even one a contributor derived or took
             from its whole), every other label the engine writes on a result, and any label a caller or host chooses,
@@ -3776,7 +3781,9 @@ components:
           type: array
           items:
             type: string
-          description: "For group concepts: the member concept IDs."
+          description: >-
+            For group concepts: the member concept IDs. A group is expanded to its members only to compare it. A marking
+            is written with the codes its author wrote, so a member stated beside its group is written too.
         scopes:
           type: array
           items:
@@ -6278,16 +6285,54 @@ components:
         A concept that heads the values of another category, resolved to the list it heads.
 
 
-        A format writes some categories as a named heading followed by the values it introduces. The pairing lives in
-        the authored field tree, which stays server-side, so it is resolved here: which concept is the heading, which
-        category that concept belongs to, and which category's values it heads. A UI that groups values under their
-        heading needs all three; nothing about the grammar that produced them comes with it.
+        A format writes some categories as a named heading followed by the values it introduces. The pairing is the one
+        the scheme declares: the heading is a concept whose `list` names the category. The format supplies only the
+        position. A concept written beside values that are not its list is not a heading and is not published here.
     FormatHeaderPosition:
       type: string
       enum:
         - prefix
         - suffix
       description: Whether a heading is written before or after the values it heads.
+    FormatPhrase:
+      type: object
+      properties:
+        text:
+          type: string
+          description: What this format writes for the values, whether or not it is irregular.
+        concepts:
+          type: array
+          items:
+            $ref: "#/components/schemas/AssertionReference"
+          description: >-
+            The concepts the text stands for, each with its category, in the order the format writes them.
+
+
+            A scheme names the phrase by concept id alone. Each id is resolved here to the category of the group field
+            that writes it, because a concept can belong to several categories, and the same concept in another of them
+            is not part of this phrase. `value` is always absent: no concept of a phrase takes typed text.
+        name:
+          type: string
+          description: Human-readable name of the phrase.
+        definition:
+          type: string
+          description: Human-readable definition of the phrase from its governing authority.
+        guidance:
+          type: string
+          description: Usage guidance for when and how to apply the phrase.
+        citation:
+          type: string
+          description: Where in the governing document the phrase was read from.
+      required:
+        - text
+        - concepts
+      description: >-
+        Several values a format writes together that have a name or a written form of their own, with the text the
+        format writes for them.
+
+
+        A UI finds `text` in a rendered marking to show the values as one phrase instead of looking for each value's own
+        spelling, which an irregular form does not contain.
     FormatSyntax:
       type: object
       properties:
@@ -6429,6 +6474,13 @@ components:
           items:
             $ref: "#/components/schemas/FormatHeaderAssociation"
           description: Headings this format writes, paired with the lists they head.
+        phrases:
+          type: array
+          items:
+            $ref: "#/components/schemas/FormatPhrase"
+          description: >-
+            Phrases the scheme declares a written form for, in any format, that this format writes, each with the text
+            this format writes for it.
         syntax:
           $ref: "#/components/schemas/FormatSyntax"
           description: Encoding. Absent means plain text.
@@ -8093,8 +8145,8 @@ components:
 
 
         `alias` covers a concept read in a spelling the reading form does not write, the spelling another of the
-        concept's views gives among them, and a prefix read in one of its `prefix_aliases`. The replacement is the
-        spelling the form writes.
+        concept's views gives among them, a prefix read in one of its `prefix_aliases`, and a regular phrase for which
+        the form writes one of its `phrase_replacements`. The replacement is the spelling the form writes.
     RecognitionLimit:
       type: string
       enum:
@@ -8269,7 +8321,9 @@ components:
             type: array
             items:
               $ref: "#/components/schemas/AssertionReference"
-          description: Groups of facts that collapsed into one written equivalent.
+          description: >-
+            Facts written as one, in lists: a concept with a broader one its text already implies, or a group with the
+            members only its expansion added. A member the author stated is written, so it is not listed here.
         conflicts:
           type: array
           items:
