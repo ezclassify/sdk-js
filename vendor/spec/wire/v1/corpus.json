@@ -7437,7 +7437,7 @@
                                 "concepts": [
                                     "SHARED"
                                 ],
-                                "reason": "Matched because mode contains SHARED. Combined the concepts from all contributors before the final exclusions."
+                                "reason": "Matched because Mode contains Shared. Combined the concepts from all contributors before the final exclusions."
                             },
                             {
                                 "categoryId": "share",
@@ -7552,7 +7552,7 @@
                                 "concepts": [
                                     "VIEW"
                                 ],
-                                "reason": "Matched because mode contains VIEW. Combined the concepts from all contributors before the final exclusions."
+                                "reason": "Matched because Mode contains View. Combined the concepts from all contributors before the final exclusions."
                             },
                             {
                                 "categoryId": "view",

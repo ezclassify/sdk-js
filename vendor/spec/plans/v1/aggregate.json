@@ -922,6 +922,16 @@
             "fixture": "ref-latest-1",
             "method": "aggregateAssertions",
             "name": "aggregate-latest-kept-facts-in-a-category-of-several-values-stay-valid"
+        },
+        {
+            "args": [["HIGH//SHARE NORTH, SOUTH", "LOW//SHARE NORTH, WEST"]],
+            "expect": {
+                "rendered": "HIGH//SHARE NORTH",
+                "valid": true
+            },
+            "fixture": "ref-rollup-1",
+            "method": "aggregate",
+            "name": "aggregate-pipeline-intersection-stands-in-a-later-category"
         }
     ],
     "slice": "engine"

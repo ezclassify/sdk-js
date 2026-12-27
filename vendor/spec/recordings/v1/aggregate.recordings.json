@@ -185,7 +185,7 @@
             "concepts": [
               "HOLD"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept the highest-ranked distinct set of facts."
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Kept the highest-ranked distinct set of facts."
           }
         ],
         "notices": [],
@@ -240,7 +240,7 @@
             "concepts": [
               "HOLD"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Held until \"2040-01-01\" and Code 2. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
@@ -362,6 +362,61 @@
         "warnings": []
       }
     },
+    "8298170c48e4fc612fd200ca4f846f7894a6a2028e5d6a1bc69c1ffb5d9124a9": {
+      "argsSummary": "[[\"HIGH//SHARE NORTH, SOUTH\",\"LOW//SHARE NORTH, WEST\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "SHARE",
+            "confidence": "inferred",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "recipient",
+            "conceptId": "NORTH",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "SHARE"
+            ],
+            "reason": "Matched because Control contains Shared with named recipients. A document is shared only with the recipients every part names. Left out of the result: South office and West office."
+          },
+          {
+            "categoryId": "recipient",
+            "concepts": [
+              "NORTH"
+            ],
+            "reason": "Found the concepts shared by every contributor with a participating list."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "HIGH"
+            ],
+            "reason": "Selected the highest severity."
+          }
+        ],
+        "notices": [],
+        "rendered": "HIGH//SHARE NORTH",
+        "valid": true,
+        "warnings": []
+      }
+    },
     "974583741d2eb1e4f53c026ffbd633eb57816dbb10321b0ef45c9fed256a19b8": {
       "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"ON\",\"confidence\":\"certain\",\"source\":\"use...",
       "method": "aggregateAssertions",
@@ -383,7 +438,7 @@
             "concepts": [
               "ON"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
@@ -563,7 +618,7 @@
             "concepts": [
               "HOLD"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept the highest-ranked distinct set of facts."
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2099-01-01\". Kept the highest-ranked distinct set of facts."
           }
         ],
         "notices": [],
@@ -593,7 +648,7 @@
             "concepts": [
               "ON"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
@@ -664,7 +719,7 @@
             "concepts": [
               "HOLD"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept the highest-ranked distinct set of facts."
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Kept the highest-ranked distinct set of facts."
           }
         ],
         "notices": [],
@@ -800,7 +855,7 @@
             "concepts": [
               "ON"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],

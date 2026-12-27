@@ -24116,7 +24116,7 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",
@@ -24745,7 +24745,7 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -25030,7 +25030,7 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -25897,7 +25897,7 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",
@@ -37665,7 +37665,7 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2045-01-01\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",
@@ -38365,7 +38365,7 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2045-01-01\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -38677,7 +38677,7 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2045-01-01\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -39683,7 +39683,7 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2045-01-01\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",
@@ -40260,7 +40260,7 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",
@@ -41000,7 +41000,7 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -41313,7 +41313,7 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -42223,7 +42223,7 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",

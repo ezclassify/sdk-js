@@ -275,7 +275,7 @@
               }
             ],
             "kind": "rule",
-            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
+            "message": "Rule \"high-is-sealed\": added \"Sealed\" to category \"Handling\"",
             "ruleId": "high-is-sealed",
             "triggerConceptIds": [
               "HIGH"
@@ -554,7 +554,7 @@
               }
             ],
             "kind": "rule",
-            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
+            "message": "Rule \"high-is-sealed\": added \"Sealed\" to category \"Handling\"",
             "ruleId": "high-is-sealed",
             "triggerConceptIds": [
               "HIGH"
@@ -731,7 +731,7 @@
               }
             ],
             "kind": "rule",
-            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
+            "message": "Rule \"high-is-sealed\": added \"Sealed\" to category \"Handling\"",
             "ruleId": "high-is-sealed",
             "triggerConceptIds": [
               "HIGH"
@@ -812,7 +812,7 @@
               }
             ],
             "kind": "rule",
-            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
+            "message": "Rule \"high-is-sealed\": added \"Sealed\" to category \"Handling\"",
             "ruleId": "high-is-sealed",
             "triggerConceptIds": [
               "HIGH"
