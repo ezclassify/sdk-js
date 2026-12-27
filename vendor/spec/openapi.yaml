@@ -1279,8 +1279,9 @@ paths:
       operationId: ctxSchemeRender
       summary: Render assertions in a context
       description: >-
-        Renders assertions to a marking string using the context's composed scheme. The :version segment may be omitted
-        to default to "latest"; the resolved version is returned in the X-EzClassify-Resolved-Version response header.
+        Renders assertions to a marking string using the context's composed scheme. To show an unfinished marking, use
+        the process operation: this one refuses assertions marked `refused`. The :version segment may be omitted to
+        default to "latest"; the resolved version is returned in the X-EzClassify-Resolved-Version response header.
       tags:
         - context
         - scheme
@@ -3051,11 +3052,14 @@ components:
 
 
             - A result that says whether it stands says it does not, and its facts   have the mark too: a rollup of
-            assertion sets, a translation, and a   part read against its whole's facts. The error is
-            `refused-assertion`.
+            assertion sets and a translation. The   error is `refused-assertion`.
 
             - An operation whose answer cannot say so throws `INVALID_INPUT`: an   access check, access requirements,
             rendering and collecting notices.
+
+
+            A whole whose facts have the mark is no whole to compare with. A part or a rollup read against it keeps its
+            own verdict, and the `whole-unverified` warning says it was not checked against its whole.
 
 
             Processing, validating, explaining and suggesting judge the facts as a marking of their own and ignore the
@@ -5231,7 +5235,8 @@ components:
 
 
         With `invalid-source` the source marking does not stand, so neither does the translation: the target is not
-        valid, and its facts are marked `refused` as the source's are. They show what the parts that were read map to.
+        valid, whether or not any fact was carried, and its facts are marked `refused` as the source's are. They show
+        what the parts that were read map to.
     CrosswalkDescription:
       type: object
       properties:
