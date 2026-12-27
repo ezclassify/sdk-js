@@ -4000,6 +4000,125 @@
                 "credential": "context-token",
                 "deployment": "open"
             },
+            "id": "ctx-scheme-validate.refused",
+            "operationId": "ctxSchemeValidate",
+            "request": {
+                "body": {
+                    "marking": "OPEN / UNREADABLE"
+                },
+                "headers": {
+                    "content-type": "application/json"
+                },
+                "method": "POST",
+                "path": "/v1/ctx/ez-full/1.0.0/scheme/validate",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/scheme/validate"
+            },
+            "response": {
+                "body": {
+                    "resolution": {
+                        "artifacts": [
+                            {
+                                "id": "ez-test",
+                                "kind": "scheme",
+                                "version": "1.0.0"
+                            },
+                            {
+                                "id": "ez-test",
+                                "kind": "guide",
+                                "version": "1.0.0"
+                            },
+                            {
+                                "id": "ez-test",
+                                "kind": "access",
+                                "version": "1.0.0"
+                            },
+                            {
+                                "id": "ez-full",
+                                "kind": "context",
+                                "version": "1.0.0"
+                            }
+                        ],
+                        "contextId": "ez-full",
+                        "requestedVersion": "1.0.0",
+                        "resolvedVersion": "1.0.0"
+                    },
+                    "result": {
+                        "appliedFixes": [],
+                        "assertions": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "OPEN",
+                                "confidence": "certain",
+                                "refused": true,
+                                "source": "parse"
+                            }
+                        ],
+                        "assessment": {
+                            "collapsed": [],
+                            "conflicts": [],
+                            "emitted": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "OPEN"
+                                }
+                            ],
+                            "omitted": [],
+                            "unrepresentable": []
+                        },
+                        "errors": [
+                            {
+                                "affectedConcepts": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "OPEN"
+                                    }
+                                ],
+                                "id": "e1",
+                                "kind": "recognition-incomplete",
+                                "message": "Only part of the input reads as a marking in the \"default\" format; the rest is not recognized."
+                            },
+                            {
+                                "id": "e2",
+                                "kind": "unmatched-token",
+                                "message": "\"/ UNREADABLE\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                            }
+                        ],
+                        "inputWasValid": false,
+                        "notices": [],
+                        "recognition": {
+                            "inputFormat": "default",
+                            "scope": "banner",
+                            "status": "partial",
+                            "unmatched": [
+                                {
+                                    "span": {
+                                        "end": 17,
+                                        "start": 5
+                                    },
+                                    "text": "/ UNREADABLE"
+                                }
+                            ]
+                        },
+                        "rendered": "OPEN/// UNREADABLE",
+                        "valid": false,
+                        "warnings": []
+                    }
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 200,
+                "statusDeclaredInContract": true
+            },
+            "summary": "Text that is read only in part: the result is not valid, and every assertion it holds is marked refused."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
             "id": "ctx-scheme-validate.both-sources",
             "operationId": "ctxSchemeValidate",
             "request": {
@@ -4144,6 +4263,7 @@
                                 "categoryId": "level",
                                 "conceptId": "OPEN",
                                 "confidence": "certain",
+                                "refused": true,
                                 "source": "parse"
                             }
                         ],
@@ -4398,6 +4518,7 @@
                                 "categoryId": "level",
                                 "conceptId": "SENSITIVE",
                                 "confidence": "certain",
+                                "refused": true,
                                 "source": "parse"
                             }
                         ],
@@ -7774,6 +7895,56 @@
                 "statusDeclaredInContract": true
             },
             "summary": "Check access to the same marking supplied as assertions."
+        },
+        {
+            "auth": {
+                "credential": "context-token",
+                "deployment": "open"
+            },
+            "id": "ctx-access-check.refused-assertions",
+            "operationId": "ctxAccessCheck",
+            "request": {
+                "body": {
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "OPEN",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "environment": {
+                        "audit": {
+                            "resourceId": "comparison-resource",
+                            "userId": "comparison-user"
+                        }
+                    },
+                    "userAttributes": {
+                        "clearance": "OPEN"
+                    }
+                },
+                "headers": {
+                    "content-type": "application/json"
+                },
+                "method": "POST",
+                "path": "/v1/ctx/ez-full/1.0.0/access/check",
+                "pathTemplate": "/v1/ctx/{ctxId}/{version}/access/check"
+            },
+            "response": {
+                "body": {
+                    "code": "INVALID_INPUT",
+                    "message": "The marking request is invalid."
+                },
+                "headers": {
+                    "content-type": "application/json",
+                    "x-ezclassify-resolved-composition": "9f112376ee04d0977dbb6716604fe3f4339479c7662006f3dd073c46d98036b9",
+                    "x-ezclassify-resolved-version": "1.0.0"
+                },
+                "status": 400,
+                "statusDeclaredInContract": true
+            },
+            "summary": "Assertions taken from a refused marking keep their mark, and the check refuses them as a bad request. It makes no decision."
         },
         {
             "auth": {

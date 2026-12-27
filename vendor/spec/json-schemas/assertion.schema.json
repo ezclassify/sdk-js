@@ -22,6 +22,10 @@
             "$ref": "#/definitions/AssertionConfidence",
             "description": "How the assertion was produced: `certain` when read or handed in as stated, `inferred` when an inference rule added it, or `repaired` when the engine added or rewrote it while repairing the marking."
         },
+        "refused": {
+            "description": "True when this fact comes from a marking that was refused: one that was not valid or was not read completely. Every fact of such a result has it, and no fact of a marking that stands does.\n\nAn access check refuses facts that have it. Every other operation ignores it and judges the facts it is given afresh, so an editor can show, correct and submit what was read.",
+            "type": "boolean"
+        },
         "replacedConceptId": {
             "description": "The deprecated concept this assertion was modernized from.\n\nSet when processing rewrote a deprecated concept into the replacement its scheme declares. `conceptId` is the current concept every downstream stage evaluates; this field records what the data was actually marked with, so an explanation can show the substitution (\"concept A was replaced by concept B; B is what your access was compared against\") instead of silently presenting a concept the document never carried.\n\nIt travels on the assertion rather than alongside it because assertion arrays are the engine's state transport: an access check made from transported assertions can still explain the substitution.",
             "type": "string"

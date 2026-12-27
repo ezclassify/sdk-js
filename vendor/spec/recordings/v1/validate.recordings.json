@@ -57,6 +57,7 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "parse"
           }
         ],
@@ -121,12 +122,14 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "handling",
             "conceptId": "SEALED",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           }
         ],
@@ -340,12 +343,14 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "handling",
             "conceptId": "SEALED",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           }
         ],
@@ -404,6 +409,7 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "parse"
           }
         ],
@@ -737,12 +743,14 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "parse"
           },
           {
             "categoryId": "handling",
             "conceptId": "SEALED",
             "confidence": "inferred",
+            "refused": true,
             "source": "infer",
             "sourceRule": "high-is-sealed"
           }
@@ -816,12 +824,14 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "parse"
           },
           {
             "categoryId": "handling",
             "conceptId": "SEALED",
             "confidence": "inferred",
+            "refused": true,
             "source": "infer",
             "sourceRule": "high-is-sealed"
           }

@@ -2097,9 +2097,12 @@ paths:
         Evaluates the context's access policy against a TARGET (a `marking` string or its structured `assertions` form,
         merged when both are given) and the SUBJECT (`userAttributes`), with optional comparison `environment`. When
         decision audit is enabled, configured JSON Pointer paths select required user and resource identifiers from
-        `environment`. The :version segment may be omitted to default to "latest". A call that reaches the deployment's
-        work ceiling is refused with 413 and code `WORK_LIMIT`, never answered as a denial, so `granted: false` always
-        means a rule denied. A body over the deployment's size limit is refused with 413 and code `BODY_LIMIT`.
+        `environment`. Text that does not read as one complete valid marking is refused with 400, and so is any
+        assertion marked `refused`, which came from such a marking. An empty `assertions` array is a blank marking and
+        carries no such mark, so check `valid` on the result the facts came from, or send the marking text. The :version
+        segment may be omitted to default to "latest". A call that reaches the deployment's work ceiling is refused with
+        413 and code `WORK_LIMIT`, never answered as a denial, so `granted: false` always means a rule denied. A body
+        over the deployment's size limit is refused with 413 and code `BODY_LIMIT`.
       tags:
         - context
         - access
@@ -2893,7 +2896,9 @@ components:
             rendered marking places each concept; a concept the rendering leaves out appears where it would print.
         rendered:
           type: string
-          description: The combined marking, written in the output format.
+          description: >-
+            The combined marking, written in the output format. When `valid` is false it shows only what could be
+            combined, and is not a marking to use. The `refused` mark is on `assertions`. This text cannot carry it.
         displayColor:
           $ref: "#/components/schemas/ConceptColor"
           description: >-
@@ -3035,6 +3040,15 @@ components:
 
             It travels on the assertion rather than alongside it because assertion arrays are the engine's state
             transport: an access check made from transported assertions can still explain the substitution.
+        refused:
+          type: boolean
+          description: >-
+            True when this fact comes from a marking that was refused: one that was not valid or was not read
+            completely. Every fact of such a result has it, and no fact of a marking that stands does.
+
+
+            An access check refuses facts that have it. Every other operation ignores it and judges the facts it is
+            given afresh, so an editor can show, correct and submit what was read.
       required:
         - categoryId
         - conceptId
@@ -3929,7 +3943,8 @@ components:
       additionalProperties: false
       description: >-
         Check access to a marking. Supply text, assertions or both. Additional assertions join the facts read from the
-        text. Nonblank text must read as one complete valid marking on its own.
+        text. Nonblank text must read as one complete valid marking on its own. An assertion marked `refused` is not
+        accepted: check the marking text instead.
       if:
         required:
           - marking
@@ -6602,7 +6617,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Assertion"
-          description: Effective compiled assertions, listed in print order as a validate result's are.
+          description: >-
+            Effective compiled assertions, listed in print order as a validate result's are. They cover every surface,
+            so they are marked `refused` when the marking does not stand on any of them, even where `valid` says its own
+            text does.
         rendered:
           type: string
           description: >-
