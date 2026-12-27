@@ -42687,6 +42687,7 @@
                   "categoryId": "level",
                   "conceptId": "HIGH",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide"
                 }
               ],
@@ -43659,6 +43660,7 @@
                   "categoryId": "level",
                   "conceptId": "HIGH",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide"
                 }
               ],
@@ -43689,6 +43691,7 @@
                       "categoryId": "level",
                       "conceptId": "HIGH",
                       "confidence": "certain",
+                      "refused": true,
                       "source": "guide"
                     }
                   ],
@@ -43715,6 +43718,7 @@
                       "categoryId": "level",
                       "conceptId": "HIGH",
                       "confidence": "certain",
+                      "refused": true,
                       "source": "guide"
                     }
                   ],

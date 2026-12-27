@@ -7934,6 +7934,9 @@
             "response": {
                 "body": {
                     "code": "INVALID_INPUT",
+                    "detail": {
+                        "field": "/assertions/0/refused"
+                    },
                     "message": "The marking request is invalid."
                 },
                 "headers": {

@@ -38,7 +38,7 @@
                     "description": "How the assertion was produced: `certain` when read or handed in as stated, `inferred` when an inference rule added it, or `repaired` when the engine added or rewrote it while repairing the marking."
                 },
                 "refused": {
-                    "description": "True when this fact comes from a marking that was refused: one that was not valid or was not read completely. Every fact of such a result has it, and no fact of a marking that stands does.\n\nAn access check refuses facts that have it. Every other operation ignores it and judges the facts it is given afresh, so an editor can show, correct and submit what was read.",
+                    "description": "True when this fact comes from a marking that was refused: one that was not valid or was not read completely. Every fact of such a result has it, and no fact of a marking that stands does.\n\nAn answer made from facts that have it does not stand either:\n\n- A result that says whether it stands says it does not, and its facts   have the mark too: a rollup of assertion sets, a translation, and a   part read against its whole's facts. The error is `refused-assertion`.\n- An operation whose answer cannot say so throws `INVALID_INPUT`: an   access check, access requirements, rendering and collecting notices.\n\nProcessing, validating, explaining and suggesting judge the facts as a marking of their own and ignore the mark, so an editor can show, correct and submit what was read.",
                     "type": "boolean"
                 },
                 "replacedConceptId": {
@@ -273,7 +273,7 @@
                     "type": "string"
                 },
                 "kind": {
-                    "description": "Classifies the error. A rule failure has kind `rule`. A missing category or an unmet group has kind `required-category`. Both carry the authored id in `ruleId`. Other kinds include `single-category`, `part-coverage`, `part-excess`, `invalid-part`, `exceeds-whole`, `stand-in-requires-whole`, `unmatched-token`, `missing-assertion-value` and `invalid-assertion-value`. The set is open. Display `message` for an unfamiliar kind.",
+                    "description": "Classifies the error. A rule failure has kind `rule`. A missing category or an unmet group has kind `required-category`. Both carry the authored id in `ruleId`. Other kinds include `single-category`, `part-coverage`, `part-excess`, `invalid-part`, `exceeds-whole`, `stand-in-requires-whole`, `unmatched-token`, `refused-assertion`, `missing-assertion-value` and `invalid-assertion-value`. The set is open. Display `message` for an unfamiliar kind.",
                     "minLength": 1,
                     "type": "string"
                 },
