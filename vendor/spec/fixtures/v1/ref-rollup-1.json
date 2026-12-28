@@ -21,6 +21,12 @@
           "position": 2,
           "rollup": "pipeline",
           "sort": "position"
+        },
+        {
+          "id": "note",
+          "label": "Note",
+          "position": 3,
+          "rollup": "union"
         }
       ],
       "concepts": [
@@ -84,6 +90,17 @@
         },
         {
           "categories": [
+            "control"
+          ],
+          "id": "AGREE",
+          "name": "Only what every part agrees on",
+          "position": 3,
+          "views": {
+            "default": "AGREE"
+          }
+        },
+        {
+          "categories": [
             "recipient"
           ],
           "id": "NORTH",
@@ -114,11 +131,22 @@
           "views": {
             "default": "WEST"
           }
+        },
+        {
+          "categories": [
+            "note"
+          ],
+          "id": "DRAFT",
+          "name": "Draft part",
+          "position": 0,
+          "views": {
+            "default": "DRAFT"
+          }
         }
       ]
     },
     "default_scope": "banner",
-    "description": "Conformance scheme for what a rollup step decides. A document shares only with the recipients every sharing part names. A step decides only the categories it names, so a part that is not shared keeps its control beside the shared one, and the document says the two conflict. One control replaces every other, lists included.",
+    "description": "Conformance scheme for what a rollup step decides. A document shares only with the recipients every sharing part names. A step decides only the categories it names, so a part that is not shared keeps its control beside the shared one, and the document says the two conflict. One control replaces every other, lists included. A control the parts do not agree on goes with its list. A draft note stays with its part.",
     "id": "ref-rollup-1",
     "name": "Reference Rollup 1",
     "part": {
@@ -147,6 +175,9 @@
                 }
               ],
               "separator": "/"
+            },
+            {
+              "category": "note"
             }
           ],
           "id": "default",
@@ -168,7 +199,8 @@
       {
         "categories": [
           "control",
-          "recipient"
+          "recipient",
+          "note"
         ],
         "explanation": "A document is shared only with the recipients every part names.",
         "id": "sharing",
@@ -183,6 +215,22 @@
                   "category": "control",
                   "operator": "has_concept",
                   "value": "STOP"
+                }
+              ]
+            }
+          },
+          {
+            "then": {
+              "intersect": {
+                "category": "control"
+              }
+            },
+            "when": {
+              "all": [
+                {
+                  "category": "control",
+                  "operator": "has_concept",
+                  "value": "AGREE"
                 }
               ]
             }
@@ -206,6 +254,9 @@
           },
           {
             "then": {
+              "remove": [
+                "DRAFT"
+              ],
               "union": true
             }
           }

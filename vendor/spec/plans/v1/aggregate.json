@@ -1,7 +1,12 @@
 {
     "cases": [
         {
-            "args": [["LOW", "HIGH"]],
+            "args": [
+                [
+                    "LOW",
+                    "HIGH"
+                ]
+            ],
             "expect": {
                 "rendered": "HIGH"
             },
@@ -10,7 +15,12 @@
             "name": "aggregate-low-high-picks-high"
         },
         {
-            "args": [["LOW", "MED"]],
+            "args": [
+                [
+                    "LOW",
+                    "MED"
+                ]
+            ],
             "expect": {
                 "rendered": "MED"
             },
@@ -19,7 +29,12 @@
             "name": "aggregate-low-med-picks-med"
         },
         {
-            "args": [["HIGH", "CTRL-A"]],
+            "args": [
+                [
+                    "HIGH",
+                    "CTRL-A"
+                ]
+            ],
             "expect": {
                 "rendered": "HIGH/CTRL-A"
             },
@@ -28,7 +43,11 @@
             "name": "aggregate-high-ctrl-a-includes-controls"
         },
         {
-            "args": [["LOW"]],
+            "args": [
+                [
+                    "LOW"
+                ]
+            ],
             "expect": {
                 "rendered": "LOW"
             },
@@ -37,7 +56,9 @@
             "name": "aggregate-single-low"
         },
         {
-            "args": [[]],
+            "args": [
+                []
+            ],
             "expect": {
                 "rendered": ""
             },
@@ -46,7 +67,13 @@
             "name": "aggregate-empty-array"
         },
         {
-            "args": [["HIGH", "LOW", "MED"]],
+            "args": [
+                [
+                    "HIGH",
+                    "LOW",
+                    "MED"
+                ]
+            ],
             "expect": {
                 "rendered": "HIGH"
             },
@@ -55,7 +82,12 @@
             "name": "aggregate-order-independent"
         },
         {
-            "args": [["HIGH", "HIGH"]],
+            "args": [
+                [
+                    "HIGH",
+                    "HIGH"
+                ]
+            ],
             "expect": {
                 "rendered": "HIGH"
             },
@@ -64,7 +96,13 @@
             "name": "aggregate-duplicate-concepts-dedup"
         },
         {
-            "args": [["MED", "HIGH", "CTRL-A"]],
+            "args": [
+                [
+                    "MED",
+                    "HIGH",
+                    "CTRL-A"
+                ]
+            ],
             "expect": {
                 "rendered": "HIGH/CTRL-A"
             },
@@ -924,7 +962,12 @@
             "name": "aggregate-latest-kept-facts-in-a-category-of-several-values-stay-valid"
         },
         {
-            "args": [["HIGH//SHARE NORTH, SOUTH", "LOW//SHARE NORTH, WEST"]],
+            "args": [
+                [
+                    "HIGH//SHARE NORTH, SOUTH",
+                    "LOW//SHARE NORTH, WEST"
+                ]
+            ],
             "expect": {
                 "rendered": "HIGH//SHARE NORTH",
                 "valid": true
@@ -934,7 +977,12 @@
             "name": "aggregate-pipeline-intersection-stands-in-a-later-category"
         },
         {
-            "args": [["HIGH//SHARE NORTH, SOUTH", "LOW//HOLD"]],
+            "args": [
+                [
+                    "HIGH//SHARE NORTH, SOUTH",
+                    "LOW//HOLD"
+                ]
+            ],
             "expect": {
                 "rendered": "HIGH//SHARE NORTH, SOUTH/HOLD",
                 "valid": false
@@ -944,7 +992,12 @@
             "name": "aggregate-pipeline-first-category-no-step-acted-on-keeps-every-value"
         },
         {
-            "args": [["HIGH//SHARE NORTH, SOUTH", "LOW"]],
+            "args": [
+                [
+                    "HIGH//SHARE NORTH, SOUTH",
+                    "LOW"
+                ]
+            ],
             "expect": {
                 "rendered": "HIGH//SHARE NORTH, SOUTH",
                 "valid": true
@@ -954,7 +1007,12 @@
             "name": "aggregate-pipeline-intersection-skips-a-part-that-writes-nothing-there"
         },
         {
-            "args": [["LOW//SHARE NORTH", "LOW//SHARE SOUTH"]],
+            "args": [
+                [
+                    "LOW//SHARE NORTH",
+                    "LOW//SHARE SOUTH"
+                ]
+            ],
             "expect": {
                 "rendered": "LOW//HOLD",
                 "valid": true
@@ -964,7 +1022,12 @@
             "name": "aggregate-pipeline-intersection-with-nothing-shared-falls-back"
         },
         {
-            "args": [["LOW//SHARE NORTH", "LOW//STOP"]],
+            "args": [
+                [
+                    "LOW//SHARE NORTH",
+                    "LOW//STOP"
+                ]
+            ],
             "expect": {
                 "rendered": "LOW//STOP",
                 "valid": true
@@ -972,6 +1035,36 @@
             "fixture": "ref-rollup-1",
             "method": "aggregate",
             "name": "aggregate-pipeline-keep-replaces-the-others-and-their-lists"
+        },
+        {
+            "args": [
+                [
+                    "HIGH//DRAFT",
+                    "LOW//HOLD"
+                ]
+            ],
+            "expect": {
+                "rendered": "HIGH//HOLD",
+                "valid": true
+            },
+            "fixture": "ref-rollup-1",
+            "method": "aggregate",
+            "name": "aggregate-pipeline-removes-a-value-from-a-category-no-step-decided"
+        },
+        {
+            "args": [
+                [
+                    "HIGH//SHARE NORTH, SOUTH/AGREE",
+                    "LOW//AGREE"
+                ]
+            ],
+            "expect": {
+                "rendered": "HIGH//AGREE",
+                "valid": true
+            },
+            "fixture": "ref-rollup-1",
+            "method": "aggregate",
+            "name": "aggregate-pipeline-a-concept-left-out-takes-its-list-along"
         }
     ],
     "slice": "engine"
