@@ -1125,6 +1125,21 @@
             "fixture": "ref-group-1",
             "method": "aggregate",
             "name": "aggregate-a-group-without-the-setting-keeps-its-members"
+        },
+        {
+            "args": [
+                [
+                    "LOW//COAST",
+                    "LOW//SOUTH, WEST"
+                ]
+            ],
+            "expect": {
+                "rendered": "LOW",
+                "valid": true
+            },
+            "fixture": "ref-group-1",
+            "method": "aggregate",
+            "name": "aggregate-a-group-that-is-not-expandable-shares-nothing-with-its-members"
         }
     ],
     "slice": "engine"

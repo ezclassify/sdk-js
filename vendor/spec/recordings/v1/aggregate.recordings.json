@@ -498,7 +498,7 @@
               "SOUTH",
               "WEST"
             ],
-            "reason": "Kept the concepts shared by every participating input after rollup preparation. ALL consumes its members in a rollup. Left out of the result: NORTH, SOUTH and WEST."
+            "reason": "Kept the concepts shared by every participating input after rollup preparation. ALL consumes its members when markings are combined. Left out of the result: NORTH, SOUTH and WEST."
           }
         ],
         "notices": [],
@@ -790,7 +790,7 @@
             "leftOut": [
               "NORTH"
             ],
-            "reason": "Kept the concepts shared by every participating input after rollup preparation. ALL consumes its members in a rollup. Left out of the result: NORTH."
+            "reason": "Kept the concepts shared by every participating input after rollup preparation. ALL consumes its members when markings are combined. Left out of the result: NORTH."
           }
         ],
         "notices": [],
@@ -877,6 +877,39 @@
         ],
         "notices": [],
         "rendered": "ON 2051-12-05",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "a2e747a5b41f29be7f2939643e913459c8a3f98e52522cdc65b0fd062195587f": {
+      "argsSummary": "[[\"LOW//COAST\",\"LOW//SOUTH, WEST\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "site",
+            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW",
         "valid": true,
         "warnings": []
       }

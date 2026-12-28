@@ -90,7 +90,8 @@
             "SOUTH",
             "WEST"
           ],
-          "consumes_members_in_rollup": true
+          "expandable": true,
+          "consumes_members": true
         },
         {
           "categories": [
@@ -105,12 +106,28 @@
           "members": [
             "NORTH",
             "SOUTH"
+          ],
+          "expandable": true
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "COAST",
+          "name": "Coast sites",
+          "position": 5,
+          "views": {
+            "default": "COAST"
+          },
+          "members": [
+            "SOUTH",
+            "WEST"
           ]
         }
       ]
     },
     "default_scope": "banner",
-    "description": "Conformance scheme for groups in a rollup. A document may go only to the sites every part names. All sites consumes its members in a rollup, so a site a part names is not written beside it. The pair does not, so its sites stay beside it. A marking on its own keeps what its author wrote.",
+    "description": "Conformance scheme for groups in a rollup. A document may go only to the sites every part names. All sites is expandable and consumes its members in a rollup, so a site a part names is not written beside it. The pair is expandable and does not consume, so its sites stay beside it. The coast lists its sites and is not expandable, so it is compared as itself. A marking on its own keeps what its author wrote.",
     "id": "ref-group-1",
     "name": "Reference Group 1",
     "render": {
