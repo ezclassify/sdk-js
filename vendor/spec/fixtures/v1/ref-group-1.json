@@ -1,0 +1,151 @@
+{
+  "scheme": {
+    "data": {
+      "categories": [
+        {
+          "id": "level",
+          "label": "Level",
+          "position": 0,
+          "rollup": "max",
+          "single": true
+        },
+        {
+          "id": "site",
+          "label": "Permitted site",
+          "position": 1,
+          "rollup": "intersection",
+          "sort": "position"
+        }
+      ],
+      "concepts": [
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "LOW",
+          "name": "Low",
+          "position": 0,
+          "rank": 0,
+          "views": {
+            "default": "LOW"
+          }
+        },
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "HIGH",
+          "name": "High",
+          "position": 1,
+          "rank": 1,
+          "views": {
+            "default": "HIGH"
+          }
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "NORTH",
+          "name": "North site",
+          "position": 0,
+          "views": {
+            "default": "NORTH"
+          }
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "SOUTH",
+          "name": "South site",
+          "position": 1,
+          "views": {
+            "default": "SOUTH"
+          }
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "WEST",
+          "name": "West site",
+          "position": 2,
+          "views": {
+            "default": "WEST"
+          }
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "ALL",
+          "name": "All sites",
+          "position": 3,
+          "views": {
+            "default": "ALL"
+          },
+          "members": [
+            "NORTH",
+            "SOUTH",
+            "WEST"
+          ],
+          "consumes_members_in_rollup": true
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "PAIR",
+          "name": "North and south sites",
+          "position": 4,
+          "views": {
+            "default": "PAIR"
+          },
+          "members": [
+            "NORTH",
+            "SOUTH"
+          ]
+        }
+      ]
+    },
+    "default_scope": "banner",
+    "description": "Conformance scheme for groups in a rollup. A document may go only to the sites every part names. All sites consumes its members in a rollup, so a site a part names is not written beside it. The pair does not, so its sites stay beside it. A marking on its own keeps what its author wrote.",
+    "id": "ref-group-1",
+    "name": "Reference Group 1",
+    "render": {
+      "default": "default",
+      "formats": [
+        {
+          "fields": [
+            {
+              "category": "level"
+            },
+            {
+              "category": "site",
+              "separator": ", "
+            }
+          ],
+          "id": "default",
+          "mode": "inline",
+          "separator": "//",
+          "surface": "banner"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "action": "expand_group",
+        "category": "site",
+        "id": "site-groups"
+      }
+    ],
+    "scopes": [
+      {
+        "id": "banner",
+        "label": "Banner"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

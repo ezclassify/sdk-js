@@ -1065,6 +1065,66 @@
             "fixture": "ref-rollup-1",
             "method": "aggregate",
             "name": "aggregate-pipeline-a-concept-left-out-takes-its-list-along"
+        },
+        {
+            "args": [
+                [
+                    "LOW//ALL",
+                    "LOW//NORTH, SOUTH, WEST"
+                ]
+            ],
+            "expect": {
+                "rendered": "LOW//ALL",
+                "valid": true
+            },
+            "fixture": "ref-group-1",
+            "method": "aggregate",
+            "name": "aggregate-a-group-consumes-the-members-it-declares"
+        },
+        {
+            "args": [
+                [
+                    "LOW//NORTH, ALL",
+                    "LOW//NORTH, ALL"
+                ]
+            ],
+            "expect": {
+                "rendered": "LOW//ALL",
+                "valid": true
+            },
+            "fixture": "ref-group-1",
+            "method": "aggregate",
+            "name": "aggregate-a-group-consumes-a-member-every-part-states-beside-it"
+        },
+        {
+            "args": [
+                [
+                    "LOW//ALL",
+                    "LOW//NORTH"
+                ]
+            ],
+            "expect": {
+                "rendered": "LOW//NORTH",
+                "valid": true
+            },
+            "fixture": "ref-group-1",
+            "method": "aggregate",
+            "name": "aggregate-a-group-the-parts-do-not-share-consumes-nothing"
+        },
+        {
+            "args": [
+                [
+                    "LOW//PAIR",
+                    "LOW//NORTH, SOUTH"
+                ]
+            ],
+            "expect": {
+                "rendered": "LOW//NORTH, SOUTH, PAIR",
+                "valid": true
+            },
+            "fixture": "ref-group-1",
+            "method": "aggregate",
+            "name": "aggregate-a-group-without-the-setting-keeps-its-members"
         }
     ],
     "slice": "engine"
