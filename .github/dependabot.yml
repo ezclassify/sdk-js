@@ -27,8 +27,6 @@ updates:
         update-types:
           - version-update:semver-major
       - dependency-name: '@ezclassify/*'
-    labels:
-      - dependencies
     allow:
       - dependency-name: '*'
         update-types:
@@ -48,9 +46,6 @@ updates:
       - dependency-name: '*'
         update-types:
           - version-update:semver-major
-    labels:
-      - dependencies
-      - ci
     allow:
       - dependency-name: '*'
         update-types:
