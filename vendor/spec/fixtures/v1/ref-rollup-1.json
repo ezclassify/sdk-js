@@ -73,6 +73,17 @@
         },
         {
           "categories": [
+            "control"
+          ],
+          "id": "STOP",
+          "name": "Release stopped",
+          "position": 2,
+          "views": {
+            "default": "STOP"
+          }
+        },
+        {
+          "categories": [
             "recipient"
           ],
           "id": "NORTH",
@@ -107,7 +118,7 @@
       ]
     },
     "default_scope": "banner",
-    "description": "Conformance scheme for a rollup pipeline that intersects a category it does not list first. A marking shares with named recipients, and a document shares only with the recipients every part names.",
+    "description": "Conformance scheme for what a rollup step decides. A document shares only with the recipients every sharing part names. A step decides only the categories it names, so a part that is not shared keeps its control beside the shared one, and the document says the two conflict. One control replaces every other, lists included.",
     "id": "ref-rollup-1",
     "name": "Reference Rollup 1",
     "part": {
@@ -164,6 +175,20 @@
         "steps": [
           {
             "then": {
+              "keep": "STOP"
+            },
+            "when": {
+              "all": [
+                {
+                  "category": "control",
+                  "operator": "has_concept",
+                  "value": "STOP"
+                }
+              ]
+            }
+          },
+          {
+            "then": {
               "intersect": {
                 "category": "recipient",
                 "empty_fallback": "HOLD"
@@ -187,7 +212,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "action": "exclusive",
+        "category": "control",
+        "id": "one-control",
+        "message": "A document is either shared or not shared.",
+        "target": [
+          "SHARE",
+          "HOLD"
+        ]
+      }
+    ],
     "scopes": [
       {
         "id": "banner",

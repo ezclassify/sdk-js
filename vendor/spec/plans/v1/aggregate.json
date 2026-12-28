@@ -932,6 +932,46 @@
             "fixture": "ref-rollup-1",
             "method": "aggregate",
             "name": "aggregate-pipeline-intersection-stands-in-a-later-category"
+        },
+        {
+            "args": [["HIGH//SHARE NORTH, SOUTH", "LOW//HOLD"]],
+            "expect": {
+                "rendered": "HIGH//SHARE NORTH, SOUTH/HOLD",
+                "valid": false
+            },
+            "fixture": "ref-rollup-1",
+            "method": "aggregate",
+            "name": "aggregate-pipeline-first-category-no-step-acted-on-keeps-every-value"
+        },
+        {
+            "args": [["HIGH//SHARE NORTH, SOUTH", "LOW"]],
+            "expect": {
+                "rendered": "HIGH//SHARE NORTH, SOUTH",
+                "valid": true
+            },
+            "fixture": "ref-rollup-1",
+            "method": "aggregate",
+            "name": "aggregate-pipeline-intersection-skips-a-part-that-writes-nothing-there"
+        },
+        {
+            "args": [["LOW//SHARE NORTH", "LOW//SHARE SOUTH"]],
+            "expect": {
+                "rendered": "LOW//HOLD",
+                "valid": true
+            },
+            "fixture": "ref-rollup-1",
+            "method": "aggregate",
+            "name": "aggregate-pipeline-intersection-with-nothing-shared-falls-back"
+        },
+        {
+            "args": [["LOW//SHARE NORTH", "LOW//STOP"]],
+            "expect": {
+                "rendered": "LOW//STOP",
+                "valid": true
+            },
+            "fixture": "ref-rollup-1",
+            "method": "aggregate",
+            "name": "aggregate-pipeline-keep-replaces-the-others-and-their-lists"
         }
     ],
     "slice": "engine"

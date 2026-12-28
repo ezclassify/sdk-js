@@ -152,6 +152,144 @@
         "warnings": []
       }
     },
+    "29f109aba9f5bf1d9ace616614c73645a6001660e4a1a699aac41efc57bd7080": {
+      "argsSummary": "[[\"LOW//SHARE NORTH\",\"LOW//STOP\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "STOP",
+            "confidence": "inferred",
+            "source": "aggregate"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "STOP"
+            ],
+            "leftOut": [
+              "SHARE",
+              "NORTH"
+            ],
+            "reason": "Matched because Control contains STOP. A document is shared only with the recipients every part names. Left out of the result: SHARE and NORTH. The matched step requires these concepts in the result."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW//STOP",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "31786565e38bd3c4cc00eca1adc264fea1e6790a1b960833c502b15421305ba7": {
+      "argsSummary": "[[\"HIGH//SHARE NORTH, SOUTH\",\"LOW//HOLD\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "refused": true,
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "SHARE",
+            "confidence": "inferred",
+            "refused": true,
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "recipient",
+            "conceptId": "NORTH",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "recipient",
+            "conceptId": "SOUTH",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          }
+        ],
+        "errors": [
+          {
+            "affectedConcepts": [
+              {
+                "categoryId": "control",
+                "conceptId": "SHARE"
+              },
+              {
+                "categoryId": "control",
+                "conceptId": "HOLD"
+              }
+            ],
+            "categoryId": "control",
+            "id": "e1",
+            "kind": "rule",
+            "message": "A document is either shared or not shared.",
+            "ruleId": "one-control"
+          }
+        ],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "SHARE",
+              "HOLD"
+            ],
+            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. No matching step decides this category. Kept each contributing concept."
+          },
+          {
+            "categoryId": "recipient",
+            "concepts": [
+              "NORTH",
+              "SOUTH"
+            ],
+            "reason": "Found the concepts shared by every contributor with a participating list."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "HIGH"
+            ],
+            "reason": "Selected the highest severity."
+          }
+        ],
+        "notices": [],
+        "rendered": "HIGH//SHARE NORTH, SOUTH/HOLD",
+        "valid": false,
+        "warnings": []
+      }
+    },
     "48076e76aafac56f776009ed00d222b8868a3d3b0db1b9e35450736ed5bd9058": {
       "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
       "method": "aggregateAssertions",
@@ -184,6 +322,9 @@
             "categoryId": "kind",
             "concepts": [
               "HOLD"
+            ],
+            "leftOut": [
+              "ON"
             ],
             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Kept the highest-ranked distinct set of facts."
           }
@@ -240,7 +381,11 @@
             "concepts": [
               "HOLD"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Held until \"2040-01-01\" and Code 2. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+            "leftOut": [
+              "UNTIL",
+              "C2"
+            ],
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Held until \"2040-01-01\" and C2. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
@@ -333,6 +478,57 @@
         "warnings": []
       }
     },
+    "767d4c9f082cd8c339fe855489dfe6f37a8f111ddd083dfe1d14dd8be0de4b7e": {
+      "argsSummary": "[[\"LOW//SHARE NORTH\",\"LOW//SHARE SOUTH\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "HOLD",
+            "confidence": "inferred",
+            "source": "aggregate"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "HOLD"
+            ],
+            "leftOut": [
+              "SHARE",
+              "NORTH",
+              "SOUTH"
+            ],
+            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. Left out of the result: SHARE, NORTH and SOUTH. No matching step decides this category. Kept each contributing concept."
+          },
+          {
+            "categoryId": "recipient",
+            "reason": "No concept was shared across the participating lists. The fallback suppresses the ordinary rollup and removes this category's headers."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW//HOLD",
+        "valid": true,
+        "warnings": []
+      }
+    },
     "7cb8fb6cc2357bcf14c3bf8d089b26f58c0000dbdaea9b0687ce061df1c2fdf4": {
       "argsSummary": "[[\"LOW\",\"MED\"]]",
       "method": "aggregate",
@@ -394,7 +590,11 @@
             "concepts": [
               "SHARE"
             ],
-            "reason": "Matched because Control contains Shared with named recipients. A document is shared only with the recipients every part names. Left out of the result: South office and West office."
+            "leftOut": [
+              "SOUTH",
+              "WEST"
+            ],
+            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. Left out of the result: SOUTH and WEST. No matching step decides this category. Kept each contributing concept."
           },
           {
             "categoryId": "recipient",
@@ -438,11 +638,76 @@
             "concepts": [
               "ON"
             ],
+            "leftOut": [
+              "ON"
+            ],
             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
         "rendered": "ON 2051-12-05",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "a4b75e7e9e0eaa71da573fee85e258ff3bce9e073d6fa553bac16481eff509c7": {
+      "argsSummary": "[[\"HIGH//SHARE NORTH, SOUTH\",\"LOW\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "SHARE",
+            "confidence": "inferred",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "recipient",
+            "conceptId": "NORTH",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "recipient",
+            "conceptId": "SOUTH",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "SHARE"
+            ],
+            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. No matching step decides this category. Kept each contributing concept."
+          },
+          {
+            "categoryId": "recipient",
+            "concepts": [
+              "NORTH",
+              "SOUTH"
+            ],
+            "reason": "Found the concepts shared by every contributor with a participating list."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "HIGH"
+            ],
+            "reason": "Selected the highest severity."
+          }
+        ],
+        "notices": [],
+        "rendered": "HIGH//SHARE NORTH, SOUTH",
         "valid": true,
         "warnings": []
       }
@@ -618,6 +883,9 @@
             "concepts": [
               "HOLD"
             ],
+            "leftOut": [
+              "ON"
+            ],
             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2099-01-01\". Kept the highest-ranked distinct set of facts."
           }
         ],
@@ -646,6 +914,9 @@
           {
             "categoryId": "kind",
             "concepts": [
+              "ON"
+            ],
+            "leftOut": [
               "ON"
             ],
             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
@@ -718,6 +989,9 @@
             "categoryId": "kind",
             "concepts": [
               "HOLD"
+            ],
+            "leftOut": [
+              "ON"
             ],
             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Kept the highest-ranked distinct set of facts."
           }
@@ -853,6 +1127,9 @@
           {
             "categoryId": "kind",
             "concepts": [
+              "ON"
+            ],
+            "leftOut": [
               "ON"
             ],
             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."

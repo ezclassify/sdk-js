@@ -13,6 +13,11 @@
                     "items": { "type": "string" },
                     "type": "array"
                 },
+                "leftOut": {
+                    "description": "Ids of concepts some part holds that a rollup step left out of the result, in this category or in one the same pipeline lists. `reason` names the same concepts in words. Absent when nothing was left out.",
+                    "items": { "type": "string" },
+                    "type": "array"
+                },
                 "reason": {
                     "description": "Why these markings produced this outcome.",
                     "type": "string"
