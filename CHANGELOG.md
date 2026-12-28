@@ -7,21 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0-rc.0]
 
-`@ezclassify/rest-client` is the TypeScript client for an EzClassify REST
-deployment. It gives typed access to the scheme, guide, access and
-composed-context operations. It ships no engine: the server makes every marking
-and access decision.
+`@ezclassify/rest-client` is the JavaScript and TypeScript client for the
+EzClassify REST API. It runs in Node.js 22 and 24 and in browsers.
 
-- Pass assertions on unchanged. Every assertion in the result for a marking that
-  was not valid, or was not read completely, carries `refused: true`.
-  `access.check`, `render` and `collectNotices` throw `INVALID_INPUT` when given
-  one.
-- To show an unfinished marking, call `process` with an `outputFormat` and show
-  `rendered` beside `valid`.
-- Explanations of a combined marking list in `leftOut` the concepts that were left
-  out of the result.
-- Format views list in `phrases` the values a format writes together under a name
-  or written form of their own, with the text it writes.
+With it an application can validate a marking, combine several markings into
+one, scan text with a guide, translate between schemes, and check whether a
+person may read marked content.
+
+```sh
+npm install @ezclassify/rest-client@1.0.0-rc.0
+```
+
+To try it, start the Developer Runtime. It needs no license file and serves
+built-in sample rules:
+
+```sh
+docker run --rm -p 127.0.0.1:3000:8080 ghcr.io/ezclassify/dev:1.0.0-rc.0
+```
+
+Documentation: [Quickstart: Node & Server](https://ezclassify.com/docs/quickstart-server)
+
+Things to know:
+
+- The client contains no engine. It needs a running EzClassify Runtime.
+- An access check on a marking that is not valid throws an error instead of
+  returning a decision. Withhold the content when it does.
 
 ## [1.0.0]
 
