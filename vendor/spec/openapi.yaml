@@ -2881,8 +2881,8 @@ components:
           items:
             type: string
           description: >-
-            Ids of concepts some part holds in `categoryId` that a rollup step left out of the result. `reason` names
-            the same concepts in words. Absent when nothing was left out.
+            Ids of concepts some part holds that a rollup step left out of the result, in this category or in one the
+            same pipeline lists. `reason` names the same concepts in words. Absent when nothing was left out.
       required:
         - categoryId
         - reason
