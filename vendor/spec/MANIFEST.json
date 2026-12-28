@@ -1,15 +1,15 @@
 {
   "openapiVersion": "1.0.0-dev.30",
   "openapiSha256": "6c1c6cb3b56414737e9d0791fed27ab72ee689a348db368f8e68e0d5f150752e",
-  "specBundleSha256": "6be39676c293181c4e2a96df9c85e0b8c9a8e6942b923bb0a90a030a37b110af",
-  "specDigest": "3eb9b89538809c16601c86aacdae0f92b6c652d995c4b1193ce6504b251a712c",
-  "contractsSha": "5f3a8bb979e73e7a8493e1c772c232c590fa04a0",
+  "specBundleSha256": "49c41915f86cc42d386a3d50222017fdaa2c39279c21e1c0436b5ec5a7baf0d2",
+  "specDigest": "9dde3083dc5176301bf518e3c2b702942e6a918dfb511b9d6de4ca8984c0fa54",
+  "contractsSha": "44d7c758047def23432c16eb672792fcdc6ea409",
   "sourcePackages": {
     "@ezclassify/openapi": "1.0.0-dev.30",
     "@ezclassify/schemas": "1.0.0-dev.30",
     "@ezclassify/conformance": "1.0.0-dev.30"
   },
-  "generatedAt": "2026-12-28T15:04:44.000Z",
+  "generatedAt": "2026-12-28T18:21:25.000Z",
   "generators": {},
   "generatedPaths": []
 }

@@ -676,50 +676,6 @@
       "expectedOutcome": "all profiles agree"
     }
   ],
-  "case-32": [
-    {
-      "clauseId": "case-32-clause-01",
-      "expectedAssertionId": "case-32-expected-01",
-      "operation": "cliDocument",
-      "fixtureScope": "case-32",
-      "expectedOutcome": "audit pending accepted denial remediation and revision replay"
-    },
-    {
-      "clauseId": "case-32-clause-02",
-      "expectedAssertionId": "case-32-expected-02",
-      "operation": "cliDocument",
-      "fixtureScope": "case-32",
-      "expectedOutcome": "local and remote JSON agree"
-    },
-    {
-      "clauseId": "case-32-clause-03",
-      "expectedAssertionId": "case-32-expected-03",
-      "operation": "cliDocument",
-      "fixtureScope": "case-32",
-      "expectedOutcome": "exit code 0 is sufficient or granted"
-    },
-    {
-      "clauseId": "case-32-clause-04",
-      "expectedAssertionId": "case-32-expected-04",
-      "operation": "cliDocument",
-      "fixtureScope": "case-32",
-      "expectedOutcome": "exit code 1 is authoritative failure"
-    },
-    {
-      "clauseId": "case-32-clause-05",
-      "expectedAssertionId": "case-32-expected-05",
-      "operation": "cliDocument",
-      "fixtureScope": "case-32",
-      "expectedOutcome": "exit code 2 is operational or stale"
-    },
-    {
-      "clauseId": "case-32-clause-06",
-      "expectedAssertionId": "case-32-expected-06",
-      "operation": "cliDocument",
-      "fixtureScope": "case-32",
-      "expectedOutcome": "exit code 3 is indeterminate or projected-only"
-    }
-  ],
   "case-34": [
     {
       "clauseId": "case-34-clause-01",
