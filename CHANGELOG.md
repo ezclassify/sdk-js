@@ -25,7 +25,7 @@ and access decision.
 
 ## [1.0.0]
 
-The first public release. A typed HTTP client for a running EzClassify REST
+The first official release. A typed HTTP client for a running EzClassify REST
 deployment, covering the scheme, guide, access, and composed-context operations,
 including recording a person's decision on a guide finding. It ships no
 engine: every classification answer comes from the server.
