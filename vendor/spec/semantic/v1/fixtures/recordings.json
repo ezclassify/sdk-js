@@ -12779,393 +12779,6 @@
         }
       }
     },
-    "case-32": {
-      "execution": "rust-engine:cliDocument",
-      "output": {
-        "resolution": {
-          "artifacts": [
-            {
-              "id": "ref-scheme-1",
-              "kind": "scheme",
-              "version": "1.0.0"
-            },
-            {
-              "id": "ref-guide-1",
-              "kind": "guide",
-              "version": "1.0.0"
-            },
-            {
-              "id": "ref-scheme-1-access-rules",
-              "kind": "access",
-              "version": "1.0.0"
-            }
-          ],
-          "contextId": "ref-scheme-1",
-          "resolvedVersion": "1.0.0"
-        },
-        "responseProjection": {
-          "counts": {
-            "evidenceSpans": 1,
-            "guideUnits": 2,
-            "nominations": 1
-          },
-          "detailsComplete": false,
-          "omittedFields": [
-            "/result/guideAssessment/determinedRequiredWhole/detail",
-            "/result/guideAssessment/evaluation/manualSelections/*/evidence/*/matched",
-            "/result/guideAssessment/evaluation/nominations/*/evidence/*/matched",
-            "/result/guideAssessment/evaluation/supportCatalog/*/evidence/*/matched",
-            "/result/guideAssessment/evaluation/units/*/determined/detail",
-            "/result/guideAssessment/evaluation/units/*/projected/detail",
-            "/result/guideAssessment/projectedRequiredWhole/detail",
-            "/result/parts/*/text",
-            "/result/unmarkedSpans/*/text"
-          ],
-          "profile": "standard"
-        },
-        "result": {
-          "documentDigest": "sha256:72951c60e8fca5fddd2e2fb93fe55418dd6d10b0c9df10046c79fca402db4fb1",
-          "guideAssessment": {
-            "acceptedCount": 0,
-            "determinedRequiredWhole": null,
-            "determinedWholeCoverage": null,
-            "evaluation": {
-              "acceptedFindingIds": [],
-              "determinations": [],
-              "documentDigest": "sha256:72951c60e8fca5fddd2e2fb93fe55418dd6d10b0c9df10046c79fca402db4fb1",
-              "limitations": [],
-              "manualSelections": [],
-              "nominations": [
-                {
-                  "covered": false,
-                  "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
-                  "evidence": [
-                    {
-                      "end": 8,
-                      "offsetEncoding": "utf-8-bytes",
-                      "rule": {
-                        "artifact": {
-                          "id": "ref-guide-1",
-                          "kind": "guide",
-                          "version": "1.0.0"
-                        },
-                        "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
-                        "ruleId": "rule-high"
-                      },
-                      "start": 0
-                    }
-                  ],
-                  "findingId": "sha256:a0b8203c123dfb6846e52492a49c7b62a6bb6284735fd761f5dfea0185cefbcc",
-                  "origin": "lexical",
-                  "passage": {
-                    "end": 13,
-                    "start": 0,
-                    "text": "critical data"
-                  },
-                  "proposedAssertions": [
-                    {
-                      "categoryId": "level",
-                      "conceptId": "HIGH"
-                    }
-                  ],
-                  "proposedRendered": "HIGH",
-                  "rule": {
-                    "artifact": {
-                      "id": "ref-guide-1",
-                      "kind": "guide",
-                      "version": "1.0.0"
-                    },
-                    "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
-                    "ruleId": "rule-high"
-                  },
-                  "ruleName": "High Sensitivity",
-                  "unitId": "unmarked-1"
-                }
-              ],
-              "rejectedFindingIds": [],
-              "supportCatalog": [
-                {
-                  "assertion": {
-                    "categoryId": "level",
-                    "conceptId": "HIGH"
-                  },
-                  "evidence": [
-                    {
-                      "end": 8,
-                      "offsetEncoding": "utf-8-bytes",
-                      "rule": {
-                        "artifact": {
-                          "id": "ref-guide-1",
-                          "kind": "guide",
-                          "version": "1.0.0"
-                        },
-                        "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
-                        "ruleId": "rule-high"
-                      },
-                      "start": 0
-                    }
-                  ],
-                  "factReferences": [
-                    {
-                      "factId": "sha256:a0b8203c123dfb6846e52492a49c7b62a6bb6284735fd761f5dfea0185cefbcc",
-                      "kind": "projected-finding"
-                    }
-                  ],
-                  "rules": [
-                    {
-                      "artifact": {
-                        "id": "ref-guide-1",
-                        "kind": "guide",
-                        "version": "1.0.0"
-                      },
-                      "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
-                      "ruleId": "rule-high"
-                    }
-                  ],
-                  "supportId": "sha256:501b3d7673879eba184e9bd4e210b8ea1ee4a61a995fd1074396cffb5b7fbbae"
-                }
-              ],
-              "units": [
-                {
-                  "determined": null,
-                  "end": 13,
-                  "projected": {
-                    "assertions": [
-                      {
-                        "categoryId": "level",
-                        "conceptId": "HIGH",
-                        "confidence": "certain",
-                        "source": "guide"
-                      }
-                    ],
-                    "basis": [],
-                    "computedRules": [],
-                    "directRules": [
-                      {
-                        "artifact": {
-                          "id": "ref-guide-1",
-                          "kind": "guide",
-                          "version": "1.0.0"
-                        },
-                        "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
-                        "ruleId": "rule-high"
-                      }
-                    ],
-                    "errors": [],
-                    "overriddenRules": [],
-                    "rendered": "HIGH",
-                    "supportIds": [
-                      "sha256:501b3d7673879eba184e9bd4e210b8ea1ee4a61a995fd1074396cffb5b7fbbae"
-                    ],
-                    "surfaces": [],
-                    "valid": true,
-                    "warnings": []
-                  },
-                  "start": 0,
-                  "unitId": "document"
-                },
-                {
-                  "determined": null,
-                  "end": 13,
-                  "projected": {
-                    "assertions": [
-                      {
-                        "categoryId": "level",
-                        "conceptId": "HIGH",
-                        "confidence": "certain",
-                        "source": "guide"
-                      }
-                    ],
-                    "basis": [],
-                    "computedRules": [],
-                    "directRules": [
-                      {
-                        "artifact": {
-                          "id": "ref-guide-1",
-                          "kind": "guide",
-                          "version": "1.0.0"
-                        },
-                        "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
-                        "ruleId": "rule-high"
-                      }
-                    ],
-                    "errors": [],
-                    "overriddenRules": [],
-                    "rendered": "HIGH",
-                    "supportIds": [
-                      "sha256:501b3d7673879eba184e9bd4e210b8ea1ee4a61a995fd1074396cffb5b7fbbae"
-                    ],
-                    "surfaces": [],
-                    "valid": true,
-                    "warnings": []
-                  },
-                  "start": 0,
-                  "unitId": "unmarked-1"
-                }
-              ],
-              "unresolvedFindingIds": [
-                "sha256:a0b8203c123dfb6846e52492a49c7b62a6bb6284735fd761f5dfea0185cefbcc"
-              ]
-            },
-            "evidenceSpanCount": 1,
-            "guides": [
-              {
-                "id": "ref-guide-1",
-                "kind": "guide",
-                "name": "Reference Guide 1",
-                "version": "1.0.0"
-              }
-            ],
-            "nominationCount": 1,
-            "projectedRequiredWhole": {
-              "assertions": [
-                {
-                  "categoryId": "level",
-                  "conceptId": "HIGH",
-                  "confidence": "certain",
-                  "source": "guide"
-                }
-              ],
-              "basis": [],
-              "computedRules": [],
-              "directRules": [
-                {
-                  "artifact": {
-                    "id": "ref-guide-1",
-                    "kind": "guide",
-                    "version": "1.0.0"
-                  },
-                  "ruleDigest": "sha256:31a637e4f249733ae655416a3e53a2a9a77b270d6fb26bf121aa476498753d5d",
-                  "ruleId": "rule-high"
-                }
-              ],
-              "errors": [],
-              "overriddenRules": [],
-              "rendered": "HIGH",
-              "supportIds": [
-                "sha256:501b3d7673879eba184e9bd4e210b8ea1ee4a61a995fd1074396cffb5b7fbbae"
-              ],
-              "surfaces": [],
-              "valid": true,
-              "warnings": []
-            },
-            "projectedWholeCoverage": {
-              "covered": false,
-              "excess": [],
-              "excessLabels": [],
-              "explanations": [
-                {
-                  "categoryId": "level",
-                  "concepts": [
-                    "HIGH"
-                  ],
-                  "reason": "Selected the highest severity."
-                }
-              ],
-              "missing": [
-                {
-                  "categoryId": "level",
-                  "conceptId": "HIGH",
-                  "confidence": "certain",
-                  "source": "guide"
-                }
-              ],
-              "missingLabels": [
-                "HIGH"
-              ],
-              "rendered": "HIGH"
-            },
-            "rejectedCount": 0,
-            "status": "pending-determination",
-            "unitCoverage": [
-              {
-                "determinedCoverage": null,
-                "projectedCoverage": {
-                  "covered": false,
-                  "excess": [],
-                  "excessLabels": [],
-                  "explanations": [
-                    {
-                      "categoryId": "level",
-                      "concepts": [
-                        "HIGH"
-                      ],
-                      "reason": "Selected the highest severity."
-                    }
-                  ],
-                  "missing": [
-                    {
-                      "categoryId": "level",
-                      "conceptId": "HIGH",
-                      "confidence": "certain",
-                      "source": "guide"
-                    }
-                  ],
-                  "missingLabels": [
-                    "HIGH"
-                  ],
-                  "rendered": "HIGH"
-                },
-                "unitId": "document"
-              },
-              {
-                "determinedCoverage": null,
-                "projectedCoverage": {
-                  "covered": false,
-                  "excess": [],
-                  "excessLabels": [],
-                  "explanations": [
-                    {
-                      "categoryId": "level",
-                      "concepts": [
-                        "HIGH"
-                      ],
-                      "reason": "Selected the highest severity."
-                    }
-                  ],
-                  "missing": [
-                    {
-                      "categoryId": "level",
-                      "conceptId": "HIGH",
-                      "confidence": "certain",
-                      "source": "guide"
-                    }
-                  ],
-                  "missingLabels": [
-                    "HIGH"
-                  ],
-                  "rendered": "HIGH"
-                },
-                "unitId": "unmarked-1"
-              }
-            ],
-            "unresolvedCount": 1
-          },
-          "limitations": [],
-          "markingRequirements": {
-            "part": true,
-            "whole": false
-          },
-          "overallVerdict": "unmarked",
-          "parts": [],
-          "proceduralFlags": [
-            "unmarked-text-present"
-          ],
-          "unmarkedSpans": [
-            {
-              "end": 13,
-              "start": 0,
-              "unitId": "unmarked-1"
-            }
-          ],
-          "vocabulary": null,
-          "whole": null,
-          "wholeCoversParts": null,
-          "wholeValidation": null,
-          "wholes": []
-        }
-      }
-    },
     "case-34": {
       "execution": "rust-engine:auditDocument",
       "output": {
@@ -13340,24 +12953,28 @@
                 "categoryId": "level",
                 "conceptId": "LOW",
                 "confidence": "certain",
+                "refused": true,
                 "source": "parse"
               },
               {
                 "categoryId": "share",
                 "conceptId": "ALPHA",
                 "confidence": "certain",
+                "refused": true,
                 "source": "parse"
               },
               {
                 "categoryId": "share",
                 "conceptId": "BRAVO",
                 "confidence": "certain",
+                "refused": true,
                 "source": "parse"
               },
               {
                 "categoryId": "share",
                 "conceptId": "CHARLIE",
                 "confidence": "certain",
+                "refused": true,
                 "source": "parse"
               }
             ],
@@ -24112,7 +23729,10 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "leftOut": [
+                    "ENDS_ON"
+                  ],
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",
@@ -24741,7 +24361,10 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "leftOut": [
+                          "ENDS_ON"
+                        ],
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -25026,7 +24649,10 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "leftOut": [
+                          "ENDS_ON"
+                        ],
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -25893,7 +25519,10 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "leftOut": [
+                    "ENDS_ON"
+                  ],
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",
@@ -37661,7 +37290,10 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "leftOut": [
+                    "ENDS_ON"
+                  ],
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2045-01-01\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",
@@ -38361,7 +37993,10 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "leftOut": [
+                          "ENDS_ON"
+                        ],
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2045-01-01\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -38673,7 +38308,10 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "leftOut": [
+                          "ENDS_ON"
+                        ],
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2045-01-01\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -39679,7 +39317,10 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "leftOut": [
+                    "ENDS_ON"
+                  ],
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2045-01-01\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",
@@ -40256,7 +39897,10 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "leftOut": [
+                    "ENDS_ON"
+                  ],
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",
@@ -40996,7 +40640,10 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "leftOut": [
+                          "ENDS_ON"
+                        ],
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -41309,7 +40956,10 @@
                         "concepts": [
                           "ENDS_ON"
                         ],
-                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                        "leftOut": [
+                          "ENDS_ON"
+                        ],
+                        "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                       },
                       {
                         "categoryId": "level",
@@ -42219,7 +41869,10 @@
                   "concepts": [
                     "ENDS_ON"
                   ],
-                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                  "leftOut": [
+                    "ENDS_ON"
+                  ],
+                  "reason": "This step applies unconditionally. The rule that lasts longest decides how long the marking lasts. Left out of the result: Ends on a date \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                 },
                 {
                   "categoryId": "level",
@@ -42528,12 +42181,14 @@
                   "categoryId": "level",
                   "conceptId": "HIGH",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide"
                 },
                 {
                   "categoryId": "source",
                   "conceptId": "SOURCE",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide",
                   "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
                 },
@@ -42541,6 +42196,7 @@
                   "categoryId": "lasts",
                   "conceptId": "ENDS_ON",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide",
                   "value": "2036-12-05"
                 },
@@ -42548,6 +42204,7 @@
                   "categoryId": "lasts",
                   "conceptId": "ENDS_WHEN",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide",
                   "value": "completion of the relocation"
                 }
@@ -42645,11 +42302,6 @@
                       "id": "e1",
                       "kind": "single-category",
                       "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
-                    },
-                    {
-                      "id": "e2",
-                      "kind": "invalid-render",
-                      "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
                     }
                   ],
                   "label": "Authority",
@@ -42679,6 +42331,7 @@
                   "categoryId": "level",
                   "conceptId": "HIGH",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide"
                 }
               ],
@@ -43046,12 +42699,14 @@
                         "categoryId": "level",
                         "conceptId": "HIGH",
                         "confidence": "certain",
+                        "refused": true,
                         "source": "guide"
                       },
                       {
                         "categoryId": "source",
                         "conceptId": "SOURCE",
                         "confidence": "certain",
+                        "refused": true,
                         "source": "guide",
                         "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
                       },
@@ -43059,6 +42714,7 @@
                         "categoryId": "lasts",
                         "conceptId": "ENDS_ON",
                         "confidence": "certain",
+                        "refused": true,
                         "source": "guide",
                         "value": "2036-12-05"
                       },
@@ -43066,6 +42722,7 @@
                         "categoryId": "lasts",
                         "conceptId": "ENDS_WHEN",
                         "confidence": "certain",
+                        "refused": true,
                         "source": "guide",
                         "value": "completion of the relocation"
                       }
@@ -43163,11 +42820,6 @@
                             "id": "e1",
                             "kind": "single-category",
                             "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
-                          },
-                          {
-                            "id": "e2",
-                            "kind": "invalid-render",
-                            "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
                           }
                         ],
                         "label": "Authority",
@@ -43186,12 +42838,14 @@
                         "categoryId": "level",
                         "conceptId": "HIGH",
                         "confidence": "certain",
+                        "refused": true,
                         "source": "guide"
                       },
                       {
                         "categoryId": "source",
                         "conceptId": "SOURCE",
                         "confidence": "certain",
+                        "refused": true,
                         "source": "guide",
                         "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
                       },
@@ -43199,6 +42853,7 @@
                         "categoryId": "lasts",
                         "conceptId": "ENDS_ON",
                         "confidence": "certain",
+                        "refused": true,
                         "source": "guide",
                         "value": "2036-12-05"
                       },
@@ -43206,6 +42861,7 @@
                         "categoryId": "lasts",
                         "conceptId": "ENDS_WHEN",
                         "confidence": "certain",
+                        "refused": true,
                         "source": "guide",
                         "value": "completion of the relocation"
                       }
@@ -43303,11 +42959,6 @@
                             "id": "e1",
                             "kind": "single-category",
                             "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
-                          },
-                          {
-                            "id": "e2",
-                            "kind": "invalid-render",
-                            "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
                           }
                         ],
                         "label": "Authority",
@@ -43488,12 +43139,14 @@
                   "categoryId": "level",
                   "conceptId": "HIGH",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide"
                 },
                 {
                   "categoryId": "source",
                   "conceptId": "SOURCE",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide",
                   "value": "Reference Records Guide, Reference Records Office, dated 20260602, items 3.1, 3.3"
                 },
@@ -43501,6 +43154,7 @@
                   "categoryId": "lasts",
                   "conceptId": "ENDS_ON",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide",
                   "value": "2036-12-05"
                 },
@@ -43508,6 +43162,7 @@
                   "categoryId": "lasts",
                   "conceptId": "ENDS_WHEN",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide",
                   "value": "completion of the relocation"
                 }
@@ -43605,11 +43260,6 @@
                       "id": "e1",
                       "kind": "single-category",
                       "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
-                    },
-                    {
-                      "id": "e2",
-                      "kind": "invalid-render",
-                      "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
                     }
                   ],
                   "label": "Authority",
@@ -43639,6 +43289,7 @@
                   "categoryId": "level",
                   "conceptId": "HIGH",
                   "confidence": "certain",
+                  "refused": true,
                   "source": "guide"
                 }
               ],
@@ -43669,6 +43320,7 @@
                       "categoryId": "level",
                       "conceptId": "HIGH",
                       "confidence": "certain",
+                      "refused": true,
                       "source": "guide"
                     }
                   ],
@@ -43695,6 +43347,7 @@
                       "categoryId": "level",
                       "conceptId": "HIGH",
                       "confidence": "certain",
+                      "refused": true,
                       "source": "guide"
                     }
                   ],

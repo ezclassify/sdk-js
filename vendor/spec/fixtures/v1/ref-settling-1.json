@@ -151,7 +151,7 @@
     },
     "rules": [
       {
-        "action": "require",
+        "action": "add",
         "category": "handling",
         "explanation": "A HIGH marking is sealed.",
         "id": "high-is-sealed",

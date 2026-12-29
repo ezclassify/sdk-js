@@ -103,6 +103,7 @@
             "categoryId": "origin",
             "conceptId": "ORIG",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "ABCXYZ"
           }
@@ -340,6 +341,7 @@
             "categoryId": "origin",
             "conceptId": "ORIG",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "ABCXYZ"
           }
@@ -462,6 +464,7 @@
             "categoryId": "origin",
             "conceptId": "ORIG",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "ABCXYZ"
           }
@@ -565,6 +568,7 @@
             "categoryId": "origin",
             "conceptId": "ORIG",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "ABCXYZ"
           }

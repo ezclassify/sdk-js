@@ -2,6 +2,48 @@
   "engineVersion": "1.0.0-dev.30",
   "openapiVersion": "1.0.0-dev.30",
   "responses": {
+    "0a18f01c9322fa0e4aaa8d47b54daf2cbc888e946e33d1c0cf198620940d84cb": {
+      "argsSummary": "[[\"LOW//ALL\",\"LOW//NORTH\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "NORTH",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "site",
+            "concepts": [
+              "NORTH"
+            ],
+            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW//NORTH",
+        "valid": true,
+        "warnings": []
+      }
+    },
     "170ad1137731cea5a5d1c8a51d2de2070ad2c6153bb00f0086f96518ee2691db": {
       "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
       "method": "aggregateAssertions",
@@ -12,24 +54,28 @@
             "categoryId": "kind",
             "conceptId": "HOLD",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "until",
             "conceptId": "NO_END",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "code",
             "conceptId": "C1",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "code",
             "conceptId": "C2",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           }
         ],
@@ -49,11 +95,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Code allows one value; C1 and C2 were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -81,6 +122,7 @@
             "categoryId": "kind",
             "conceptId": "ON",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "2051-12-05"
           },
@@ -88,12 +130,14 @@
             "categoryId": "kind",
             "conceptId": "HOLD",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "until",
             "conceptId": "UNTIL",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "2050-12-31"
           },
@@ -101,6 +145,7 @@
             "categoryId": "code",
             "conceptId": "C1",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           }
         ],
@@ -121,11 +166,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Kind allows one value; ON \"2051-12-05\" and HOLD were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -140,6 +180,144 @@
         ],
         "notices": [],
         "rendered": "[unrepresentable:unframable]",
+        "valid": false,
+        "warnings": []
+      }
+    },
+    "29f109aba9f5bf1d9ace616614c73645a6001660e4a1a699aac41efc57bd7080": {
+      "argsSummary": "[[\"LOW//SHARE NORTH\",\"LOW//STOP\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "STOP",
+            "confidence": "inferred",
+            "source": "aggregate"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "STOP"
+            ],
+            "leftOut": [
+              "SHARE",
+              "NORTH"
+            ],
+            "reason": "Matched because Control contains STOP. A document is shared only with the recipients every part names. Left out of the result: SHARE and NORTH. The matched step requires these concepts in the result."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW//STOP",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "31786565e38bd3c4cc00eca1adc264fea1e6790a1b960833c502b15421305ba7": {
+      "argsSummary": "[[\"HIGH//SHARE NORTH, SOUTH\",\"LOW//HOLD\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "refused": true,
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "SHARE",
+            "confidence": "inferred",
+            "refused": true,
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "recipient",
+            "conceptId": "NORTH",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "recipient",
+            "conceptId": "SOUTH",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          }
+        ],
+        "errors": [
+          {
+            "affectedConcepts": [
+              {
+                "categoryId": "control",
+                "conceptId": "SHARE"
+              },
+              {
+                "categoryId": "control",
+                "conceptId": "HOLD"
+              }
+            ],
+            "categoryId": "control",
+            "id": "e1",
+            "kind": "rule",
+            "message": "A document is either shared or not shared.",
+            "ruleId": "one-control"
+          }
+        ],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "SHARE",
+              "HOLD"
+            ],
+            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. No matching step decides this category. Kept each contributing concept."
+          },
+          {
+            "categoryId": "recipient",
+            "concepts": [
+              "NORTH",
+              "SOUTH"
+            ],
+            "reason": "Found the concepts shared by every contributor with a participating list."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "HIGH"
+            ],
+            "reason": "Selected the highest severity."
+          }
+        ],
+        "notices": [],
+        "rendered": "HIGH//SHARE NORTH, SOUTH/HOLD",
         "valid": false,
         "warnings": []
       }
@@ -177,7 +355,10 @@
             "concepts": [
               "HOLD"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept the highest-ranked distinct set of facts."
+            "leftOut": [
+              "ON"
+            ],
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Kept the highest-ranked distinct set of facts."
           }
         ],
         "notices": [],
@@ -232,11 +413,86 @@
             "concepts": [
               "HOLD"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+            "leftOut": [
+              "UNTIL",
+              "C2"
+            ],
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Held until \"2040-01-01\" and C2. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
         "rendered": "HOLD/UNTIL 2050-12-31/C1",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "5d9c4ab3991317bde3b88350bc23e05d2e0ef24146326c653266896b0c5acbb7": {
+      "argsSummary": "[[\"LOW//ALL\",\"LOW//NORTH, SOUTH, WEST\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "ALL",
+            "confidence": "inferred",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "NORTH",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "site-groups"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "SOUTH",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "site-groups"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "WEST",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "site-groups"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "site",
+            "concepts": [
+              "NORTH",
+              "SOUTH",
+              "WEST",
+              "ALL"
+            ],
+            "leftOut": [
+              "NORTH",
+              "SOUTH",
+              "WEST"
+            ],
+            "reason": "Kept the concepts shared by every participating input after rollup preparation. ALL consumes its members when markings are combined. Left out of the result: NORTH, SOUTH and WEST."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW//ALL",
         "valid": true,
         "warnings": []
       }
@@ -325,6 +581,57 @@
         "warnings": []
       }
     },
+    "767d4c9f082cd8c339fe855489dfe6f37a8f111ddd083dfe1d14dd8be0de4b7e": {
+      "argsSummary": "[[\"LOW//SHARE NORTH\",\"LOW//SHARE SOUTH\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "HOLD",
+            "confidence": "inferred",
+            "source": "aggregate"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "HOLD"
+            ],
+            "leftOut": [
+              "SHARE",
+              "NORTH",
+              "SOUTH"
+            ],
+            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. Left out of the result: SHARE, NORTH and SOUTH. No matching step decides this category. Kept each contributing concept."
+          },
+          {
+            "categoryId": "recipient",
+            "reason": "No concept was shared across the participating lists. The fallback suppresses the ordinary rollup and removes this category's headers."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW//HOLD",
+        "valid": true,
+        "warnings": []
+      }
+    },
     "7cb8fb6cc2357bcf14c3bf8d089b26f58c0000dbdaea9b0687ce061df1c2fdf4": {
       "argsSummary": "[[\"LOW\",\"MED\"]]",
       "method": "aggregate",
@@ -354,6 +661,183 @@
         "warnings": []
       }
     },
+    "8298170c48e4fc612fd200ca4f846f7894a6a2028e5d6a1bc69c1ffb5d9124a9": {
+      "argsSummary": "[[\"HIGH//SHARE NORTH, SOUTH\",\"LOW//SHARE NORTH, WEST\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "SHARE",
+            "confidence": "inferred",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "recipient",
+            "conceptId": "NORTH",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "SHARE"
+            ],
+            "leftOut": [
+              "SOUTH",
+              "WEST"
+            ],
+            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. Left out of the result: SOUTH and WEST. No matching step decides this category. Kept each contributing concept."
+          },
+          {
+            "categoryId": "recipient",
+            "concepts": [
+              "NORTH"
+            ],
+            "reason": "Found the concepts shared by every contributor with a participating list."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "HIGH"
+            ],
+            "reason": "Selected the highest severity."
+          }
+        ],
+        "notices": [],
+        "rendered": "HIGH//SHARE NORTH",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "8d0e1e5c2b85b4727d0f2a513e44ee5b8a238097cd1733063e0f5f6da999f8aa": {
+      "argsSummary": "[[\"LOW//NORTH, ALL\",\"LOW//NORTH, ALL\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "ALL",
+            "confidence": "inferred",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "NORTH",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "site-groups"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "SOUTH",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "site-groups"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "WEST",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "site-groups"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "site",
+            "concepts": [
+              "NORTH",
+              "SOUTH",
+              "WEST",
+              "ALL"
+            ],
+            "leftOut": [
+              "NORTH"
+            ],
+            "reason": "Kept the concepts shared by every participating input after rollup preparation. ALL consumes its members when markings are combined. Left out of the result: NORTH."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW//ALL",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "91f22b9b2ddc5604523dd5d05293a68d8e7d4eae0fb99a740ab96ad46c626b4e": {
+      "argsSummary": "[[\"HIGH//DRAFT\",\"LOW//HOLD\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "HOLD",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "HOLD"
+            ],
+            "leftOut": [
+              "DRAFT"
+            ],
+            "reason": "This step applies unconditionally. A document is shared only with the recipients every part names. Left out of the result: DRAFT. The step excludes these concepts from every category at the end of the rollup. Combined the concepts from all contributors before the final exclusions."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "HIGH"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "note",
+            "reason": "Kept every distinct value from the participating inputs."
+          }
+        ],
+        "notices": [],
+        "rendered": "HIGH//HOLD",
+        "valid": true,
+        "warnings": []
+      }
+    },
     "974583741d2eb1e4f53c026ffbd633eb57816dbb10321b0ef45c9fed256a19b8": {
       "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"ON\",\"confidence\":\"certain\",\"source\":\"use...",
       "method": "aggregateAssertions",
@@ -375,11 +859,165 @@
             "concepts": [
               "ON"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+            "leftOut": [
+              "ON"
+            ],
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
         "rendered": "ON 2051-12-05",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "a2e747a5b41f29be7f2939643e913459c8a3f98e52522cdc65b0fd062195587f": {
+      "argsSummary": "[[\"LOW//COAST\",\"LOW//SOUTH, WEST\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "site",
+            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "a4b75e7e9e0eaa71da573fee85e258ff3bce9e073d6fa553bac16481eff509c7": {
+      "argsSummary": "[[\"HIGH//SHARE NORTH, SOUTH\",\"LOW\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "SHARE",
+            "confidence": "inferred",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "recipient",
+            "conceptId": "NORTH",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "recipient",
+            "conceptId": "SOUTH",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "SHARE"
+            ],
+            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. No matching step decides this category. Kept each contributing concept."
+          },
+          {
+            "categoryId": "recipient",
+            "concepts": [
+              "NORTH",
+              "SOUTH"
+            ],
+            "reason": "Found the concepts shared by every contributor with a participating list."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "HIGH"
+            ],
+            "reason": "Selected the highest severity."
+          }
+        ],
+        "notices": [],
+        "rendered": "HIGH//SHARE NORTH, SOUTH",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "ba2d744014ff4a8c965eb2b24fa0967f168be345a97ada262b92e3b9da333e28": {
+      "argsSummary": "[[\"LOW//PAIR\",\"LOW//NORTH, SOUTH\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "NORTH",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "SOUTH",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "PAIR",
+            "confidence": "inferred",
+            "source": "aggregate"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "site",
+            "concepts": [
+              "NORTH",
+              "SOUTH",
+              "PAIR"
+            ],
+            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW//NORTH, SOUTH, PAIR",
         "valid": true,
         "warnings": []
       }
@@ -394,12 +1032,14 @@
             "categoryId": "kind",
             "conceptId": "HOLD",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "until",
             "conceptId": "UNTIL",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "2050-12-31"
           },
@@ -407,12 +1047,14 @@
             "categoryId": "code",
             "conceptId": "C1",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "code",
             "conceptId": "C2",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           }
         ],
@@ -432,11 +1074,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Code allows one value; C1 and C2 were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -464,6 +1101,7 @@
             "categoryId": "kind",
             "conceptId": "ON",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "2036-12-05"
           },
@@ -471,6 +1109,7 @@
             "categoryId": "kind",
             "conceptId": "ON",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "2051-12-05"
           },
@@ -478,6 +1117,7 @@
             "categoryId": "until",
             "conceptId": "UNTIL",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "2060-01-01"
           }
@@ -500,11 +1140,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Kind allows one value; ON \"2036-12-05\" and ON \"2051-12-05\" were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `ON`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -548,7 +1183,10 @@
             "concepts": [
               "HOLD"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept the highest-ranked distinct set of facts."
+            "leftOut": [
+              "ON"
+            ],
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2099-01-01\". Kept the highest-ranked distinct set of facts."
           }
         ],
         "notices": [],
@@ -578,7 +1216,10 @@
             "concepts": [
               "ON"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+            "leftOut": [
+              "ON"
+            ],
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
@@ -649,7 +1290,10 @@
             "concepts": [
               "HOLD"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Kept the highest-ranked distinct set of facts."
+            "leftOut": [
+              "ON"
+            ],
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Kept the highest-ranked distinct set of facts."
           }
         ],
         "notices": [],
@@ -668,6 +1312,7 @@
             "categoryId": "kind",
             "conceptId": "ON",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "2051-12-05"
           },
@@ -675,12 +1320,14 @@
             "categoryId": "kind",
             "conceptId": "HOLD",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "until",
             "conceptId": "UNTIL",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "2050-12-31"
           },
@@ -688,6 +1335,7 @@
             "categoryId": "code",
             "conceptId": "C1",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           }
         ],
@@ -708,11 +1356,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Kind allows one value; ON \"2051-12-05\" and HOLD were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -728,6 +1371,53 @@
         "notices": [],
         "rendered": "[unrepresentable:unframable]",
         "valid": false,
+        "warnings": []
+      }
+    },
+    "dd8693e609441bc2b7c39b059bc6e66afb2eeed079bc51fb979147c4a18564f4": {
+      "argsSummary": "[[\"HIGH//SHARE NORTH, SOUTH/AGREE\",\"LOW//AGREE\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "HIGH",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "control",
+            "conceptId": "AGREE",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "control",
+            "concepts": [
+              "AGREE"
+            ],
+            "leftOut": [
+              "SHARE",
+              "NORTH",
+              "SOUTH"
+            ],
+            "reason": "Matched because Control contains AGREE. A document is shared only with the recipients every part names. Left out of the result: SHARE, NORTH and SOUTH. Found the concepts shared by every contributor with a participating list."
+          },
+          {
+            "categoryId": "level",
+            "concepts": [
+              "HIGH"
+            ],
+            "reason": "Selected the highest severity."
+          }
+        ],
+        "notices": [],
+        "rendered": "HIGH//AGREE",
+        "valid": true,
         "warnings": []
       }
     },
@@ -781,7 +1471,10 @@
             "concepts": [
               "ON"
             ],
-            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+            "leftOut": [
+              "ON"
+            ],
+            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
           }
         ],
         "notices": [],
@@ -842,12 +1535,14 @@
             "categoryId": "kind",
             "conceptId": "HOLD",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "until",
             "conceptId": "UNTIL",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "2050-12-31"
           },
@@ -855,12 +1550,14 @@
             "categoryId": "code",
             "conceptId": "C1",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "code",
             "conceptId": "C2",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           }
         ],
@@ -880,11 +1577,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Code allows one value; C1 and C2 were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -912,18 +1604,21 @@
             "categoryId": "kind",
             "conceptId": "OPEN",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "kind",
             "conceptId": "HOLD",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "until",
             "conceptId": "UNTIL",
             "confidence": "certain",
+            "refused": true,
             "source": "user",
             "value": "2050-12-31"
           },
@@ -931,6 +1626,7 @@
             "categoryId": "code",
             "conceptId": "C1",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           }
         ],
@@ -950,11 +1646,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Kind allows one value; OPEN and HOLD were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `OPEN` (unframable): `kind`: this field was given 2 values (`OPEN`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [

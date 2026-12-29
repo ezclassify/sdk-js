@@ -312,6 +312,7 @@
             "categoryId": "keep",
             "conceptId": "KEEP_7Y",
             "confidence": "certain",
+            "refused": true,
             "source": "parse"
           }
         ],

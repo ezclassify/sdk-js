@@ -1,0 +1,286 @@
+{
+  "scheme": {
+    "data": {
+      "categories": [
+        {
+          "id": "level",
+          "label": "Level",
+          "position": 0,
+          "rollup": "max",
+          "single": true
+        },
+        {
+          "id": "control",
+          "label": "Control",
+          "position": 1,
+          "rollup": "pipeline"
+        },
+        {
+          "id": "recipient",
+          "label": "Recipient",
+          "position": 2,
+          "rollup": "pipeline",
+          "sort": "position"
+        },
+        {
+          "id": "note",
+          "label": "Note",
+          "position": 3,
+          "rollup": "union"
+        }
+      ],
+      "concepts": [
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "LOW",
+          "name": "Low",
+          "position": 0,
+          "views": {
+            "default": "LOW"
+          },
+          "rank": 0
+        },
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "HIGH",
+          "name": "High",
+          "position": 1,
+          "views": {
+            "default": "HIGH"
+          },
+          "rank": 1
+        },
+        {
+          "categories": [
+            "control"
+          ],
+          "id": "SHARE",
+          "name": "Shared with named recipients",
+          "position": 0,
+          "views": {
+            "default": "SHARE"
+          },
+          "list": "recipient"
+        },
+        {
+          "categories": [
+            "control"
+          ],
+          "id": "HOLD",
+          "name": "Not shared",
+          "position": 1,
+          "views": {
+            "default": "HOLD"
+          }
+        },
+        {
+          "categories": [
+            "control"
+          ],
+          "id": "STOP",
+          "name": "Release stopped",
+          "position": 2,
+          "views": {
+            "default": "STOP"
+          }
+        },
+        {
+          "categories": [
+            "control"
+          ],
+          "id": "AGREE",
+          "name": "Only what every part agrees on",
+          "position": 3,
+          "views": {
+            "default": "AGREE"
+          }
+        },
+        {
+          "categories": [
+            "recipient"
+          ],
+          "id": "NORTH",
+          "name": "North office",
+          "position": 0,
+          "views": {
+            "default": "NORTH"
+          }
+        },
+        {
+          "categories": [
+            "recipient"
+          ],
+          "id": "SOUTH",
+          "name": "South office",
+          "position": 1,
+          "views": {
+            "default": "SOUTH"
+          }
+        },
+        {
+          "categories": [
+            "recipient"
+          ],
+          "id": "WEST",
+          "name": "West office",
+          "position": 2,
+          "views": {
+            "default": "WEST"
+          }
+        },
+        {
+          "categories": [
+            "note"
+          ],
+          "id": "DRAFT",
+          "name": "Draft part",
+          "position": 0,
+          "views": {
+            "default": "DRAFT"
+          }
+        }
+      ]
+    },
+    "default_scope": "banner",
+    "description": "Conformance scheme for what a rollup step decides. A document shares only with the recipients every sharing part names. A step decides only the categories it names, so a part that is not shared keeps its control beside the shared one, and the document says the two conflict. One control replaces every other, lists included. A control the parts do not agree on goes with its list. A draft note stays with its part.",
+    "id": "ref-rollup-1",
+    "name": "Reference Rollup 1",
+    "part": {
+      "required": false
+    },
+    "render": {
+      "default": "default",
+      "formats": [
+        {
+          "fields": [
+            {
+              "category": "level"
+            },
+            {
+              "category": "control",
+              "phrases": [
+                {
+                  "fields": [
+                    {
+                      "category": "recipient",
+                      "separator": ", "
+                    }
+                  ],
+                  "head": "SHARE",
+                  "separator": " "
+                }
+              ],
+              "separator": "/"
+            },
+            {
+              "category": "note"
+            }
+          ],
+          "id": "default",
+          "mode": "inline",
+          "separator": "//",
+          "surface": "banner"
+        }
+      ]
+    },
+    "requirements": [
+      {
+        "all_of": [
+          "level"
+        ],
+        "id": "level-required"
+      }
+    ],
+    "rollup_pipelines": [
+      {
+        "categories": [
+          "control",
+          "recipient",
+          "note"
+        ],
+        "explanation": "A document is shared only with the recipients every part names.",
+        "id": "sharing",
+        "steps": [
+          {
+            "then": {
+              "keep": "STOP"
+            },
+            "when": {
+              "all": [
+                {
+                  "category": "control",
+                  "operator": "has_concept",
+                  "value": "STOP"
+                }
+              ]
+            }
+          },
+          {
+            "then": {
+              "intersect": {
+                "category": "control"
+              }
+            },
+            "when": {
+              "all": [
+                {
+                  "category": "control",
+                  "operator": "has_concept",
+                  "value": "AGREE"
+                }
+              ]
+            }
+          },
+          {
+            "then": {
+              "intersect": {
+                "category": "recipient",
+                "empty_fallback": "HOLD"
+              }
+            },
+            "when": {
+              "all": [
+                {
+                  "category": "control",
+                  "operator": "has_concept",
+                  "value": "SHARE"
+                }
+              ]
+            }
+          },
+          {
+            "then": {
+              "remove": [
+                "DRAFT"
+              ],
+              "union": true
+            }
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "action": "exclusive",
+        "category": "control",
+        "id": "one-control",
+        "message": "A document is either shared or not shared.",
+        "target": [
+          "SHARE",
+          "HOLD"
+        ]
+      }
+    ],
+    "scopes": [
+      {
+        "id": "banner",
+        "label": "Banner"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

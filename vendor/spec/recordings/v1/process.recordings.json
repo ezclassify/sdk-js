@@ -101,6 +101,7 @@
             "categoryId": "level",
             "conceptId": "LOW",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           }
         ],
@@ -234,6 +235,7 @@
             "categoryId": "level",
             "conceptId": "LOW",
             "confidence": "certain",
+            "refused": true,
             "replacedConceptId": "OLD_LOW",
             "source": "parse"
           }
@@ -320,6 +322,103 @@
           "unmatched": []
         },
         "rendered": "HIGH",
+        "renders": {},
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "953a08494210b77e0510546f8d9bf687e3219df45cfaec6df27122af87afd88c": {
+      "argsSummary": "[\"LOW//NORTH, ALL\"]",
+      "method": "process",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "NORTH",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "ALL",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "SOUTH",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "site-groups"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "WEST",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "site-groups"
+          }
+        ],
+        "assessment": {
+          "collapsed": [
+            [
+              {
+                "categoryId": "site",
+                "conceptId": "SOUTH"
+              },
+              {
+                "categoryId": "site",
+                "conceptId": "ALL"
+              }
+            ],
+            [
+              {
+                "categoryId": "site",
+                "conceptId": "WEST"
+              },
+              {
+                "categoryId": "site",
+                "conceptId": "ALL"
+              }
+            ]
+          ],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "level",
+              "conceptId": "LOW"
+            },
+            {
+              "categoryId": "site",
+              "conceptId": "NORTH"
+            },
+            {
+              "categoryId": "site",
+              "conceptId": "ALL"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [],
+        "inputWasValid": true,
+        "notices": [],
+        "proposedFixes": [],
+        "recognition": {
+          "corrections": [],
+          "inputFormat": "default",
+          "scope": "banner",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "LOW//NORTH, ALL",
         "renders": {},
         "valid": true,
         "warnings": []
@@ -434,12 +533,14 @@
             "categoryId": "level",
             "conceptId": "LOW",
             "confidence": "certain",
+            "refused": true,
             "source": "parse"
           },
           {
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "parse"
           }
         ],
@@ -493,7 +594,48 @@
         ],
         "inputWasValid": false,
         "notices": [],
-        "proposedFixes": [],
+        "proposedFixes": [
+          {
+            "adds": [],
+            "keeps": [
+              {
+                "categoryId": "level",
+                "conceptId": "HIGH"
+              }
+            ],
+            "message": "Remove LOW.",
+            "removes": [
+              {
+                "categoryId": "level",
+                "conceptId": "LOW"
+              }
+            ],
+            "rendered": "HIGH",
+            "resolves": [
+              "e1"
+            ]
+          },
+          {
+            "adds": [],
+            "keeps": [
+              {
+                "categoryId": "level",
+                "conceptId": "LOW"
+              }
+            ],
+            "message": "Remove HIGH.",
+            "removes": [
+              {
+                "categoryId": "level",
+                "conceptId": "HIGH"
+              }
+            ],
+            "rendered": "LOW",
+            "resolves": [
+              "e1"
+            ]
+          }
+        ],
         "recognition": {
           "corrections": [],
           "inputFormat": "default",

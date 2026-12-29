@@ -1,7 +1,9 @@
 {
   "scheme": {
     "named_conditions": {
-      "shared-with-partners": "PARTNERS"
+      "shared-with-partners": {
+        "has": "PARTNERS"
+      }
     },
     "requirements": [
       {
