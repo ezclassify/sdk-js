@@ -594,7 +594,48 @@
         ],
         "inputWasValid": false,
         "notices": [],
-        "proposedFixes": [],
+        "proposedFixes": [
+          {
+            "adds": [],
+            "keeps": [
+              {
+                "categoryId": "level",
+                "conceptId": "HIGH"
+              }
+            ],
+            "message": "Remove LOW.",
+            "removes": [
+              {
+                "categoryId": "level",
+                "conceptId": "LOW"
+              }
+            ],
+            "rendered": "HIGH",
+            "resolves": [
+              "e1"
+            ]
+          },
+          {
+            "adds": [],
+            "keeps": [
+              {
+                "categoryId": "level",
+                "conceptId": "LOW"
+              }
+            ],
+            "message": "Remove HIGH.",
+            "removes": [
+              {
+                "categoryId": "level",
+                "conceptId": "HIGH"
+              }
+            ],
+            "rendered": "LOW",
+            "resolves": [
+              "e1"
+            ]
+          }
+        ],
         "recognition": {
           "corrections": [],
           "inputFormat": "default",

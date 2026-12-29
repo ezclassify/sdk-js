@@ -42302,11 +42302,6 @@
                       "id": "e1",
                       "kind": "single-category",
                       "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
-                    },
-                    {
-                      "id": "e2",
-                      "kind": "invalid-render",
-                      "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
                     }
                   ],
                   "label": "Authority",
@@ -42825,11 +42820,6 @@
                             "id": "e1",
                             "kind": "single-category",
                             "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
-                          },
-                          {
-                            "id": "e2",
-                            "kind": "invalid-render",
-                            "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
                           }
                         ],
                         "label": "Authority",
@@ -42969,11 +42959,6 @@
                             "id": "e1",
                             "kind": "single-category",
                             "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
-                          },
-                          {
-                            "id": "e2",
-                            "kind": "invalid-render",
-                            "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
                           }
                         ],
                         "label": "Authority",
@@ -43275,11 +43260,6 @@
                       "id": "e1",
                       "kind": "single-category",
                       "message": "Lasts until allows one value; Ends on \"2036-12-05\" and Ends when \"completion of the relocation\" were given."
-                    },
-                    {
-                      "id": "e2",
-                      "kind": "invalid-render",
-                      "message": "`authority/block` could not write `ENDS_ON` (unframable): `lasts`: this field was given 2 values (`ENDS_ON`, `ENDS_WHEN`) and declares no separator, so nothing says where one ends and the next begins."
                     }
                   ],
                   "label": "Authority",

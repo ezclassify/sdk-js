@@ -95,11 +95,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Code allows one value; C1 and C2 were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -171,11 +166,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Kind allows one value; ON \"2051-12-05\" and HOLD were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -1084,11 +1074,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Code allows one value; C1 and C2 were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -1155,11 +1140,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Kind allows one value; ON \"2036-12-05\" and ON \"2051-12-05\" were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `ON`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -1376,11 +1356,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Kind allows one value; ON \"2051-12-05\" and HOLD were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -1602,11 +1577,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Code allows one value; C1 and C2 were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
@@ -1676,11 +1646,6 @@
             "id": "e1",
             "kind": "single-category",
             "message": "Kind allows one value; OPEN and HOLD were given."
-          },
-          {
-            "id": "e2",
-            "kind": "invalid-render",
-            "message": "`default` could not write `OPEN` (unframable): `kind`: this field was given 2 values (`OPEN`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
           }
         ],
         "explanations": [
