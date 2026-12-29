@@ -1140,6 +1140,36 @@
             "fixture": "ref-group-1",
             "method": "aggregate",
             "name": "aggregate-a-group-that-is-not-expandable-shares-nothing-with-its-members"
+        },
+        {
+            "args": [
+                [
+                    "LOW//COAST",
+                    "LOW//SOUTH"
+                ]
+            ],
+            "expect": {
+                "rendered": "LOW",
+                "valid": true
+            },
+            "fixture": "ref-group-2",
+            "method": "aggregate",
+            "name": "aggregate-a-group-access-reads-is-still-one-code-in-a-rollup"
+        },
+        {
+            "args": [
+                [
+                    "LOW//SHORE",
+                    "LOW//SOUTH"
+                ]
+            ],
+            "expect": {
+                "rendered": "LOW//SOUTH",
+                "valid": true
+            },
+            "fixture": "ref-group-2",
+            "method": "aggregate",
+            "name": "aggregate-an-expandable-group-shares-a-member-in-a-rollup"
         }
     ],
     "slice": "engine"

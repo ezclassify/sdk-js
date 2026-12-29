@@ -1,0 +1,154 @@
+{
+    "scheme": {
+        "data": {
+            "categories": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "site",
+                    "label": "Permitted site",
+                    "position": 1,
+                    "rollup": "intersection",
+                    "sort": "position"
+                }
+            ],
+            "concepts": [
+                {
+                    "categories": [
+                        "level"
+                    ],
+                    "id": "LOW",
+                    "name": "Low",
+                    "position": 0,
+                    "rank": 0,
+                    "views": {
+                        "default": "LOW"
+                    }
+                },
+                {
+                    "categories": [
+                        "level"
+                    ],
+                    "id": "HIGH",
+                    "name": "High",
+                    "position": 1,
+                    "rank": 1,
+                    "views": {
+                        "default": "HIGH"
+                    }
+                },
+                {
+                    "categories": [
+                        "site"
+                    ],
+                    "id": "NORTH",
+                    "name": "North site",
+                    "position": 0,
+                    "views": {
+                        "default": "NORTH"
+                    }
+                },
+                {
+                    "categories": [
+                        "site"
+                    ],
+                    "id": "SOUTH",
+                    "name": "South site",
+                    "position": 1,
+                    "views": {
+                        "default": "SOUTH"
+                    }
+                },
+                {
+                    "categories": [
+                        "site"
+                    ],
+                    "id": "WEST",
+                    "name": "West site",
+                    "position": 2,
+                    "views": {
+                        "default": "WEST"
+                    }
+                },
+                {
+                    "categories": [
+                        "site"
+                    ],
+                    "id": "COAST",
+                    "name": "Coast sites",
+                    "views": {
+                        "default": "COAST"
+                    },
+                    "position": 3,
+                    "members": [
+                        "SOUTH",
+                        "WEST"
+                    ]
+                },
+                {
+                    "categories": [
+                        "site"
+                    ],
+                    "id": "REGION",
+                    "name": "Region sites",
+                    "views": {
+                        "default": "REGION"
+                    },
+                    "position": 5,
+                    "members": [
+                        "COAST",
+                        "NORTH"
+                    ]
+                },
+                {
+                    "categories": [
+                        "site"
+                    ],
+                    "id": "OUTPOST",
+                    "name": "Outpost sites",
+                    "views": {
+                        "default": "OUTPOST"
+                    },
+                    "position": 6
+                }
+            ]
+        },
+        "default_scope": "banner",
+        "description": "Conformance scheme for groups where no rule expands them. It is ref-group-2 without its expand_group rule and its expandable group, so an access check of any other group has to answer the same in both.",
+        "id": "ref-group-4",
+        "name": "Reference Group 4",
+        "render": {
+            "default": "default",
+            "formats": [
+                {
+                    "fields": [
+                        {
+                            "category": "level"
+                        },
+                        {
+                            "category": "site",
+                            "separator": ", "
+                        }
+                    ],
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "surface": "banner"
+                }
+            ]
+        },
+        "rules": [],
+        "scopes": [
+            {
+                "id": "banner",
+                "label": "Banner"
+            }
+        ],
+        "version": "1.0.0"
+    }
+}

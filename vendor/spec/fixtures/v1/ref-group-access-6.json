@@ -1,0 +1,40 @@
+{
+    "access": {
+        "description": "A reader needs each grade the policy itself writes: one with a grade, a value without one, and a group without one.",
+        "id": "ref-group-access-6",
+        "name": "Reference Group Access 6",
+        "rules": [
+            {
+                "check": {
+                    "operator": "gte",
+                    "user": "grades",
+                    "value": "TWO"
+                },
+                "id": "grade-two",
+                "name": "Grade two"
+            },
+            {
+                "check": {
+                    "operator": "gte",
+                    "user": "grades",
+                    "value": "PLAIN"
+                },
+                "id": "plain-value",
+                "name": "Plain value"
+            },
+            {
+                "check": {
+                    "operator": "gte",
+                    "user": "grades",
+                    "value": "MIX"
+                },
+                "id": "mix-group",
+                "name": "Mix group"
+            }
+        ],
+        "target_scheme": {
+            "id": "ref-group-3"
+        },
+        "version": "1.0.0"
+    }
+}

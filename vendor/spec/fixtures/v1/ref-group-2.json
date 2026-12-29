@@ -1,0 +1,176 @@
+{
+  "scheme": {
+    "data": {
+      "categories": [
+        {
+          "id": "level",
+          "label": "Level",
+          "position": 0,
+          "rollup": "max",
+          "single": true
+        },
+        {
+          "id": "site",
+          "label": "Permitted site",
+          "position": 1,
+          "rollup": "intersection",
+          "sort": "position"
+        }
+      ],
+      "concepts": [
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "LOW",
+          "name": "Low",
+          "position": 0,
+          "rank": 0,
+          "views": {
+            "default": "LOW"
+          }
+        },
+        {
+          "categories": [
+            "level"
+          ],
+          "id": "HIGH",
+          "name": "High",
+          "position": 1,
+          "rank": 1,
+          "views": {
+            "default": "HIGH"
+          }
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "NORTH",
+          "name": "North site",
+          "position": 0,
+          "views": {
+            "default": "NORTH"
+          }
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "SOUTH",
+          "name": "South site",
+          "position": 1,
+          "views": {
+            "default": "SOUTH"
+          }
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "WEST",
+          "name": "West site",
+          "position": 2,
+          "views": {
+            "default": "WEST"
+          }
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "COAST",
+          "name": "Coast sites",
+          "views": {
+            "default": "COAST"
+          },
+          "position": 3,
+          "members": [
+            "SOUTH",
+            "WEST"
+          ]
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "SHORE",
+          "name": "Shore sites",
+          "views": {
+            "default": "SHORE"
+          },
+          "position": 4,
+          "members": [
+            "SOUTH",
+            "WEST"
+          ],
+          "expandable": true
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "REGION",
+          "name": "Region sites",
+          "views": {
+            "default": "REGION"
+          },
+          "position": 5,
+          "members": [
+            "COAST",
+            "NORTH"
+          ]
+        },
+        {
+          "categories": [
+            "site"
+          ],
+          "id": "OUTPOST",
+          "name": "Outpost sites",
+          "views": {
+            "default": "OUTPOST"
+          },
+          "position": 6
+        }
+      ]
+    },
+    "default_scope": "banner",
+    "description": "Conformance scheme for groups in an access check. A document may go only to the sites it names. The coast and the shore list the same sites, and only the shore is expandable. The region lists the coast, which is a group, beside one more site. The outpost is a group whose sites nobody has listed. Access reads the sites every group lists, and a rollup reads only those of the shore.",
+    "id": "ref-group-2",
+    "name": "Reference Group 2",
+    "render": {
+      "default": "default",
+      "formats": [
+        {
+          "fields": [
+            {
+              "category": "level"
+            },
+            {
+              "category": "site",
+              "separator": ", "
+            }
+          ],
+          "id": "default",
+          "mode": "inline",
+          "separator": "//",
+          "surface": "banner"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "action": "expand_group",
+        "category": "site",
+        "id": "site-groups"
+      }
+    ],
+    "scopes": [
+      {
+        "id": "banner",
+        "label": "Banner"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

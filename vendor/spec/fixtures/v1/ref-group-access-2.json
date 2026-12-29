@@ -1,0 +1,29 @@
+{
+    "access": {
+        "description": "A reader needs every site a document names. The policy asks it twice, by a strategy and by a check.",
+        "id": "ref-group-access-2",
+        "name": "Reference Group Access 2",
+        "rules": [
+            {
+                "attribute": "sites",
+                "category": "site",
+                "id": "site-rule",
+                "name": "Site",
+                "strategy": "superset"
+            },
+            {
+                "check": {
+                    "data_category": "site",
+                    "operator": "superset",
+                    "user": "sites"
+                },
+                "id": "site-check",
+                "name": "Site check"
+            }
+        ],
+        "target_scheme": {
+            "id": "ref-group-2"
+        },
+        "version": "1.0.0"
+    }
+}
