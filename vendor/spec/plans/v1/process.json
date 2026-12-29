@@ -180,6 +180,16 @@
             "fixture": "ref-settling-1",
             "method": "process",
             "name": "process-parts-against-a-whole-given-as-facts"
+        },
+        {
+            "args": ["LOW//NORTH, ALL"],
+            "expect": {
+                "rendered": "LOW//NORTH, ALL",
+                "valid": true
+            },
+            "fixture": "ref-group-1",
+            "method": "process",
+            "name": "process-a-group-that-consumes-in-a-rollup-leaves-a-marking-as-written"
         }
     ],
     "slice": "engine"

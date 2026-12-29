@@ -174,7 +174,10 @@ Omit it to judge the complete marking. Use `role: 'part'` to judge a part. Each 
 request declares, so `diff` has `inputFormat` alone and `suggestForCategories`
 has no `inputFormat`. `render` and `applyPreset` only produce output, so they
 take one output format: `render(assertions, format)` as its second argument, and
-`applyPreset(presetId, { outputFormat })` as an option.
+`applyPreset(presetId, { outputFormat })` as an option. To show an unfinished
+marking, use `process`, not `render`: pass the text with an `outputFormat` and
+show the result's `rendered` beside its `valid`. `render` and `collectNotices`
+throw `INVALID_INPUT` for the facts of a marking that was refused.
 
 The defaults are in the profile, so a picker does not have to guess them.
 `getSchemeMeta()` reports `defaultPartOutputFormat` and

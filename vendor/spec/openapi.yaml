@@ -1279,8 +1279,9 @@ paths:
       operationId: ctxSchemeRender
       summary: Render assertions in a context
       description: >-
-        Renders assertions to a marking string using the context's composed scheme. The :version segment may be omitted
-        to default to "latest"; the resolved version is returned in the X-EzClassify-Resolved-Version response header.
+        Renders assertions to a marking string using the context's composed scheme. To show an unfinished marking, use
+        the process operation: this one refuses assertions marked `refused`. The :version segment may be omitted to
+        default to "latest"; the resolved version is returned in the X-EzClassify-Resolved-Version response header.
       tags:
         - context
         - scheme
@@ -2097,9 +2098,12 @@ paths:
         Evaluates the context's access policy against a TARGET (a `marking` string or its structured `assertions` form,
         merged when both are given) and the SUBJECT (`userAttributes`), with optional comparison `environment`. When
         decision audit is enabled, configured JSON Pointer paths select required user and resource identifiers from
-        `environment`. The :version segment may be omitted to default to "latest". A call that reaches the deployment's
-        work ceiling is refused with 413 and code `WORK_LIMIT`, never answered as a denial, so `granted: false` always
-        means a rule denied. A body over the deployment's size limit is refused with 413 and code `BODY_LIMIT`.
+        `environment`. Text that does not read as one complete valid marking is refused with 400, and so is any
+        assertion marked `refused`, which came from such a marking. An empty `assertions` array is a blank marking and
+        carries no such mark, so check `valid` on the result the facts came from, or send the marking text. The :version
+        segment may be omitted to default to "latest". A call that reaches the deployment's work ceiling is refused with
+        413 and code `WORK_LIMIT`, never answered as a denial, so `granted: false` always means a rule denied. A body
+        over the deployment's size limit is refused with 413 and code `BODY_LIMIT`.
       tags:
         - context
         - access
@@ -2872,6 +2876,16 @@ components:
           items:
             type: string
           description: Concept ids in the final result for `categoryId`, when applicable.
+        leftOut:
+          type: array
+          items:
+            type: string
+          description: >-
+            Ids of concepts some part holds that a rollup step left out of the result: in a category the step decided,
+            in a `list` that went with the concept heading it, or in any category when the step removes the concept.
+            Also the members a group consumes, which stay in `assertions` and are not written. `reason` names the same
+            concepts in words, with the group that consumed them, and says so when a group consumed nothing because the
+            result would read back differently. Absent when nothing was left out.
       required:
         - categoryId
         - reason
@@ -2893,7 +2907,9 @@ components:
             rendered marking places each concept; a concept the rendering leaves out appears where it would print.
         rendered:
           type: string
-          description: The combined marking, written in the output format.
+          description: >-
+            The combined marking, written in the output format. When `valid` is false it shows only what could be
+            combined, and is not a marking to use. The `refused` mark is on `assertions`. This text cannot carry it.
         displayColor:
           $ref: "#/components/schemas/ConceptColor"
           description: >-
@@ -2994,6 +3010,11 @@ components:
             make a removal silent.
 
 
+            `replacement` marks a value a rule wrote in place of one the author wrote, with the rule in `sourceRule`.
+            Unlike `infer`, the engine cannot derive it again, because the value that triggered the rule is gone. It is
+            kept as given when a result's facts are handed back.
+
+
             Every other label is the author's statement and is kept as given: `parse` (read from text), `user` (handed
             in by a caller), `aggregate` (a value a rollup states as its own, even one a contributor derived or took
             from its whole), every other label the engine writes on a result, and any label a caller or host chooses,
@@ -3030,6 +3051,29 @@ components:
 
             It travels on the assertion rather than alongside it because assertion arrays are the engine's state
             transport: an access check made from transported assertions can still explain the substitution.
+        refused:
+          type: boolean
+          description: >-
+            True when this fact comes from a marking that was refused: one that was not valid or was not read
+            completely. Every fact of such a result has it, and no fact of a marking that stands does.
+
+
+            An answer made from facts that have it does not stand either:
+
+
+            - A result that says whether it stands says it does not, and its facts   have the mark too: a rollup of
+            assertion sets and a translation. The   error is `refused-assertion`.
+
+            - An operation whose answer cannot say so throws `INVALID_INPUT`: an   access check, access requirements,
+            rendering and collecting notices.
+
+
+            A whole whose facts have the mark is no whole to compare with. A part or a rollup read against it keeps its
+            own verdict, and the `whole-unverified` warning says it was not checked against its whole.
+
+
+            Processing, validating, explaining and suggesting judge the facts as a marking of their own and ignore the
+            mark, so an editor can show, correct and submit what was read.
       required:
         - categoryId
         - conceptId
@@ -3324,7 +3368,8 @@ components:
           description: >-
             Concepts the parts need that the whole does not carry, judged per category as described on this type. In a
             `pipeline` category whose findings are not narrowed, this can include a value the pipeline itself adds when
-            it rolls the whole up with the parts. Empty when the whole lacks nothing.
+            it rolls the whole up with the parts. Empty when the whole lacks nothing. They are marked `refused` when the
+            marking the parts come to does not stand.
         missingLabels:
           type: array
           items:
@@ -3441,9 +3486,10 @@ components:
         beyond the picked one are not reported.
 
 
-        In a category where the scheme has an `expand_group` rule, a whole that carries every member a group declares in
-        that category states the group, and the group is not missing from it. This does not apply to a category whose
-        rollup has no restrictive direction (`first`), where the whole must state what the parts roll up to as it is.
+        In a category where the scheme has an `expand_group` rule, a whole that carries every member an expandable group
+        declares in that category states the group, and the group is not missing from it. This does not apply to a
+        category whose rollup has no restrictive direction (`first`), where the whole must state what the parts roll up
+        to as it is.
 
 
         In a `union` or `pipeline` category the scheme marks as a hierarchy root, a whole value ranked at or above a
@@ -3451,6 +3497,10 @@ components:
 
 
         With no non-empty parts, a valid whole is covered and both lists are empty.
+
+
+        The parts are rolled up by the same steps `aggregate` runs. Coverage compares a whole with that rollup; it does
+        not check the scheme's steps themselves.
 
 
         `rendered` is the aggregate of the parts rendered in the requested format; the UI can display it directly as the
@@ -3776,7 +3826,9 @@ components:
           type: array
           items:
             type: string
-          description: "For group concepts: the member concept IDs."
+          description: >-
+            For group concepts: the member concept IDs. The scheme's `expandable` says whether the group stands for them
+            when markings are compared.
         scopes:
           type: array
           items:
@@ -3922,7 +3974,8 @@ components:
       additionalProperties: false
       description: >-
         Check access to a marking. Supply text, assertions or both. Additional assertions join the facts read from the
-        text. Nonblank text must read as one complete valid marking on its own.
+        text. Nonblank text must read as one complete valid marking on its own. An assertion marked `refused` is not
+        accepted: check the marking text instead.
       if:
         required:
           - marking
@@ -5192,7 +5245,13 @@ components:
         - complete
         - partial
         - invalid-source
-      description: Completion state of a crosswalk that reached target-scheme processing.
+      description: >-
+        Completion state of a crosswalk that reached target-scheme processing.
+
+
+        With `invalid-source` the source marking does not stand, so neither does the translation: the target is not
+        valid, whether or not any fact was carried, and its facts are marked `refused` as the source's are. They show
+        what the parts that were read map to.
     CrosswalkDescription:
       type: object
       properties:
@@ -5517,19 +5576,23 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Assertion"
-          description: Assertions in the second marking and not the first.
+          description: >-
+            Assertions in the second marking and not the first. They are marked `refused` when the second marking does
+            not stand.
         removed:
           type: array
           items:
             $ref: "#/components/schemas/Assertion"
-          description: Assertions in the first marking and not the second.
+          description: >-
+            Assertions in the first marking and not the second. They are marked `refused` when the first marking does
+            not stand.
         common:
           type: array
           items:
             $ref: "#/components/schemas/Assertion"
           description: >-
             Assertions in both markings, as the first marking holds them. Concept and category decide sameness;
-            confidence, source and value are not compared.
+            confidence, source and value are not compared. They are marked `refused` when either marking does not stand.
       required:
         - added
         - removed
@@ -6278,16 +6341,54 @@ components:
         A concept that heads the values of another category, resolved to the list it heads.
 
 
-        A format writes some categories as a named heading followed by the values it introduces. The pairing lives in
-        the authored field tree, which stays server-side, so it is resolved here: which concept is the heading, which
-        category that concept belongs to, and which category's values it heads. A UI that groups values under their
-        heading needs all three; nothing about the grammar that produced them comes with it.
+        A format writes some categories as a named heading followed by the values it introduces. The pairing is the one
+        the scheme declares: the heading is a concept whose `list` names the category. The format supplies only the
+        position. A concept written beside values that are not its list is not a heading and is not published here.
     FormatHeaderPosition:
       type: string
       enum:
         - prefix
         - suffix
       description: Whether a heading is written before or after the values it heads.
+    FormatPhrase:
+      type: object
+      properties:
+        text:
+          type: string
+          description: What this format writes for the values, whether or not it is irregular.
+        concepts:
+          type: array
+          items:
+            $ref: "#/components/schemas/AssertionReference"
+          description: >-
+            The concepts the text stands for, each with its category, in the order the format writes them.
+
+
+            A scheme names the phrase by concept id alone. Each id is resolved here to the category of the group field
+            that writes it, because a concept can belong to several categories, and the same concept in another of them
+            is not part of this phrase. `value` is always absent: no concept of a phrase takes typed text.
+        name:
+          type: string
+          description: Human-readable name of the phrase.
+        definition:
+          type: string
+          description: Human-readable definition of the phrase from its governing authority.
+        guidance:
+          type: string
+          description: Usage guidance for when and how to apply the phrase.
+        citation:
+          type: string
+          description: Where in the governing document the phrase was read from.
+      required:
+        - text
+        - concepts
+      description: >-
+        Several values a format writes together that have a name or a written form of their own, with the text the
+        format writes for them.
+
+
+        A UI finds `text` in a rendered marking to show the values as one phrase instead of looking for each value's own
+        spelling, which an irregular form does not contain.
     FormatSyntax:
       type: object
       properties:
@@ -6429,6 +6530,13 @@ components:
           items:
             $ref: "#/components/schemas/FormatHeaderAssociation"
           description: Headings this format writes, paired with the lists they head.
+        phrases:
+          type: array
+          items:
+            $ref: "#/components/schemas/FormatPhrase"
+          description: >-
+            Phrases the scheme declares a written form for, in any format, that this format writes, each with the text
+            this format writes for it.
         syntax:
           $ref: "#/components/schemas/FormatSyntax"
           description: Encoding. Absent means plain text.
@@ -6550,7 +6658,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Assertion"
-          description: Effective compiled assertions, listed in print order as a validate result's are.
+          description: >-
+            Effective compiled assertions, listed in print order as a validate result's are. They cover every surface,
+            so they are marked `refused` when the marking does not stand on any of them, even where `valid` says its own
+            text does.
         rendered:
           type: string
           description: >-
@@ -8093,8 +8204,8 @@ components:
 
 
         `alias` covers a concept read in a spelling the reading form does not write, the spelling another of the
-        concept's views gives among them, and a prefix read in one of its `prefix_aliases`. The replacement is the
-        spelling the form writes.
+        concept's views gives among them, a prefix read in one of its `prefix_aliases`, and a regular phrase for which
+        the form writes one of its `phrase_replacements`. The replacement is the spelling the form writes.
     RecognitionLimit:
       type: string
       enum:
@@ -8269,7 +8380,9 @@ components:
             type: array
             items:
               $ref: "#/components/schemas/AssertionReference"
-          description: Groups of facts that collapsed into one written equivalent.
+          description: >-
+            Facts written as one, in lists: a concept with a broader one its text already implies, or a group with the
+            members only its expansion added. A member the author stated is written, so it is not listed here.
         conflicts:
           type: array
           items:
@@ -9419,8 +9532,8 @@ components:
             Classifies the error. A rule failure has kind `rule`. A missing category or an unmet group has kind
             `required-category`. Both carry the authored id in `ruleId`. Other kinds include `single-category`,
             `part-coverage`, `part-excess`, `invalid-part`, `exceeds-whole`, `stand-in-requires-whole`,
-            `unmatched-token`, `missing-assertion-value` and `invalid-assertion-value`. The set is open. Display
-            `message` for an unfamiliar kind.
+            `unmatched-token`, `refused-assertion`, `missing-assertion-value` and `invalid-assertion-value`. The set is
+            open. Display `message` for an unfamiliar kind.
           minLength: 1
         ruleId:
           type: string

@@ -2,7 +2,7 @@
     "contractDivergences": [],
     "corpusVersion": "v1",
     "coverage": {
-        "cases": 136,
+        "cases": 138,
         "operationsCovered": 35
     },
     "determinism": {
@@ -41,13 +41,13 @@
     "generation": {
         "contractVersion": "1.0.0-dev.30",
         "generator": "ezclassify-wire-corpus-recorder",
-        "generatorDigest": "sha256:a99debcdd779cb94ffa5b21b39751138771b3c912e776cc15f96d04ce1eb67d2"
+        "generatorDigest": "sha256:607c728ed8628d29ab55c657149877b2d2848f5b77f838f9733bf48680d02a5c"
     },
     "runtime": {
         "engineVersion": "1.0.0-dev.30"
     },
     "spec": {
-        "digest": "sha256:6603c2220988e068155ef34bfffb4ac4ee40ef2bb7726e94cacce1bfdcccbba2",
+        "digest": "sha256:6c1c6cb3b56414737e9d0791fed27ab72ee689a348db368f8e68e0d5f150752e",
         "infoVersion": "1.0.0-dev.30",
         "package": "@ezclassify/openapi",
         "packageVersion": "1.0.0-dev.30"

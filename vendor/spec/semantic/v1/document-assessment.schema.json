@@ -57,8 +57,7 @@
                         "enum": [
                             "auditDocument",
                             "documentAccessRequirements",
-                            "documentDecision",
-                            "cliDocument"
+                            "documentDecision"
                         ]
                     },
                     "requestId": {
@@ -82,8 +81,8 @@
                 ],
                 "type": "object"
             },
-            "maxItems": 46,
-            "minItems": 46,
+            "maxItems": 45,
+            "minItems": 45,
             "type": "array"
         },
         "fixtureSet": { "minLength": 1, "type": "string" },

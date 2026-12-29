@@ -57,6 +57,7 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "parse"
           }
         ],
@@ -121,12 +122,14 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "handling",
             "conceptId": "SEALED",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           }
         ],
@@ -272,7 +275,7 @@
               }
             ],
             "kind": "rule",
-            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
+            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"Handling\"",
             "ruleId": "high-is-sealed",
             "triggerConceptIds": [
               "HIGH"
@@ -340,12 +343,14 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           },
           {
             "categoryId": "handling",
             "conceptId": "SEALED",
             "confidence": "certain",
+            "refused": true,
             "source": "user"
           }
         ],
@@ -404,6 +409,7 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "parse"
           }
         ],
@@ -548,7 +554,7 @@
               }
             ],
             "kind": "rule",
-            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
+            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"Handling\"",
             "ruleId": "high-is-sealed",
             "triggerConceptIds": [
               "HIGH"
@@ -725,7 +731,7 @@
               }
             ],
             "kind": "rule",
-            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
+            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"Handling\"",
             "ruleId": "high-is-sealed",
             "triggerConceptIds": [
               "HIGH"
@@ -737,12 +743,14 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "parse"
           },
           {
             "categoryId": "handling",
             "conceptId": "SEALED",
             "confidence": "inferred",
+            "refused": true,
             "source": "infer",
             "sourceRule": "high-is-sealed"
           }
@@ -804,7 +812,7 @@
               }
             ],
             "kind": "rule",
-            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"handling\"",
+            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"Handling\"",
             "ruleId": "high-is-sealed",
             "triggerConceptIds": [
               "HIGH"
@@ -816,12 +824,14 @@
             "categoryId": "level",
             "conceptId": "HIGH",
             "confidence": "certain",
+            "refused": true,
             "source": "parse"
           },
           {
             "categoryId": "handling",
             "conceptId": "SEALED",
             "confidence": "inferred",
+            "refused": true,
             "source": "infer",
             "sourceRule": "high-is-sealed"
           }

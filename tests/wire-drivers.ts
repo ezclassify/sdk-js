@@ -889,6 +889,13 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
         (client) => client.scheme.validate([OPEN_ASSERTION]),
     ),
 
+    // Every fact of a refused marking comes back with its mark.
+    'ctx-scheme-validate.refused': passthrough(
+        'ctx:ez-full',
+        'ctx-scheme-validate.refused',
+        (client) => client.scheme.validate('OPEN / UNREADABLE'),
+    ),
+
     // The two options only the author's call takes. The recorded body names
     // one output and one category, and the result carries a render for that
     // output alone and picker options for that category alone.
@@ -1234,6 +1241,17 @@ export const WIRE_DRIVERS: Readonly<Record<string, WireDriver>> = {
                 [OPEN_ASSERTION],
                 { clearance: 'OPEN' },
                 requestEnvironment('ctx-access-check.assertions'),
+            ),
+    ),
+
+    // The mark goes out as it came in, and the check refuses it.
+    'ctx-access-check.refused-assertions': recordedRefusal(
+        'ctx-access-check.refused-assertions',
+        (client) =>
+            client.access.check(
+                [{ ...OPEN_ASSERTION, refused: true, source: 'parse' }],
+                { clearance: 'OPEN' },
+                requestEnvironment('ctx-access-check.refused-assertions'),
             ),
     ),
 

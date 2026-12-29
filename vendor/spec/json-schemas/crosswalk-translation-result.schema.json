@@ -17,6 +17,11 @@
                     "items": { "type": "string" },
                     "type": "array"
                 },
+                "leftOut": {
+                    "description": "Ids of concepts some part holds that a rollup step left out of the result: in a category the step decided, in a `list` that went with the concept heading it, or in any category when the step removes the concept. Also the members a group consumes, which stay in `assertions` and are not written. `reason` names the same concepts in words, with the group that consumed them, and says so when a group consumed nothing because the result would read back differently. Absent when nothing was left out.",
+                    "items": { "type": "string" },
+                    "type": "array"
+                },
                 "reason": {
                     "description": "Why these markings produced this outcome.",
                     "type": "string"
@@ -76,12 +81,16 @@
                     "$ref": "#/definitions/AssertionConfidence",
                     "description": "How the assertion was produced: `certain` when read or handed in as stated, `inferred` when an inference rule added it, or `repaired` when the engine added or rewrote it while repairing the marking."
                 },
+                "refused": {
+                    "description": "True when this fact comes from a marking that was refused: one that was not valid or was not read completely. Every fact of such a result has it, and no fact of a marking that stands does.\n\nAn answer made from facts that have it does not stand either:\n\n- A result that says whether it stands says it does not, and its facts   have the mark too: a rollup of assertion sets and a translation. The   error is `refused-assertion`.\n- An operation whose answer cannot say so throws `INVALID_INPUT`: an   access check, access requirements, rendering and collecting notices.\n\nA whole whose facts have the mark is no whole to compare with. A part or a rollup read against it keeps its own verdict, and the `whole-unverified` warning says it was not checked against its whole.\n\nProcessing, validating, explaining and suggesting judge the facts as a marking of their own and ignore the mark, so an editor can show, correct and submit what was read.",
+                    "type": "boolean"
+                },
                 "replacedConceptId": {
                     "description": "The deprecated concept this assertion was modernized from.\n\nSet when processing rewrote a deprecated concept into the replacement its scheme declares. `conceptId` is the current concept every downstream stage evaluates; this field records what the data was actually marked with, so an explanation can show the substitution (\"concept A was replaced by concept B; B is what your access was compared against\") instead of silently presenting a concept the document never carried.\n\nIt travels on the assertion rather than alongside it because assertion arrays are the engine's state transport: an access check made from transported assertions can still explain the substitution.",
                     "type": "string"
                 },
                 "source": {
-                    "description": "Where this assertion came from. An open string: the engine labels the facts it adds, and a caller or a host may label the facts it hands in however it likes.\n\nFour labels mean the engine derived the fact, so it derives the fact again each time it settles a marking. These are `infer`, `repair` with either `sourceRule` or `sourceCode`, `default` for a category default, and `whole` for a value a part took from its whole. When validate, process or explain settles a marking, a fact handed in under one of them is set aside and comes back only if the engine derives it again, so no label can make a removal silent.\n\nEvery other label is the author's statement and is kept as given: `parse` (read from text), `user` (handed in by a caller), `aggregate` (a value a rollup states as its own, even one a contributor derived or took from its whole), every other label the engine writes on a result, and any label a caller or host chooses, such as `stated`.",
+                    "description": "Where this assertion came from. An open string: the engine labels the facts it adds, and a caller or a host may label the facts it hands in however it likes.\n\nFour labels mean the engine derived the fact, so it derives the fact again each time it settles a marking. These are `infer`, `repair` with either `sourceRule` or `sourceCode`, `default` for a category default, and `whole` for a value a part took from its whole. When validate, process or explain settles a marking, a fact handed in under one of them is set aside and comes back only if the engine derives it again, so no label can make a removal silent.\n\n`replacement` marks a value a rule wrote in place of one the author wrote, with the rule in `sourceRule`. Unlike `infer`, the engine cannot derive it again, because the value that triggered the rule is gone. It is kept as given when a result's facts are handed back.\n\nEvery other label is the author's statement and is kept as given: `parse` (read from text), `user` (handed in by a caller), `aggregate` (a value a rollup states as its own, even one a contributor derived or took from its whole), every other label the engine writes on a result, and any label a caller or host chooses, such as `stated`.",
                     "type": "string"
                 },
                 "sourceCode": {
@@ -259,7 +268,7 @@
             "type": "object"
         },
         "CrosswalkCompletedTranslationStatus": {
-            "description": "Completion state of a crosswalk that reached target-scheme processing.",
+            "description": "Completion state of a crosswalk that reached target-scheme processing.\n\nWith `invalid-source` the source marking does not stand, so neither does the translation: the target is not valid, whether or not any fact was carried, and its facts are marked `refused` as the source's are. They show what the parts that were read map to.",
             "enum": ["complete", "partial", "invalid-source"],
             "type": "string"
         },
@@ -615,7 +624,7 @@
             "description": "What a render did to the state it was given, bound to that state and that format.\n\nAnswered against the state actually rendered: what was emitted, what was left out, what collapsed into an equivalent, and what could not be written at all.\n\nA caller that needs full-state preservation reads this. A caller that wants a human projection can ignore it and still get a useful string.",
             "properties": {
                 "collapsed": {
-                    "description": "Groups of facts that collapsed into one written equivalent.",
+                    "description": "Facts written as one, in lists: a concept with a broader one its text already implies, or a group with the members only its expansion added. A member the author stated is written, so it is not listed here.",
                     "items": {
                         "items": { "$ref": "#/definitions/AssertionReference" },
                         "type": "array"
@@ -888,7 +897,7 @@
                     "type": "string"
                 },
                 "kind": {
-                    "description": "Classifies the error. A rule failure has kind `rule`. A missing category or an unmet group has kind `required-category`. Both carry the authored id in `ruleId`. Other kinds include `single-category`, `part-coverage`, `part-excess`, `invalid-part`, `exceeds-whole`, `stand-in-requires-whole`, `unmatched-token`, `missing-assertion-value` and `invalid-assertion-value`. The set is open. Display `message` for an unfamiliar kind.",
+                    "description": "Classifies the error. A rule failure has kind `rule`. A missing category or an unmet group has kind `required-category`. Both carry the authored id in `ruleId`. Other kinds include `single-category`, `part-coverage`, `part-excess`, `invalid-part`, `exceeds-whole`, `stand-in-requires-whole`, `unmatched-token`, `refused-assertion`, `missing-assertion-value` and `invalid-assertion-value`. The set is open. Display `message` for an unfamiliar kind.",
                     "minLength": 1,
                     "type": "string"
                 },
