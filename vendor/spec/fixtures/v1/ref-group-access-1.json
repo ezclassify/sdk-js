@@ -1,0 +1,29 @@
+{
+    "access": {
+        "description": "A reader needs one of the sites a document names. The policy asks it twice, by a strategy and by a check.",
+        "id": "ref-group-access-1",
+        "name": "Reference Group Access 1",
+        "rules": [
+            {
+                "attribute": "sites",
+                "category": "site",
+                "id": "site-rule",
+                "name": "Site",
+                "strategy": "includes"
+            },
+            {
+                "check": {
+                    "data_category": "site",
+                    "operator": "contains_any",
+                    "user": "sites"
+                },
+                "id": "site-check",
+                "name": "Site check"
+            }
+        ],
+        "target_scheme": {
+            "id": "ref-group-2"
+        },
+        "version": "1.0.0"
+    }
+}

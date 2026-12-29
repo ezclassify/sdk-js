@@ -2,6 +2,535 @@
   "engineVersion": "1.0.0-dev.30",
   "openapiVersion": "1.0.0-dev.30",
   "responses": {
+    "00561a3f069b3773ad8ed52b03f3d4cf4ba1a9cc83fee21ba2f41fe9f9dba2cb": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"THREE\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (SPAN) is below required level (THREE)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "017993be8b79e5cbf50ea83a7d000e293e3468df935e985ef000bd2ec0fdb1c2": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SOUTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "Missing: SOUTH, WEST",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "One or more required values are missing.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "03c6e0d395ec2e8cbb768971a8a1a64817913431e5718af87d702863b4f956bf": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"RANGE\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (SPAN) is below required level (RANGE)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "04455454353f57402585ab92bdc2b89668302291f4766d5e649800744858ad41": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SHORE\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "Missing: WEST",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "One or more required values are missing.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "06fd03a5ee528f0960b9b24af34a3b923fdf5853f601d8897bd04d923340e37e": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"CREST\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "0905338b4e63f874c4a02e65eaaed2e9f5b17f69b99c491cc21574dfaeb4dae2": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "09e1c541a127be337fcfc6f45f05370173b0abb71f0a42c8809dd61c82112bbf": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SHORE\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-4",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Permit",
+            "outcome": "denied",
+            "reason": "Required attribute not provided",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-4",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:606c6d9a3c1b71a34c423fd7d66699dc31e42fbecd59326a69e50def4c65b7db",
+              "ruleId": "permit-rule"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "0b277972347ea6507d0ba3db5d77b0a7c060820f4011804857b93cd9637ad16a": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"ONE\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade two",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-6",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:da99dca30443611d1554ed17a9d1c54f548ee9ce944e6f479e69ceecd680f04c",
+              "ruleId": "grade-two"
+            }
+          },
+          {
+            "name": "Plain value",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-6",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ff2c1efe50deeac1d243adc1fe5e657c09b963ce5ed2e80b2254aa0b31ef9886",
+              "ruleId": "plain-value"
+            }
+          },
+          {
+            "name": "Mix group",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-6",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:536e150a460a6bc0a44e38821ce0fc8001a2136e61d2f9316dfeec488e8cbdc2",
+              "ruleId": "mix-group"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "102ebac0db69349a398cf7a7410e3ad244566d54b56aeddfb23efdd838fb50e1": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-4",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Permit",
+            "outcome": "not-applicable",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-4",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:606c6d9a3c1b71a34c423fd7d66699dc31e42fbecd59326a69e50def4c65b7db",
+              "ruleId": "permit-rule"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "241e9702ce577a6e537730dd11a7a5e0af70a65885a257d145e6daab62f1bff6": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-5",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Permit",
+            "outcome": "not-applicable",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-5",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:606c6d9a3c1b71a34c423fd7d66699dc31e42fbecd59326a69e50def4c65b7db",
+              "ruleId": "permit-rule"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "2480155f19750f8b96d6e8c258c6f3691f5b80b4f51619bd13c0a0a1b90faf21": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"REGION\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "24d5108dca5c2bba496cdd9f6be592b519c1772227cdef8e904f10f2a68d3040": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"PEAK\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "2613aeb47209a828201deb5f112021a5bd0dbad5acca048d846a6430ef95fb73": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"ONE\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "269996bb32418fce8b440c1227ccb1bca552b37c1b805334785ef20b73573bc5": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"MIX\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
     "28f207906200800a2e4978d5f4be76c0c8a04aeed7eb3e1a64c952e0d608d3af": {
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"MED\",\"confidence\":\"certain\",\"source\":\"da...",
       "method": "checkAccess",
@@ -19,6 +548,714 @@
               },
               "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
               "ruleId": "level-rule"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "2e5068e13445c67d0428258e898b1755c8bbc5a4c8d86fb584220378111c8678": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SOUTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "Missing: SOUTH, WEST",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "One or more required values are missing.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "2f66ed23ea774a1829591f1a2991f16b50c08f83644b6767569251991a4a8691": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "35ceb62f589380037fedf06a9ca95ab13a830d47557db860d6bcba4e331642da": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SHORE\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "35e637fa9acffdce0078f291140e8d08a66fcd4b46ef71556f02ca0d8041b73e": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"RANGE\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "3c9a214e70d65df4547f281aef23c21b0207690c51e6d6192fba7a4b44572cf2": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"PEAK\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (ONE) is below required level (PEAK)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "3da962edb5bab59586b15dd3541d82388132048f6ad77e358cd79dc3ff15bbe9": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"OUTPOST\",\"confidence\":\"certain\",\"source\":...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "3dbdb8f8a3f41ec02142927de40027fe2d09ee32621541a1c106ec86c2f1e0cd": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SOUTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "None of the supplied values is allowed.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "411f7991a0686ce0865ec9e13aae56c5bc82aa47fc9eee2d1e26b2529baa81e0": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"SPAN\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (ONE) is below required level (SPAN)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "492443d5818e2d1deec96d3efbb6aa0a827d7aeadf8af2d3320d11549f1e8ef9": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"NORTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "None of the supplied values is allowed.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "4a8698b5808c47c0f0c13fe71370a7a817219208876925de6be45eeebd8e18db": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "4d3c1ac62df6c78b2ca638ee0e8ff4a3950a56c6c5d9291cddc9065e0191c68d": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "None of the supplied values is allowed.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "502f73e0ea536df8adbd5399219affd5e930e1bade089e7af4edef28a9326ed1": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"ONE\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (MIX) is below required level (ONE)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "5f1edb70029a1216cbce3aba9323003c82a377861ace7e289d6c7f2fcfdca92d": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"MIX\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "Required level could not be resolved (MIX)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "6063c7e8561cdaf031dfb87f639b8ed5b5000673a881709af0d1914ead0735bc": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SOUTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-4",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Permit",
+            "outcome": "denied",
+            "reason": "Required attribute not provided",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-4",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:606c6d9a3c1b71a34c423fd7d66699dc31e42fbecd59326a69e50def4c65b7db",
+              "ruleId": "permit-rule"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "61c4dd79eafb4953cb4b889b68771d25b813f9564068cb905b454080345f5049": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "Missing: WEST",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "One or more required values are missing.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "61dc021c27c35e0d1b3054eb3d3eb211218af801a15ba1afa2d443a3b9dec00d": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SHORE\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "637645973f04a03c12d54ee91550a99e1b3213ebba3bb962d75e29d314c32f54": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SOUTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-5",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Permit",
+            "outcome": "denied",
+            "reason": "Required attribute not provided",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-5",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:606c6d9a3c1b71a34c423fd7d66699dc31e42fbecd59326a69e50def4c65b7db",
+              "ruleId": "permit-rule"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "69015f43a72d3c863745085ea5827732c29ea82909a3bb25949b33e38c4e7c81": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"SPAN\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (SPAN) is below required level (THREE)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "6e415f18805d7d501737ba9b3c2971706c51671ffb2b2d6b622d793a3c9e1fc9": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SOUTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "None of the supplied values is allowed.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
             }
           }
         ],
@@ -49,6 +1286,563 @@
         "warnings": []
       }
     },
+    "71213d1d5ab81b8fb8d50c5dba60bf77ce3e5f5ed7b1bc85b0d2ced1c0f9992e": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"REGION\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "726ab03718a7998abded7783ab8567573ddb0e48bac8a1b365a2c253def9389e": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"BLEND\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "74674a5eaf39e611b442e048429007edd463e247db17bd18063ec928896da58d": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"OUTPOST\",\"confidence\":\"certain\",\"source\":...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "76eff76b49c55e069f93292737e35747d77f26691ea33f5702c1de226c39f212": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-5",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Permit",
+            "outcome": "not-applicable",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-5",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:606c6d9a3c1b71a34c423fd7d66699dc31e42fbecd59326a69e50def4c65b7db",
+              "ruleId": "permit-rule"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "7e84cc8dceeb399aa9c31936f784b95aa420b4548055f85efdd0b1c8a7a283b3": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"NORTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "None of the supplied values is allowed.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "7fda27563644034e94ecc9c7aaa2c4a054b04d3cc1b597f55f227d4bbd4a3b25": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SHORE\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "None of the supplied values is allowed.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "80998bad27d871105ce27b9c69eafa2b389f1767e2966aff05b864adbf8ffcf3": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SHORE\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "Missing: SOUTH",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "One or more required values are missing.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "80dff13ae5d5303d815106c24ad9e8544232bfbed5a628764e5b114073d7b481": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"OUTPOST\",\"confidence\":\"certain\",\"source\":...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "Missing: OUTPOST",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "One or more required values are missing.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "811e0472d74ba3261b1d9c31b7cc90de3a7e3eed23885d0f6e8f80ec5fb874ef": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"TWO\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "84c7a97341fb951875c76bfd1f2e75611b35dec770f0e78b0d2255ea836bfc5e": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"MELD\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "Required level could not be resolved (MELD)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "8bd7d4a45083009afc83beba4788e5fe9272f7382a1bd10d44d5fe88f2f2d7ef": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SOUTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "Missing: SOUTH",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "One or more required values are missing.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "8cd6e62ad704e89f7a8342156550364f7e2239d59ae5480b2b597f44a402aec7": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"CREST\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (ONE) is below required level (CREST)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "9298e04a0433201f83f72fc7054aa7e7118a2295f89ca0cca4644367599a3a24": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SHORE\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "94e41d0ecfcf6ef507571454f0b8574c3b5d2ea4f01ec2435599db4c0dc1bee2": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"PEAK\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "9822f82d6b6a2f6aafb71c614ccee8d88529e87c0a128ad2722ee6916704b1de": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"RANGE\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (ONE) is below required level (RANGE)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
     "99ad4b951f75f521cd5cdb6274b87976c9f3be11e2db55511e311534ffb172b5": {
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"LOW\",\"confidence\":\"certain\",\"source\":\"da...",
       "method": "checkAccess",
@@ -72,6 +1866,465 @@
         "warnings": []
       }
     },
+    "9d0183f56b0ba37d4e2c137aec2a930a84b29fdc3732a856a187ff9f7cc91eca": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "9d135d1fc57d5bf50d3aecf8e14b0ab7776b9bce00acf0dcc696a945a0496728": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"ONE\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "9daed620f3103adfaf15cd44ea5f291581c7b7b0aeb5cc0f8f070077d99aaeb6": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "None of the supplied values is allowed.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "a442c064ae73128c1cdb5f4e238fdf203d58e435ef3bc9c4937dd7f2ffa5573d": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SOUTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "None of the supplied values is allowed.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "a535a200016773467e87bf2cd2927662e59eb9754c98598607ca5702bd6d41bc": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"ONE\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (MELD) is below required level (ONE)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "a54c755d220a32bb743a060a31130875403f93e18945cce2195921cfdf37c01d": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"ONE\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade two",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-6",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:da99dca30443611d1554ed17a9d1c54f548ee9ce944e6f479e69ceecd680f04c",
+              "ruleId": "grade-two"
+            }
+          },
+          {
+            "name": "Plain value",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-6",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ff2c1efe50deeac1d243adc1fe5e657c09b963ce5ed2e80b2254aa0b31ef9886",
+              "ruleId": "plain-value"
+            }
+          },
+          {
+            "name": "Mix group",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-6",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:536e150a460a6bc0a44e38821ce0fc8001a2136e61d2f9316dfeec488e8cbdc2",
+              "ruleId": "mix-group"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "a59717b4495362e8ac6d94e61ccefeff231ff6cf2fcbb7adad9b40cdaa427fb9": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SOUTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "None of the supplied values is allowed.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "a751e1a074fc284c965fdd43cbd7eabedb436a9cfd62390abf58a3b2b0af848b": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"SPAN\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "ab40882e610ca98387e0fae016f76b66224d2e99fe5733b75530740ddaf173d6": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"REGION\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "b1bfb7d0f079b55470200ed66a19339984f4139e103eedba1a15e6c0cf994b51": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"THREE\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (RANGE) is below required level (THREE)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "bc84194fe3b7eaf167210a7c43871194fe0028aa882136295e6028e249637fc0": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SHORE\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-4",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Permit",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-4",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:606c6d9a3c1b71a34c423fd7d66699dc31e42fbecd59326a69e50def4c65b7db",
+              "ruleId": "permit-rule"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "bd379c02da3eba6486c62bfabd3236e88a2b7689d2b4429984e8bd145edad0e6": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"PLAIN\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "Required level could not be resolved (PLAIN)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
     "c12452e8fd666736c6af29b20650ef12791cc5027991772ac3c9e6174c9b5e96": {
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"HIGH\",\"confidence\":\"certain\",\"source\":\"d...",
       "method": "checkAccess",
@@ -89,6 +2342,80 @@
               },
               "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
               "ruleId": "level-rule"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "c488e60f76f3544291f11c4dd91357e7e5e84f41c447f04ac4e129a1af887918": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "Missing: SOUTH",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "One or more required values are missing.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "c4afe664fbefb74061371c3f3715e678fcb086201b653ae35ce098e0bc4239be": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"SPAN\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
             }
           }
         ],
@@ -119,6 +2446,224 @@
         "warnings": []
       }
     },
+    "c9db372feb4b28d2c3f44a8f11f8eace21b9374170366a3d25fed9dde19ad45c": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SHORE\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "d4ecb11a358e7595ec4f1fbdf34285c5e9c239df003000466ac16068ecdcffb5": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "d6ef2fd1f2124e1f9bacb8e08f133b045e71f69c54d9f5be34b14425261a1b76": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SHORE\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "d719e5c15f4b716faf6de85dd6bf261635f50fa3a6fa2136f16cfcc0140b73a9": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"RANGE\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "de49eb89459f394cba72c9d9571a80b744dfc4e946c0c6c7a07f56387dd7a7f6": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"BLEND\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "Required level could not be resolved (BLEND)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "e21fe0d305115add3ee3e22c193458beefdc5c87d79e5c0c179586442ccfc0f0": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"ONE\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
     "eb4c822d6ac794bf4fcac11e23767cd027dcdd79e4604fd9b59ec57b71936c09": {
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"LOW\",\"confidence\":\"certain\",\"source\":\"da...",
       "method": "checkAccess",
@@ -136,6 +2681,341 @@
               },
               "ruleDigest": "sha256:2690d77563580b9da70c1866de8515545e21c6b88f4b9ba0c8392173912f5eb7",
               "ruleId": "controls-rule"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "f13b487e976e9a55fc3578c27edfa81d04adfc10ff588c1d5225ba4a19818f5c": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"RANGE\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (RANGE) is below required level (THREE)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "f17054fbcc2e5c44385d1f0cdfe90397036252dbaf31ce766580ea2ceeb8a95c": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"COAST\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-4",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Permit",
+            "outcome": "not-applicable",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-4",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:606c6d9a3c1b71a34c423fd7d66699dc31e42fbecd59326a69e50def4c65b7db",
+              "ruleId": "permit-rule"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "f1e44c3cd3dd02e45e7f7e8eb850b3e430de1babe4872e0a397a261d9687df9a": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"CREST\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "f1e6b7d15d024cb81a2b8f4e29eb9b141bad1c578f7f7378b78e3266978e83fc": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"OUTPOST\",\"confidence\":\"certain\",\"source\":...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "No matching concepts",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:1aa568907d3ed1850f1d0e28898a499efe0ae23e8ba215a769e1a8f83b0b5660",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "None of the supplied values is allowed.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-1",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c60ad6ab08606fbb594594560d285be8adf696e6816efde7feedb2cb4195f75b",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "f1ee91c2d02549d0be028cbc36672feb5ad319acf207d7ebf3dc552bb423a327": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"TWO\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "f57f8d4c71e9f1f1438e8c09eadc37feb9499d8a4dbb3fc636bfaffd5afd5a8c": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"REGION\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": true,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "granted",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "f66e8a5b22ca383103c234dfd24c9bd7e84506c1c87dc31acb4e3fd735296be0": {
+      "argsSummary": "[[{\"categoryId\":\"grade\",\"conceptId\":\"ONE\",\"confidence\":\"certain\",\"source\":\"da...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Grade",
+            "outcome": "denied",
+            "reason": "User level (WAX) is below required level (ONE)",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:ab9457e380d82d079f153a30d5796fbc5b5097b303b06ab204c285303d079b85",
+              "ruleId": "grade-rule"
+            }
+          },
+          {
+            "name": "Grade check",
+            "outcome": "denied",
+            "reason": "The required level was not met.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-3",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:96e98e31337c55fda955c233b6b15ddecbaea3c22ce85050431d6d9589ec186c",
+              "ruleId": "grade-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "f6d6f04117b69ae6c144cf70bda83d54afa8af44b3a7ac4ddf432c28b56419e5": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"REGION\",\"confidence\":\"certain\",\"source\":\"...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "Missing: NORTH",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "One or more required values are missing.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "f7ea9e8af8437cf865989c4820a3e489a8da8191d260118ecdd3b2caccbf1343": {
+      "argsSummary": "[[{\"categoryId\":\"site\",\"conceptId\":\"SOUTH\",\"confidence\":\"certain\",\"source\":\"d...",
+      "method": "checkAccess",
+      "response": {
+        "granted": false,
+        "rules": [
+          {
+            "name": "Site",
+            "outcome": "denied",
+            "reason": "Missing: SOUTH",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:c0c332b460549a2871883962c13a984fe889c5dde3d109609d5a7cd943cc08a4",
+              "ruleId": "site-rule"
+            }
+          },
+          {
+            "name": "Site check",
+            "outcome": "denied",
+            "reason": "One or more required values are missing.",
+            "rule": {
+              "artifact": {
+                "id": "ref-group-access-2",
+                "kind": "access",
+                "version": "1.0.0"
+              },
+              "ruleDigest": "sha256:af3b9d93a595704080c361a2cf50c9c0ed63f23469ce5d2d2076d493f042f859",
+              "ruleId": "site-check"
             }
           }
         ],

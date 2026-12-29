@@ -1,0 +1,36 @@
+{
+    "access": {
+        "description": "A reader needs one of the sites a document names, and a permit when the document names the south site.",
+        "id": "ref-group-access-4",
+        "name": "Reference Group Access 4",
+        "rules": [
+            {
+                "attribute": "sites",
+                "category": "site",
+                "id": "site-rule",
+                "name": "Site",
+                "strategy": "includes"
+            },
+            {
+                "check": {
+                    "operator": "equals",
+                    "user": "permit",
+                    "value": true
+                },
+                "id": "permit-rule",
+                "name": "Permit",
+                "when": {
+                    "data": {
+                        "category": "site",
+                        "operator": "has_concept",
+                        "value": "SOUTH"
+                    }
+                }
+            }
+        ],
+        "target_scheme": {
+            "id": "ref-group-2"
+        },
+        "version": "1.0.0"
+    }
+}

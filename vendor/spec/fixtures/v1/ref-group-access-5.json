@@ -1,0 +1,36 @@
+{
+    "access": {
+        "description": "The rules of ref-group-access-4, for the scheme that expands no group.",
+        "id": "ref-group-access-5",
+        "name": "Reference Group Access 5",
+        "rules": [
+            {
+                "attribute": "sites",
+                "category": "site",
+                "id": "site-rule",
+                "name": "Site",
+                "strategy": "includes"
+            },
+            {
+                "check": {
+                    "operator": "equals",
+                    "user": "permit",
+                    "value": true
+                },
+                "id": "permit-rule",
+                "name": "Permit",
+                "when": {
+                    "data": {
+                        "category": "site",
+                        "operator": "has_concept",
+                        "value": "SOUTH"
+                    }
+                }
+            }
+        ],
+        "target_scheme": {
+            "id": "ref-group-4"
+        },
+        "version": "1.0.0"
+    }
+}

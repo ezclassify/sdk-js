@@ -1,0 +1,243 @@
+{
+    "scheme": {
+        "data": {
+            "categories": [
+                {
+                    "id": "grade",
+                    "label": "Grade",
+                    "position": 0,
+                    "rollup": "union",
+                    "sort": "position"
+                },
+                {
+                    "id": "seal",
+                    "label": "Seal",
+                    "position": 1,
+                    "rollup": "union",
+                    "sort": "position"
+                }
+            ],
+            "concepts": [
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "ONE",
+                    "name": "Grade one",
+                    "rank": 1,
+                    "position": 0,
+                    "views": {
+                        "default": "ONE"
+                    }
+                },
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "TWO",
+                    "name": "Grade two",
+                    "rank": 2,
+                    "position": 1,
+                    "views": {
+                        "default": "TWO"
+                    }
+                },
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "THREE",
+                    "name": "Grade three",
+                    "rank": 3,
+                    "position": 2,
+                    "views": {
+                        "default": "THREE"
+                    }
+                },
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "FOUR",
+                    "name": "Grade four",
+                    "rank": 4,
+                    "position": 3,
+                    "views": {
+                        "default": "FOUR"
+                    }
+                },
+                {
+                    "categories": [
+                        "seal"
+                    ],
+                    "id": "WAX",
+                    "name": "Wax seal",
+                    "rank": 3,
+                    "position": 4,
+                    "views": {
+                        "default": "WAX"
+                    }
+                },
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "RANGE",
+                    "name": "Range of grades",
+                    "rank": 1,
+                    "members": [
+                        "ONE",
+                        "THREE"
+                    ],
+                    "position": 5,
+                    "views": {
+                        "default": "RANGE"
+                    }
+                },
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "SPAN",
+                    "name": "Span of grades",
+                    "rank": 1,
+                    "members": [
+                        "ONE",
+                        "THREE"
+                    ],
+                    "expandable": true,
+                    "position": 6,
+                    "views": {
+                        "default": "SPAN"
+                    }
+                },
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "PEAK",
+                    "name": "Peak grade",
+                    "rank": 4,
+                    "members": [
+                        "ONE"
+                    ],
+                    "position": 7,
+                    "views": {
+                        "default": "PEAK"
+                    }
+                },
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "CREST",
+                    "name": "Crest grade",
+                    "rank": 4,
+                    "members": [
+                        "ONE"
+                    ],
+                    "expandable": true,
+                    "position": 8,
+                    "views": {
+                        "default": "CREST"
+                    }
+                },
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "MIX",
+                    "name": "Mix without a grade",
+                    "members": [
+                        "WAX"
+                    ],
+                    "position": 9,
+                    "views": {
+                        "default": "MIX"
+                    }
+                },
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "BLEND",
+                    "name": "Blend with a grade",
+                    "rank": 1,
+                    "members": [
+                        "ONE",
+                        "WAX"
+                    ],
+                    "position": 10,
+                    "views": {
+                        "default": "BLEND"
+                    }
+                },
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "MELD",
+                    "name": "Meld without a grade",
+                    "members": [
+                        "WAX"
+                    ],
+                    "expandable": true,
+                    "position": 11,
+                    "views": {
+                        "default": "MELD"
+                    }
+                },
+                {
+                    "categories": [
+                        "grade"
+                    ],
+                    "id": "PLAIN",
+                    "name": "Value without a grade",
+                    "position": 12,
+                    "views": {
+                        "default": "PLAIN"
+                    }
+                }
+            ]
+        },
+        "default_scope": "banner",
+        "description": "Conformance scheme for the grade of a group in an access check. The range and the span list the same grades, and so do the peak and the crest; only the span and the crest are expandable. The mix, the blend and the meld each list a concept that has a grade only in another category, so no grade is known that would reach them. A reader who holds one of them shows only the grade it states, which the blend alone does. The plain value is no group and has no grade.",
+        "id": "ref-group-3",
+        "name": "Reference Group 3",
+        "render": {
+            "default": "default",
+            "formats": [
+                {
+                    "fields": [
+                        {
+                            "category": "grade",
+                            "separator": ", "
+                        },
+                        {
+                            "category": "seal",
+                            "separator": ", "
+                        }
+                    ],
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "surface": "banner"
+                }
+            ]
+        },
+        "rules": [
+            {
+                "action": "expand_group",
+                "category": "grade",
+                "id": "grade-groups"
+            }
+        ],
+        "scopes": [
+            {
+                "id": "banner",
+                "label": "Banner"
+            }
+        ],
+        "version": "1.0.0"
+    }
+}

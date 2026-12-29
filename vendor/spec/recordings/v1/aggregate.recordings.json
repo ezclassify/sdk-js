@@ -720,6 +720,39 @@
         "warnings": []
       }
     },
+    "83f6219bc217d8a88f44dfa8a07156476f137bf161c735658f07aec8ad7c0a51": {
+      "argsSummary": "[[\"LOW//COAST\",\"LOW//SOUTH\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "site",
+            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW",
+        "valid": true,
+        "warnings": []
+      }
+    },
     "8d0e1e5c2b85b4727d0f2a513e44ee5b8a238097cd1733063e0f5f6da999f8aa": {
       "argsSummary": "[[\"LOW//NORTH, ALL\",\"LOW//NORTH, ALL\"]]",
       "method": "aggregate",
@@ -1731,6 +1764,48 @@
         ],
         "notices": [],
         "rendered": "LOW",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "ef790e1b75230242c09b66db707ec20a93dc440a99d59fc2b8efd67c81fbef55": {
+      "argsSummary": "[[\"LOW//SHORE\",\"LOW//SOUTH\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "level",
+            "conceptId": "LOW",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "site",
+            "conceptId": "SOUTH",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "level",
+            "concepts": [
+              "LOW"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "site",
+            "concepts": [
+              "SOUTH"
+            ],
+            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+          }
+        ],
+        "notices": [],
+        "rendered": "LOW//SOUTH",
         "valid": true,
         "warnings": []
       }

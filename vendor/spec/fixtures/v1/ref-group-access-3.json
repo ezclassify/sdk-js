@@ -1,0 +1,29 @@
+{
+    "access": {
+        "description": "A reader needs the grade a document names or a higher one. The policy asks it twice, by a strategy and by a check.",
+        "id": "ref-group-access-3",
+        "name": "Reference Group Access 3",
+        "rules": [
+            {
+                "attribute": "grades",
+                "category": "grade",
+                "id": "grade-rule",
+                "name": "Grade",
+                "strategy": "gte"
+            },
+            {
+                "check": {
+                    "data_category": "grade",
+                    "operator": "gte",
+                    "user": "grades"
+                },
+                "id": "grade-check",
+                "name": "Grade check"
+            }
+        ],
+        "target_scheme": {
+            "id": "ref-group-3"
+        },
+        "version": "1.0.0"
+    }
+}
