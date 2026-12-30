@@ -112,6 +112,81 @@
         "warnings": []
       }
     },
+    "1d1e207cb1365350b1da68c53eea7f8e6d85a440f2023e9188c36ec4bb9ccb7f": {
+      "argsSummary": "[\"DRAFT//OWNERS BIRCH//SHARED WITH PARTNERS\"]",
+      "method": "validate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "stage",
+            "conceptId": "DRAFT",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "owners",
+            "conceptId": "BIRCH",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "shared_with",
+            "conceptId": "PARTNERS",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "stage",
+              "conceptId": "DRAFT"
+            },
+            {
+              "categoryId": "owners",
+              "conceptId": "BIRCH"
+            },
+            {
+              "categoryId": "shared_with",
+              "conceptId": "PARTNERS"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [
+          {
+            "affectedConcepts": [
+              {
+                "categoryId": "shared_with",
+                "conceptId": "BIRCH"
+              }
+            ],
+            "categoryId": "shared_with",
+            "id": "e1",
+            "kind": "rule",
+            "message": "Every owner must be able to see the project. Share it with each of them.",
+            "ruleId": "owners-can-see-it"
+          }
+        ],
+        "inputWasValid": false,
+        "notices": [],
+        "recognition": {
+          "scope": "line",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "DRAFT//OWNERS BIRCH//SHARED WITH PARTNERS",
+        "valid": false,
+        "warnings": []
+      }
+    },
     "636e8ac271a4168ba383f76072e6a1b8a8cec270398050ca79d954d7738c7eb5": {
       "argsSummary": "[[{\"categoryId\":\"level\",\"conceptId\":\"HIGH\",\"confidence\":\"certain\",\"source\":\"u...",
       "method": "validate",
@@ -175,6 +250,107 @@
             "message": "Unable to compare with whole: none given."
           }
         ]
+      }
+    },
+    "691a97cc39da3c95e81abb2f1bf710ec6da584ba5d3f50078bc78b443506f842": {
+      "argsSummary": "[\"DRAFT//OWNERS ATLAS, BIRCH, CEDAR//SHARED WITH ATLAS\"]",
+      "method": "validate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "stage",
+            "conceptId": "DRAFT",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "owners",
+            "conceptId": "ATLAS",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "owners",
+            "conceptId": "BIRCH",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "owners",
+            "conceptId": "CEDAR",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "shared_with",
+            "conceptId": "ATLAS",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "stage",
+              "conceptId": "DRAFT"
+            },
+            {
+              "categoryId": "owners",
+              "conceptId": "ATLAS"
+            },
+            {
+              "categoryId": "owners",
+              "conceptId": "BIRCH"
+            },
+            {
+              "categoryId": "owners",
+              "conceptId": "CEDAR"
+            },
+            {
+              "categoryId": "shared_with",
+              "conceptId": "ATLAS"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [
+          {
+            "affectedConcepts": [
+              {
+                "categoryId": "shared_with",
+                "conceptId": "BIRCH"
+              },
+              {
+                "categoryId": "shared_with",
+                "conceptId": "CEDAR"
+              }
+            ],
+            "categoryId": "shared_with",
+            "id": "e1",
+            "kind": "rule",
+            "message": "Every owner must be able to see the project. Share it with each of them.",
+            "ruleId": "owners-can-see-it"
+          }
+        ],
+        "inputWasValid": false,
+        "notices": [],
+        "recognition": {
+          "scope": "line",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "DRAFT//OWNERS ATLAS, BIRCH, CEDAR//SHARED WITH ATLAS",
+        "valid": false,
+        "warnings": []
       }
     },
     "6b6bd600b7f3e06526c3af8612e8a3ac3a65d893a87c98479fe5e9933fde1445": {
@@ -399,6 +575,99 @@
         ]
       }
     },
+    "8b42a1850ffcf66a912839d45db9d4f6a8aaad263c3bff140230a669a4664ed7": {
+      "argsSummary": "[\"FINAL//OWNERS BIRCH//SHARED WITH PARTNERS\"]",
+      "method": "validate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "stage",
+            "conceptId": "FINAL",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "owners",
+            "conceptId": "BIRCH",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "shared_with",
+            "conceptId": "PARTNERS",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "shared_with",
+            "conceptId": "BIRCH",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "partners-stand-for-their-members-when-final"
+          },
+          {
+            "categoryId": "shared_with",
+            "conceptId": "CEDAR",
+            "confidence": "inferred",
+            "source": "infer",
+            "sourceRule": "partners-stand-for-their-members-when-final"
+          }
+        ],
+        "assessment": {
+          "collapsed": [
+            [
+              {
+                "categoryId": "shared_with",
+                "conceptId": "BIRCH"
+              },
+              {
+                "categoryId": "shared_with",
+                "conceptId": "PARTNERS"
+              }
+            ],
+            [
+              {
+                "categoryId": "shared_with",
+                "conceptId": "CEDAR"
+              },
+              {
+                "categoryId": "shared_with",
+                "conceptId": "PARTNERS"
+              }
+            ]
+          ],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "stage",
+              "conceptId": "FINAL"
+            },
+            {
+              "categoryId": "owners",
+              "conceptId": "BIRCH"
+            },
+            {
+              "categoryId": "shared_with",
+              "conceptId": "PARTNERS"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [],
+        "inputWasValid": true,
+        "notices": [],
+        "recognition": {
+          "scope": "line",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "FINAL//OWNERS BIRCH//SHARED WITH PARTNERS",
+        "valid": true,
+        "warnings": []
+      }
+    },
     "9b405d9f48f025389a65fa6a80d344b50e1885b5d6bf4c225e8ff9f931ab3dba": {
       "argsSummary": "[\"HIGH\",{\"document\":{\"whole\":{\"marking\":\"MED\"}},\"role\":\"part\"}]",
       "method": "validate",
@@ -487,6 +756,74 @@
           "unmatched": []
         },
         "rendered": "HIGH",
+        "valid": true,
+        "warnings": []
+      }
+    },
+    "b7243f083910d138dc8c0bfbad84686bfbae1b547aae95c0250e6eb428d508cd": {
+      "argsSummary": "[\"DRAFT//OWNERS ATLAS//SHARED WITH ATLAS, CEDAR\"]",
+      "method": "validate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "stage",
+            "conceptId": "DRAFT",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "owners",
+            "conceptId": "ATLAS",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "shared_with",
+            "conceptId": "ATLAS",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "shared_with",
+            "conceptId": "CEDAR",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "assessment": {
+          "collapsed": [],
+          "conflicts": [],
+          "emitted": [
+            {
+              "categoryId": "stage",
+              "conceptId": "DRAFT"
+            },
+            {
+              "categoryId": "owners",
+              "conceptId": "ATLAS"
+            },
+            {
+              "categoryId": "shared_with",
+              "conceptId": "ATLAS"
+            },
+            {
+              "categoryId": "shared_with",
+              "conceptId": "CEDAR"
+            }
+          ],
+          "omitted": [],
+          "unrepresentable": []
+        },
+        "errors": [],
+        "inputWasValid": true,
+        "notices": [],
+        "recognition": {
+          "scope": "line",
+          "status": "complete",
+          "unmatched": []
+        },
+        "rendered": "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS, CEDAR",
         "valid": true,
         "warnings": []
       }
