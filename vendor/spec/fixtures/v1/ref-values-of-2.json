@@ -1,0 +1,272 @@
+{
+  "scheme": {
+    "data": {
+      "categories": [
+        {
+          "id": "stage",
+          "label": "Stage",
+          "position": 0,
+          "rollup": "max",
+          "single": true
+        },
+        {
+          "id": "owners",
+          "label": "Owners",
+          "position": 1,
+          "rollup": "union",
+          "sort": "position"
+        },
+        {
+          "id": "sharing",
+          "label": "Sharing",
+          "position": 2,
+          "rollup": "first",
+          "single": true
+        },
+        {
+          "id": "shared_with",
+          "label": "Shared With",
+          "position": 3,
+          "rollup": "intersection",
+          "sort": "position"
+        }
+      ],
+      "concepts": [
+        {
+          "categories": [
+            "stage"
+          ],
+          "id": "DRAFT",
+          "name": "Draft",
+          "position": 0,
+          "rank": 0,
+          "views": {
+            "default": "DRAFT"
+          }
+        },
+        {
+          "categories": [
+            "stage"
+          ],
+          "id": "TEAMED",
+          "name": "Teamed",
+          "position": 1,
+          "rank": 1,
+          "views": {
+            "default": "TEAMED"
+          }
+        },
+        {
+          "categories": [
+            "stage"
+          ],
+          "id": "FINAL",
+          "name": "Final",
+          "position": 2,
+          "rank": 2,
+          "views": {
+            "default": "FINAL"
+          }
+        },
+        {
+          "categories": [
+            "owners",
+            "shared_with"
+          ],
+          "id": "ATLAS",
+          "name": "Atlas",
+          "position": 0,
+          "views": {
+            "default": "ATLAS"
+          }
+        },
+        {
+          "categories": [
+            "owners",
+            "shared_with"
+          ],
+          "id": "BIRCH",
+          "name": "Birch",
+          "position": 1,
+          "views": {
+            "default": "BIRCH"
+          }
+        },
+        {
+          "categories": [
+            "owners",
+            "shared_with"
+          ],
+          "id": "CEDAR",
+          "name": "Cedar",
+          "position": 2,
+          "views": {
+            "default": "CEDAR"
+          }
+        },
+        {
+          "categories": [
+            "owners",
+            "shared_with"
+          ],
+          "expandable": true,
+          "id": "PARTNERS",
+          "members": [
+            "BIRCH",
+            "CEDAR"
+          ],
+          "name": "Partners",
+          "position": 3,
+          "views": {
+            "default": "PARTNERS"
+          }
+        },
+        {
+          "categories": [
+            "sharing"
+          ],
+          "id": "SHARED",
+          "list": "shared_with",
+          "name": "Shared",
+          "position": 0,
+          "stands_for_whole": "shared_with",
+          "views": {
+            "default": "SHARED"
+          }
+        }
+      ]
+    },
+    "default_scope": "line",
+    "description": "Conformance scheme for a rule that requires the values of one category in another, where Shared heads every sharing list. A part may write Shared alone to take the list of its whole, so the word stays when the list is written out. While work is teamed, everyone on the list must also own it, so one marking can lack values in both categories. Partners is a group that the sharing list expands once the project is final.",
+    "id": "ref-values-of-2",
+    "name": "Reference Values Of 2",
+    "part": {
+      "read_in": [
+        "part"
+      ],
+      "read_with_whole": true,
+      "required": false
+    },
+    "render": {
+      "default": "line",
+      "formats": [
+        {
+          "fields": [
+            {
+              "category": "stage"
+            },
+            {
+              "category": "owners",
+              "prefix": "OWNERS ",
+              "separator": ", "
+            },
+            {
+              "category": "sharing",
+              "phrases": [
+                {
+                  "fields": [
+                    {
+                      "category": "shared_with",
+                      "separator": ", "
+                    }
+                  ],
+                  "head": "SHARED",
+                  "separator": " "
+                }
+              ]
+            }
+          ],
+          "id": "line",
+          "mode": "inline",
+          "separator": "//",
+          "surface": "line"
+        },
+        {
+          "fields": [
+            {
+              "category": "stage"
+            },
+            {
+              "category": "owners",
+              "prefix": "OWNERS ",
+              "separator": ", "
+            },
+            {
+              "category": "sharing",
+              "phrases": [
+                {
+                  "fields": [
+                    {
+                      "category": "shared_with",
+                      "separator": ", "
+                    }
+                  ],
+                  "head": "SHARED",
+                  "separator": " "
+                }
+              ]
+            }
+          ],
+          "id": "part",
+          "mode": "inline",
+          "omit_whole_values": true,
+          "separator": "//",
+          "surface": "line"
+        }
+      ]
+    },
+    "requirements": [
+      {
+        "all_of": [
+          "stage"
+        ],
+        "id": "stage-required"
+      }
+    ],
+    "rules": [
+      {
+        "action": "expand_group",
+        "category": "shared_with",
+        "id": "partners-stand-for-their-members-when-final",
+        "when": {
+          "category": "stage",
+          "has": "FINAL"
+        }
+      },
+      {
+        "action": "require",
+        "category": "shared_with",
+        "id": "owners-can-see-it",
+        "message": "Every owner must be able to see the project. Share it with each of them.",
+        "target": {
+          "values_of": "owners"
+        }
+      },
+      {
+        "action": "require",
+        "category": "owners",
+        "id": "the-list-owns-teamed-work",
+        "message": "Everyone on the list of teamed work also owns it.",
+        "target": {
+          "values_of": "shared_with"
+        },
+        "when": {
+          "category": "stage",
+          "has": "TEAMED"
+        }
+      }
+    ],
+    "scopes": [
+      {
+        "id": "line",
+        "label": "Line"
+      }
+    ],
+    "version": "1.0.0",
+    "whole": {
+      "read_in": [
+        "line"
+      ]
+    }
+  }
+}

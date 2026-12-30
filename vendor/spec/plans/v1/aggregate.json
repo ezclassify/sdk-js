@@ -1170,6 +1170,83 @@
             "fixture": "ref-group-2",
             "method": "aggregate",
             "name": "aggregate-an-expandable-group-shares-a-member-in-a-rollup"
+        },
+        {
+            "args": [
+                [
+                    "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS, BIRCH",
+                    "DRAFT//OWNERS BIRCH//SHARED WITH ATLAS, BIRCH"
+                ]
+            ],
+            "expect": {
+                "errors": {
+                    "length": 0
+                },
+                "rendered": "DRAFT//OWNERS ATLAS, BIRCH//SHARED WITH ATLAS, BIRCH",
+                "valid": true
+            },
+            "fixture": "ref-values-of-1",
+            "method": "aggregate",
+            "name": "aggregate-values-of-a-whole-covers-every-owner"
+        },
+        {
+            "args": [
+                [
+                    "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS",
+                    "DRAFT//OWNERS ATLAS"
+                ]
+            ],
+            "expect": {
+                "assertions": {
+                    "0": {
+                        "refused": true
+                    }
+                },
+                "errors": {
+                    "0": {
+                        "kind": "invalid-contributor"
+                    }
+                },
+                "rendered": "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS",
+                "valid": false
+            },
+            "fixture": "ref-values-of-1",
+            "method": "aggregate",
+            "name": "aggregate-values-of-a-refused-contributor-keeps-a-covered-whole-refused"
+        },
+        {
+            "args": [
+                [
+                    "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS",
+                    "DRAFT//OWNERS BIRCH//SHARED WITH BIRCH"
+                ]
+            ],
+            "expect": {
+                "errors": {
+                    "0": {
+                        "affectedConcepts": [
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "ATLAS"
+                            },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "BIRCH"
+                            }
+                        ],
+                        "categoryId": "shared_with",
+                        "kind": "rule",
+                        "message": "Every owner must be able to see the project. Share it with each of them.",
+                        "ruleId": "owners-can-see-it"
+                    },
+                    "length": 1
+                },
+                "rendered": "DRAFT//OWNERS ATLAS, BIRCH",
+                "valid": false
+            },
+            "fixture": "ref-values-of-1",
+            "method": "aggregate",
+            "name": "aggregate-values-of-lists-with-nothing-shared-do-not-cover-the-owners"
         }
     ],
     "slice": "engine"

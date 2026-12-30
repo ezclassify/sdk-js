@@ -322,6 +322,93 @@
         "warnings": []
       }
     },
+    "43bae5c670493c3f8cf2e901b166188f8bd72ee768f11ee5e217b89bd6291e5e": {
+      "argsSummary": "[[\"DRAFT//OWNERS ATLAS//SHARED WITH ATLAS\",\"DRAFT//OWNERS ATLAS\"]]",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "stage",
+            "conceptId": "DRAFT",
+            "confidence": "certain",
+            "refused": true,
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "owners",
+            "conceptId": "ATLAS",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "shared_with",
+            "conceptId": "ATLAS",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          }
+        ],
+        "errors": [
+          {
+            "affectedConcepts": [
+              {
+                "categoryId": "stage",
+                "conceptId": "DRAFT"
+              },
+              {
+                "categoryId": "owners",
+                "conceptId": "ATLAS"
+              }
+            ],
+            "id": "e1",
+            "kind": "invalid-contributor",
+            "message": "Contributor 2 did not produce a complete valid input outcome."
+          },
+          {
+            "affectedConcepts": [
+              {
+                "categoryId": "shared_with",
+                "conceptId": "ATLAS"
+              }
+            ],
+            "categoryId": "shared_with",
+            "id": "e2",
+            "kind": "rule",
+            "message": "Contributor 2: Every owner must be able to see the project. Share it with each of them.",
+            "ruleId": "owners-can-see-it"
+          }
+        ],
+        "explanations": [
+          {
+            "categoryId": "shared_with",
+            "concepts": [
+              "ATLAS"
+            ],
+            "reason": "This step applies unconditionally. The whole is shared with the teams every list names. A part with no list takes no part. Found the concepts shared by every contributor with a participating list."
+          },
+          {
+            "categoryId": "stage",
+            "concepts": [
+              "DRAFT"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "owners",
+            "concepts": [
+              "ATLAS"
+            ],
+            "reason": "Kept every distinct value from the participating inputs."
+          }
+        ],
+        "notices": [],
+        "rendered": "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS",
+        "valid": false,
+        "warnings": []
+      }
+    },
     "48076e76aafac56f776009ed00d222b8868a3d3b0db1b9e35450736ed5bd9058": {
       "argsSummary": "[[[{\"categoryId\":\"kind\",\"conceptId\":\"HOLD\",\"confidence\":\"certain\",\"source\":\"u...",
       "method": "aggregateAssertions",
@@ -999,6 +1086,75 @@
         "warnings": []
       }
     },
+    "b2c225b913ceb41bb9d68b7bbb53e126d8dbdc74401cae0fe5ea7cade667fcaf": {
+      "argsSummary": "[[\"DRAFT//OWNERS ATLAS//SHARED WITH ATLAS, BIRCH\",\"DRAFT//OWNERS BIRCH//SHARE...",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "stage",
+            "conceptId": "DRAFT",
+            "confidence": "certain",
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "owners",
+            "conceptId": "ATLAS",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "owners",
+            "conceptId": "BIRCH",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "shared_with",
+            "conceptId": "ATLAS",
+            "confidence": "certain",
+            "source": "parse"
+          },
+          {
+            "categoryId": "shared_with",
+            "conceptId": "BIRCH",
+            "confidence": "certain",
+            "source": "parse"
+          }
+        ],
+        "errors": [],
+        "explanations": [
+          {
+            "categoryId": "shared_with",
+            "concepts": [
+              "ATLAS",
+              "BIRCH"
+            ],
+            "reason": "This step applies unconditionally. The whole is shared with the teams every list names. A part with no list takes no part. Found the concepts shared by every contributor with a participating list."
+          },
+          {
+            "categoryId": "stage",
+            "concepts": [
+              "DRAFT"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "owners",
+            "concepts": [
+              "ATLAS",
+              "BIRCH"
+            ],
+            "reason": "Kept every distinct value from the participating inputs."
+          }
+        ],
+        "notices": [],
+        "rendered": "DRAFT//OWNERS ATLAS, BIRCH//SHARED WITH ATLAS, BIRCH",
+        "valid": true,
+        "warnings": []
+      }
+    },
     "ba2d744014ff4a8c965eb2b24fa0967f168be345a97ada262b92e3b9da333e28": {
       "argsSummary": "[[\"LOW//PAIR\",\"LOW//NORTH, SOUTH\"]]",
       "method": "aggregate",
@@ -1287,6 +1443,84 @@
         "notices": [],
         "rendered": "HIGH",
         "valid": true,
+        "warnings": []
+      }
+    },
+    "d7576894bea25f92557bb69cf7db2bcdb9fd02096ae37972aff6791a500fa557": {
+      "argsSummary": "[[\"DRAFT//OWNERS ATLAS//SHARED WITH ATLAS\",\"DRAFT//OWNERS BIRCH//SHARED WITH ...",
+      "method": "aggregate",
+      "response": {
+        "appliedFixes": [],
+        "assertions": [
+          {
+            "categoryId": "stage",
+            "conceptId": "DRAFT",
+            "confidence": "certain",
+            "refused": true,
+            "source": "aggregate"
+          },
+          {
+            "categoryId": "owners",
+            "conceptId": "ATLAS",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          },
+          {
+            "categoryId": "owners",
+            "conceptId": "BIRCH",
+            "confidence": "certain",
+            "refused": true,
+            "source": "parse"
+          }
+        ],
+        "errors": [
+          {
+            "affectedConcepts": [
+              {
+                "categoryId": "shared_with",
+                "conceptId": "ATLAS"
+              },
+              {
+                "categoryId": "shared_with",
+                "conceptId": "BIRCH"
+              }
+            ],
+            "categoryId": "shared_with",
+            "id": "e1",
+            "kind": "rule",
+            "message": "Every owner must be able to see the project. Share it with each of them.",
+            "ruleId": "owners-can-see-it"
+          }
+        ],
+        "explanations": [
+          {
+            "categoryId": "shared_with",
+            "leftOut": [
+              "ATLAS",
+              "BIRCH"
+            ],
+            "reason": "This step applies unconditionally. The whole is shared with the teams every list names. A part with no list takes no part. Left out of the result: ATLAS and BIRCH. No concept was shared across the participating lists."
+          },
+          {
+            "categoryId": "stage",
+            "concepts": [
+              "DRAFT"
+            ],
+            "reason": "Selected the highest severity."
+          },
+          {
+            "categoryId": "owners",
+            "concepts": [
+              "ATLAS",
+              "BIRCH"
+            ],
+            "reason": "Kept every distinct value from the participating inputs."
+          }
+        ],
+        "notices": [],
+        "rendered": "DRAFT//OWNERS ATLAS, BIRCH",
+        "valid": false,
         "warnings": []
       }
     },

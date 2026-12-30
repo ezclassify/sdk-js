@@ -340,6 +340,90 @@
             "fixture": "ref-settling-1",
             "method": "validate",
             "name": "validate-value-the-encoding-cannot-read"
+        },
+        {
+            "args": [
+                "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS, CEDAR"
+            ],
+            "expect": {
+                "errors": {
+                    "length": 0
+                },
+                "valid": true
+            },
+            "fixture": "ref-values-of-1",
+            "method": "validate",
+            "name": "validate-values-of-every-value-is-there"
+        },
+        {
+            "args": [
+                "DRAFT//OWNERS ATLAS, BIRCH, CEDAR//SHARED WITH ATLAS"
+            ],
+            "expect": {
+                "errors": {
+                    "0": {
+                        "affectedConcepts": [
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "BIRCH"
+                            },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "CEDAR"
+                            }
+                        ],
+                        "categoryId": "shared_with",
+                        "kind": "rule",
+                        "message": "Every owner must be able to see the project. Share it with each of them.",
+                        "ruleId": "owners-can-see-it"
+                    },
+                    "length": 1
+                },
+                "valid": false
+            },
+            "fixture": "ref-values-of-1",
+            "method": "validate",
+            "name": "validate-values-of-several-missing-are-one-error"
+        },
+        {
+            "args": [
+                "FINAL//OWNERS BIRCH//SHARED WITH PARTNERS"
+            ],
+            "expect": {
+                "errors": {
+                    "length": 0
+                },
+                "valid": true
+            },
+            "fixture": "ref-values-of-1",
+            "method": "validate",
+            "name": "validate-values-of-an-expanded-group-covers-its-member"
+        },
+        {
+            "args": [
+                "DRAFT//OWNERS BIRCH//SHARED WITH PARTNERS"
+            ],
+            "expect": {
+                "errors": {
+                    "0": {
+                        "affectedConcepts": [
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "BIRCH"
+                            }
+                        ],
+                        "categoryId": "shared_with",
+                        "kind": "rule",
+                        "message": "Every owner must be able to see the project. Share it with each of them.",
+                        "ruleId": "owners-can-see-it"
+                    },
+                    "length": 1
+                },
+                "valid": false
+            },
+            "fixture": "ref-values-of-1",
+            "method": "validate",
+            "name": "validate-values-of-a-group-not-expanded-here-covers-only-itself"
         }
     ],
     "slice": "engine"

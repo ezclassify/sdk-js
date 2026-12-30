@@ -1,0 +1,405 @@
+{
+  "scheme": {
+    "data": {
+      "categories": [
+        {
+          "id": "stage",
+          "label": "Stage",
+          "position": 0,
+          "rollup": "max",
+          "single": true
+        },
+        {
+          "id": "owners",
+          "label": "Owners",
+          "position": 1,
+          "rollup": "union",
+          "sort": "position"
+        },
+        {
+          "id": "sharing",
+          "label": "Sharing",
+          "position": 2,
+          "rollup": "first",
+          "single": true
+        },
+        {
+          "id": "shared_with",
+          "label": "Shared With",
+          "position": 3,
+          "rollup": "pipeline",
+          "sort": "position"
+        },
+        {
+          "id": "handling",
+          "label": "Handling",
+          "position": 4,
+          "rollup": "union"
+        }
+      ],
+      "concepts": [
+        {
+          "categories": [
+            "stage"
+          ],
+          "id": "IDEA",
+          "name": "Idea",
+          "position": 0,
+          "rank": 0,
+          "views": {
+            "default": "IDEA"
+          }
+        },
+        {
+          "categories": [
+            "stage"
+          ],
+          "id": "DRAFT",
+          "name": "Draft",
+          "position": 1,
+          "rank": 1,
+          "views": {
+            "default": "DRAFT"
+          }
+        },
+        {
+          "categories": [
+            "stage"
+          ],
+          "id": "FINAL",
+          "name": "Final",
+          "position": 2,
+          "rank": 2,
+          "views": {
+            "default": "FINAL"
+          }
+        },
+        {
+          "categories": [
+            "stage"
+          ],
+          "id": "RELEASED",
+          "name": "Released",
+          "position": 3,
+          "rank": 3,
+          "views": {
+            "default": "RELEASED"
+          }
+        },
+        {
+          "categories": [
+            "owners",
+            "shared_with"
+          ],
+          "id": "ATLAS",
+          "name": "Atlas",
+          "position": 0,
+          "views": {
+            "default": "ATLAS"
+          }
+        },
+        {
+          "categories": [
+            "owners",
+            "shared_with"
+          ],
+          "id": "BIRCH",
+          "name": "Birch",
+          "position": 1,
+          "views": {
+            "default": "BIRCH"
+          }
+        },
+        {
+          "categories": [
+            "owners",
+            "shared_with"
+          ],
+          "id": "CEDAR",
+          "name": "Cedar",
+          "position": 2,
+          "views": {
+            "default": "CEDAR"
+          }
+        },
+        {
+          "categories": [
+            "owners",
+            "shared_with"
+          ],
+          "id": "DELTA",
+          "name": "Delta",
+          "position": 3,
+          "views": {
+            "default": "DELTA"
+          }
+        },
+        {
+          "categories": [
+            "owners",
+            "shared_with"
+          ],
+          "id": "ECHO",
+          "name": "Echo",
+          "position": 4,
+          "views": {
+            "default": "ECHO"
+          }
+        },
+        {
+          "categories": [
+            "owners"
+          ],
+          "id": "LAB",
+          "name": "Lab",
+          "position": 5,
+          "views": {
+            "default": "LAB"
+          }
+        },
+        {
+          "categories": [
+            "owners",
+            "shared_with"
+          ],
+          "expandable": true,
+          "id": "PARTNERS",
+          "members": [
+            "BIRCH",
+            "CEDAR"
+          ],
+          "name": "Partners",
+          "position": 6,
+          "views": {
+            "default": "PARTNERS"
+          }
+        },
+        {
+          "categories": [
+            "owners",
+            "shared_with"
+          ],
+          "id": "GUILD",
+          "members": [
+            "BIRCH",
+            "CEDAR"
+          ],
+          "name": "Guild",
+          "position": 7,
+          "views": {
+            "default": "GUILD"
+          }
+        },
+        {
+          "categories": [
+            "shared_with"
+          ],
+          "id": "ARCHIVE",
+          "name": "Archive",
+          "position": 8,
+          "views": {
+            "default": "ARCHIVE"
+          }
+        },
+        {
+          "categories": [
+            "sharing"
+          ],
+          "id": "AS_WHOLE",
+          "name": "Shared as the whole is",
+          "position": 0,
+          "stands_for_whole": "shared_with",
+          "views": {
+            "default": "SHARED"
+          }
+        },
+        {
+          "categories": [
+            "handling"
+          ],
+          "id": "SEALED",
+          "name": "Sealed",
+          "position": 0,
+          "views": {
+            "default": "SEALED"
+          }
+        }
+      ]
+    },
+    "default_scope": "line",
+    "description": "Conformance scheme for a rule that requires the values of one category in another. Every team that owns a project must also be on its sharing list, except while it is only an idea. The rule checks and never adds a team. Partners is a group that the sharing list expands once the project is final, and Guild is a group that is never expanded. Lab can own a project and cannot be on a sharing list, and a rule keeps Delta off every list. Another rule adds Echo to the list of the work it owns. A part writes Shared in place of the sharing list of its whole.",
+    "id": "ref-values-of-1",
+    "name": "Reference Values Of 1",
+    "part": {
+      "read_in": [
+        "part"
+      ],
+      "read_with_whole": true,
+      "required": false
+    },
+    "render": {
+      "default": "line",
+      "formats": [
+        {
+          "fields": [
+            {
+              "category": "stage"
+            },
+            {
+              "category": "owners",
+              "prefix": "OWNERS ",
+              "separator": ", "
+            },
+            {
+              "category": "shared_with",
+              "prefix": "SHARED WITH ",
+              "separator": ", "
+            },
+            {
+              "category": "handling",
+              "separator": ", "
+            }
+          ],
+          "id": "line",
+          "mode": "inline",
+          "separator": "//",
+          "surface": "line"
+        },
+        {
+          "fields": [
+            {
+              "category": "stage"
+            },
+            {
+              "category": "owners",
+              "prefix": "OWNERS ",
+              "separator": ", "
+            },
+            {
+              "category": "sharing"
+            },
+            {
+              "category": "shared_with",
+              "prefix": "SHARED WITH ",
+              "separator": ", "
+            },
+            {
+              "category": "handling",
+              "separator": ", "
+            }
+          ],
+          "id": "part",
+          "mode": "inline",
+          "omit_whole_values": true,
+          "separator": "//",
+          "surface": "line"
+        }
+      ]
+    },
+    "requirements": [
+      {
+        "all_of": [
+          "stage"
+        ],
+        "id": "stage-required"
+      }
+    ],
+    "rollup_pipelines": [
+      {
+        "categories": [
+          "shared_with"
+        ],
+        "explanation": "The whole is shared with the teams every list names. A part with no list takes no part.",
+        "id": "sharing-list",
+        "steps": [
+          {
+            "then": {
+              "intersect": {
+                "category": "shared_with"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "action": "add",
+        "category": "shared_with",
+        "id": "echo-sees-its-own-work",
+        "message": "Echo sees the work it owns.",
+        "target": "ECHO",
+        "when": {
+          "category": "owners",
+          "has": "ECHO"
+        }
+      },
+      {
+        "action": "expand_group",
+        "category": "shared_with",
+        "id": "partners-stand-for-their-members-when-final",
+        "when": {
+          "category": "stage",
+          "has": "FINAL"
+        }
+      },
+      {
+        "action": "require",
+        "category": "shared_with",
+        "id": "owners-can-see-it",
+        "message": "Every owner must be able to see the project. Share it with each of them.",
+        "target": {
+          "values_of": "owners"
+        },
+        "when": {
+          "none": [
+            {
+              "category": "stage",
+              "has": "IDEA"
+            }
+          ]
+        }
+      },
+      {
+        "action": "require_any",
+        "category": "shared_with",
+        "id": "released-work-is-archived",
+        "message": "Released work is shared with the archive.",
+        "target": "ARCHIVE",
+        "when": {
+          "category": "stage",
+          "has": "RELEASED"
+        }
+      },
+      {
+        "action": "forbid",
+        "id": "owned-work-is-not-sealed",
+        "message": "Owned work is not sealed.",
+        "target": "SEALED",
+        "when": {
+          "category": "owners",
+          "is": "has_content"
+        }
+      },
+      {
+        "action": "forbid",
+        "category": "shared_with",
+        "id": "delta-is-on-no-list",
+        "message": "Delta is on no sharing list.",
+        "target": "DELTA"
+      }
+    ],
+    "scopes": [
+      {
+        "id": "line",
+        "label": "Line"
+      }
+    ],
+    "version": "1.0.0",
+    "whole": {
+      "read_in": [
+        "line"
+      ]
+    }
+  }
+}
