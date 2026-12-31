@@ -46,7 +46,7 @@ Contexts, such as `tlp` and `cedar-valley`, over real HTTP. It needs no
 license file, account, or email.
 
 ```bash
-docker run --rm -p 3000:8080 ghcr.io/ezclassify/dev
+docker run --rm -p 127.0.0.1:3000:8080 ghcr.io/ezclassify/dev:1.0.0-rc.0
 npm install @ezclassify/rest-client
 ```
 
