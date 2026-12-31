@@ -23,9 +23,9 @@ server. Use it from a Node.js application, browser, or edge runtime with
 It covers the scheme, guide, access and composed-context operations.
 
 The [ezclassify/contracts](https://github.com/ezclassify/contracts) repository owns
-document and wire types; the
-[ezclassify/runtime](https://github.com/ezclassify/runtime) repository owns
-marking and access evaluation. This client owns HTTP transport, response decoding, caching, and
+document and wire types; the EzClassify runtime owns marking and access
+evaluation and serves the [REST API](https://ezclassify.com/docs/rest-api). This
+client owns HTTP transport, response decoding, caching, and
 language-native conveniences. Evaluation operations address a published Context;
 health and Context discovery use the deployment endpoint.
 
